@@ -248,6 +248,12 @@ body .page .index-alphabet button.is-active{background:#082818!important;color:#
 .header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .header-actions button{font-family:'Courier New',monospace!important;font-weight:900!important;font-size:clamp(11px,2.6vw,15px)!important;padding:9px 11px!important}
 .header-actions [hidden]{display:none!important}
+main>header{align-items:flex-start}
+.header-actions{flex-direction:column;align-items:flex-end;flex-shrink:0}
+.header-actions .creator-actions{position:relative;display:grid;gap:6px;width:100%;justify-items:stretch}
+.header-actions .creator-actions .outline{justify-content:center;width:100%;font-size:clamp(11px,2.6vw,14px)!important;padding:8px 10px!important;min-height:40px}
+.header-actions .creator-apps{width:100%}
+.header-actions .creator-apps ul{position:absolute;top:100%;right:0;z-index:30;width:min(300px,calc(100vw - 32px))}
 .creator-actions{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .creator-actions .outline{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:700 14px/1.4 'Courier New',monospace!important;padding:10px 13px!important;background:transparent;text-decoration:none;color:#103521!important}
 .creator-actions .creator-link{background:#103521;color:#fff4dc!important}
