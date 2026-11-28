@@ -248,6 +248,24 @@ body .page .index-alphabet button.is-active{background:#082818!important;color:#
 .header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .header-actions button{font-family:'Courier New',monospace!important;font-weight:900!important;font-size:clamp(11px,2.6vw,15px)!important;padding:9px 11px!important}
 .header-actions [hidden]{display:none!important}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.creator-actions{position:relative;grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.creator-actions .outline{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:700 14px/1.4 'Courier New',monospace!important;padding:10px 13px!important;background:transparent;text-decoration:none;color:#103521!important}
+.creator-actions .creator-link{background:#103521;color:#fff4dc!important}
+.creator-actions a:focus-visible,.creator-actions summary:focus-visible{outline:3px solid #103521;outline-offset:3px}
+.creator-apps{position:static}
+.creator-apps summary{cursor:pointer;list-style:none}
+.creator-apps summary::-webkit-details-marker{display:none}
+.creator-apps summary::after{content:'⌄';font-size:18px;line-height:1}
+.creator-apps[open] summary::after{content:'⌃'}
+.creator-apps ul{position:absolute;top:100%;left:0;z-index:30;list-style:none;width:min(330px,100%);padding:0;margin:8px 0 0;background:#fff0d7;border:1px solid #103521;box-shadow:4px 4px 0 #10352133}
+.creator-apps li+li{border-top:1px solid #10352140}
+.creator-apps li a{display:block;padding:15px;color:#103521;font:14px/1.5 'Courier New',monospace;text-decoration:none}
+.creator-apps li a:hover,.creator-apps li a:focus-visible{background:#dbe6c2}
+.creator-apps strong,.creator-apps span{display:block}
+.creator-apps strong{font-size:16px}
+.creator-apps span{margin-top:4px}
+@media(max-width:430px){header .header-actions{max-width:150px}.creator-apps li a{overflow-wrap:anywhere}}
 .administrator-preview #adminPreview{background:var(--ink,#003b26)!important;color:var(--paper,#ff634f)!important}
 .admin-preview-note{font-family:'Courier New',monospace;font-weight:900;border:1px dashed currentColor;padding:10px}
 .index-location{display:block;font-size:.72em;line-height:1.4;font-weight:700;margin-top:5px;overflow-wrap:anywhere}
