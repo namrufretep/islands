@@ -1,0 +1,143 @@
+[
+  {
+    "id": "000309",
+    "name": "Peter I Island",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": -111.91938018798828,
+    "max_land_elevation_m": 1365.0,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/507/1569.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/507/1570.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/507/1571.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/507/1572.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1569.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1570.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1571.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1572.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1569.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1570.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1571.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1572.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1569.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1570.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1571.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1572.tif"
+    ],
+    "resolution_m": 42.37889037811584
+  },
+  {
+    "id": "000310",
+    "name": "New Guinea",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": -138.3652801513672,
+    "max_land_elevation_m": 4245.81982421875,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/27/15.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/27/16.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/27/17.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/28/15.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/28/16.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/28/17.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/29/15.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/29/16.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/29/17.tif"
+    ],
+    "resolution_m": 5062.42804603062
+  },
+  {
+    "id": "000311",
+    "name": "Svalbard · Spitsbergen",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": -132.5892333984375,
+    "max_land_elevation_m": 1417.711669921875,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/16/3.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/16/4.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/16/5.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/17/3.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/17/4.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/17/5.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/18/3.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/18/4.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/18/5.tif"
+    ],
+    "resolution_m": 898.3335347153226
+  },
+  {
+    "id": "000312",
+    "name": "Baffin Island",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": -199.20567321777344,
+    "max_land_elevation_m": 1904.079345703125,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/3/2.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/3/3.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/3/4.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/4/2.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/4/3.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/4/4.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/5/2.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/5/3.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/5/4.tif"
+    ],
+    "resolution_m": 3014.4078079062756
+  },
+  {
+    "id": "000313",
+    "name": "Marajó",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": -34.191349029541016,
+    "max_land_elevation_m": 134.05877685546875,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/91/127.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/91/128.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/91/129.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/92/127.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/92/128.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/92/129.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/93/127.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/93/128.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/93/129.tif"
+    ],
+    "resolution_m": 621.337004185302
+  },
+  {
+    "id": "000314",
+    "name": "Île de la Cité",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": 24.174943923950195,
+    "max_land_elevation_m": 51.95138931274414,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2074/1409.tif"
+    ],
+    "resolution_m": 2.254911953362374
+  },
+  {
+    "id": "000315",
+    "name": "Reichenau",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": 387.0067443847656,
+    "max_land_elevation_m": 430.0,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2150/1428.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2150/1429.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2151/1428.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2151/1429.tif"
+    ],
+    "resolution_m": 8.808864362985716
+  },
+  {
+    "id": "000316",
+    "name": "Herreninsel",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": 513.1150512695312,
+    "max_land_elevation_m": 554.0,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2188/1425.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2188/1426.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2189/1425.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2189/1426.tif"
+    ],
+    "resolution_m": 5.873386668023756
+  }
+]

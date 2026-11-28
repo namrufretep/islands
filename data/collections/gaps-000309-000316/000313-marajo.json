@@ -1,0 +1,132 @@
+{
+  "id": "000313",
+  "letter": "M",
+  "name": "Marajó",
+  "slug": "marajo",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "BR",
+  "country": "Brazil",
+  "region": "Amazon estuary",
+  "reference": [
+    -49.51523,
+    -0.84867
+  ],
+  "source_id": "geonames:3395453",
+  "source_name": "Marajó",
+  "island_type": "River / Coastal Island",
+  "water_type": "Brackish / Freshwater",
+  "water_body": "Amazon estuary / Pará River",
+  "ocean": "Atlantic Ocean",
+  "expected_area_range_km2": [
+    35000,
+    51000
+  ],
+  "largest_settlement": "Breves",
+  "palettes": {
+    "N": [
+      [
+        "#2d4944",
+        "#4b9e91",
+        "#b1c58b",
+        "#dfc778",
+        "#c17550",
+        "#894b67",
+        "#b9a9c0"
+      ],
+      "#32252d",
+      "Estuary Verdigris"
+    ],
+    "S": [
+      [
+        "#e6cf9a",
+        "#ba964c",
+        "#777546",
+        "#438c81",
+        "#265a8a",
+        "#624d9d",
+        "#ce7990"
+      ],
+      "#c8d3dd",
+      "Amazon Cobalt"
+    ]
+  },
+  "background_names": {
+    "N": "Estuary Verdigris Background",
+    "S": "Amazon Cobalt Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 13
+    }
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Estuary Verdigris",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 188,
+      "phase": 2.44,
+      "centre_x": 0.0,
+      "centre_y": -0.38,
+      "hue_families": [
+        "Estuary",
+        "Verdigris"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Amazon Cobalt",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 325,
+      "phase": 4.14,
+      "centre_x": 0.0,
+      "centre_y": -0.38,
+      "hue_families": [
+        "Amazon",
+        "Cobalt"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "source_alias_evidence": [],
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "gshhg_area_km2": 38265.16400802022,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG 2.3.7 physical shoreline; geodesic polygon area; approximate",
+  "area_km2": 38265.16400802022,
+  "shoreline_polygon_area_km2": 38265.16400802022,
+  "coastline_points": 6138,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 4,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": {
+    "name": "Breves",
+    "country": "BR",
+    "lon": -50.48028,
+    "lat": -1.68222,
+    "population": 116058,
+    "source": "https://www.geonames.org/3404817"
+  },
+  "settlement_note": "Highest-population GeoNames cities500 point inside the physical shoreline; not independently exhaustive.",
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "geography_note": "Physical shoreline captured from GSHHG 2.3.7 full-resolution L1. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations."
+}

@@ -1,0 +1,132 @@
+{
+  "id": "000312",
+  "letter": "B",
+  "name": "Baffin Island",
+  "slug": "baffin-island",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Canadian Arctic Archipelago",
+  "reference": [
+    -74.64725,
+    69.43864
+  ],
+  "source_id": "geonames:5889292",
+  "source_name": "Baffin Island",
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Baffin Bay / Davis Strait",
+  "ocean": "Arctic Ocean",
+  "expected_area_range_km2": [
+    450000,
+    530000
+  ],
+  "largest_settlement": "Iqaluit",
+  "palettes": {
+    "N": [
+      [
+        "#232330",
+        "#475b71",
+        "#399d9e",
+        "#93ba77",
+        "#debe6d",
+        "#b67275",
+        "#887fba"
+      ],
+      "#b1a1be",
+      "Baffin Nocturne"
+    ],
+    "S": [
+      [
+        "#e8d7e4",
+        "#95c6d1",
+        "#477b94",
+        "#8a3b59",
+        "#c75c4d",
+        "#d7b073",
+        "#f0edd3"
+      ],
+      "#262f35",
+      "Garnet Ice"
+    ]
+  },
+  "background_names": {
+    "N": "Baffin Nocturne Background",
+    "S": "Garnet Ice Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 12
+    }
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Baffin Nocturne",
+      "field_mode": "halo",
+      "field_angle_degrees": 141,
+      "phase": 1.83,
+      "centre_x": -0.4,
+      "centre_y": 0.38,
+      "hue_families": [
+        "Baffin",
+        "Nocturne"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Garnet Ice",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 278,
+      "phase": 3.53,
+      "centre_x": -0.4,
+      "centre_y": 0.38,
+      "hue_families": [
+        "Garnet",
+        "Ice"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "source_alias_evidence": [],
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "gshhg_area_km2": 480654.9539841005,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG 2.3.7 physical shoreline; geodesic polygon area; approximate",
+  "area_km2": 480654.9539841005,
+  "shoreline_polygon_area_km2": 480654.9539841005,
+  "coastline_points": 162827,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 50,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": {
+    "name": "Iqaluit",
+    "country": "CA",
+    "lon": -68.51727,
+    "lat": 63.74697,
+    "population": 7429,
+    "source": "https://www.geonames.org/5983720"
+  },
+  "settlement_note": "Highest-population GeoNames cities500 point inside the physical shoreline; not independently exhaustive.",
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "geography_note": "Physical shoreline captured from GSHHG 2.3.7 full-resolution L1. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations."
+}

@@ -1,0 +1,124 @@
+{
+  "id": "000309",
+  "letter": "P",
+  "name": "Peter I Island",
+  "slug": "peter-i-island",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "AQ",
+  "country": "Norway",
+  "region": "Bellingshausen Sea",
+  "reference": [
+    -90.59673,
+    -68.84722
+  ],
+  "source_id": "geonames:6620309",
+  "source_name": "Peter I Island",
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bellingshausen Sea",
+  "ocean": "Southern Ocean",
+  "expected_area_range_km2": [
+    120,
+    180
+  ],
+  "largest_settlement": null,
+  "palettes": {
+    "N": [
+      [
+        "#253354",
+        "#536d9e",
+        "#77afa4",
+        "#d4e5b8",
+        "#f2d6c2",
+        "#bd83a5",
+        "#f1ecf5"
+      ],
+      "#c7d9dc",
+      "Polar Opal"
+    ],
+    "S": [
+      [
+        "#25223c",
+        "#474f68",
+        "#407d86",
+        "#c58755",
+        "#e7573c",
+        "#d28a9c",
+        "#e8d4b5"
+      ],
+      "#180f20",
+      "Glacial Ember"
+    ]
+  },
+  "background_names": {
+    "N": "Polar Opal Background",
+    "S": "Glacial Ember Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 6
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 9
+    }
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Polar Opal",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 0,
+      "phase": 0.0,
+      "centre_x": -0.4,
+      "centre_y": -0.38,
+      "hue_families": [
+        "Polar",
+        "Opal"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Glacial Ember",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 137,
+      "phase": 1.7,
+      "centre_x": -0.4,
+      "centre_y": -0.38,
+      "hue_families": [
+        "Glacial",
+        "Ember"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "reported_area_km2": 156,
+  "area_source": "Norwegian postal service, 2021: 156 km²; https://www.posten.no/en/stamps-collecting/stamp-programme-2021/issue-21-february-2021-peter-i-island",
+  "source_alias_evidence": [],
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "gshhg_area_km2": 134.47784672834126,
+  "gshhg_overlap_fraction": 1.0,
+  "area_km2": 156,
+  "shoreline_polygon_area_km2": 134.47784672834126,
+  "coastline_points": 157,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 0,
+  "water_sources": [],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest-population GeoNames cities500 point inside the physical shoreline; not independently exhaustive.",
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "geography_note": "Physical shoreline captured from GSHHG 2.3.7 full-resolution L1. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations."
+}

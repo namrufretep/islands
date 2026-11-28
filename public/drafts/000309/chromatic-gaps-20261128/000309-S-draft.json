@@ -1,0 +1,195 @@
+{
+  "id": "000309",
+  "letter": "P",
+  "name": "Peter I Island",
+  "slug": "peter-i-island",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "AQ",
+  "country": "Norway",
+  "region": "Bellingshausen Sea",
+  "reference": [
+    -90.59673,
+    -68.84722
+  ],
+  "source_id": "geonames:6620309",
+  "source_name": "Peter I Island",
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bellingshausen Sea",
+  "ocean": "Southern Ocean",
+  "expected_area_range_km2": [
+    120,
+    180
+  ],
+  "largest_settlement": null,
+  "palettes": {
+    "N": [
+      [
+        "#253354",
+        "#536d9e",
+        "#77afa4",
+        "#d4e5b8",
+        "#f2d6c2",
+        "#bd83a5",
+        "#f1ecf5"
+      ],
+      "#c7d9dc",
+      "Polar Opal"
+    ],
+    "S": [
+      [
+        "#25223c",
+        "#474f68",
+        "#407d86",
+        "#c58755",
+        "#e7573c",
+        "#d28a9c",
+        "#e8d4b5"
+      ],
+      "#180f20",
+      "Glacial Ember"
+    ]
+  },
+  "background_names": {
+    "N": "Polar Opal Background",
+    "S": "Glacial Ember Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 6
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 9
+    }
+  },
+  "chromatic_design": {
+    "colour_profile": "Glacial Ember",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 137,
+    "phase": 1.7,
+    "centre_x": -0.4,
+    "centre_y": -0.38,
+    "hue_families": [
+      "Glacial",
+      "Ember"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "gshhg_area_km2": 134.47784672834126,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "Norwegian postal service, 2021: 156 km²; https://www.posten.no/en/stamps-collecting/stamp-programme-2021/issue-21-february-2021-peter-i-island",
+  "area_km2": 156,
+  "coastline_points": 157,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 0,
+  "water_sources": [],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest-population GeoNames cities500 point inside the physical shoreline; not independently exhaustive.",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -111.91938018798828,
+  "max_land_elevation_m": 1365.0,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/507/1569.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/507/1570.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/507/1571.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/507/1572.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1569.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1570.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1571.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1572.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1569.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1570.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1571.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1572.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1569.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1570.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1571.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1572.tif"
+  ],
+  "resolution_m": 42.37889037811584,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-68.84722 +lon_0=-90.59673 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -4928.677354408473,
+    -8623.87854811237,
+    6424.143766977912,
+    9819.414544443645
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 10.59472259452896,
+  "artwork_print_scale_denominator": 125134.51883301922,
+  "color_mood": "Glacial Ember",
+  "background": "#180f20",
+  "background_name": "Glacial Ember Background",
+  "color_family": "Multicolor",
+  "palette": [
+    "#25223c",
+    "#474f68",
+    "#407d86",
+    "#c58755",
+    "#e7573c",
+    "#d28a9c",
+    "#e8d4b5"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 42,
+    "shadow_distance_px": 9,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -9
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "84d60c58e9e84e59bd387c7c8038171ef08c6a5d17c37635e81488b506c1a835",
+  "geography_note": "Physical shoreline captured from GSHHG 2.3.7 full-resolution L1. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "shoreline_polygon_area_km2": 134.47784672834126,
+  "reported_area_km2": 156,
+  "source_alias_evidence": []
+}

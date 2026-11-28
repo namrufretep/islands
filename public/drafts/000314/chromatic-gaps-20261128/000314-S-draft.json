@@ -1,0 +1,199 @@
+{
+  "id": "000314",
+  "letter": "Î",
+  "name": "Île de la Cité",
+  "slug": "ile-de-la-cite",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "FR",
+  "country": "France",
+  "region": "Paris",
+  "reference": [
+    2.34627,
+    48.85523
+  ],
+  "source_id": "geonames:3024877",
+  "source_name": "Île de la Cité",
+  "island_type": "River Island",
+  "water_type": "Freshwater",
+  "water_body": "Seine",
+  "ocean": "Atlantic Ocean",
+  "expected_area_range_km2": [
+    0.18,
+    0.3
+  ],
+  "largest_settlement": "Paris",
+  "palettes": {
+    "N": [
+      [
+        "#26353f",
+        "#538d90",
+        "#a3d1be",
+        "#e7d7b1",
+        "#d69c69",
+        "#bd788d",
+        "#7f709c"
+      ],
+      "#182b23",
+      "Seine Enamel"
+    ],
+    "S": [
+      [
+        "#e5c6d3",
+        "#b686aa",
+        "#66558b",
+        "#2b596b",
+        "#5c9b91",
+        "#bfd197",
+        "#f0e5c6"
+      ],
+      "#956c44",
+      "Cité Rose Ink"
+    ]
+  },
+  "background_names": {
+    "N": "Seine Enamel Background",
+    "S": "Cité Rose Ink Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 6
+    }
+  },
+  "chromatic_design": {
+    "colour_profile": "Cité Rose Ink",
+    "field_mode": "confluence",
+    "field_angle_degrees": 12,
+    "phase": 4.75,
+    "centre_x": 0.4,
+    "centre_y": -0.12,
+    "hue_families": [
+      "Cité",
+      "Rose",
+      "Ink"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "coastline_source": "https://api.openstreetmap.org/api/0.6/map",
+  "coastline_feature_type": "OpenStreetMap physical water edges and island polygons",
+  "coastline_capture_sha256": "31bc91d6dbfdadce68ab79868828358d3672946b3d5a842f85189bc53f280586",
+  "coastline_capture": "data/collections/gaps-000309-000316/captured-osm/000314.osm.gz",
+  "coastline_way_ids": [
+    "40579862",
+    "53582125",
+    "55285318",
+    "55693529",
+    "62505736",
+    "62505949",
+    "97592592",
+    "123374200",
+    "930786304",
+    "948654101"
+  ],
+  "area_source": "OpenStreetMap captured physical shoreline; geodesic polygon area; approximate",
+  "area_km2": 0.22599408660276135,
+  "shoreline_polygon_area_km2": 0.22599408660276135,
+  "coastline_points": 160,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 0,
+  "water_sources": [],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": {
+    "name": "Paris",
+    "country": "FR",
+    "lon": 2.3488,
+    "lat": 48.85341,
+    "population": 2138551,
+    "source": "https://www.geonames.org/2988507"
+  },
+  "settlement_note": "Highest-population GeoNames cities500 point inside the physical shoreline; not independently exhaustive.",
+  "attribution": "© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "geography_note": "Physical shoreline captured from OpenStreetMap physical water edges and island polygons. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations.",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": 24.174943923950195,
+  "max_land_elevation_m": 51.95138931274414,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2074/1409.tif"
+  ],
+  "resolution_m": 2.254911953362374,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://api.openstreetmap.org/api/0.6/map",
+  "projection": "+proj=aeqd +lat_0=48.85523 +lon_0=2.34627 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -511.42139531800456,
+    -403.016726863946,
+    469.91628678530043,
+    284.99092900295597
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 0.5637279883405935,
+  "artwork_print_scale_denominator": 6658.204586699922,
+  "color_mood": "Cité Rose Ink",
+  "background": "#956c44",
+  "background_name": "Cité Rose Ink Background",
+  "color_family": "Multicolor",
+  "palette": [
+    "#e5c6d3",
+    "#b686aa",
+    "#66558b",
+    "#2b596b",
+    "#5c9b91",
+    "#bfd197",
+    "#f0e5c6"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 35,
+    "shadow_distance_px": 6,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -4,
+      4
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "artwork_sha256": "d225d16e8959c47a75a520e28b738990c670f2ca63e25983c5f65855c2d22a07",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "source_alias_evidence": []
+}

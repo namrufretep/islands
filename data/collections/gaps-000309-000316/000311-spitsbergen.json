@@ -1,0 +1,131 @@
+{
+  "id": "000311",
+  "letter": "S",
+  "name": "Svalbard · Spitsbergen",
+  "slug": "spitsbergen",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "SJ",
+  "country": "Norway",
+  "region": "Svalbard",
+  "reference": [
+    16,
+    78.75
+  ],
+  "source_id": "geonames:2728573",
+  "source_name": "Svalbard · Spitsbergen",
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Greenland Sea / Barents Sea",
+  "ocean": "Arctic Ocean",
+  "expected_area_range_km2": [
+    35000,
+    42000
+  ],
+  "largest_settlement": "Longyearbyen",
+  "palettes": {
+    "N": [
+      [
+        "#293f53",
+        "#6475a5",
+        "#b0a2cf",
+        "#eadde9",
+        "#d9d2a4",
+        "#8ca485",
+        "#4f797e"
+      ],
+      "#e4dac5",
+      "Arctic Porcelain"
+    ],
+    "S": [
+      [
+        "#d0e8aa",
+        "#6cbd95",
+        "#2d727b",
+        "#414789",
+        "#a956a0",
+        "#e88691",
+        "#f0c96a"
+      ],
+      "#181c32",
+      "Aurora Slate"
+    ]
+  },
+  "background_names": {
+    "N": "Arctic Porcelain Background",
+    "S": "Aurora Slate Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 11
+    }
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Arctic Porcelain",
+      "field_mode": "confluence",
+      "field_angle_degrees": 94,
+      "phase": 1.22,
+      "centre_x": 0.4,
+      "centre_y": 0.12,
+      "hue_families": [
+        "Arctic",
+        "Porcelain"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Aurora Slate",
+      "field_mode": "halo",
+      "field_angle_degrees": 231,
+      "phase": 2.92,
+      "centre_x": 0.4,
+      "centre_y": 0.12,
+      "hue_families": [
+        "Aurora",
+        "Slate"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "settlement_override_geoname": "2729907",
+  "source_alias_evidence": [],
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "gshhg_area_km2": 38600.365260297775,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG 2.3.7 physical shoreline; geodesic polygon area; approximate",
+  "area_km2": 38600.365260297775,
+  "shoreline_polygon_area_km2": 38600.365260297775,
+  "coastline_points": 22016,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 0,
+  "water_sources": [],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": {
+    "name": "Longyearbyen",
+    "country": "SJ",
+    "lon": 15.64689,
+    "lat": 78.22334,
+    "population": 2368,
+    "source": "https://www.geonames.org/2729907"
+  },
+  "settlement_note": "Named island settlement; Gazetteer representative point lies close to the mapped fjord shore and is not a settlement boundary.",
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "geography_note": "Physical shoreline captured from GSHHG 2.3.7 full-resolution L1. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations."
+}

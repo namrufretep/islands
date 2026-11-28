@@ -1,0 +1,136 @@
+{
+  "id": "000310",
+  "letter": "N",
+  "name": "New Guinea",
+  "slug": "new-guinea",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "ID",
+  "country": "Indonesia / Papua New Guinea",
+  "region": "Melanesia",
+  "reference": [
+    140,
+    -5
+  ],
+  "source_id": "geonames:2082514",
+  "source_name": "New Guinea",
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean / Arafura Sea",
+  "ocean": "Pacific Ocean",
+  "expected_area_range_km2": [
+    700000,
+    850000
+  ],
+  "largest_settlement": "Jayapura",
+  "palettes": {
+    "N": [
+      [
+        "#134d42",
+        "#299b83",
+        "#b7cf5b",
+        "#d98f42",
+        "#a84235",
+        "#763b70",
+        "#75aebc"
+      ],
+      "#271e16",
+      "Rainforest Copper"
+    ],
+    "S": [
+      [
+        "#dfd4ef",
+        "#a8bedd",
+        "#527d98",
+        "#493b76",
+        "#b14c85",
+        "#dd9b55",
+        "#f2e2b6"
+      ],
+      "#668065",
+      "Papuan Iris"
+    ]
+  },
+  "background_names": {
+    "N": "Rainforest Copper Background",
+    "S": "Papuan Iris Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 7
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 10
+    }
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Rainforest Copper",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 47,
+      "phase": 0.61,
+      "centre_x": 0.0,
+      "centre_y": -0.12,
+      "hue_families": [
+        "Rainforest",
+        "Copper"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Papuan Iris",
+      "field_mode": "confluence",
+      "field_angle_degrees": 184,
+      "phase": 2.31,
+      "centre_x": 0.0,
+      "centre_y": -0.12,
+      "hue_families": [
+        "Papuan",
+        "Iris"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "settlement_country_codes": [
+    "ID",
+    "PG"
+  ],
+  "source_alias_evidence": [],
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "gshhg_area_km2": 780024.8857571934,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG 2.3.7 physical shoreline; geodesic polygon area; approximate",
+  "area_km2": 780024.8857571934,
+  "shoreline_polygon_area_km2": 780024.8857571934,
+  "coastline_points": 76370,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 12,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": {
+    "name": "Jayapura",
+    "country": "ID",
+    "lon": 140.71813,
+    "lat": -2.53371,
+    "population": 410852,
+    "source": "https://www.geonames.org/2082600"
+  },
+  "settlement_note": "Highest-population GeoNames cities500 point inside the physical shoreline; not independently exhaustive.",
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "geography_note": "Physical shoreline captured from GSHHG 2.3.7 full-resolution L1. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations."
+}

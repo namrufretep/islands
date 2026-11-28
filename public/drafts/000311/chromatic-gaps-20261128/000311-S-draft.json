@@ -1,0 +1,194 @@
+{
+  "id": "000311",
+  "letter": "S",
+  "name": "Svalbard · Spitsbergen",
+  "slug": "spitsbergen",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "SJ",
+  "country": "Norway",
+  "region": "Svalbard",
+  "reference": [
+    16,
+    78.75
+  ],
+  "source_id": "geonames:2728573",
+  "source_name": "Svalbard · Spitsbergen",
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Greenland Sea / Barents Sea",
+  "ocean": "Arctic Ocean",
+  "expected_area_range_km2": [
+    35000,
+    42000
+  ],
+  "largest_settlement": "Longyearbyen",
+  "palettes": {
+    "N": [
+      [
+        "#293f53",
+        "#6475a5",
+        "#b0a2cf",
+        "#eadde9",
+        "#d9d2a4",
+        "#8ca485",
+        "#4f797e"
+      ],
+      "#e4dac5",
+      "Arctic Porcelain"
+    ],
+    "S": [
+      [
+        "#d0e8aa",
+        "#6cbd95",
+        "#2d727b",
+        "#414789",
+        "#a956a0",
+        "#e88691",
+        "#f0c96a"
+      ],
+      "#181c32",
+      "Aurora Slate"
+    ]
+  },
+  "background_names": {
+    "N": "Arctic Porcelain Background",
+    "S": "Aurora Slate Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 11
+    }
+  },
+  "chromatic_design": {
+    "colour_profile": "Aurora Slate",
+    "field_mode": "halo",
+    "field_angle_degrees": 231,
+    "phase": 2.92,
+    "centre_x": 0.4,
+    "centre_y": 0.12,
+    "hue_families": [
+      "Aurora",
+      "Slate"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "gshhg_area_km2": 38600.365260297775,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG 2.3.7 physical shoreline; geodesic polygon area; approximate",
+  "area_km2": 38600.365260297775,
+  "coastline_points": 22016,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 0,
+  "water_sources": [],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": {
+    "name": "Longyearbyen",
+    "country": "SJ",
+    "lon": 15.64689,
+    "lat": 78.22334,
+    "population": 2368,
+    "source": "https://www.geonames.org/2729907"
+  },
+  "settlement_note": "Named island settlement; Gazetteer representative point lies close to the mapped fjord shore and is not a settlement boundary.",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -132.5892333984375,
+  "max_land_elevation_m": 1417.711669921875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/16/3.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/16/4.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/16/5.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/17/3.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/17/4.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/17/5.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/18/3.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/18/4.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/5/18/5.tif"
+  ],
+  "resolution_m": 898.3335347153226,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=78.75 +lon_0=16 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -108008.99429583598,
+    -244813.67296249676,
+    120363.38509350679,
+    146141.0813456116
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 224.58338367883064,
+  "artwork_print_scale_denominator": 2652559.649749968,
+  "color_mood": "Aurora Slate",
+  "background": "#181c32",
+  "background_name": "Aurora Slate Background",
+  "color_family": "Multicolor",
+  "palette": [
+    "#d0e8aa",
+    "#6cbd95",
+    "#2d727b",
+    "#414789",
+    "#a956a0",
+    "#e88691",
+    "#f0c96a"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "left",
+    "azimuth_degrees": 270,
+    "elevation_degrees": 48,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -1.0,
+      1.8369701987210297e-16
+    ],
+    "shadow_offset_px": [
+      11,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "1beaee3436d917c1bb339bef0cf194331f2d213758c06dbfe519b552f8c0554b",
+  "geography_note": "Physical shoreline captured from GSHHG 2.3.7 full-resolution L1. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "shoreline_polygon_area_km2": 38600.365260297775,
+  "source_alias_evidence": []
+}

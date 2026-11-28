@@ -1,0 +1,854 @@
+[
+  {
+    "id": "000309",
+    "letter": "P",
+    "name": "Peter I Island",
+    "slug": "peter-i-island",
+    "collection": "Eight Missing Islands · Soft Stone",
+    "country_code": "AQ",
+    "country": "Norway",
+    "region": "Bellingshausen Sea",
+    "reference": [
+      -90.59673,
+      -68.84722
+    ],
+    "source_id": "geonames:6620309",
+    "source_name": "Peter I Island",
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Bellingshausen Sea",
+    "ocean": "Southern Ocean",
+    "expected_area_range_km2": [
+      120,
+      180
+    ],
+    "largest_settlement": null,
+    "palettes": {
+      "N": [
+        [
+          "#253354",
+          "#536d9e",
+          "#77afa4",
+          "#d4e5b8",
+          "#f2d6c2",
+          "#bd83a5",
+          "#f1ecf5"
+        ],
+        "#c7d9dc",
+        "Polar Opal"
+      ],
+      "S": [
+        [
+          "#25223c",
+          "#474f68",
+          "#407d86",
+          "#c58755",
+          "#e7573c",
+          "#d28a9c",
+          "#e8d4b5"
+        ],
+        "#180f20",
+        "Glacial Ember"
+      ]
+    },
+    "background_names": {
+      "N": "Polar Opal Background",
+      "S": "Glacial Ember Background"
+    },
+    "color_families": {
+      "N": "Multicolor",
+      "S": "Multicolor"
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 35,
+        "shadow_distance_px": 6
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 42,
+        "shadow_distance_px": 9
+      }
+    },
+    "chromatic_design": {
+      "N": {
+        "colour_profile": "Polar Opal",
+        "field_mode": "sweeping",
+        "field_angle_degrees": 0,
+        "phase": 0.0,
+        "centre_x": -0.4,
+        "centre_y": -0.38,
+        "hue_families": [
+          "Polar",
+          "Opal"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      },
+      "S": {
+        "colour_profile": "Glacial Ember",
+        "field_mode": "crossflow",
+        "field_angle_degrees": 137,
+        "phase": 1.7,
+        "centre_x": -0.4,
+        "centre_y": -0.38,
+        "hue_families": [
+          "Glacial",
+          "Ember"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      }
+    },
+    "reported_area_km2": 156,
+    "area_source": "Norwegian postal service, 2021: 156 km²; https://www.posten.no/en/stamps-collecting/stamp-programme-2021/issue-21-february-2021-peter-i-island"
+  },
+  {
+    "id": "000310",
+    "letter": "N",
+    "name": "New Guinea",
+    "slug": "new-guinea",
+    "collection": "Eight Missing Islands · Soft Stone",
+    "country_code": "ID",
+    "country": "Indonesia / Papua New Guinea",
+    "region": "Melanesia",
+    "reference": [
+      140,
+      -5
+    ],
+    "source_id": "geonames:2082514",
+    "source_name": "New Guinea",
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean / Arafura Sea",
+    "ocean": "Pacific Ocean",
+    "expected_area_range_km2": [
+      700000,
+      850000
+    ],
+    "largest_settlement": null,
+    "palettes": {
+      "N": [
+        [
+          "#134d42",
+          "#299b83",
+          "#b7cf5b",
+          "#d98f42",
+          "#a84235",
+          "#763b70",
+          "#75aebc"
+        ],
+        "#271e16",
+        "Rainforest Copper"
+      ],
+      "S": [
+        [
+          "#dfd4ef",
+          "#a8bedd",
+          "#527d98",
+          "#493b76",
+          "#b14c85",
+          "#dd9b55",
+          "#f2e2b6"
+        ],
+        "#668065",
+        "Papuan Iris"
+      ]
+    },
+    "background_names": {
+      "N": "Rainforest Copper Background",
+      "S": "Papuan Iris Background"
+    },
+    "color_families": {
+      "N": "Multicolor",
+      "S": "Multicolor"
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 7
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 10
+      }
+    },
+    "chromatic_design": {
+      "N": {
+        "colour_profile": "Rainforest Copper",
+        "field_mode": "crossflow",
+        "field_angle_degrees": 47,
+        "phase": 0.61,
+        "centre_x": 0.0,
+        "centre_y": -0.12,
+        "hue_families": [
+          "Rainforest",
+          "Copper"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      },
+      "S": {
+        "colour_profile": "Papuan Iris",
+        "field_mode": "confluence",
+        "field_angle_degrees": 184,
+        "phase": 2.31,
+        "centre_x": 0.0,
+        "centre_y": -0.12,
+        "hue_families": [
+          "Papuan",
+          "Iris"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      }
+    },
+    "settlement_country_codes": [
+      "ID",
+      "PG"
+    ]
+  },
+  {
+    "id": "000311",
+    "letter": "S",
+    "name": "Svalbard · Spitsbergen",
+    "slug": "spitsbergen",
+    "collection": "Eight Missing Islands · Soft Stone",
+    "country_code": "SJ",
+    "country": "Norway",
+    "region": "Svalbard",
+    "reference": [
+      16,
+      78.75
+    ],
+    "source_id": "geonames:2728573",
+    "source_name": "Svalbard · Spitsbergen",
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Greenland Sea / Barents Sea",
+    "ocean": "Arctic Ocean",
+    "expected_area_range_km2": [
+      35000,
+      42000
+    ],
+    "largest_settlement": null,
+    "palettes": {
+      "N": [
+        [
+          "#293f53",
+          "#6475a5",
+          "#b0a2cf",
+          "#eadde9",
+          "#d9d2a4",
+          "#8ca485",
+          "#4f797e"
+        ],
+        "#e4dac5",
+        "Arctic Porcelain"
+      ],
+      "S": [
+        [
+          "#d0e8aa",
+          "#6cbd95",
+          "#2d727b",
+          "#414789",
+          "#a956a0",
+          "#e88691",
+          "#f0c96a"
+        ],
+        "#181c32",
+        "Aurora Slate"
+      ]
+    },
+    "background_names": {
+      "N": "Arctic Porcelain Background",
+      "S": "Aurora Slate Background"
+    },
+    "color_families": {
+      "N": "Multicolor",
+      "S": "Multicolor"
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 11
+      }
+    },
+    "chromatic_design": {
+      "N": {
+        "colour_profile": "Arctic Porcelain",
+        "field_mode": "confluence",
+        "field_angle_degrees": 94,
+        "phase": 1.22,
+        "centre_x": 0.4,
+        "centre_y": 0.12,
+        "hue_families": [
+          "Arctic",
+          "Porcelain"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      },
+      "S": {
+        "colour_profile": "Aurora Slate",
+        "field_mode": "halo",
+        "field_angle_degrees": 231,
+        "phase": 2.92,
+        "centre_x": 0.4,
+        "centre_y": 0.12,
+        "hue_families": [
+          "Aurora",
+          "Slate"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      }
+    },
+    "settlement_override_geoname": "2729907"
+  },
+  {
+    "id": "000312",
+    "letter": "B",
+    "name": "Baffin Island",
+    "slug": "baffin-island",
+    "collection": "Eight Missing Islands · Soft Stone",
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Canadian Arctic Archipelago",
+    "reference": [
+      -74.64725,
+      69.43864
+    ],
+    "source_id": "geonames:5889292",
+    "source_name": "Baffin Island",
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Baffin Bay / Davis Strait",
+    "ocean": "Arctic Ocean",
+    "expected_area_range_km2": [
+      450000,
+      530000
+    ],
+    "largest_settlement": null,
+    "palettes": {
+      "N": [
+        [
+          "#232330",
+          "#475b71",
+          "#399d9e",
+          "#93ba77",
+          "#debe6d",
+          "#b67275",
+          "#887fba"
+        ],
+        "#b1a1be",
+        "Baffin Nocturne"
+      ],
+      "S": [
+        [
+          "#e8d7e4",
+          "#95c6d1",
+          "#477b94",
+          "#8a3b59",
+          "#c75c4d",
+          "#d7b073",
+          "#f0edd3"
+        ],
+        "#262f35",
+        "Garnet Ice"
+      ]
+    },
+    "background_names": {
+      "N": "Baffin Nocturne Background",
+      "S": "Garnet Ice Background"
+    },
+    "color_families": {
+      "N": "Multicolor",
+      "S": "Multicolor"
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 44,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 51,
+        "shadow_distance_px": 12
+      }
+    },
+    "chromatic_design": {
+      "N": {
+        "colour_profile": "Baffin Nocturne",
+        "field_mode": "halo",
+        "field_angle_degrees": 141,
+        "phase": 1.83,
+        "centre_x": -0.4,
+        "centre_y": 0.38,
+        "hue_families": [
+          "Baffin",
+          "Nocturne"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      },
+      "S": {
+        "colour_profile": "Garnet Ice",
+        "field_mode": "sweeping",
+        "field_angle_degrees": 278,
+        "phase": 3.53,
+        "centre_x": -0.4,
+        "centre_y": 0.38,
+        "hue_families": [
+          "Garnet",
+          "Ice"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      }
+    }
+  },
+  {
+    "id": "000313",
+    "letter": "M",
+    "name": "Marajó",
+    "slug": "marajo",
+    "collection": "Eight Missing Islands · Soft Stone",
+    "country_code": "BR",
+    "country": "Brazil",
+    "region": "Amazon estuary",
+    "reference": [
+      -49.51523,
+      -0.84867
+    ],
+    "source_id": "geonames:3395453",
+    "source_name": "Marajó",
+    "island_type": "River / Coastal Island",
+    "water_type": "Brackish / Freshwater",
+    "water_body": "Amazon estuary / Pará River",
+    "ocean": "Atlantic Ocean",
+    "expected_area_range_km2": [
+      35000,
+      51000
+    ],
+    "largest_settlement": null,
+    "palettes": {
+      "N": [
+        [
+          "#2d4944",
+          "#4b9e91",
+          "#b1c58b",
+          "#dfc778",
+          "#c17550",
+          "#894b67",
+          "#b9a9c0"
+        ],
+        "#32252d",
+        "Estuary Verdigris"
+      ],
+      "S": [
+        [
+          "#e6cf9a",
+          "#ba964c",
+          "#777546",
+          "#438c81",
+          "#265a8a",
+          "#624d9d",
+          "#ce7990"
+        ],
+        "#c8d3dd",
+        "Amazon Cobalt"
+      ]
+    },
+    "background_names": {
+      "N": "Estuary Verdigris Background",
+      "S": "Amazon Cobalt Background"
+    },
+    "color_families": {
+      "N": "Multicolor",
+      "S": "Multicolor"
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 47,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 54,
+        "shadow_distance_px": 13
+      }
+    },
+    "chromatic_design": {
+      "N": {
+        "colour_profile": "Estuary Verdigris",
+        "field_mode": "sweeping",
+        "field_angle_degrees": 188,
+        "phase": 2.44,
+        "centre_x": 0.0,
+        "centre_y": -0.38,
+        "hue_families": [
+          "Estuary",
+          "Verdigris"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      },
+      "S": {
+        "colour_profile": "Amazon Cobalt",
+        "field_mode": "crossflow",
+        "field_angle_degrees": 325,
+        "phase": 4.14,
+        "centre_x": 0.0,
+        "centre_y": -0.38,
+        "hue_families": [
+          "Amazon",
+          "Cobalt"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      }
+    }
+  },
+  {
+    "id": "000314",
+    "letter": "Î",
+    "name": "Île de la Cité",
+    "slug": "ile-de-la-cite",
+    "collection": "Eight Missing Islands · Soft Stone",
+    "country_code": "FR",
+    "country": "France",
+    "region": "Paris",
+    "reference": [
+      2.34627,
+      48.85523
+    ],
+    "source_id": "geonames:3024877",
+    "source_name": "Île de la Cité",
+    "island_type": "River Island",
+    "water_type": "Freshwater",
+    "water_body": "Seine",
+    "ocean": "Atlantic Ocean",
+    "expected_area_range_km2": [
+      0.18,
+      0.3
+    ],
+    "largest_settlement": null,
+    "palettes": {
+      "N": [
+        [
+          "#26353f",
+          "#538d90",
+          "#a3d1be",
+          "#e7d7b1",
+          "#d69c69",
+          "#bd788d",
+          "#7f709c"
+        ],
+        "#182b23",
+        "Seine Enamel"
+      ],
+      "S": [
+        [
+          "#e5c6d3",
+          "#b686aa",
+          "#66558b",
+          "#2b596b",
+          "#5c9b91",
+          "#bfd197",
+          "#f0e5c6"
+        ],
+        "#956c44",
+        "Cité Rose Ink"
+      ]
+    },
+    "background_names": {
+      "N": "Seine Enamel Background",
+      "S": "Cité Rose Ink Background"
+    },
+    "color_families": {
+      "N": "Multicolor",
+      "S": "Multicolor"
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 50,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 35,
+        "shadow_distance_px": 6
+      }
+    },
+    "chromatic_design": {
+      "N": {
+        "colour_profile": "Seine Enamel",
+        "field_mode": "crossflow",
+        "field_angle_degrees": 235,
+        "phase": 3.05,
+        "centre_x": 0.4,
+        "centre_y": -0.12,
+        "hue_families": [
+          "Seine",
+          "Enamel"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      },
+      "S": {
+        "colour_profile": "Cité Rose Ink",
+        "field_mode": "confluence",
+        "field_angle_degrees": 12,
+        "phase": 4.75,
+        "centre_x": 0.4,
+        "centre_y": -0.12,
+        "hue_families": [
+          "Cité",
+          "Rose",
+          "Ink"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      }
+    }
+  },
+  {
+    "id": "000315",
+    "letter": "R",
+    "name": "Reichenau",
+    "slug": "reichenau",
+    "collection": "Eight Missing Islands · Soft Stone",
+    "country_code": "DE",
+    "country": "Germany",
+    "region": "Lake Constance",
+    "reference": [
+      9.0675,
+      47.69336
+    ],
+    "source_id": "geonames:2849191",
+    "source_name": "Reichenau",
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Lake Constance",
+    "ocean": "Atlantic Ocean",
+    "expected_area_range_km2": [
+      4,
+      4.6
+    ],
+    "largest_settlement": null,
+    "palettes": {
+      "N": [
+        [
+          "#384e51",
+          "#77a38e",
+          "#c5d29d",
+          "#e1c16d",
+          "#bd7965",
+          "#8b6e93",
+          "#becddd"
+        ],
+        "#e4e6cb",
+        "Reichenau Orchards"
+      ],
+      "S": [
+        [
+          "#ede0bd",
+          "#b3c194",
+          "#5a9e92",
+          "#335c83",
+          "#674a88",
+          "#b75c86",
+          "#e3a18a"
+        ],
+        "#262137",
+        "Lake Plum Glass"
+      ]
+    },
+    "background_names": {
+      "N": "Reichenau Orchards Background",
+      "S": "Lake Plum Glass Background"
+    },
+    "color_families": {
+      "N": "Multicolor",
+      "S": "Multicolor"
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 7
+      }
+    },
+    "chromatic_design": {
+      "N": {
+        "colour_profile": "Reichenau Orchards",
+        "field_mode": "confluence",
+        "field_angle_degrees": 282,
+        "phase": 3.66,
+        "centre_x": -0.4,
+        "centre_y": 0.12,
+        "hue_families": [
+          "Reichenau",
+          "Orchards"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      },
+      "S": {
+        "colour_profile": "Lake Plum Glass",
+        "field_mode": "halo",
+        "field_angle_degrees": 59,
+        "phase": 5.36,
+        "centre_x": -0.4,
+        "centre_y": 0.12,
+        "hue_families": [
+          "Lake",
+          "Plum",
+          "Glass"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      }
+    }
+  },
+  {
+    "id": "000316",
+    "letter": "H",
+    "name": "Herreninsel",
+    "slug": "herreninsel",
+    "collection": "Eight Missing Islands · Soft Stone",
+    "country_code": "DE",
+    "country": "Germany",
+    "region": "Chiemsee",
+    "reference": [
+      12.39893,
+      47.86005
+    ],
+    "source_id": "geonames:2905641",
+    "source_name": "Herreninsel",
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Chiemsee",
+    "ocean": "Atlantic Ocean",
+    "expected_area_range_km2": [
+      2.1,
+      3.4
+    ],
+    "largest_settlement": null,
+    "palettes": {
+      "N": [
+        [
+          "#193d44",
+          "#367c73",
+          "#8cb59a",
+          "#d8d0a1",
+          "#df9b6b",
+          "#aa617e",
+          "#706a99"
+        ],
+        "#583f43",
+        "Herreninsel Malachite"
+      ],
+      "S": [
+        [
+          "#e4e0e8",
+          "#aebbd4",
+          "#688eae",
+          "#488c86",
+          "#a2b47b",
+          "#cf9e6a",
+          "#9b6488"
+        ],
+        "#dce7e5",
+        "Chiemsee Silver"
+      ]
+    },
+    "background_names": {
+      "N": "Herreninsel Malachite Background",
+      "S": "Chiemsee Silver Background"
+    },
+    "color_families": {
+      "N": "Multicolor",
+      "S": "Multicolor"
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 56,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 8
+      }
+    },
+    "chromatic_design": {
+      "N": {
+        "colour_profile": "Herreninsel Malachite",
+        "field_mode": "halo",
+        "field_angle_degrees": 329,
+        "phase": 4.27,
+        "centre_x": 0.0,
+        "centre_y": 0.38,
+        "hue_families": [
+          "Herreninsel",
+          "Malachite"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      },
+      "S": {
+        "colour_profile": "Chiemsee Silver",
+        "field_mode": "sweeping",
+        "field_angle_degrees": 106,
+        "phase": 5.97,
+        "centre_x": 0.0,
+        "centre_y": 0.38,
+        "hue_families": [
+          "Chiemsee",
+          "Silver"
+        ],
+        "palette_stop_count": 7,
+        "colour_placement": "artistic; not geological or land-cover classification"
+      }
+    },
+    "reported_area_km2": 2.4,
+    "area_source": "Bavarian Palace Administration: approximately 240 hectares; https://www.herrenchiemsee.de/deutsch/tourist/tagesplan.htm",
+    "shoreline_area_note": "Captured OSM island outline estimates 3.235 km², larger than the official approximate 2.4 km². Use the official area as the display trait; retain the unmodified physical island polygon and its estimate separately. No administrative boundary is substituted."
+  }
+]
