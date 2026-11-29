@@ -1,0 +1,125 @@
+# ISLANDS — continuation checkpoint
+
+Updated: 2026-11-29. Last verified source revision before this checkpoint: 857351a703bae7f69a3d896c1f10b074ff4332a0.
+
+## Existing state
+- Registry/artwork target: 316 islands through #000316; 632 planned North-Up/South-Up editions. Source registration and gap commit verified, not a fresh binary integrity or live deployment test.
+- Gap commit e6b71ca44eaf9bdd8d9784920fe9057265ee8295 added the eight remaining island pairs.
+- Latest app commit places creator tip and Binary Pixels / ATFA links below the wallet and retains FAQ links.
+- Launch goal: 500 islands / 1,000 editions. Next target 416 / 832; remaining after next target 84.
+- Mint stays closed until verified release; do not modify contract or pricing in this artwork batch.
+
+## Artwork requirements
+Use the existing physical shoreline and DEM-based rendering pipeline; preserve true outlines and mapped inland waters. No political boundaries, invented topography, black separation lines, labels or stepped relief. Soft Stone, Bouvetøya-inspired smooth transitions; 2048 × 2048 at 300 dpi; approximately 85% fill subject to aspect ratio. Independent North-Up and South-Up versions. More than four colors in the artwork palette, including unusual combinations, dark-on-dark and light-on-light, with varying light/shadow directions. Avoid near-identical palettes across neighbors. Validate coordinates, areas, country/territory, largest settlement, region, sources, coastline identity and edition assets before registration. Keep Antarctica separate from other Southern Hemisphere locations.
+
+## Next 100 — proposed queue only
+The following 100 candidate names have been checked for normalized exact-name overlap with 316 distinct existing preview names extracted from src/main.js. This is not a geographic duplicate/alias check. Proposed IDs are provisional until geographic validation. Country/region labels below are broad planning groups, not NFT traits. No artwork or metadata has been rendered or registered in this checkpoint. The current environment lacks direct access to the geographic source files and cannot run the remote build or terrain pipeline.
+
+| Proposed ID | Candidate | Planning group | Status |
+|---|---|---|---|
+| 000317 | Åland (Fasta Åland) | Europe & North Atlantic | Pending |
+| 000318 | Aegina | Europe & North Atlantic | Pending |
+| 000319 | Ameland | Europe & North Atlantic | Pending |
+| 000320 | Anglesey | Europe & North Atlantic | Pending |
+| 000321 | Austvågøya | Europe & North Atlantic | Pending |
+| 000322 | Averøya | Europe & North Atlantic | Pending |
+| 000323 | Barra | Europe & North Atlantic | Pending |
+| 000324 | Benbecula | Europe & North Atlantic | Pending |
+| 000325 | Canna | Europe & North Atlantic | Pending |
+| 000326 | Colonsay | Europe & North Atlantic | Pending |
+| 000327 | Foula | Europe & North Atlantic | Pending |
+| 000328 | Fyn | Europe & North Atlantic | Pending |
+| 000329 | Gavdos | Europe & North Atlantic | Pending |
+| 000330 | Harris and Lewis | Europe & North Atlantic | Pending |
+| 000331 | Helgoland | Europe & North Atlantic | Pending |
+| 000332 | Hailuoto | Europe & North Atlantic | Pending |
+| 000333 | Islay | Europe & North Atlantic | Pending |
+| 000334 | Kefalonia | Europe & North Atlantic | Pending |
+| 000335 | Langeland | Europe & North Atlantic | Pending |
+| 000336 | Lismore | Europe & North Atlantic | Pending |
+| 000337 | Læsø | Europe & North Atlantic | Pending |
+| 000338 | Mull | Europe & North Atlantic | Pending |
+| 000339 | Orkney Mainland | Europe & North Atlantic | Pending |
+| 000340 | Samothrace | Europe & North Atlantic | Pending |
+| 000341 | Sifnos | Europe & North Atlantic | Pending |
+| 000342 | Aogashima | Asia & Oceania | Pending |
+| 000343 | Babeldaob | Asia & Oceania | Pending |
+| 000344 | Bangka | Asia & Oceania | Pending |
+| 000345 | Belitung | Asia & Oceania | Pending |
+| 000346 | Bohol | Asia & Oceania | Pending |
+| 000347 | Bougainville | Asia & Oceania | Pending |
+| 000348 | Buru | Asia & Oceania | Pending |
+| 000349 | Ceram (Seram) | Asia & Oceania | Pending |
+| 000350 | Batan Island | Asia & Oceania | Pending |
+| 000351 | Camiguin de Babuyanes | Asia & Oceania | Pending |
+| 000352 | Daito (Minamidaitō-jima) | Asia & Oceania | Pending |
+| 000353 | Fukue | Asia & Oceania | Pending |
+| 000354 | Gorom | Asia & Oceania | Pending |
+| 000355 | Havelock (Swaraj Dweep) | Asia & Oceania | Pending |
+| 000356 | Karkar | Asia & Oceania | Pending |
+| 000357 | Koh Chang | Asia & Oceania | Pending |
+| 000358 | Koh Tao | Asia & Oceania | Pending |
+| 000359 | Leyte | Asia & Oceania | Pending |
+| 000360 | Mindanao | Asia & Oceania | Pending |
+| 000361 | New Britain | Asia & Oceania | Pending |
+| 000362 | New Ireland | Asia & Oceania | Pending |
+| 000363 | Phú Quốc | Asia & Oceania | Pending |
+| 000364 | Sakhalin | Asia & Oceania | Pending |
+| 000365 | Sumbawa | Asia & Oceania | Pending |
+| 000366 | Tinian | Asia & Oceania | Pending |
+| 000367 | Akpatok Island | Americas | Pending |
+| 000368 | Amelia Island | Americas | Pending |
+| 000369 | Angel Island | Americas | Pending |
+| 000370 | Bainbridge Island | Americas | Pending |
+| 000371 | Banks Island (Canada) | Americas | Pending |
+| 000372 | Baranof Island | Americas | Pending |
+| 000373 | Bathurst Island (Canada) | Americas | Pending |
+| 000374 | Cape Breton Island | Americas | Pending |
+| 000375 | Chichagof Island | Americas | Pending |
+| 000376 | Curaçao | Americas | Pending |
+| 000377 | Eleuthera | Americas | Pending |
+| 000378 | Grand Cayman | Americas | Pending |
+| 000379 | Grand Manan | Americas | Pending |
+| 000380 | Guadeloupe (Basse-Terre) | Americas | Pending |
+| 000381 | Guadeloupe (Grande-Terre) | Americas | Pending |
+| 000382 | Isla de la Juventud | Americas | Pending |
+| 000383 | Isla Mujeres | Americas | Pending |
+| 000384 | Kodiak Island | Americas | Pending |
+| 000385 | Long Island (New York) | Americas | Pending |
+| 000386 | Martha’s Vineyard | Americas | Pending |
+| 000387 | Prince Edward Island | Americas | Pending |
+| 000388 | Roatán | Americas | Pending |
+| 000389 | San Andrés | Americas | Pending |
+| 000390 | Santa Cruz (Galápagos) | Americas | Pending |
+| 000391 | Southampton Island | Americas | Pending |
+| 000392 | Aldabra (Grande Terre) | Africa, polar regions & inland waters | Pending |
+| 000393 | Amsterdam Island | Africa, polar regions & inland waters | Pending |
+| 000394 | Ascension Island | Africa, polar regions & inland waters | Pending |
+| 000395 | Bering Island | Africa, polar regions & inland waters | Pending |
+| 000396 | Bjørnøya | Africa, polar regions & inland waters | Pending |
+| 000397 | Campbell Island | Africa, polar regions & inland waters | Pending |
+| 000398 | Chatham Island | Africa, polar regions & inland waters | Pending |
+| 000399 | Crozet (Île de la Possession) | Africa, polar regions & inland waters | Pending |
+| 000400 | Deception Island | Africa, polar regions & inland waters | Pending |
+| 000401 | Gough Island | Africa, polar regions & inland waters | Pending |
+| 000402 | Heard Island | Africa, polar regions & inland waters | Pending |
+| 000403 | Île aux Cochons | Africa, polar regions & inland waters | Pending |
+| 000404 | Île des Pins | Africa, polar regions & inland waters | Pending |
+| 000405 | Île du Levant | Africa, polar regions & inland waters | Pending |
+| 000406 | Île Saint-Paul | Africa, polar regions & inland waters | Pending |
+| 000407 | Kerguelen (Grande Terre) | Africa, polar regions & inland waters | Pending |
+| 000408 | King George Island | Africa, polar regions & inland waters | Pending |
+| 000409 | Macquarie Island | Africa, polar regions & inland waters | Pending |
+| 000410 | Marion Island | Africa, polar regions & inland waters | Pending |
+| 000411 | Ross Island | Africa, polar regions & inland waters | Pending |
+| 000412 | Saint Helena | Africa, polar regions & inland waters | Pending |
+| 000413 | Tristan da Cunha | Africa, polar regions & inland waters | Pending |
+| 000414 | Vasilievsky Island | Africa, polar regions & inland waters | Pending |
+| 000415 | Wadmalaw Island | Africa, polar regions & inland waters | Pending |
+| 000416 | Wolfe Island | Africa, polar regions & inland waters | Pending |
+
+## Resume procedure
+1. Reopen this file and compare with latest main branch; recheck aliases and physical coastlines (especially similarly named islands), resolve ambiguous names and replace invalid candidates. Confirm available geographic and elevation data.
+2. Produce four batches of 25 island pairs with validated coastlines and DEMs using the repository's existing render scripts. Record provenance and palette/light choices.
+3. Validate two PNGs and metadata per island, unique coastline/identity, geographic traits, and actual app counts. Register only complete validated works; keep previews admin-only and no release without verified chain state.
+4. Run existing tests and production build; verify Vercel deployment and update this checkpoint with actual completion and commit hashes.
