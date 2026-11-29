@@ -123,3 +123,13 @@ The following 100 candidate names have been checked for normalized exact-name ov
 2. Produce four batches of 25 island pairs with validated coastlines and DEMs using the repository's existing render scripts. Record provenance and palette/light choices.
 3. Validate two PNGs and metadata per island, unique coastline/identity, geographic traits, and actual app counts. Register only complete validated works; keep previews admin-only and no release without verified chain state.
 4. Run existing tests and production build; verify Vercel deployment and update this checkpoint with actual completion and commit hashes.
+
+## Batch #000317–#000341 — preparation, 2026-11-29
+Guarded batch runner added: [scripts/prepare_europe_000317_000341.py](../scripts/prepare_europe_000317_000341.py), commit 77265fd4a094d5697925a561d3063d6d8278db2b.
+Status: source code committed, not executed or validated against the external datasets. No island count, artwork inventory, contract or deployed UI changed. Geographic search coordinates and area ranges in the script are provisional; source IDs must resolve from the repository's existing GeoNames index. Ambiguous or missing matches stop the batch.
+
+From the repository root in an environment with the geographic/terrain dependencies and data:
+```sh
+python3 scripts/prepare_europe_000317_000341.py --source-dir /path/to/gshhg --cities /path/to/cities500.zip --cache /path/to/terrain-cache --render
+```
+Review generated physical coastlines, geographic traits, two independent artworks per island and visual contact sheet before registration. The runner intentionally does not register artworks. No claim is made that the code has passed runtime tests. The rendering environment in the current chat could not reach external data providers; direct git access failed DNS resolution.
