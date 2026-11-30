@@ -1,4 +1,4 @@
-name: Stage the 89 rendered island pairs
+name: Stage the 89 rendered island pairs — corrected metadata test
 on:
   push:
     branches:
