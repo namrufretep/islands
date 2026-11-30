@@ -1,0 +1,128 @@
+{
+  "id": "000354",
+  "letter": "G",
+  "name": "Gorom",
+  "slug": "gorom",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "Maluku",
+  "reference": [
+    131.3994,
+    -3.98422
+  ],
+  "source_id": "geonames:1643838",
+  "source_name": "Pulau Gorom (Goran) Laut",
+  "source_reference": [
+    131.3994,
+    -3.98422
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Banda Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 195,
+  "area_km2": 68.53893442409718,
+  "gshhg_area_km2": 68.53893442409718,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#11320b",
+        "#0e3946",
+        "#5a1143",
+        "#1a681f",
+        "#1b597e",
+        "#9c1466",
+        "#33ab1c",
+        "#228bbc",
+        "#c53076"
+      ],
+      "#1e0a1e",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#1c166e",
+        "#7d245a",
+        "#249a34",
+        "#3f3ba0",
+        "#d028ab",
+        "#4acc4c",
+        "#8e69c9",
+        "#d579b5",
+        "#8ddf9b",
+        "#c09fe9"
+      ],
+      "#43492c",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 075",
+    "S": "World Chromatic 076"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 202.18465640526532,
+      "phase": 5.833562946470654,
+      "centre_x": 0.02805986509496805,
+      "centre_y": 0.14413675706001206,
+      "hue_families": [
+        "Hue 117°",
+        "Hue 201°",
+        "Hue 330°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 354.18824487832455,
+      "phase": 4.890683810866861,
+      "centre_x": 0.010159184135506871,
+      "centre_y": 0.24787749608312548,
+      "hue_families": [
+        "Hue 254°",
+        "Hue 326°",
+        "Hue 121°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 12
+    }
+  }
+}

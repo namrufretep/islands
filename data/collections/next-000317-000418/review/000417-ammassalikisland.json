@@ -1,0 +1,124 @@
+{
+  "id": "000417",
+  "letter": "A",
+  "name": "Ammassalik Island",
+  "slug": "ammassalikisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GL",
+  "country": "Greenland",
+  "region": "East Greenland",
+  "reference": [
+    -37.58333,
+    65.71667
+  ],
+  "source_id": "geonames:3424605",
+  "source_name": "Ammassalik Ø",
+  "source_reference": [
+    -37.58333,
+    65.71667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2041,
+  "area_km2": 717.1508980402779,
+  "gshhg_area_km2": 717.1508980402779,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#054d34",
+        "#0f2c7c",
+        "#a14a23",
+        "#1ae28f",
+        "#4861ee",
+        "#e89f87",
+        "#adfbe8"
+      ],
+      "#2a0e1d",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#b76dbb",
+        "#ba9287",
+        "#8fcba0",
+        "#c8abc9",
+        "#d4c5b9",
+        "#c8e0c8",
+        "#ebd6ea",
+        "#f5ece5"
+      ],
+      "#dae2d0",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 201",
+    "S": "World Chromatic 202"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 149.5515683164915,
+      "phase": 1.1438920632154432,
+      "centre_x": 0.12706257672454335,
+      "centre_y": 0.09212044072888081,
+      "hue_families": [
+        "Hue 163°",
+        "Hue 236°",
+        "Hue 23°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 154.03827152699196,
+      "phase": 3.924776812218007,
+      "centre_x": -0.4959700062864192,
+      "centre_y": -0.13402097041184102,
+      "hue_families": [
+        "Hue 300°",
+        "Hue 25°",
+        "Hue 131°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 10
+    }
+  }
+}

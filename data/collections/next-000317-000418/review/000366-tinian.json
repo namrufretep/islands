@@ -1,0 +1,135 @@
+{
+  "id": "000366",
+  "letter": "T",
+  "name": "Tinian",
+  "slug": "tinian",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "MP",
+  "country": "Northern Mariana Islands",
+  "region": "Mariana Islands",
+  "reference": [
+    145.62731,
+    15.01756
+  ],
+  "source_id": "geonames:4041647",
+  "source_name": "Tinian Island",
+  "source_reference": [
+    145.62731,
+    15.01756
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "San Jose Village",
+  "largest_settlement_evidence": {
+    "name": "San Jose Village",
+    "country": "MP",
+    "lon": 145.61998,
+    "lat": 14.96823,
+    "population": 15000,
+    "source": "https://www.geonames.org/7267949"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 153,
+  "area_km2": 101.13896609205803,
+  "gshhg_area_km2": 101.13896609205803,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0e2e30",
+        "#171143",
+        "#553216",
+        "#146e5f",
+        "#341d7c",
+        "#94311c",
+        "#1d9baa",
+        "#661cc2",
+        "#d7691e"
+      ],
+      "#1b0d14",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#6b194b",
+        "#896419",
+        "#209e9c",
+        "#a2397a",
+        "#ce832a",
+        "#4dc8c2",
+        "#c969ae",
+        "#d7a078",
+        "#8ae2c2",
+        "#e5a3cc"
+      ],
+      "#1c591f",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 099",
+    "S": "World Chromatic 100"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 276.82977379623316,
+      "phase": 1.3536778992265874,
+      "centre_x": -0.07928232675144109,
+      "centre_y": -0.1495621261271054,
+      "hue_families": [
+        "Hue 177°",
+        "Hue 259°",
+        "Hue 17°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 80.59981673308744,
+      "phase": 4.474115231716405,
+      "centre_x": 0.13498827146468984,
+      "centre_y": 0.12550813756179047,
+      "hue_families": [
+        "Hue 314°",
+        "Hue 32°",
+        "Hue 167°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 12
+    }
+  }
+}

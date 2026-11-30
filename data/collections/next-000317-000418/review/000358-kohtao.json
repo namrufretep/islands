@@ -1,0 +1,135 @@
+{
+  "id": "000358",
+  "letter": "K",
+  "name": "Koh Tao",
+  "slug": "kohtao",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "TH",
+  "country": "Thailand",
+  "region": "Surat Thani",
+  "reference": [
+    99.83774,
+    10.09166
+  ],
+  "source_id": "geonames:1150389",
+  "source_name": "Ko Tao",
+  "source_reference": [
+    99.83774,
+    10.09166
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Gulf of Thailand",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Koh Tao",
+  "largest_settlement_evidence": {
+    "name": "Koh Tao",
+    "country": "TH",
+    "lon": 99.83809,
+    "lat": 10.09808,
+    "population": 1382,
+    "source": "https://www.geonames.org/6698659"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 148,
+  "area_km2": 19.604504863856643,
+  "gshhg_area_km2": 19.604504863856643,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#083519",
+        "#0f2245",
+        "#5d0f14",
+        "#12703a",
+        "#1b257e",
+        "#8c2430",
+        "#1bac27",
+        "#3165ad",
+        "#d81d4c"
+      ],
+      "#150b1e",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#40156f",
+        "#87281b",
+        "#29a11d",
+        "#7a35a6",
+        "#c73139",
+        "#57c154",
+        "#a156dc",
+        "#da7585",
+        "#84e89a",
+        "#c2a4e5"
+      ],
+      "#37581d",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 083",
+    "S": "World Chromatic 084"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 195.98357932526608,
+      "phase": 1.0539351784080115,
+      "centre_x": -0.3850426252838269,
+      "centre_y": -0.6070803388376281,
+      "hue_families": [
+        "Hue 137°",
+        "Hue 223°",
+        "Hue 345°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 290.5825781701895,
+      "phase": 4.090397661260056,
+      "centre_x": -0.2014233507608288,
+      "centre_y": -0.47081104553021835,
+      "hue_families": [
+        "Hue 274°",
+        "Hue 1°",
+        "Hue 126°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 12
+    }
+  }
+}

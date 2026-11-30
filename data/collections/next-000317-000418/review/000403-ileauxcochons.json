@@ -1,0 +1,124 @@
+{
+  "id": "000403",
+  "letter": "Î",
+  "name": "Île aux Cochons",
+  "slug": "ileauxcochons",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "TF",
+  "country": "French Southern Territories",
+  "region": "Crozet Islands",
+  "reference": [
+    50.22666,
+    -46.09137
+  ],
+  "source_id": "geonames:936342",
+  "source_name": "Île aux Cochons",
+  "source_reference": [
+    50.22666,
+    -46.09137
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 241,
+  "area_km2": 69.643482588868,
+  "gshhg_area_km2": 69.643482588868,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#1c022c",
+        "#5f100f",
+        "#0e9f27",
+        "#9a27c6",
+        "#ed4070",
+        "#7af29c",
+        "#e0b6f7"
+      ],
+      "#22230b",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#5b4510",
+        "#0e8541",
+        "#3a209b",
+        "#c7881c",
+        "#2fdc50",
+        "#4f4ee6",
+        "#dedb7d",
+        "#90f4b4"
+      ],
+      "#15213c",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 173",
+    "S": "World Chromatic 174"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 101.63575125142768,
+      "phase": 3.060598750290883,
+      "centre_x": 0.09750049702030872,
+      "centre_y": -0.010165885772084993,
+      "hue_families": [
+        "Hue 272°",
+        "Hue 350°",
+        "Hue 136°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 269.02479946374535,
+      "phase": 6.236921918931156,
+      "centre_x": -0.2203493571767337,
+      "centre_y": 0.44313376067704013,
+      "hue_families": [
+        "Hue 50°",
+        "Hue 138°",
+        "Hue 252°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 14
+    }
+  }
+}

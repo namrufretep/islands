@@ -1,0 +1,131 @@
+{
+  "id": "000363",
+  "letter": "P",
+  "name": "Phú Quốc",
+  "slug": "phuquoc",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "VN",
+  "country": "Vietnam",
+  "region": "Kien Giang",
+  "reference": [
+    104.01229,
+    10.28028
+  ],
+  "source_id": "geonames:1569972",
+  "source_name": "Phu Quoc Island",
+  "source_reference": [
+    104.01229,
+    10.28028
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Gulf of Thailand",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Phu Quoc",
+  "largest_settlement_evidence": {
+    "name": "Phu Quoc",
+    "country": "VN",
+    "lon": 103.97156,
+    "lat": 10.22409,
+    "population": 294419,
+    "source": "https://www.geonames.org/8531735"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 752,
+  "area_km2": 570.1411019343275,
+  "gshhg_area_km2": 570.1411019343275,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#1a2707",
+        "#0e6045",
+        "#8b0aa3",
+        "#a5de0f",
+        "#39f4e0",
+        "#d075f8",
+        "#f1fab2"
+      ],
+      "#0d0c22",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#142d57",
+        "#82117f",
+        "#8c9a21",
+        "#2f90b5",
+        "#e328b8",
+        "#b8d65e",
+        "#7dbbde",
+        "#ef95dc"
+      ],
+      "#32241f",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 093",
+    "S": "World Chromatic 094"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 273.3402788540374,
+      "phase": 5.9352682350041315,
+      "centre_x": -0.1243244744919475,
+      "centre_y": -0.0025760098432291434,
+      "hue_families": [
+        "Hue 72°",
+        "Hue 161°",
+        "Hue 278°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 11.213182504776729,
+      "phase": 5.1942959227959795,
+      "centre_x": -0.0819289915689072,
+      "centre_y": -0.5263596641554515,
+      "hue_families": [
+        "Hue 209°",
+        "Hue 301°",
+        "Hue 70°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 14
+    }
+  }
+}

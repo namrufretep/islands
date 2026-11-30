@@ -1,0 +1,128 @@
+{
+  "id": "000392",
+  "letter": "A",
+  "name": "Aldabra (Grande Terre)",
+  "slug": "aldabragrandeterre",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "SC",
+  "country": "Seychelles",
+  "region": "Aldabra",
+  "reference": [
+    46.37552,
+    -9.4516
+  ],
+  "source_id": "geonames:241156",
+  "source_name": "South Island",
+  "source_reference": [
+    46.37552,
+    -9.4516
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 675,
+  "area_km2": 118.4095663529696,
+  "gshhg_area_km2": 118.4095663529696,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#235c2f",
+        "#2e3b6d",
+        "#80366b",
+        "#4a8c46",
+        "#4d7da0",
+        "#b256a0",
+        "#62c281",
+        "#8293be",
+        "#d388b5"
+      ],
+      "#a36ba2",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#812fb2",
+        "#c33f37",
+        "#42d35d",
+        "#a063cc",
+        "#e06988",
+        "#8cd79f",
+        "#c797e6",
+        "#e6b1b7",
+        "#c5edc4",
+        "#e1d6f5"
+      ],
+      "#ede9de",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 151",
+    "S": "World Chromatic 152"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Smoky pigment",
+      "field_mode": "halo",
+      "field_angle_degrees": 253.32992182267526,
+      "phase": 1.3833228754810853,
+      "centre_x": -0.6080765571171478,
+      "centre_y": -0.41816353357718083,
+      "hue_families": [
+        "Hue 127°",
+        "Hue 216°",
+        "Hue 317°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Mist and fluorescence",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 175.60344935290718,
+      "phase": 5.768900794545422,
+      "centre_x": 0.392600293403483,
+      "centre_y": -0.5940501602773537,
+      "hue_families": [
+        "Hue 265°",
+        "Hue 351°",
+        "Hue 127°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 16
+    }
+  }
+}

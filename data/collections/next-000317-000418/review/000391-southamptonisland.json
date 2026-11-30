@@ -1,0 +1,133 @@
+{
+  "id": "000391",
+  "letter": "S",
+  "name": "Southampton Island",
+  "slug": "southamptonisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Nunavut",
+  "reference": [
+    -84.50134,
+    64.46332
+  ],
+  "source_id": "geonames:6151514",
+  "source_name": "Southampton Island",
+  "source_reference": [
+    -84.50134,
+    64.46332
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Hudson Bay",
+  "ocean": "Arctic Ocean",
+  "largest_settlement": "Coral Harbour",
+  "largest_settlement_evidence": {
+    "name": "Coral Harbour",
+    "country": "CA",
+    "lon": -83.16539,
+    "lat": 64.13829,
+    "population": 1035,
+    "source": "https://www.geonames.org/5927708"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 7120,
+  "area_km2": 43443.59355670406,
+  "gshhg_area_km2": 43443.59355670406,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 1,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#03142b",
+        "#660860",
+        "#7b9914",
+        "#0e76df",
+        "#dd4ce1",
+        "#c0eb81",
+        "#bacbf3"
+      ],
+      "#22100c",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#591229",
+        "#387f14",
+        "#286493",
+        "#bb2832",
+        "#75d636",
+        "#5fa3d5",
+        "#e4778d",
+        "#b3f390"
+      ],
+      "#1d342e",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 149",
+    "S": "World Chromatic 150"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 102.45944853072852,
+      "phase": 2.877544937882288,
+      "centre_x": 0.32756161623463487,
+      "centre_y": -0.17679865356089164,
+      "hue_families": [
+        "Hue 212°",
+        "Hue 311°",
+        "Hue 76°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 167.52136046503384,
+      "phase": 0.4640591376739385,
+      "centre_x": 0.4980551415990163,
+      "centre_y": 0.4462212592700513,
+      "hue_families": [
+        "Hue 350°",
+        "Hue 90°",
+        "Hue 213°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 14
+    }
+  }
+}

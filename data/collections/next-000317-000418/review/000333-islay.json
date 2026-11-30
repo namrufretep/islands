@@ -1,0 +1,131 @@
+{
+  "id": "000333",
+  "letter": "I",
+  "name": "Islay",
+  "slug": "islay",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Inner Hebrides",
+  "reference": [
+    -6.2,
+    55.8
+  ],
+  "source_id": "geonames:2646017",
+  "source_name": "Islay",
+  "source_reference": [
+    -6.2,
+    55.8
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Isle of Islay",
+  "largest_settlement_evidence": {
+    "name": "Isle of Islay",
+    "country": "GB",
+    "lon": -6.23886,
+    "lat": 55.78526,
+    "population": 3457,
+    "source": "https://www.geonames.org/8299862"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1060,
+  "area_km2": 624.9054449423525,
+  "gshhg_area_km2": 624.9054449423525,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#274b06",
+        "#076b84",
+        "#a1239c",
+        "#5adb21",
+        "#53e3de",
+        "#e887e8",
+        "#c3f9af"
+      ],
+      "#161127",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#7277b6",
+        "#b68ba7",
+        "#b2c892",
+        "#aba3d1",
+        "#dcb2c9",
+        "#d5e0c7",
+        "#d2d5ef",
+        "#f5e5ed"
+      ],
+      "#e9e7c9",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 033",
+    "S": "World Chromatic 034"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 225.31087941119134,
+      "phase": 4.936240874968154,
+      "centre_x": 0.05758934936426452,
+      "centre_y": 0.39992826481846244,
+      "hue_families": [
+        "Hue 101°",
+        "Hue 190°",
+        "Hue 303°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 298.6349761122185,
+      "phase": 5.6543103464628865,
+      "centre_x": 0.4118734877306961,
+      "centre_y": -0.08857735355380114,
+      "hue_families": [
+        "Hue 239°",
+        "Hue 332°",
+        "Hue 77°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 10
+    }
+  }
+}

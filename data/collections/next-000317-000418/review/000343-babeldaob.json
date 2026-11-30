@@ -1,0 +1,131 @@
+{
+  "id": "000343",
+  "letter": "B",
+  "name": "Babeldaob",
+  "slug": "babeldaob",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PW",
+  "country": "Palau",
+  "region": "Palau",
+  "reference": [
+    134.56939,
+    7.56242
+  ],
+  "source_id": "geonames:1559947",
+  "source_name": "Babeldaob",
+  "source_reference": [
+    134.56939,
+    7.56242
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Ulimang",
+  "largest_settlement_evidence": {
+    "name": "Ulimang",
+    "country": "PW",
+    "lon": 134.64208,
+    "lat": 7.62416,
+    "population": 581,
+    "source": "https://www.geonames.org/1559543"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 906,
+  "area_km2": 376.92444218534246,
+  "gshhg_area_km2": 376.92444218534246,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2a041a",
+        "#685d06",
+        "#1a9477",
+        "#c62867",
+        "#f5f438",
+        "#80ece5",
+        "#f4b9e1"
+      ],
+      "#0f1f14",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#175a11",
+        "#166d7e",
+        "#90209b",
+        "#5fc91a",
+        "#29dbe3",
+        "#d65dc8",
+        "#7eef6d",
+        "#90d1f4"
+      ],
+      "#14183d",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 053",
+    "S": "World Chromatic 054"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 138.76488209580816,
+      "phase": 5.586189970761741,
+      "centre_x": -0.168024105320358,
+      "centre_y": 0.6340808307074438,
+      "hue_families": [
+        "Hue 331°",
+        "Hue 51°",
+        "Hue 174°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 275.37033015936595,
+      "phase": 0.4959720393471453,
+      "centre_x": -0.054650966365810905,
+      "centre_y": -0.24780648461898974,
+      "hue_families": [
+        "Hue 109°",
+        "Hue 194°",
+        "Hue 300°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 14
+    }
+  }
+}

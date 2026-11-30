@@ -1,0 +1,135 @@
+{
+  "id": "000318",
+  "letter": "A",
+  "name": "Aegina",
+  "slug": "aegina",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Saronic Islands",
+  "reference": [
+    23.49267,
+    37.72363
+  ],
+  "source_id": "geonames:265501",
+  "source_name": "Aegina",
+  "source_reference": [
+    23.49267,
+    37.72363
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Aegina",
+  "largest_settlement_evidence": {
+    "name": "Aegina",
+    "country": "GR",
+    "lon": 23.4275,
+    "lat": 37.74667,
+    "population": 6867,
+    "source": "https://www.geonames.org/265502"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 314,
+  "area_km2": 85.02044375047576,
+  "gshhg_area_km2": 85.02044375047576,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2c0b32",
+        "#443810",
+        "#0e5d41",
+        "#68176b",
+        "#796820",
+        "#169a62",
+        "#831bac",
+        "#c0691e",
+        "#22d290"
+      ],
+      "#101b0d",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#4c6f16",
+        "#218150",
+        "#9d1da2",
+        "#94b724",
+        "#24d46e",
+        "#ad49cc",
+        "#c6cc66",
+        "#69e693",
+        "#d993d8",
+        "#cde7a2"
+      ],
+      "#1d2d58",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 003",
+    "S": "World Chromatic 004"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 347.5091882590836,
+      "phase": 6.252290167907017,
+      "centre_x": 0.02228004804110084,
+      "centre_y": 0.21908812927090715,
+      "hue_families": [
+        "Hue 296°",
+        "Hue 39°",
+        "Hue 156°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 220.23297679548367,
+      "phase": 4.7319638704832485,
+      "centre_x": -0.4839757086834269,
+      "centre_y": 0.24716821590531224,
+      "hue_families": [
+        "Hue 74°",
+        "Hue 147°",
+        "Hue 292°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 12
+    }
+  }
+}

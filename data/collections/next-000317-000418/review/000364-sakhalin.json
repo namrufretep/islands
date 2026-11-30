@@ -1,0 +1,137 @@
+{
+  "id": "000364",
+  "letter": "S",
+  "name": "Sakhalin",
+  "slug": "sakhalin",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "RU",
+  "country": "Russia",
+  "region": "Sakhalin Oblast",
+  "reference": [
+    143.0,
+    51.0
+  ],
+  "source_id": "geonames:2121530",
+  "source_name": "Sakhalin",
+  "source_reference": [
+    143.0,
+    51.0
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Sea of Okhotsk",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Yuzhno-Sakhalinsk",
+  "largest_settlement_evidence": {
+    "name": "Yuzhno-Sakhalinsk",
+    "country": "RU",
+    "lon": 142.73559,
+    "lat": 46.9543,
+    "population": 198973,
+    "source": "https://www.geonames.org/2119441"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 20806,
+  "area_km2": 74612.82585373193,
+  "gshhg_area_km2": 74612.82585373193,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 3,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#5e212f",
+        "#5d6b2f",
+        "#326484",
+        "#973a5e",
+        "#79af3f",
+        "#5c70ad",
+        "#b86c8a",
+        "#abbf80",
+        "#889cd3"
+      ],
+      "#64aa72",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#2eb235",
+        "#37a0c4",
+        "#d83cca",
+        "#59d560",
+        "#68c6e0",
+        "#e083d8",
+        "#a1dda0",
+        "#b0d4e7",
+        "#f2bfe6",
+        "#d9f2de"
+      ],
+      "#ebdeed",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 095",
+    "S": "World Chromatic 096"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Smoky pigment",
+      "field_mode": "halo",
+      "field_angle_degrees": 45.09364398261808,
+      "phase": 4.210335205447494,
+      "centre_x": 0.36439129596644493,
+      "centre_y": -0.44410621850667265,
+      "hue_families": [
+        "Hue 347°",
+        "Hue 78°",
+        "Hue 214°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Mist and fluorescence",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 287.07635609452024,
+      "phase": 0.26798195303717004,
+      "centre_x": 0.16938415311086485,
+      "centre_y": -0.31818341413906254,
+      "hue_families": [
+        "Hue 124°",
+        "Hue 202°",
+        "Hue 315°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 16
+    }
+  }
+}

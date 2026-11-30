@@ -1,0 +1,124 @@
+{
+  "id": "000325",
+  "letter": "C",
+  "name": "Canna",
+  "slug": "canna",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Inner Hebrides",
+  "reference": [
+    -6.55025,
+    57.06108
+  ],
+  "source_id": "geonames:2653887",
+  "source_name": "Canna Island",
+  "source_reference": [
+    -6.55025,
+    57.06108
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Sea of the Hebrides",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 90,
+  "area_km2": 11.800095282070936,
+  "gshhg_area_km2": 11.800095282070936,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4c4906",
+        "#137821",
+        "#1a11b3",
+        "#b7d329",
+        "#46ef84",
+        "#a287e8",
+        "#edf5b3"
+      ],
+      "#151f23",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#6993be",
+        "#9d80c1",
+        "#c4ce8d",
+        "#a6c8cf",
+        "#ccb4da",
+        "#e5e1c2",
+        "#d8e3e9",
+        "#eee6f4"
+      ],
+      "#eacfc8",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 017",
+    "S": "World Chromatic 018"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 297.9581687562434,
+      "phase": 0.13033878342219063,
+      "centre_x": -0.3618359846127029,
+      "centre_y": 0.2155233335849861,
+      "hue_families": [
+        "Hue 61°",
+        "Hue 135°",
+        "Hue 252°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 177.96076798178584,
+      "phase": 3.3245666866852916,
+      "centre_x": -0.3352490612860801,
+      "centre_y": 0.6195818983377831,
+      "hue_families": [
+        "Hue 199°",
+        "Hue 279°",
+        "Hue 66°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 10
+    }
+  }
+}

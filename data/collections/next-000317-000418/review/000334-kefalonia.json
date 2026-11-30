@@ -1,0 +1,135 @@
+{
+  "id": "000334",
+  "letter": "K",
+  "name": "Kefalonia",
+  "slug": "kefalonia",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Ionian Islands",
+  "reference": [
+    20.58333,
+    38.25
+  ],
+  "source_id": "geonames:260311",
+  "source_name": "Kefalonia Island",
+  "source_reference": [
+    20.58333,
+    38.25
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Ionian Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Argostólion",
+  "largest_settlement_evidence": {
+    "name": "Argostólion",
+    "country": "GR",
+    "lon": 20.48903,
+    "lat": 38.18109,
+    "population": 9820,
+    "source": "https://www.geonames.org/264668"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1623,
+  "area_km2": 795.7673626903379,
+  "gshhg_area_km2": 795.7673626903379,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#301d0d",
+        "#2a4311",
+        "#173054",
+        "#65291d",
+        "#367920",
+        "#242c8c",
+        "#aa571d",
+        "#75aa34",
+        "#2b3dca"
+      ],
+      "#0e1b1a",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#236241",
+        "#2a267b",
+        "#a0291e",
+        "#39a288",
+        "#3256c6",
+        "#d93c3d",
+        "#64ceb5",
+        "#7d76d9",
+        "#e78596",
+        "#9eebbc"
+      ],
+      "#432a4b",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 035",
+    "S": "World Chromatic 036"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 151.75617960174372,
+      "phase": 3.907470544521856,
+      "centre_x": 0.2316167548648126,
+      "centre_y": -0.29954630709431734,
+      "hue_families": [
+        "Hue 16°",
+        "Hue 94°",
+        "Hue 223°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 247.67755670357136,
+      "phase": 2.2946847634651273,
+      "centre_x": 0.044826136051283605,
+      "centre_y": 0.581890188686783,
+      "hue_families": [
+        "Hue 154°",
+        "Hue 233°",
+        "Hue 353°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 12
+    }
+  }
+}

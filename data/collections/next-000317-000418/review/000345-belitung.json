@@ -1,0 +1,131 @@
+{
+  "id": "000345",
+  "letter": "B",
+  "name": "Belitung",
+  "slug": "belitung",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "Bangka Belitung",
+  "reference": [
+    107.91667,
+    -2.83333
+  ],
+  "source_id": "geonames:1649280",
+  "source_name": "Pulau Belitung",
+  "source_reference": [
+    107.91667,
+    -2.83333
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Java Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Tanjung Pandan",
+  "largest_settlement_evidence": {
+    "name": "Tanjung Pandan",
+    "country": "ID",
+    "lon": 107.63477,
+    "lat": -2.73353,
+    "population": 103062,
+    "source": "https://www.geonames.org/1624877"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2579,
+  "area_km2": 4559.994382061581,
+  "gshhg_area_km2": 4559.994382061581,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#074b29",
+        "#271378",
+        "#b50e35",
+        "#0eeeab",
+        "#7d53e2",
+        "#f77778",
+        "#adfbe5"
+      ],
+      "#211523",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#b769bf",
+        "#b69e8b",
+        "#8ad0c7",
+        "#d4a0cd",
+        "#ddc5b1",
+        "#bfe8e2",
+        "#ecd5ec",
+        "#f3f0e8"
+      ],
+      "#dfe3cf",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 057",
+    "S": "World Chromatic 058"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 131.31475382892359,
+      "phase": 2.0973933026410907,
+      "centre_x": -0.3626348183046313,
+      "centre_y": 0.5112868591394076,
+      "hue_families": [
+        "Hue 161°",
+        "Hue 249°",
+        "Hue 349°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 291.47024543126554,
+      "phase": 2.4412041279774206,
+      "centre_x": -0.3779101505357769,
+      "centre_y": 0.04264167023394427,
+      "hue_families": [
+        "Hue 299°",
+        "Hue 32°",
+        "Hue 164°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 10
+    }
+  }
+}

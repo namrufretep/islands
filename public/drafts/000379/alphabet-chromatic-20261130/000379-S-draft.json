@@ -1,0 +1,199 @@
+{
+  "id": "000379",
+  "letter": "G",
+  "name": "Grand Manan",
+  "slug": "grandmanan",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "New Brunswick",
+  "reference": [
+    -66.80752,
+    44.70624
+  ],
+  "source_id": "geonames:5964609",
+  "source_name": "Grand Manan Island",
+  "source_reference": [
+    -66.80752,
+    44.70624
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bay of Fundy",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Grand Manan",
+  "largest_settlement_evidence": {
+    "name": "Grand Manan",
+    "country": "CA",
+    "lon": -66.82109,
+    "lat": 44.69824,
+    "population": 2595,
+    "source": "https://www.geonames.org/5964606"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 449,
+  "area_km2": 141.62275451123747,
+  "gshhg_area_km2": 141.62275451123747,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 1,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#022b1b",
+        "#190b62",
+        "#951832",
+        "#0ce1a2",
+        "#6745e8",
+        "#f379a7",
+        "#bbf2df"
+      ],
+      "#1a111d",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#591258",
+        "#7a3619",
+        "#2f9e1e",
+        "#a727bc",
+        "#de742e",
+        "#58e251",
+        "#c87cdf",
+        "#eea696"
+      ],
+      "#323b16",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 125",
+    "S": "World Chromatic 126"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Jewel stone",
+    "field_mode": "halo",
+    "field_angle_degrees": 139.14326947700096,
+    "phase": 6.194643306081194,
+    "centre_x": 0.1063505199139596,
+    "centre_y": 0.4624481404161379,
+    "hue_families": [
+      "Hue 289°",
+      "Hue 12°",
+      "Hue 119°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -1.3442230224609375,
+  "max_land_elevation_m": 138.91934204101562,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/642/738.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/642/739.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/642/740.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/643/738.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/643/739.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/643/740.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/644/738.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/644/739.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/644/740.tif"
+  ],
+  "resolution_m": 52.1317928732066,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=44.70624 +lon_0=-66.80752 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -8041.874485929914,
+    -11943.98768095156,
+    5971.974761209776,
+    10743.768577467948
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 13.03294821830165,
+  "artwork_print_scale_denominator": 153932.45927127934,
+  "color_mood": "Jewel stone",
+  "background": "#323b16",
+  "background_name": "World Chromatic 126",
+  "color_family": "Multicolor",
+  "palette": [
+    "#591258",
+    "#7a3619",
+    "#2f9e1e",
+    "#a727bc",
+    "#de742e",
+    "#58e251",
+    "#c87cdf",
+    "#eea696"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 36,
+    "shadow_distance_px": 14,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -10,
+      10
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "7e37f2615894b5e0255687b5a6c1dba697d8e4fd300722dc7b99db32744ea2b0",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true
+}

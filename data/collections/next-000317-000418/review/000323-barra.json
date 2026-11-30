@@ -1,0 +1,131 @@
+{
+  "id": "000323",
+  "letter": "B",
+  "name": "Barra",
+  "slug": "barra",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Outer Hebrides",
+  "reference": [
+    -7.48333,
+    56.96667
+  ],
+  "source_id": "geonames:2656263",
+  "source_name": "Isle of Barra",
+  "source_reference": [
+    -7.48333,
+    56.96667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Barra",
+  "largest_settlement_evidence": {
+    "name": "Barra",
+    "country": "GB",
+    "lon": -7.45731,
+    "lat": 56.98035,
+    "population": 1078,
+    "source": "https://www.geonames.org/8299866"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 348,
+  "area_km2": 62.94355010814644,
+  "gshhg_area_km2": 62.94355010814644,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#03022c",
+        "#630b2e",
+        "#7aa20b",
+        "#1a20d4",
+        "#f13c92",
+        "#a8f775",
+        "#b3c5fa"
+      ],
+      "#1e1a10",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#5d230f",
+        "#537f14",
+        "#204b9b",
+        "#ba2929",
+        "#87ce3d",
+        "#5699de",
+        "#de9f7d",
+        "#abf291"
+      ],
+      "#1b372c",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 013",
+    "S": "World Chromatic 014"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 67.42833303560678,
+      "phase": 1.4596285997332286,
+      "centre_x": -0.5997618217170363,
+      "centre_y": -0.4825307897529134,
+      "hue_families": [
+        "Hue 231°",
+        "Hue 326°",
+        "Hue 86°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 205.1461744656663,
+      "phase": 3.6888259411832443,
+      "centre_x": 0.05016505482780098,
+      "centre_y": 0.6255291147025389,
+      "hue_families": [
+        "Hue 9°",
+        "Hue 95°",
+        "Hue 222°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 14
+    }
+  }
+}

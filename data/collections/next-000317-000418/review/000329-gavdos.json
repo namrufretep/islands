@@ -1,0 +1,131 @@
+{
+  "id": "000329",
+  "letter": "G",
+  "name": "Gavdos",
+  "slug": "gavdos",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Crete region",
+  "reference": [
+    24.08434,
+    34.84184
+  ],
+  "source_id": "geonames:262089",
+  "source_name": "Nisí Gávdos",
+  "source_reference": [
+    24.08434,
+    34.84184
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Libyan Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Kastrí",
+  "largest_settlement_evidence": {
+    "name": "Kastrí",
+    "country": "GR",
+    "lon": 24.08572,
+    "lat": 34.8346,
+    "population": 37,
+    "source": "https://www.geonames.org/260764"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 208,
+  "area_km2": 34.52829916289898,
+  "gshhg_area_km2": 34.52829916289898,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#314a07",
+        "#18736d",
+        "#a51ea3",
+        "#9aea12",
+        "#46f0c0",
+        "#ee81e0",
+        "#e0f4b3"
+      ],
+      "#190f29",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#7a96ae",
+        "#b889b1",
+        "#b1c398",
+        "#a4b3d1",
+        "#e1add8",
+        "#dbdfc9",
+        "#d2e1ee",
+        "#f4e6f2"
+      ],
+      "#edc5c5",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 025",
+    "S": "World Chromatic 026"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 307.0686562069444,
+      "phase": 3.3322972179325956,
+      "centre_x": 0.3076155131022833,
+      "centre_y": 0.5013832448018182,
+      "hue_families": [
+        "Hue 81°",
+        "Hue 169°",
+        "Hue 306°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 342.24127264114617,
+      "phase": 4.395405419362898,
+      "centre_x": 0.3424795152516519,
+      "centre_y": 0.20719277458042185,
+      "hue_families": [
+        "Hue 219°",
+        "Hue 302°",
+        "Hue 79°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 10
+    }
+  }
+}

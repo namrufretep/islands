@@ -1,0 +1,135 @@
+{
+  "id": "000362",
+  "letter": "N",
+  "name": "New Ireland",
+  "slug": "newireland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PG",
+  "country": "Papua New Guinea",
+  "region": "Bismarck Archipelago",
+  "reference": [
+    151.6935,
+    -3.16598
+  ],
+  "source_id": "geonames:2089694",
+  "source_name": "New Ireland",
+  "source_reference": [
+    151.6935,
+    -3.16598
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Kavieng",
+  "largest_settlement_evidence": {
+    "name": "Kavieng",
+    "country": "PG",
+    "lon": 150.79516,
+    "lat": -2.57337,
+    "population": 14490,
+    "source": "https://www.geonames.org/2094342"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 5302,
+  "area_km2": 7070.850179539002,
+  "gshhg_area_km2": 7070.850179539002,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0b331c",
+        "#2b1143",
+        "#532418",
+        "#146e46",
+        "#421b7e",
+        "#9a2d16",
+        "#299d61",
+        "#6b2bb3",
+        "#d3222f"
+      ],
+      "#1f0a1d",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#552361",
+        "#893e18",
+        "#2f8f70",
+        "#9b2bb0",
+        "#bb7e3d",
+        "#54c1a8",
+        "#d061d1",
+        "#d2b37d",
+        "#91dbb4",
+        "#e99dec"
+      ],
+      "#40571e",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 091",
+    "S": "World Chromatic 092"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 275.4303156816738,
+      "phase": 1.3316915133771818,
+      "centre_x": -0.1649045935110744,
+      "centre_y": 0.6251053996729788,
+      "hue_families": [
+        "Hue 157°",
+        "Hue 261°",
+        "Hue 1°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 340.57754349240025,
+      "phase": 0.45716634681421287,
+      "centre_x": 0.451333017124358,
+      "centre_y": 0.38621940874719274,
+      "hue_families": [
+        "Hue 294°",
+        "Hue 29°",
+        "Hue 161°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 12
+    }
+  }
+}

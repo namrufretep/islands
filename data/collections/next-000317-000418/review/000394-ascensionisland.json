@@ -1,0 +1,135 @@
+{
+  "id": "000394",
+  "letter": "A",
+  "name": "Ascension Island",
+  "slug": "ascensionisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "SH",
+  "country": "Saint Helena, Ascension and Tristan da Cunha",
+  "region": "Ascension",
+  "reference": [
+    -14.36667,
+    -7.95
+  ],
+  "source_id": "geonames:2411429",
+  "source_name": "Ascension Island",
+  "source_reference": [
+    -14.36667,
+    -7.95
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "South Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Georgetown",
+  "largest_settlement_evidence": {
+    "name": "Georgetown",
+    "country": "SH",
+    "lon": -14.41194,
+    "lat": -7.92861,
+    "population": 5012,
+    "source": "https://www.geonames.org/2411397"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 356,
+  "area_km2": 100.74981094443898,
+  "gshhg_area_km2": 100.74981094443898,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#320c2c",
+        "#413113",
+        "#195052",
+        "#622058",
+        "#787a1f",
+        "#189877",
+        "#9a2d87",
+        "#bc9f22",
+        "#1ed7c9"
+      ],
+      "#111910",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#4b6f16",
+        "#226b7f",
+        "#65249b",
+        "#61bb20",
+        "#24b0d4",
+        "#b239dc",
+        "#8fc969",
+        "#7ac4d5",
+        "#c185e6",
+        "#aeed9c"
+      ],
+      "#252154",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 155",
+    "S": "World Chromatic 156"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 61.02652487498327,
+      "phase": 4.847568358045924,
+      "centre_x": 0.24291764448093656,
+      "centre_y": 0.22002575659119117,
+      "hue_families": [
+        "Hue 317°",
+        "Hue 49°",
+        "Hue 173°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 256.40421610587003,
+      "phase": 1.81816352608773,
+      "centre_x": -0.5862338115115376,
+      "centre_y": 0.5622468184721549,
+      "hue_families": [
+        "Hue 95°",
+        "Hue 201°",
+        "Hue 285°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 12
+    }
+  }
+}

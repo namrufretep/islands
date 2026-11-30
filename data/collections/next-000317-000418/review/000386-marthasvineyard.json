@@ -1,0 +1,135 @@
+{
+  "id": "000386",
+  "letter": "M",
+  "name": "Martha’s Vineyard",
+  "slug": "marthasvineyard",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Massachusetts",
+  "reference": [
+    -70.61614,
+    41.41678
+  ],
+  "source_id": "geonames:4943231",
+  "source_name": "Martha's Vineyard Island",
+  "source_reference": [
+    -70.61614,
+    41.41678
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Edgartown",
+  "largest_settlement_evidence": {
+    "name": "Edgartown",
+    "country": "US",
+    "lon": -70.51336,
+    "lat": 41.38901,
+    "population": 4306,
+    "source": "https://www.geonames.org/4935645"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 520,
+  "area_km2": 243.16918077443162,
+  "gshhg_area_km2": 243.16918077443162,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#220c31",
+        "#480c13",
+        "#125938",
+        "#370f73",
+        "#7c1d23",
+        "#258b3f",
+        "#7b1daa",
+        "#b92725",
+        "#39bb70"
+      ],
+      "#1a1d0c",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#68631d",
+        "#178a2d",
+        "#591ca2",
+        "#bb9221",
+        "#3bbd6c",
+        "#8c4fc6",
+        "#d5c15d",
+        "#7fd086",
+        "#bd94d8",
+        "#ece89c"
+      ],
+      "#1e2e58",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 139",
+    "S": "World Chromatic 140"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 62.01232520467349,
+      "phase": 0.5300992594377848,
+      "centre_x": 0.3674624876699707,
+      "centre_y": -0.3155333322652767,
+      "hue_families": [
+        "Hue 277°",
+        "Hue 351°",
+        "Hue 145°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 351.3405308582395,
+      "phase": 5.299463008870575,
+      "centre_x": 0.1731787130049195,
+      "centre_y": -0.5008592701441379,
+      "hue_families": [
+        "Hue 55°",
+        "Hue 135°",
+        "Hue 269°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 12
+    }
+  }
+}

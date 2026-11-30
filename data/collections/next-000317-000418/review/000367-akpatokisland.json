@@ -1,0 +1,124 @@
+{
+  "id": "000367",
+  "letter": "A",
+  "name": "Akpatok Island",
+  "slug": "akpatokisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Nunavut",
+  "reference": [
+    -68.13145,
+    60.41701
+  ],
+  "source_id": "geonames:5882973",
+  "source_name": "Akpatok Island",
+  "source_reference": [
+    -68.13145,
+    60.41701
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Ungava Bay",
+  "ocean": "Arctic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1104,
+  "area_km2": 921.0364603496133,
+  "gshhg_area_km2": 921.0364603496133,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#102c02",
+        "#08665a",
+        "#9c118d",
+        "#5ad31a",
+        "#50dccf",
+        "#db84e9",
+        "#d2f6b7"
+      ],
+      "#0c1222",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#102d5b",
+        "#741f59",
+        "#8fa219",
+        "#1d44c7",
+        "#c73fcc",
+        "#e5db4e",
+        "#7399e8",
+        "#f391e3"
+      ],
+      "#361c1e",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 101",
+    "S": "World Chromatic 102"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 119.24797762657573,
+      "phase": 0.3067842141727918,
+      "centre_x": -0.6130085275833284,
+      "centre_y": -0.03211456844361482,
+      "hue_families": [
+        "Hue 92°",
+        "Hue 172°",
+        "Hue 295°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 289.35568794368214,
+      "phase": 0.3384865436511935,
+      "centre_x": -0.46542721765160067,
+      "centre_y": -0.38346170962485354,
+      "hue_families": [
+        "Hue 229°",
+        "Hue 310°",
+        "Hue 59°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 14
+    }
+  }
+}

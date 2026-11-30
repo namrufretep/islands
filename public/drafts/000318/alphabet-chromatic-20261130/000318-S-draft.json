@@ -1,0 +1,198 @@
+{
+  "id": "000318",
+  "letter": "A",
+  "name": "Aegina",
+  "slug": "aegina",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Saronic Islands",
+  "reference": [
+    23.49267,
+    37.72363
+  ],
+  "source_id": "geonames:265501",
+  "source_name": "Aegina",
+  "source_reference": [
+    23.49267,
+    37.72363
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Aegina",
+  "largest_settlement_evidence": {
+    "name": "Aegina",
+    "country": "GR",
+    "lon": 23.4275,
+    "lat": 37.74667,
+    "population": 6867,
+    "source": "https://www.geonames.org/265502"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 314,
+  "area_km2": 85.02044375047576,
+  "gshhg_area_km2": 85.02044375047576,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2c0b32",
+        "#443810",
+        "#0e5d41",
+        "#68176b",
+        "#796820",
+        "#169a62",
+        "#831bac",
+        "#c0691e",
+        "#22d290"
+      ],
+      "#101b0d",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#4c6f16",
+        "#218150",
+        "#9d1da2",
+        "#94b724",
+        "#24d46e",
+        "#ad49cc",
+        "#c6cc66",
+        "#69e693",
+        "#d993d8",
+        "#cde7a2"
+      ],
+      "#1d2d58",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 003",
+    "S": "World Chromatic 004"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Oxidised accents",
+    "field_mode": "confluence",
+    "field_angle_degrees": 220.23297679548367,
+    "phase": 4.7319638704832485,
+    "centre_x": -0.4839757086834269,
+    "centre_y": 0.24716821590531224,
+    "hue_families": [
+      "Hue 74°",
+      "Hue 147°",
+      "Hue 292°"
+    ],
+    "palette_stop_count": 10,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 12
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -27.399658203125,
+  "max_land_elevation_m": 516.7704467773438,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1157/791.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1157/792.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1158/791.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1158/792.tif"
+  ],
+  "resolution_m": 30.376187618568647,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=37.72363 +lon_0=23.49267 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -6665.344125288001,
+    -5631.696325665047,
+    6554.372726313074,
+    5744.903107724543
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 7.594046904642162,
+  "artwork_print_scale_denominator": 89693.46737766333,
+  "color_mood": "Oxidised accents",
+  "background": "#1d2d58",
+  "background_name": "World Chromatic 004",
+  "color_family": "Multicolor",
+  "palette": [
+    "#4c6f16",
+    "#218150",
+    "#9d1da2",
+    "#94b724",
+    "#24d46e",
+    "#ad49cc",
+    "#c6cc66",
+    "#69e693",
+    "#d993d8",
+    "#cde7a2"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 56,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -12
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "29e6f89605d06360af17911d4d22972b88643e67ec548284a170e3dd96f868db",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 10,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true
+}

@@ -1,0 +1,131 @@
+{
+  "id": "000337",
+  "letter": "L",
+  "name": "Læsø",
+  "slug": "laeso",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "DK",
+  "country": "Denmark",
+  "region": "Kattegat",
+  "reference": [
+    11.01667,
+    57.26667
+  ],
+  "source_id": "geonames:2617379",
+  "source_name": "Læsø Island",
+  "source_reference": [
+    11.01667,
+    57.26667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Kattegat",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Byrum",
+  "largest_settlement_evidence": {
+    "name": "Byrum",
+    "country": "DK",
+    "lon": 10.99738,
+    "lat": 57.25679,
+    "population": 444,
+    "source": "https://www.geonames.org/2623199"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 334,
+  "area_km2": 115.77587383964476,
+  "gshhg_area_km2": 115.77587383964476,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#074a12",
+        "#0e3b7d",
+        "#b80c4d",
+        "#29d43b",
+        "#5674e0",
+        "#e688ce",
+        "#bcf0b7"
+      ],
+      "#241325",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#8d74b4",
+        "#c08f82",
+        "#87d491",
+        "#a39dd7",
+        "#e1b5ad",
+        "#cadfc9",
+        "#dfd2ef",
+        "#f5e6e5"
+      ],
+      "#e5decd",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 041",
+    "S": "World Chromatic 042"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 228.04010630628042,
+      "phase": 1.0376728422282597,
+      "centre_x": 0.14529963807408763,
+      "centre_y": 0.46460291458690717,
+      "hue_families": [
+        "Hue 121°",
+        "Hue 227°",
+        "Hue 324°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 219.3631336698685,
+      "phase": 1.9136041763712666,
+      "centre_x": 0.005251284886624852,
+      "centre_y": 0.243393907900046,
+      "hue_families": [
+        "Hue 259°",
+        "Hue 1°",
+        "Hue 118°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 10
+    }
+  }
+}

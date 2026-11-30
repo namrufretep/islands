@@ -1,0 +1,135 @@
+{
+  "id": "000338",
+  "letter": "M",
+  "name": "Mull",
+  "slug": "mull",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Inner Hebrides",
+  "reference": [
+    -5.9,
+    56.41667
+  ],
+  "source_id": "geonames:2641992",
+  "source_name": "Isle of Mull",
+  "source_reference": [
+    -5.9,
+    56.41667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Sea of the Hebrides",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Isle Of Mull",
+  "largest_settlement_evidence": {
+    "name": "Isle Of Mull",
+    "country": "GB",
+    "lon": -5.77404,
+    "lat": 56.44703,
+    "population": 2667,
+    "source": "https://www.geonames.org/7290043"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1822,
+  "area_km2": 902.9102029322858,
+  "gshhg_area_km2": 902.9102029322858,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#351c08",
+        "#114314",
+        "#1a2051",
+        "#67501b",
+        "#2a7d1c",
+        "#172299",
+        "#966f31",
+        "#22bc2f",
+        "#383ebd"
+      ],
+      "#0c191d",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#146670",
+        "#66257d",
+        "#92312c",
+        "#31ab8a",
+        "#7d2ccd",
+        "#da613b",
+        "#60cdd2",
+        "#a571de",
+        "#e3898b",
+        "#9cede7"
+      ],
+      "#571f2a",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 043",
+    "S": "World Chromatic 044"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 168.09811054295548,
+      "phase": 2.106342686645073,
+      "centre_x": 0.40450742536407913,
+      "centre_y": 0.6491139579823816,
+      "hue_families": [
+        "Hue 36°",
+        "Hue 121°",
+        "Hue 229°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 185.45607768669592,
+      "phase": 2.303369576431441,
+      "centre_x": -0.0816450380582534,
+      "centre_y": -0.1466396287786501,
+      "hue_families": [
+        "Hue 174°",
+        "Hue 277°",
+        "Hue 7°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 12
+    }
+  }
+}

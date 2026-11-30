@@ -1,0 +1,124 @@
+{
+  "id": "000373",
+  "letter": "B",
+  "name": "Bathurst Island (Canada)",
+  "slug": "bathurstislandcanada",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Nunavut",
+  "reference": [
+    -100.00234,
+    75.75159
+  ],
+  "source_id": "geonames:5894956",
+  "source_name": "Bathurst Island",
+  "source_reference": [
+    -100.00234,
+    75.75159
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Arctic Ocean",
+  "ocean": "Arctic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 6424,
+  "area_km2": 16216.545380316022,
+  "gshhg_area_km2": 16216.545380316022,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#440e3b",
+        "#784913",
+        "#17ad84",
+        "#d32ab7",
+        "#e3a752",
+        "#7af4b7",
+        "#f7adfa"
+      ],
+      "#152513",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#a7b572",
+        "#7fbdc3",
+        "#a88ccf",
+        "#c8d2a3",
+        "#b3d9db",
+        "#d9c2e6",
+        "#e7eed3",
+        "#e6f4f1"
+      ],
+      "#c6c9ec",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 113",
+    "S": "World Chromatic 114"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 136.30528683165033,
+      "phase": 3.238727950063142,
+      "centre_x": 0.4419580233762911,
+      "centre_y": -0.00014205279433476825,
+      "hue_families": [
+        "Hue 302°",
+        "Hue 40°",
+        "Hue 155°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 209.47469904760106,
+      "phase": 4.576348141689766,
+      "centre_x": 0.14730692531997702,
+      "centre_y": 0.5995603014888126,
+      "hue_families": [
+        "Hue 79°",
+        "Hue 172°",
+        "Hue 271°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 10
+    }
+  }
+}

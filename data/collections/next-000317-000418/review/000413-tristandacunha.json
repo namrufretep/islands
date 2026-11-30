@@ -1,0 +1,124 @@
+{
+  "id": "000413",
+  "letter": "T",
+  "name": "Tristan da Cunha",
+  "slug": "tristandacunha",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "SH",
+  "country": "Saint Helena, Ascension and Tristan da Cunha",
+  "region": "Tristan da Cunha",
+  "reference": [
+    -12.28284,
+    -37.10573
+  ],
+  "source_id": "geonames:3370682",
+  "source_name": "Tristan da Cunha",
+  "source_reference": [
+    -12.28284,
+    -37.10573
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "South Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 262,
+  "area_km2": 113.69826123455597,
+  "gshhg_area_km2": 113.69826123455597,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0a4726",
+        "#184272",
+        "#b11412",
+        "#1ce176",
+        "#5670e0",
+        "#f17e7e",
+        "#adfac4"
+      ],
+      "#1c1325",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#a364c3",
+        "#b8a489",
+        "#9bbfb1",
+        "#bdaaca",
+        "#debfb0",
+        "#c9dfd1",
+        "#e4d8e9",
+        "#f5e8e5"
+      ],
+      "#dfe2d0",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 193",
+    "S": "World Chromatic 194"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 247.53159102545212,
+      "phase": 4.109776421440575,
+      "centre_x": 0.41482348891158705,
+      "centre_y": -0.2532288056812917,
+      "hue_families": [
+        "Hue 142°",
+        "Hue 223°",
+        "Hue 3°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 114.90863200555128,
+      "phase": 3.6042259993448593,
+      "centre_x": -0.4459438018538195,
+      "centre_y": 0.5588765721565169,
+      "hue_families": [
+        "Hue 280°",
+        "Hue 22°",
+        "Hue 147°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 10
+    }
+  }
+}

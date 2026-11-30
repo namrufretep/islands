@@ -1,0 +1,135 @@
+{
+  "id": "000332",
+  "letter": "H",
+  "name": "Hailuoto",
+  "slug": "hailuoto",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "FI",
+  "country": "Finland",
+  "region": "Northern Ostrobothnia",
+  "reference": [
+    24.73291,
+    65.02434
+  ],
+  "source_id": "geonames:659432",
+  "source_name": "Hailuoto",
+  "source_reference": [
+    24.73291,
+    65.02434
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bothnian Bay",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Hailuoto",
+  "largest_settlement_evidence": {
+    "name": "Hailuoto",
+    "country": "FI",
+    "lon": 24.71385,
+    "lat": 65.009,
+    "population": 928,
+    "source": "https://www.geonames.org/659431"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 612,
+  "area_km2": 211.6997341476928,
+  "gshhg_area_km2": 211.6997341476928,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#30504d",
+        "#583665",
+        "#7e7739",
+        "#359c9d",
+        "#a240ad",
+        "#a89c61",
+        "#6db4b7",
+        "#b278c7",
+        "#d2ae88"
+      ],
+      "#bd5551",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#a43c91",
+        "#cba030",
+        "#3dd897",
+        "#df50b2",
+        "#e0a169",
+        "#7fe4af",
+        "#dba2b9",
+        "#e7d7b0",
+        "#bff2d3",
+        "#f6d5e9"
+      ],
+      "#deede3",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 031",
+    "S": "World Chromatic 032"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Smoky pigment",
+      "field_mode": "halo",
+      "field_angle_degrees": 100.23947113449795,
+      "phase": 4.137480353766763,
+      "centre_x": 0.4043734593210463,
+      "centre_y": 0.2900938561772215,
+      "hue_families": [
+        "Hue 186°",
+        "Hue 288°",
+        "Hue 42°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Mist and fluorescence",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 113.47548742590907,
+      "phase": 3.1496737260495533,
+      "centre_x": -0.494381806976957,
+      "centre_y": 0.5087741117827352,
+      "hue_families": [
+        "Hue 324°",
+        "Hue 37°",
+        "Hue 155°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 16
+    }
+  }
+}

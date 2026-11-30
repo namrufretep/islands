@@ -1,0 +1,124 @@
+{
+  "id": "000393",
+  "letter": "A",
+  "name": "Amsterdam Island",
+  "slug": "amsterdamisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "TF",
+  "country": "French Southern Territories",
+  "region": "Amsterdam and Saint Paul",
+  "reference": [
+    77.51667,
+    -37.83333
+  ],
+  "source_id": "geonames:1547220",
+  "source_name": "Île Amsterdam",
+  "source_reference": [
+    77.51667,
+    -37.83333
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 214,
+  "area_km2": 62.62638336579917,
+  "gshhg_area_km2": 62.62638336579917,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4b3507",
+        "#0f7c4c",
+        "#461fa4",
+        "#e88014",
+        "#56df87",
+        "#8278f6",
+        "#f6d4b2"
+      ],
+      "#0e292a",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#61bdc7",
+        "#a58bb7",
+        "#c39798",
+        "#a5cfce",
+        "#ccb6d8",
+        "#e7c0c1",
+        "#d5ebeb",
+        "#f4e6f4"
+      ],
+      "#e8cad0",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 153",
+    "S": "World Chromatic 154"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 88.37616533048926,
+      "phase": 3.4021225790353506,
+      "centre_x": 0.573027834666833,
+      "centre_y": 0.3836965931924611,
+      "hue_families": [
+        "Hue 42°",
+        "Hue 142°",
+        "Hue 257°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 201.2415410040105,
+      "phase": 5.603555520045866,
+      "centre_x": -0.045662753103774656,
+      "centre_y": 0.0293109828416086,
+      "hue_families": [
+        "Hue 180°",
+        "Hue 286°",
+        "Hue 10°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 10
+    }
+  }
+}

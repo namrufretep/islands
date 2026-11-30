@@ -1,0 +1,131 @@
+{
+  "id": "000383",
+  "letter": "I",
+  "name": "Isla Mujeres",
+  "slug": "islamujeres",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "MX",
+  "country": "Mexico",
+  "region": "Quintana Roo",
+  "reference": [
+    -86.73193,
+    21.23194
+  ],
+  "source_id": "geonames:3522900",
+  "source_name": "Isla Mujeres",
+  "source_reference": [
+    -86.73193,
+    21.23194
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Isla Mujeres",
+  "largest_settlement_evidence": {
+    "name": "Isla Mujeres",
+    "country": "MX",
+    "lon": -86.73105,
+    "lat": 21.23114,
+    "population": 12642,
+    "source": "https://www.geonames.org/3526756"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 164,
+  "area_km2": 7.975090960622753,
+  "gshhg_area_km2": 7.975090960622753,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#022c1f",
+        "#28105d",
+        "#965317",
+        "#13dad8",
+        "#7f4edf",
+        "#f1b57c",
+        "#b3faee"
+      ],
+      "#1d1115",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#5c0f42",
+        "#78701b",
+        "#14a784",
+        "#ba2a8b",
+        "#e4cd27",
+        "#4fe4ac",
+        "#e973ce",
+        "#efee95"
+      ],
+      "#253d15",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 133",
+    "S": "World Chromatic 134"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 262.1877828916769,
+      "phase": 3.4163944037392557,
+      "centre_x": -0.560030131499451,
+      "centre_y": -0.24695943727362757,
+      "hue_families": [
+        "Hue 172°",
+        "Hue 250°",
+        "Hue 35°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 155.8072000578891,
+      "phase": 5.639729651130622,
+      "centre_x": 0.4783320112932231,
+      "centre_y": -0.403141394648862,
+      "hue_families": [
+        "Hue 310°",
+        "Hue 51°",
+        "Hue 167°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 14
+    }
+  }
+}

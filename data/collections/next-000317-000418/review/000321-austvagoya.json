@@ -1,0 +1,133 @@
+{
+  "id": "000321",
+  "letter": "A",
+  "name": "Austvågøya",
+  "slug": "austvagoya",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "NO",
+  "country": "Norway",
+  "region": "Lofoten",
+  "reference": [
+    14.6,
+    68.33333
+  ],
+  "source_id": "geonames:3162264",
+  "source_name": "Austvågøya",
+  "source_reference": [
+    14.6,
+    68.33333
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [
+    "geonames:9063559"
+  ],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Norwegian Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Svolvær",
+  "largest_settlement_evidence": {
+    "name": "Svolvær",
+    "country": "NO",
+    "lon": 14.56834,
+    "lat": 68.23417,
+    "population": 4720,
+    "source": "https://www.geonames.org/3135020"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1614,
+  "area_km2": 541.9623520221468,
+  "gshhg_area_km2": 541.9623520221468,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#463e0b",
+        "#078310",
+        "#2912b2",
+        "#ea9113",
+        "#43f353",
+        "#997bf3",
+        "#f4e2b3"
+      ],
+      "#132426",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#71acb7",
+        "#9778ca",
+        "#cbbb90",
+        "#a8ccc8",
+        "#cab8d6",
+        "#e3d8c5",
+        "#dae7e6",
+        "#ebe7f3"
+      ],
+      "#ecc6cf",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 009",
+    "S": "World Chromatic 010"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 195.44436883875434,
+      "phase": 3.3839463303461605,
+      "centre_x": -0.31133985099167405,
+      "centre_y": 0.06932959460279253,
+      "hue_families": [
+        "Hue 41°",
+        "Hue 131°",
+        "Hue 255°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 130.2091077512932,
+      "phase": 1.1218679006008927,
+      "centre_x": -0.44801514413821497,
+      "centre_y": 0.4005717504254137,
+      "hue_families": [
+        "Hue 179°",
+        "Hue 274°",
+        "Hue 47°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 10
+    }
+  }
+}

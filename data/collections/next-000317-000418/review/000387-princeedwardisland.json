@@ -1,0 +1,131 @@
+{
+  "id": "000387",
+  "letter": "P",
+  "name": "Prince Edward Island",
+  "slug": "princeedwardisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Prince Edward Island",
+  "reference": [
+    -63.623325756137476,
+    46.503139
+  ],
+  "source_id": "geonames:6113359",
+  "source_name": "Prince Edward Island",
+  "source_reference": [
+    -62.99868,
+    46.50011
+  ],
+  "source_reference_adjusted": true,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Gulf of Saint Lawrence",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Charlottetown",
+  "largest_settlement_evidence": {
+    "name": "Charlottetown",
+    "country": "CA",
+    "lon": -63.1256,
+    "lat": 46.23459,
+    "population": 38809,
+    "source": "https://www.geonames.org/5920288"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 9404,
+  "area_km2": 5852.422582415402,
+  "gshhg_area_km2": 5852.422582415402,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#072527",
+        "#4d0b62",
+        "#9f5e0e",
+        "#22b2cb",
+        "#d04be2",
+        "#efb57e",
+        "#b9e1f3"
+      ],
+      "#1e1017",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#62092e",
+        "#807a13",
+        "#258c97",
+        "#b72c8a",
+        "#e9d422",
+        "#4fbde5",
+        "#e477aa",
+        "#ebdb99"
+      ],
+      "#1e3421",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 141",
+    "S": "World Chromatic 142"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 0.3712151384500073,
+      "phase": 2.076315197444993,
+      "centre_x": 0.49288590449219816,
+      "centre_y": 0.5738929937578393,
+      "hue_families": [
+        "Hue 192°",
+        "Hue 282°",
+        "Hue 35°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 42.153436450909865,
+      "phase": 2.007146229610922,
+      "centre_x": -0.09753220080498348,
+      "centre_y": -0.6226807641557549,
+      "hue_families": [
+        "Hue 330°",
+        "Hue 45°",
+        "Hue 188°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 14
+    }
+  }
+}
