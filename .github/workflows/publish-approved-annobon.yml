@@ -1,0 +1,64 @@
+name: Publish approved Annobon contour
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-approved-annobon.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46457210551
+          github-token: ${{ github.token }}
+          name: annobon-contour-pilot
+          path: approved
+      - name: Validate the exact artist-approved PNGs and change only two preview paths
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,shutil
+          from pathlib import Path
+          approved={"N":"2b7d70b43ec3c17623be4f86d1413f848155f3c3705f82d2a7761d9df672a1d6","S":"dd91ffc2ffc8bc10a8d57a27314ad71318530c141e8a6b89cece287ff67ab498"}
+          sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          path=Path('src/main.js');s=path.read_text()
+          assert 'const collectionReleased=false;' in s
+          pattern=r'const previewEditions=(.*?);'
+          ed=json.loads(re.search(pattern,s).group(1))
+          assert len(ed)==810
+          dest=Path('public/drafts/000064/africa-contour-20261130')
+          dest.mkdir(parents=True,exist_ok=True)
+          done=0
+          for e in ed:
+              if e['islandId']!='000064':continue
+              d=e['id'][-1];assert e['status']=='Preview'
+              src=Path('approved')/f'000064-{d}-contour.png'
+              m=json.loads(src.with_suffix('.json').read_text())
+              original=Path('public'+e['image'])
+              assert sha(src)==approved[d]==m['artwork_sha256']
+              assert sha(original)==m['original_artwork_sha256']
+              assert m['id']=='000064' and m['edition']==d
+              assert m['contour']['outside_land_changes']==m['contour']['water_changes']==0
+              target=dest/f'000064-{d}-draft.png'
+              shutil.copy2(src,target)
+              target.with_suffix('.json').write_text(json.dumps({**m,'visual_review':'artist_approved'},ensure_ascii=False,indent=2)+'\n')
+              e['image']='/'+str(target.relative_to('public'));done+=1
+          assert done==2
+          path.write_text(re.sub(pattern,lambda _: 'const previewEditions='+json.dumps(ed,ensure_ascii=False,separators=(',',':'))+';',s,count=1))
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test && npm run build
+      - name: Commit only approved pair
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/drafts/000064/africa-contour-20261130
+          git commit -m "Integrate artist-approved Annobon contour pair"
+          git push origin HEAD:main
