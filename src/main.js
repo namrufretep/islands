@@ -230,18 +230,30 @@ window.addEventListener('scroll',sizeAtlasViewport,{passive:true});
 window.visualViewport?.addEventListener('resize',sizeAtlasViewport);
 const atlasLayoutObserver=new ResizeObserver(sizeAtlasViewport);
 for(const element of [document.querySelector('header'),$('status'),document.querySelector('nav')])atlasLayoutObserver.observe(element);
-const AtlasTiles=L.TileLayer.extend({
- getTileUrl(coords){
-  const mapped=tileAddress(coords,atlasSouthUp);
-  return L.TileLayer.prototype.getTileUrl.call(this,Object.assign(L.point(mapped.x,mapped.y),{z:mapped.z}));
- },
+const atlasTileAttribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const atlasTileUrl='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+// Leave the standard north-up TileLayer untouched. For south-up, rotate pixels
+// INSIDE a canvas, never the outer tile element positioned by Leaflet.
+const SouthAtlasTiles=L.GridLayer.extend({
  createTile(coords,done){
-  const tile=L.TileLayer.prototype.createTile.call(this,coords,done);
-  if(atlasSouthUp)tile.classList.add('atlas-tile-south');
+  const tile=document.createElement('canvas'),size=this.getTileSize();
+  tile.width=size.x;tile.height=size.y;tile.setAttribute('aria-hidden','true');
+  const context=tile.getContext('2d'),image=new Image();
+  if(!context){queueMicrotask(()=>done(new Error('Canvas unavailable'),tile));return tile;}
+  image.onload=()=>{
+   context.save();context.translate(size.x,size.y);context.rotate(Math.PI);
+   context.drawImage(image,0,0,size.x,size.y);context.restore();
+   done(null,tile);
+  };
+  image.onerror=()=>done(new Error('Map tile unavailable'),tile);
+  const mapped=tileAddress(coords,true);
+  image.src=L.Util.template(atlasTileUrl,mapped);
   return tile;
  }
 });
-const atlasTiles=new AtlasTiles('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{noWrap:false,maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(worldMap);
+const northAtlasTiles=L.tileLayer(atlasTileUrl,{noWrap:false,maxZoom:19,attribution:atlasTileAttribution});
+const southAtlasTiles=new SouthAtlasTiles({noWrap:false,maxZoom:19,attribution:atlasTileAttribution});
+let atlasTiles=(atlasSouthUp?southAtlasTiles:northAtlasTiles).addTo(worldMap);
 function updateAtlasOrientation(){
  const button=$('atlasOrientation'),label=orientationLabel(atlasSouthUp);
  button.setAttribute('aria-pressed',String(atlasSouthUp));
@@ -256,8 +268,10 @@ $('atlasOrientation').onclick=()=>{
  atlasSouthUp=!atlasSouthUp;
  try{localStorage.setItem('islands-atlas-orientation',atlasSouthUp?'south':'north');}catch{}
  worldMap.closePopup();worldMap.stop();
+ worldMap.removeLayer(atlasTiles);
  worldMap.setView(displayPoint(...geographic,atlasSouthUp),zoom,{animate:false});
- atlasTiles.redraw();renderMap();updateAtlasOrientation();
+ atlasTiles=(atlasSouthUp?southAtlasTiles:northAtlasTiles).addTo(worldMap);
+ renderMap();updateAtlasOrientation();
 };
 // Keyboard pans and programmatic moves also wrap before leaving the marker copies.
 worldMap.on('moveend',()=>{
