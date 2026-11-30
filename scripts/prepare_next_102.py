@@ -68,10 +68,52 @@ def main():
             shape_dir=args.source_dir/"GSHHS_shp/f"
             # Names are matched to unused GeoNames points; search seed never becomes
             # published identity unless the actual coastline also passes the checks.
-            aliases={normal(x) for x in [name,*item["aliases"]]}
+            extra={
+                "000317":["Aland Island","Ahvenanmaa","Fasta Aland","Alands huvudö","Aland"],
+                "000324":["Island of Benbecula","Benbecula Island","Beinn na Faoghla"],
+                "000325":["Island of Canna","Canna Island","Canaigh"],
+                "000329":["Gavdos Island","Nisos Gavdhos","Gavdhos","Nisos Gaudos"],
+                "000334":["Kefallinia","Kefalonia Island","Cephalonia Island","Nisos Kefallinia","Nisos Kefallonia","Kefallinia Island"],
+                "000336":["Island of Lismore","Lismore Island","Lios Mor"],
+                "000337":["Læsø Island","Laesoe","Laeso","Læsø"],
+                "000341":["Nisos Sifnos","Nisos Siphnos","Sifnos Island"],
+                "000344":["Pulau Bangka","Banka","Banka Island","Bangka"],
+                "000345":["Pulau Belitung","Billiton","Belitung Island"],
+                "000348":["Pulau Buru","Boeroe","Buru"],
+                "000349":["Pulau Seram","Ceram Island","Seram Island","Seram"],
+                "000352":["Minamidaitō-jima","Minami Daito Jima","Minami-daito","Minamidaito Jima"],
+                "000354":["Pulau Gorom","Goram","Gorong Island","Pulau Gorong"],
+                "000361":["New Britain Island","Neu Pommern"],
+                "000363":["Dao Phu Quoc","Phu Quoc Island","Đảo Phú Quốc"],
+                "000365":["Pulau Sumbawa","Sumbawa Island"],
+                "000366":["Tinian Island","Isla Tinian"],
+                "000376":["Curacao Island","Curaçao Island","Isla de Curazao"],
+                "000380":["Basse-Terre","Île de Basse-Terre","Ile Basse Terre","Basse Terre"],
+                "000386":["Martha's Vineyard","Martha’s Vineyard Island","Marthas Vineyard Island"],
+                "000388":["Isla de Roatan","Isla Roatán","Roatan Island"],
+                "000392":["Grande Terre Island","South Island","Île Grande Terre"],
+                "000395":["Ostrov Beringa","Beringa","Bering"],
+                "000400":["Isla Decepción","Deception","Deception I"],
+                "000407":["Kerguelen Island","Île Grande Terre","Ile de Kerguelen","Grande Terre Island"],
+                "000412":["Saint Helena Island","St Helena","St. Helena Island"],
+                "000417":["Ammassalik","Angmagssalik Island","Ammassalik Ø","Ammassalik O","Ammassalik Island"]
+            }
+            aliases={normal(x) for x in [name,*item["aliases"],*extra.get(ident,[])]}
+            # Permit common island-name wrappers, not fuzzy unrelated names.
+            def namekey(n):
+                v=normal(n)
+                for prefix in ("islandof","isleof","pulau","nisos","ostrov","islad e".replace(" ",""),"isla","ilede","ile","dao"):
+                    if v.startswith(prefix) and len(v)>len(prefix)+2:v=v[len(prefix):];break
+                for suffix in ("island","jima","shima"):
+                    if v.endswith(suffix) and len(v)>len(suffix)+2:v=v[:-len(suffix)];break
+                return v
+            keys={namekey(x) for x in aliases}
             nearby=[r for r in by_cc.get(cc,[]) if r.get("sourceId") not in curated and distance(r,lon,lat)<100]
-            matches=[r for r in nearby if normal(r["name"]) in aliases]
+            matches=[r for r in nearby if normal(r["name"]) in aliases or namekey(r["name"]) in keys]
             if not matches:
+                # A seed is not a GeoNames identity: show actual nearby names for
+                # subsequent manual verification, never invent a source ID.
+                print(ident,"nearby candidates:",[(q["name"],q["sourceId"],round(distance(q,lon,lat),1)) for q in sorted(nearby,key=lambda q:distance(q,lon,lat))[:15]],flush=True)
                 raise ValueError("No matching unused GeoNames island record; check aliases")
             low,high=item["area_range"]
             options=[]
@@ -91,7 +133,22 @@ def main():
                             if q.is_valid and u.intersects(moved):parts.append(q)
                     g=unary_union(parts)
                     if low<area(g)<high:options.append((r,g,parts))
-            if not options:raise ValueError("No physical shoreline within expected area range")
+            if not options and matches and ident not in {"000411","000414"}:
+                # Gazetteer points can be slightly offshore. Search a bounded
+                # window for the nearest polygon, requiring a unique match in
+                # the declared area interval and proximity to the independent seed.
+                for r in matches:
+                    x,y=r["longitude"],r["latitude"]
+                    delta=.08
+                    frame=gpd.read_file(shape_dir/f"GSHHS_f_L{level}.shp",bbox=(x-delta,y-delta,x+delta,y+delta))
+                    for g in frame.geometry:
+                        if not g.is_valid or g.geom_type!="Polygon" or not low<area(g)<high:continue
+                        if g.distance(Point(x,y))>.025:continue
+                        if g.distance(Point(lon,lat))>.08:continue
+                        options.append((r,g,[g]))
+            if not options:
+                print(ident,"shoreline diagnostic:",[(q["name"],q["longitude"],q["latitude"]) for q in matches],flush=True)
+                raise ValueError("No physical shoreline within expected area range")
             r,g,parts=min(options,key=lambda o:distance(o[0],lon,lat))
             if any(not g.equals(other) for _,other,_ in options):
                 raise ValueError("Multiple distinct physical islands match candidate")
@@ -107,7 +164,9 @@ def main():
             for part in parts:
                 for w in gpd.read_file(shape_dir/f"GSHHS_f_L{level+1}.shp",bbox=part.bounds).geometry:
                     if w.is_valid and part.covers(w.representative_point()):waters.append(w.intersection(part))
-            point=[r["longitude"],r["latitude"]]
+            original_point=[r["longitude"],r["latitude"]]
+            interior=g.representative_point() if not g.covers(Point(*original_point)) else Point(*original_point)
+            point=[interior.x,interior.y]
             settlements=[s for s in cities if s["country"]==cc and g.covers(Point(s["lon"],s["lat"]))]
             settlement=max(settlements,key=lambda s:s["population"]) if settlements else None
             # Include only source aliases physically inside the chosen island.
@@ -123,7 +182,7 @@ def main():
             else:ocean=None
             if ocean is None and level==1:
                 raise ValueError("Ocean classification needs independent review")
-            c=dict(id=ident,letter=name[0].upper(),name=name,slug=normal(name),collection="Chromatic Islands · World Expedition",country_code=cc,country=item["country"],region=item["region"],reference=point,source_id=r["sourceId"],source_name=r["name"],source_aliases=source_aliases,island_type="Lake Island" if level==3 else "Sea Island",water_type="Freshwater" if level==3 else "Saltwater",water_body=item["water"],ocean=ocean,largest_settlement=settlement["name"] if settlement else None,largest_settlement_evidence=settlement,settlement_note="Highest population among contained GeoNames cities500 points; not independently exhaustive.",coastline_source="https://www.soest.hawaii.edu/wessel/gshhg/",coastline_feature_type=f"GSHHG 2.3.7 full-resolution L{level}",coastline_points=sum(len(q.exterior.coords) for q in parts),area_km2=area(g),gshhg_area_km2=area(g),gshhg_overlap_fraction=1.0,area_source="GSHHG physical shoreline geodesic area; approximate",water_count=len(waters),water_sources=[f"GSHHG 2.3.7 full-resolution L{level+1}"] if waters else [],reference_checked=True,political_boundaries=False,antimeridian_split_parts=len(parts),palettes={},background_names={},color_families={},chromatic_design={},lighting_design={})
+            c=dict(id=ident,letter=name[0].upper(),name=name,slug=normal(name),collection="Chromatic Islands · World Expedition",country_code=cc,country=item["country"],region=item["region"],reference=point,source_id=r["sourceId"],source_name=r["name"],source_reference=original_point,source_reference_adjusted=point!=original_point,source_aliases=source_aliases,island_type="Lake Island" if level==3 else "Sea Island",water_type="Freshwater" if level==3 else "Saltwater",water_body=item["water"],ocean=ocean,largest_settlement=settlement["name"] if settlement else None,largest_settlement_evidence=settlement,settlement_note="Highest population among contained GeoNames cities500 points; not independently exhaustive.",coastline_source="https://www.soest.hawaii.edu/wessel/gshhg/",coastline_feature_type=f"GSHHG 2.3.7 full-resolution L{level}",coastline_points=sum(len(q.exterior.coords) for q in parts),area_km2=area(g),gshhg_area_km2=area(g),gshhg_overlap_fraction=1.0,area_source="GSHHG physical shoreline geodesic area; approximate",water_count=len(waters),water_sources=[f"GSHHG 2.3.7 full-resolution L{level+1}"] if waters else [],reference_checked=True,political_boundaries=False,antimeridian_split_parts=len(parts),palettes={},background_names={},color_families={},chromatic_design={},lighting_design={})
             for e,edition in enumerate(("N","S")):
                 palette,field,light=design(int(ident)-317,e)
                 c["palettes"][edition]=palette;c["chromatic_design"][edition]=field;c["lighting_design"][edition]=light
