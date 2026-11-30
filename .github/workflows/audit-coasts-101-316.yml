@@ -1,0 +1,39 @@
+name: Coastline audit — islands 101–316
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audit-coasts-101-316.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {start: 101, end: 126}
+          - {start: 127, end: 152}
+          - {start: 153, end: 178}
+          - {start: 179, end: 204}
+          - {start: 205, end: 230}
+          - {start: 231, end: 256}
+          - {start: 257, end: 308}
+          - {start: 309, end: 316}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow rasterio shapely pyproj
+      - name: Screen both orientations, preserve all originals
+        run: python scripts/audit_coasts_101_316.py --start ${{ matrix.start }} --end ${{ matrix.end }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coast-audit-${{ matrix.start }}-${{ matrix.end }}
+          path: review-output/coast-audit/
+          retention-days: 30
