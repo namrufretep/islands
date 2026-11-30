@@ -61,3 +61,15 @@ test('native illustrated atlas uses same geometry and marker projection, no tile
  assert.match(source,/schematicAtlas\.setSouth\(atlasSouthUp\)/);
  assert.match(source,/onSelect:row=>openIsland\(row,null,\{fromIndex:true\}\)/);
 });
+
+test('pinch expands about finger midpoint and permits vertical motion when zoomed',async()=>{
+ const {atlasSize,gestureCenter,pinchZoom}=await import('./schematic-atlas.js');
+ const rect={width:360,height:400},[w,h]=atlasSize(rect.width,rect.height,2);
+ assert.equal(h,180);assert.equal(w,162);
+ assert.equal(pinchZoom(2,80,160),4);assert.equal(pinchZoom(2,80,1),1);assert.equal(pinchZoom(10,20,100),12);
+ assert.deepEqual(gestureCenter([360,180],{x:180,y:200},rect,2),[360,180]);
+ const down=gestureCenter([360,180],{x:180,y:100},rect,2);
+ const up=gestureCenter([360,180],{x:180,y:300},rect,2);
+ assert.equal(down[1],225);assert.equal(up[1],135);
+ assert.equal(gestureCenter([2,180],{x:360,y:200},rect,2)[0],641);
+});
