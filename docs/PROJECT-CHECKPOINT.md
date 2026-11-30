@@ -164,3 +164,9 @@ Review generated physical coastlines, geographic traits, two independent artwork
 ## 2026-11-30 — review test repair
 - Run 46377418237 staged 89 pairs again. 77 tests passed; the sole failure was a double-escaped PNG-to-JSON path regex in the new technical test, not a failed artwork hash or geographic validation. No commit to review branch occurred.
 - Fixed the regex in 8695b143440331384f43b034236940b7b3899fb8; confirmed restaging run [46379109215](https://github.com/namrufretep/islands/actions/runs/46379109215) in progress at f485e2abf90df64457d7476207f47fa1b2fa06c8. Expected 405 islands/810 editions, preparation only. Visual review, branch integration and 13 unresolved coastlines remain pending.
+
+## 2026-11-30 — successful review integration
+- Run 46379109215 passed all 78 tests, built the app and staged 89 new island pairs at 9eecedee60681809e0f6407e9896666a28b2d07b; Vercel branch preview succeeded. Cross-batch integration report excluded no technically completed pairs.
+- Inspected all five actual contact sheets. Multicolor works are visually varied but several are overly rainbow-like and some small coastlines look coarse. Treat as draft previews, not final mint-approved art.
+- PR #3 merged to main at 5cdca9b356409ca4304d7164da93b4a60c22aad9. Main source verified 405 islands / 810 preview editions; collectionReleased=false. Production deployment not independently confirmed at time of writing. Mint remains closed.
+- 13 IDs still unresolved: 317, 368, 380, 381, 388, 395, 400, 406, 408, 411, 414, 415, 416. Need alternative verified shorelines or explicit replacement. Remaining launch target: 95 islands (13 unresolved + 82 additional). Do not count as complete before geographic verification and artwork rendering.
