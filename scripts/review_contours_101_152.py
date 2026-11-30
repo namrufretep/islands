@@ -92,7 +92,10 @@ def render_pair(ID,registry):
         # Subpixel channels can disappear in the final binary mask. Never paint
         # a vector band across their apparent interior in the actual PNG.
         clipped=int(np.count_nonzero((coverage>0)&land&~protected&(depth>WIDTH+2)))
-        coverage[~land|protected|(depth>WIDTH+2)]=0
+        original_land=rasterize([(coast,1)],out_shape=(SIZE,SIZE),transform=tx,dtype="uint8").astype(bool)
+        if direction=="S":original_land=original_land[::-1,::-1].copy()
+        original_depth=np.where(original_land,distance_transform_edt(original_land),distance_transform_edt(~original_land))
+        coverage[~land|protected|(depth>WIDTH+2)|(original_depth>8)]=0
         # Madagascar uses the first palette color at full opacity. The raster
         # coverage supplies subpixel antialiasing without a gray/black outline.
         color=m["palette"][0]
@@ -104,9 +107,6 @@ def render_pair(ID,registry):
         assert changed.any()
         # Original interior, background and water must remain unchanged outside
         # the previous organic coast edit band as well.
-        original_land=rasterize([(coast,1)],out_shape=(SIZE,SIZE),transform=tx,dtype="uint8").astype(bool)
-        if direction=="S":original_land=original_land[::-1,::-1].copy()
-        original_depth=np.where(original_land,distance_transform_edt(original_land),distance_transform_edt(~original_land))
         registered=np.asarray(Image.open(registered_src).convert("RGB"))
         assert np.array_equal(b[original_depth>8],registered[original_depth>8])
         assert np.array_equal(b[wet],registered[wet])
