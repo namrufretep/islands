@@ -1,19 +1,19 @@
 # ISLANDS — continuation checkpoint
 
-Updated: 2026-11-29. Last verified source revision before this checkpoint: 857351a703bae7f69a3d896c1f10b074ff4332a0.
+Updated: 2026-11-30. Last verified source revision before this checkpoint: 857351a703bae7f69a3d896c1f10b074ff4332a0.
 
 ## Existing state
 - Registry/artwork target: 316 islands through #000316; 632 planned North-Up/South-Up editions. Source registration and gap commit verified, not a fresh binary integrity or live deployment test.
 - Gap commit e6b71ca44eaf9bdd8d9784920fe9057265ee8295 added the eight remaining island pairs.
 - Latest app commit places creator tip and Binary Pixels / ATFA links below the wallet and retains FAQ links.
-- Launch goal: 500 islands / 1,000 editions. Next target 416 / 832; remaining after next target 84.
+- Launch goal: 500 islands / 1,000 editions. Next target 418 / 836; remaining after next target 82.
 - Mint stays closed until verified release; do not modify contract or pricing in this artwork batch.
 
 ## Artwork requirements
 Use the existing physical shoreline and DEM-based rendering pipeline; preserve true outlines and mapped inland waters. No political boundaries, invented topography, black separation lines, labels or stepped relief. Soft Stone, Bouvetøya-inspired smooth transitions; 2048 × 2048 at 300 dpi; approximately 85% fill subject to aspect ratio. Independent North-Up and South-Up versions. More than four colors in the artwork palette, including unusual combinations, dark-on-dark and light-on-light, with varying light/shadow directions. Avoid near-identical palettes across neighbors. Validate coordinates, areas, country/territory, largest settlement, region, sources, coastline identity and edition assets before registration. Keep Antarctica separate from other Southern Hemisphere locations.
 
-## Next 100 — proposed queue only
-The following 100 candidate names have been checked for normalized exact-name overlap with 316 distinct existing preview names extracted from src/main.js. This is not a geographic duplicate/alias check. Proposed IDs are provisional until geographic validation. Country/region labels below are broad planning groups, not NFT traits. No artwork or metadata has been rendered or registered in this checkpoint. The current environment lacks direct access to the geographic source files and cannot run the remote build or terrain pipeline.
+## Next 102 — proposed queue only
+The original 100 candidate names have been checked for normalized exact-name overlap with 316 distinct existing preview names extracted from src/main.js. This is not a geographic duplicate/alias check. Proposed IDs are provisional until geographic validation. Country/region labels below are broad planning groups, not NFT traits. No artwork or metadata has been rendered or registered in this checkpoint. The current environment lacks direct access to the geographic source files and cannot run the remote build or terrain pipeline.
 
 | Proposed ID | Candidate | Planning group | Status |
 |---|---|---|---|
@@ -117,10 +117,12 @@ The following 100 candidate names have been checked for normalized exact-name ov
 | 000414 | Vasilievsky Island | Africa, polar regions & inland waters | Pending |
 | 000415 | Wadmalaw Island | Africa, polar regions & inland waters | Pending |
 | 000416 | Wolfe Island | Africa, polar regions & inland waters | Pending |
+| 000417 | Ammassalik Island | Arctic / Greenland | Pending |
+| 000418 | Møn | Europe / Baltic Sea | Pending |
 
 ## Resume procedure
 1. Reopen this file and compare with latest main branch; recheck aliases and physical coastlines (especially similarly named islands), resolve ambiguous names and replace invalid candidates. Confirm available geographic and elevation data.
-2. Produce four batches of 25 island pairs with validated coastlines and DEMs using the repository's existing render scripts. Record provenance and palette/light choices.
+2. Produce three batches of 25 and one batch of 27 island pairs with validated coastlines and DEMs using the repository's existing render scripts. Record provenance and palette/light choices.
 3. Validate two PNGs and metadata per island, unique coastline/identity, geographic traits, and actual app counts. Register only complete validated works; keep previews admin-only and no release without verified chain state.
 4. Run existing tests and production build; verify Vercel deployment and update this checkpoint with actual completion and commit hashes.
 
@@ -133,3 +135,10 @@ From the repository root in an environment with the geographic/terrain dependenc
 python3 scripts/prepare_europe_000317_000341.py --source-dir /path/to/gshhg --cities /path/to/cities500.zip --cache /path/to/terrain-cache --render
 ```
 Review generated physical coastlines, geographic traits, two independent artworks per island and visual contact sheet before registration. The runner intentionally does not register artworks. No claim is made that the code has passed runtime tests. The rendering environment in the current chat could not reach external data providers; direct git access failed DNS resolution.
+
+## 2026-11-30 — expanded 102-island rendering attempt
+- User requested 102 further islands, interpreted as #000317–#000418 (including the earlier 25 unrendered candidates).
+- Isolated branch: [artworks/000317-000418](https://github.com/namrufretep/islands/tree/artworks/000317-000418). New candidate seeds, per-island draft runner and GitHub Actions workflow committed; workflow revision 3065dbd0221163d51908a13f01e194f546ccd544.
+- Workflow configured to fetch GSHHG 2.3.7 and GeoNames cities500 and render 2048 px North/South pairs in four batches, exporting artifacts and validation reports rather than changing the released gallery. Per-island failures are reported, not filled with invented geography. Ross Island requires ice-shelf review; Vasilievsky requires physical riverbank capture. Wolfe Island requires an L3 freshwater polygon. All candidate seeds, aliases, and region metadata remain provisional pending validation.
+- GitHub Actions push trigger configured; execution and results have not been independently confirmed (available workflow lookup returned no PR-triggered runs). Vercel branch status was pending. No new artwork counted, no change to mint, app inventory or production UI. Current verified registry remains 316 islands.
+- Next: inspect [workflow results](https://github.com/namrufretep/islands/actions), review each successful pair and resolve geographic failures, cross-check all batches for duplicate coastlines, then register and test in a separate reviewed change.
