@@ -114,12 +114,12 @@ def main():
             source_aliases=sorted({q["sourceId"] for q in matches if q["sourceId"]!=r["sourceId"] and g.covers(Point(q["longitude"],q["latitude"]))})
             if level==3:ocean=None
             elif cc=="AQ" or item["water"]=="Southern Ocean":ocean="Southern Ocean"
-            elif item["water"]=="Arctic Ocean" or item["water"]=="Barents Sea":ocean="Arctic Ocean"
+            elif item["water"] in ["Arctic Ocean","Barents Sea","Hudson Bay","Ungava Bay"]:ocean="Arctic Ocean"
             elif int(ident)<=341 or 367<=int(ident)<=391:
                 ocean="Pacific Ocean" if item["water"] in ["North Pacific Ocean","Gulf of Alaska","San Francisco Bay","Puget Sound","Pacific Ocean"] else "Atlantic Ocean"
             elif item["water"] in ["Indian Ocean","Andaman Sea"]:ocean="Indian Ocean"
-            elif item["water"] in ["South Atlantic Ocean","North Atlantic Ocean","Baltic Sea"]:ocean="Atlantic Ocean"
-            elif cc in ["JP","PW","PH","PG","TH","VN","MP","NZ","NC","RU"]:ocean="Pacific Ocean"
+            elif item["water"] in ["South Atlantic Ocean","North Atlantic Ocean","Baltic Sea","Mediterranean Sea"]:ocean="Atlantic Ocean"
+            elif cc in ["JP","PW","PH","PG","TH","VN","MP","NZ","NC","RU","ID"]:ocean="Pacific Ocean"
             else:ocean=None
             if ocean is None and level==1:
                 raise ValueError("Ocean classification needs independent review")
