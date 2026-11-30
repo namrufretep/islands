@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install numpy scipy pillow rasterio shapely pyproj
-      - name: Render the approved contour on 12 islands
+      - name: Rerun with precise guard diagnostics on 12 islands
         run: python scripts/review_africa_contours_064_075.py
       - uses: actions/upload-artifact@v4
         if: always()
