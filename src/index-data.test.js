@@ -1,3 +1,4 @@
+import {expectedIslands,expectedEditions,additions,addedAliases} from './review-inventory-test-helper.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -21,5 +22,6 @@ test('all area shards contain finite sourced estimates; report matches actual co
   }
  }
  assert.equal(count,read('docs/index-data-review.json').approximate_areas_published);
- assert.ok(count>30000);assert.equal(Object.keys(review.curated).length,316);
+ assert.ok(count>30000);assert.equal(Object.keys(review.curated).length,expectedIslands);
+ for(const c of additions)assert.equal(review.curated[c.name].areaKm2,c.area_km2);
 });
