@@ -1,0 +1,44 @@
+name: Annobon contour continuation — islands 101–152
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/review-contours-101-152.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46440207021
+          github-token: ${{ github.token }}
+          name: legacy-organic-coast-review-101-152
+          path: legacy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow rasterio shapely pyproj
+      - name: Restore continuous palette contours on both orientations
+        run: python scripts/review_contours_101_152.py --legacy legacy
+      - name: Verify all 104 editions
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('review-output/contours-101-152/report.json').read_text())
+          assert not r['failed'] and len(r['completed'])==104
+          assert {x['id']+'-'+x['edition'] for x in r['completed']}=={f'{i:06d}-{d}' for i in range(101,153) for d in ('N','S')}
+          assert all(x['outside_land_changes']==x['water_changes']==0 and abs(x['width_px']-3.4)<1e-8 for x in r['completed'])
+          print('All 104 editions verified.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: annobon-contour-review-101-152
+          path: review-output/contours-101-152/
+          retention-days: 30
