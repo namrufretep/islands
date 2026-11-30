@@ -1,0 +1,135 @@
+name: Complete all remaining island contours in sequence
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/complete-remaining-contours.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: remaining-island-contour-integration
+  cancel-in-progress: false
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46440207021
+          github-token: ${{ github.token }}
+          name: legacy-organic-coast-review-153-204
+          path: legacy/153-204
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46440207021
+          github-token: ${{ github.token }}
+          name: legacy-organic-coast-review-205-256
+          path: legacy/205-256
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46440207021
+          github-token: ${{ github.token }}
+          name: legacy-organic-coast-review-257-316
+          path: legacy/257-316
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow rasterio shapely pyproj
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Save protected baseline
+        run: |
+          mkdir -p review-output
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          source=Path('src/main.js').read_text()
+          entries=json.loads(re.search(r'const previewEditions=(.*?);',source).group(1))
+          assert len(entries)==810 and len({e['islandId'] for e in entries})==405
+          assert 'const collectionReleased=false;' in source and 'const publishedEditions=[];' in source
+          Path('review-output/protected-baseline.json').write_text(json.dumps([e for e in entries if int(e['islandId'])<=152]))
+          PY
+      - name: Render, verify, integrate, test and push each batch consecutively
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for batch in 153-204 205-256 257-316 317-368 369-418; do
+            start="${batch%-*}"
+            end="${batch#*-}"
+            # Safely resume completed batches; reject partial integration.
+            state=$(python - "$start" "$end" <<'PY'
+          import json,re,sys,hashlib
+          from pathlib import Path
+          a,b=map(int,sys.argv[1:])
+          e=[x for x in json.loads(re.search(r'const previewEditions=(.*?);',Path('src/main.js').read_text()).group(1)) if a<=int(x['islandId'])<=b]
+          done=[x for x in e if '/annobon-contour-20261130/' in x['image']]
+          assert not done or len(done)==len(e), 'Partial batch integration; manual investigation required'
+          for x in done:
+              p=Path('public'+x['image'])
+              m=json.loads(p.with_suffix('.json').read_text())
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==m['artwork_sha256']
+          print('complete' if done else 'pending')
+          PY
+          )
+            if [ "$state" = complete ]; then
+              echo "Batch $batch already integrated and verified"
+              continue
+            fi
+            echo "::group::Render and verify $batch"
+            args=(--start "$start" --end "$end")
+            if [ "$end" -le 316 ]; then args+=(--legacy "legacy/$batch"); fi
+            python scripts/review_contours_remaining.py "${args[@]}"
+            python scripts/publish_contours_remaining.py "$start" "$end"
+            echo "::endgroup::"
+            npm test
+            npm run build
+            node -e "const p=require('./public/launch/release-plan.json');if(p.status!=='preparation_only'||p.collection_address!==null||p.prepared_islands!==405||p.prepared_editions!==810||p.editions.some(e=>e.release_status!=='not_released'))process.exit(1)"
+            git add src/main.js public/drafts
+            git commit -m "Integrate verified Annobon contour batch $batch"
+            git push origin HEAD:main
+            echo "Batch $batch integrated and pushed successfully"
+          done
+      - name: Final audit of all 810 registered previews
+        run: |
+          python - <<'PY'
+          import hashlib,json,re
+          from pathlib import Path
+          source=Path('src/main.js').read_text()
+          entries=json.loads(re.search(r'const previewEditions=(.*?);',source).group(1))
+          assert len(entries)==810 and len({e['id'] for e in entries})==810 and len({e['islandId'] for e in entries})==405
+          assert [e for e in entries if int(e['islandId'])<=152]==json.loads(Path('review-output/protected-baseline.json').read_text())
+          assert 'const collectionReleased=false;' in source and 'const publishedEditions=[];' in source
+          missing={317,368,380,381,388,395,400,406,408,411,414,415,416}
+          assert {int(e['islandId']) for e in entries}==set(range(1,419))-missing
+          corrected=[]
+          for e in entries:
+              p=Path('public'+e['image']);assert p.is_file()
+              if int(e['islandId'])<64:continue
+              assert p.parent.name in ('africa-contour-20261130','annobon-contour-20261130')
+              m=json.loads(p.with_suffix('.json').read_text())
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==m['artwork_sha256']
+              assert m['id']==e['islandId'] and m['edition']==e['id'][-1]
+              corrected.append(e['id'])
+          assert len(corrected)==684
+          report={'registered_islands':405,'registered_editions':810,'protected_original_islands':63,'corrected_islands':342,'corrected_editions':684,'missing_unrendered_island_ids':[f'{i:06d}' for i in sorted(missing)],'technical_audit':'passed','individual_visual_review':'pending','mint':'closed'}
+          Path('review-output/final-contour-audit.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: remaining-contour-reports-and-comparisons
+          path: |
+            review-output/**/report.json
+            review-output/**/*-comparison.jpg
+            review-output/final-contour-audit.json
+          retention-days: 30
