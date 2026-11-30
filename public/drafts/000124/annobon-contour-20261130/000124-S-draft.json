@@ -1,0 +1,144 @@
+{
+  "id": "000124",
+  "letter": "X",
+  "name": "Xiyu",
+  "slug": "xiyu",
+  "country_code": "TW",
+  "country": "Taiwan",
+  "region": "Penghu Archipelago",
+  "reference": [
+    119.5125,
+    23.60583
+  ],
+  "source_id": "geonames:1674568",
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Taiwan Strait",
+  "ocean": "Pacific Ocean",
+  "palettes": {
+    "N": [
+      [
+        "#136c2a",
+        "#21ba58",
+        "#67e4a1",
+        "#bef4dc"
+      ],
+      "#4c1a61",
+      "Magenta Lepidolite"
+    ],
+    "S": [
+      [
+        "#3d52ae",
+        "#6c74cb",
+        "#a5a4df",
+        "#dfddf3"
+      ],
+      "#e6dbeb",
+      "Ochre Tourmaline"
+    ]
+  },
+  "background_names": {
+    "N": "Indigo Velvet",
+    "S": "Magenta Porcelain"
+  },
+  "color_families": {
+    "N": "Green",
+    "S": "Blue"
+  },
+  "largest_settlement": null,
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 207,
+  "area_km2": 20.08990294251066,
+  "gshhg_area_km2": 20.08990294251066,
+  "gshhg_overlap_fraction": 1.0,
+  "water_sources": [],
+  "water_count": 0,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among GeoNames cities500 points inside the physical shoreline; not independently exhaustive.",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -9.003561973571777,
+  "max_land_elevation_m": 61.6834831237793,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3406/1770.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3406/1771.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3406/1772.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3407/1770.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3407/1771.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3407/1772.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3408/1770.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3408/1771.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3408/1772.tif"
+  ],
+  "resolution_m": 23.1138117583302,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=23.60583 +lon_0=119.5125 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -5317.302011786744,
+    -5031.829591777481,
+    2341.0412223470057,
+    5027.301285447822
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 5.77845293958255,
+  "artwork_print_scale_denominator": 68249.44416829784,
+  "color_mood": "Ochre Tourmaline",
+  "background": "#e6dbeb",
+  "background_name": "Magenta Porcelain",
+  "color_family": "Blue",
+  "palette": [
+    "#3d52ae",
+    "#6c74cb",
+    "#a5a4df",
+    "#dfddf3"
+  ],
+  "art_version": "4.5-alphabet",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_wash",
+  "surface_model": "Soft Stone: continuous rounded mineral relief from physical shoreline and public elevation",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "elevation_degrees": 45,
+    "shared_surface": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "164b6335e5579fe2430fe33b7378b01597ae93fc25248d5b13dc48b2c3946b02",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "original_artwork_sha256": "d118e4dc5aa32983cfe92868bd2f6657ebc5ecf9ced6dc6d6105aa93e491ce5a",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#3d52ae",
+  "visual_review": "sample_review_completed",
+  "contour_base_sha256": "5182dcc4144a5f372cf5e3676585b18e2d7cb69d8c8ea44b4e8225f24681c583",
+  "contour": {
+    "id": "000124",
+    "name": "Xiyu",
+    "original_image": "/drafts/000124/alphabet-20261127/000124-S-draft.png",
+    "edition": "S",
+    "contour_color": "#3d52ae",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 22035,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "d118e4dc5aa32983cfe92868bd2f6657ebc5ecf9ced6dc6d6105aa93e491ce5a",
+    "contour_base_sha256": "5182dcc4144a5f372cf5e3676585b18e2d7cb69d8c8ea44b4e8225f24681c583",
+    "organic_base_used": true,
+    "new_sha256": "164b6335e5579fe2430fe33b7378b01597ae93fc25248d5b13dc48b2c3946b02",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}
