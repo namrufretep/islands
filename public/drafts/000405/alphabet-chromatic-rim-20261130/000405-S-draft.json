@@ -1,0 +1,191 @@
+{
+  "id": "000405",
+  "letter": "Î",
+  "name": "Île du Levant",
+  "slug": "iledulevant",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "FR",
+  "country": "France",
+  "region": "Hyères Islands",
+  "reference": [
+    6.46932,
+    43.03079
+  ],
+  "source_id": "geonames:2998956",
+  "source_name": "Île du Levant",
+  "source_reference": [
+    6.46932,
+    43.03079
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Mediterranean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 140,
+  "area_km2": 11.292952451664545,
+  "gshhg_area_km2": 11.292952451664545,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#124b07",
+        "#0a6981",
+        "#aa1a96",
+        "#76e01c",
+        "#4dade8",
+        "#ef80c6",
+        "#d1f5b2"
+      ],
+      "#121626",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#7269bf",
+        "#c37e9e",
+        "#abc299",
+        "#a5a0d5",
+        "#d4bac3",
+        "#d7e5c3",
+        "#d3d7ee",
+        "#f6e5e9"
+      ],
+      "#e7d0cb",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 177",
+    "S": "World Chromatic 178"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Pale mineral",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 348.9239050481405,
+    "phase": 2.229517513600175,
+    "centre_x": -0.39805689833624225,
+    "centre_y": -0.27485517812958044,
+    "hue_families": [
+      "Hue 240°",
+      "Hue 335°",
+      "Hue 91°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 10
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -104.83580780029297,
+  "max_land_elevation_m": 128.0,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2121/1504.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2121/1505.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2122/1504.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2122/1505.tif"
+  ],
+  "resolution_m": 14.669748810207373,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=43.03079 +lon_0=6.46932 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -3173.873556637175,
+    -2728.817603312716,
+    3210.4011255650735,
+    2918.659023313633
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 3.6674372025518434,
+  "artwork_print_scale_denominator": 43316.187431714694,
+  "color_mood": "Pale mineral",
+  "background": "#e7d0cb",
+  "background_name": "World Chromatic 178",
+  "color_family": "Multicolor",
+  "palette": [
+    "#7269bf",
+    "#c37e9e",
+    "#abc299",
+    "#a5a0d5",
+    "#d4bac3",
+    "#d7e5c3",
+    "#d3d7ee",
+    "#f6e5e9"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 55,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -7,
+      -7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "a03c34391e9f70a73633978c5346371f3736d20b4310add37628587a4b5ff4e2",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "coastal_rim": {
+    "width_px": 3.4,
+    "color": "#7269bf",
+    "source": "Exact physical coastline; Bouvet 3.8 scaled SVG stroke",
+    "original_artwork_sha256": "269f64c8c90232ddc13dd92c5575c68df0cfa5e23acc82f7054b980fb5cf4a88"
+  }
+}

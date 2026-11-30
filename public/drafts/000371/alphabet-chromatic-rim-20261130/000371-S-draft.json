@@ -1,0 +1,198 @@
+{
+  "id": "000371",
+  "letter": "B",
+  "name": "Banks Island (Canada)",
+  "slug": "banksislandcanada",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Northwest Territories",
+  "reference": [
+    -121.50569,
+    72.75096
+  ],
+  "source_id": "geonames:5892587",
+  "source_name": "Banks Island",
+  "source_reference": [
+    -121.50569,
+    72.75096
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Arctic Ocean",
+  "ocean": "Arctic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 6846,
+  "area_km2": 70632.89980383196,
+  "gshhg_area_km2": 70632.89980383196,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 3,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0c2b03",
+        "#0b3463",
+        "#94195d",
+        "#24d31a",
+        "#4397ea",
+        "#f874c6",
+        "#c1f3b9"
+      ],
+      "#100c22",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#1c1655",
+        "#860d31",
+        "#619f1d",
+        "#2325c1",
+        "#d5366d",
+        "#91e153",
+        "#8b6fec",
+        "#ec98bb"
+      ],
+      "#382d19",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 109",
+    "S": "World Chromatic 110"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Jewel stone",
+    "field_mode": "halo",
+    "field_angle_degrees": 180.5703786138489,
+    "phase": 0.08237463213496878,
+    "centre_x": 0.35767240790496657,
+    "centre_y": -0.16432846576618254,
+    "hue_families": [
+      "Hue 249°",
+      "Hue 335°",
+      "Hue 86°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -38.13238525390625,
+  "max_land_elevation_m": 669.2249755859375,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/9/11.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/9/12.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/9/13.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/10/11.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/10/12.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/10/13.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/11/11.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/11/12.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/11/13.tif"
+  ],
+  "resolution_m": 890.8563995941958,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=72.75096 +lon_0=-121.50569 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -154997.72046122365,
+    -185797.08787351477,
+    196904.96129208815,
+    201903.61722987922
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 222.71409989854894,
+  "artwork_print_scale_denominator": 2630481.494864751,
+  "color_mood": "Jewel stone",
+  "background": "#382d19",
+  "background_name": "World Chromatic 110",
+  "color_family": "Multicolor",
+  "palette": [
+    "#1c1655",
+    "#860d31",
+    "#619f1d",
+    "#2325c1",
+    "#d5366d",
+    "#91e153",
+    "#8b6fec",
+    "#ec98bb"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 39,
+    "shadow_distance_px": 14,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -10,
+      10
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "33d7887e28ca297a33036c261be5432dec9d40d33e7b9334a539c7dd8d451aa1",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "coastal_rim": {
+    "width_px": 3.4,
+    "color": "#1c1655",
+    "source": "Exact physical coastline; Bouvet 3.8 scaled SVG stroke",
+    "original_artwork_sha256": "387815941e308955de4739fc4ba352e6894bb1bf13c88e467339f1bcd915baf8"
+  }
+}

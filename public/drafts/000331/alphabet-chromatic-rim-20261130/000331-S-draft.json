@@ -1,0 +1,195 @@
+{
+  "id": "000331",
+  "letter": "H",
+  "name": "Helgoland",
+  "slug": "helgoland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "DE",
+  "country": "Germany",
+  "region": "German Bight",
+  "reference": [
+    7.88458,
+    54.18213
+  ],
+  "source_id": "geonames:2906947",
+  "source_name": "Helgoland",
+  "source_reference": [
+    7.88458,
+    54.18213
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Helgoland",
+  "largest_settlement_evidence": {
+    "name": "Helgoland",
+    "country": "DE",
+    "lon": 7.8863,
+    "lat": 54.18143,
+    "population": 1333,
+    "source": "https://www.geonames.org/3208547"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 36,
+  "area_km2": 1.5950223063172921,
+  "gshhg_area_km2": 1.5950223063172921,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#19022c",
+        "#681206",
+        "#239d11",
+        "#5f21cc",
+        "#dd5065",
+        "#9bf676",
+        "#d4b3fa"
+      ],
+      "#211c0d",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#554516",
+        "#167d31",
+        "#5c1ba0",
+        "#bf9b24",
+        "#32e823",
+        "#9d5fd5",
+        "#ecca70",
+        "#9be8ac"
+      ],
+      "#1f2b32",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 029",
+    "S": "World Chromatic 030"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Jewel stone",
+    "field_mode": "halo",
+    "field_angle_degrees": 18.618539342295453,
+    "phase": 1.3337654411443092,
+    "centre_x": -0.3093891623747907,
+    "centre_y": -0.5131152861694087,
+    "hue_families": [
+      "Hue 49°",
+      "Hue 128°",
+      "Hue 262°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -6.0,
+  "max_land_elevation_m": 48.34734344482422,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2137/1311.tif"
+  ],
+  "resolution_m": 4.696182223216089,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=54.18213 +lon_0=7.88458 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -1011.6372973990251,
+    -1127.5397751283358,
+    838.2296091976785,
+    916.2387284153061
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 1.1740455558040221,
+  "artwork_print_scale_denominator": 13866.679792960891,
+  "color_mood": "Jewel stone",
+  "background": "#1f2b32",
+  "background_name": "World Chromatic 030",
+  "color_family": "Multicolor",
+  "palette": [
+    "#554516",
+    "#167d31",
+    "#5c1ba0",
+    "#bf9b24",
+    "#32e823",
+    "#9d5fd5",
+    "#ecca70",
+    "#9be8ac"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 54,
+    "shadow_distance_px": 14,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -10,
+      10
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "65afa4cf022d51964425b3b5405a3d2cd2422e08ca33456e0cb6799482f242d3",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "coastal_rim": {
+    "width_px": 3.4,
+    "color": "#5c1ba0",
+    "source": "Exact physical coastline; Bouvet 3.8 scaled SVG stroke",
+    "original_artwork_sha256": "2314d61f2fa6b880d47673a2138a6f35a73cc9fe3a69b38ce467ae8861efc5e9"
+  }
+}

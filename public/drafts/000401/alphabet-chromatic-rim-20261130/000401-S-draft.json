@@ -1,0 +1,191 @@
+{
+  "id": "000401",
+  "letter": "G",
+  "name": "Gough Island",
+  "slug": "goughisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "SH",
+  "country": "Saint Helena, Ascension and Tristan da Cunha",
+  "region": "Tristan da Cunha",
+  "reference": [
+    -9.99687,
+    -40.30571
+  ],
+  "source_id": "geonames:3370948",
+  "source_name": "Gough Island",
+  "source_reference": [
+    -9.99687,
+    -40.30571
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "South Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 286,
+  "area_km2": 66.93144802127969,
+  "gshhg_area_km2": 66.93144802127969,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2d480a",
+        "#167375",
+        "#ad1690",
+        "#84d22a",
+        "#47e2ef",
+        "#ed81e2",
+        "#d0f4b3"
+      ],
+      "#160d2b",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#788cb0",
+        "#c280b9",
+        "#cec78d",
+        "#a4b5d0",
+        "#d5b9d3",
+        "#e0e5c3",
+        "#d5e0ec",
+        "#f2e8f1"
+      ],
+      "#e4ddcd",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 169",
+    "S": "World Chromatic 170"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Pale mineral",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 57.5662358789,
+    "phase": 0.15851158170323507,
+    "centre_x": -0.03456624156707799,
+    "centre_y": 0.1130387090789925,
+    "hue_families": [
+      "Hue 220°",
+      "Hue 312°",
+      "Hue 66°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 10
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -124.7116470336914,
+  "max_land_elevation_m": 906.915283203125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/966/1274.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/966/1275.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/967/1274.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/967/1275.tif"
+  ],
+  "resolution_m": 27.66569511538389,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-40.30571 +lon_0=-9.99687 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -1366.343216945634,
+    -7292.158835106618,
+    10673.767297269434,
+    3359.833520786392
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 6.916423778845973,
+  "artwork_print_scale_denominator": 81690.04463203905,
+  "color_mood": "Pale mineral",
+  "background": "#e4ddcd",
+  "background_name": "World Chromatic 170",
+  "color_family": "Multicolor",
+  "palette": [
+    "#788cb0",
+    "#c280b9",
+    "#cec78d",
+    "#a4b5d0",
+    "#d5b9d3",
+    "#e0e5c3",
+    "#d5e0ec",
+    "#f2e8f1"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 45,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      7,
+      7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "2d8aa22c88e8d4da67d4bf7a5e07153b6d2bc93d99fe881dc28bc9c51f00c928",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "coastal_rim": {
+    "width_px": 3.4,
+    "color": "#788cb0",
+    "source": "Exact physical coastline; Bouvet 3.8 scaled SVG stroke",
+    "original_artwork_sha256": "75ea1cd78462d844055c94405cedcb46085e2580377940ef832eef5387cfb391"
+  }
+}

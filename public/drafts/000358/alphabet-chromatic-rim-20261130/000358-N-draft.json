@@ -1,0 +1,203 @@
+{
+  "id": "000358",
+  "letter": "K",
+  "name": "Koh Tao",
+  "slug": "kohtao",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "TH",
+  "country": "Thailand",
+  "region": "Surat Thani",
+  "reference": [
+    99.83774,
+    10.09166
+  ],
+  "source_id": "geonames:1150389",
+  "source_name": "Ko Tao",
+  "source_reference": [
+    99.83774,
+    10.09166
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Gulf of Thailand",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Koh Tao",
+  "largest_settlement_evidence": {
+    "name": "Koh Tao",
+    "country": "TH",
+    "lon": 99.83809,
+    "lat": 10.09808,
+    "population": 1382,
+    "source": "https://www.geonames.org/6698659"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 148,
+  "area_km2": 19.604504863856643,
+  "gshhg_area_km2": 19.604504863856643,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#083519",
+        "#0f2245",
+        "#5d0f14",
+        "#12703a",
+        "#1b257e",
+        "#8c2430",
+        "#1bac27",
+        "#3165ad",
+        "#d81d4c"
+      ],
+      "#150b1e",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#40156f",
+        "#87281b",
+        "#29a11d",
+        "#7a35a6",
+        "#c73139",
+        "#57c154",
+        "#a156dc",
+        "#da7585",
+        "#84e89a",
+        "#c2a4e5"
+      ],
+      "#37581d",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 083",
+    "S": "World Chromatic 084"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Dark iridescence",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 195.98357932526608,
+    "phase": 1.0539351784080115,
+    "centre_x": -0.3850426252838269,
+    "centre_y": -0.6070803388376281,
+    "hue_families": [
+      "Hue 137°",
+      "Hue 223°",
+      "Hue 345°"
+    ],
+    "palette_stop_count": 9,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 12
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -6.807960033416748,
+  "max_land_elevation_m": 371.9761657714844,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3183/1932.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3183/1933.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3184/1932.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3184/1933.tif"
+  ],
+  "resolution_m": 17.578904456088907,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=10.09166 +lon_0=99.83774 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -2166.9083373910235,
+    -3925.8156558656437,
+    2494.7346913278716,
+    3724.523563424249
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 4.394726114022227,
+  "artwork_print_scale_denominator": 51906.21394514441,
+  "color_mood": "Dark iridescence",
+  "background": "#150b1e",
+  "background_name": "World Chromatic 083",
+  "color_family": "Multicolor",
+  "palette": [
+    "#083519",
+    "#0f2245",
+    "#5d0f14",
+    "#12703a",
+    "#1b257e",
+    "#8c2430",
+    "#1bac27",
+    "#3165ad",
+    "#d81d4c"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 57,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -8,
+      8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "d429a0438c52853f6a04e305df716d4013ed8af0322f57d9e4bc45f990812c89",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 9,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "coastal_rim": {
+    "width_px": 3.4,
+    "color": "#0f2245",
+    "source": "Exact physical coastline; Bouvet 3.8 scaled SVG stroke",
+    "original_artwork_sha256": "e40d7e6b7b6d1cfa0911aa5c46d2b8bb1d11545816f26e298ba7b07ad3478a15"
+  }
+}

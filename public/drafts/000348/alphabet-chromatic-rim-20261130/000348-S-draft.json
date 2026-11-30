@@ -1,0 +1,211 @@
+{
+  "id": "000348",
+  "letter": "B",
+  "name": "Buru",
+  "slug": "buru",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "Maluku",
+  "reference": [
+    126.65,
+    -3.4
+  ],
+  "source_id": "geonames:1647546",
+  "source_name": "Pulau Buru",
+  "source_reference": [
+    126.65,
+    -3.4
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Banda Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Namlea",
+  "largest_settlement_evidence": {
+    "name": "Namlea",
+    "country": "ID",
+    "lon": 127.09292,
+    "lat": -3.26194,
+    "population": 37869,
+    "source": "https://www.geonames.org/1634519"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2410,
+  "area_km2": 8465.869359178689,
+  "gshhg_area_km2": 8465.869359178689,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 1,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#402957",
+        "#712d2a",
+        "#458630",
+        "#5f4c85",
+        "#a14d4c",
+        "#63b158",
+        "#7e61c3",
+        "#c0817f",
+        "#9dc794"
+      ],
+      "#99ae60",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#ae9d33",
+        "#43b869",
+        "#5141d4",
+        "#deb551",
+        "#6cdc82",
+        "#9d86dc",
+        "#dbc5a2",
+        "#b3e4c7",
+        "#cac1ef",
+        "#f3ebd8"
+      ],
+      "#d9f2ef",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 063",
+    "S": "World Chromatic 064"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Mist and fluorescence",
+    "field_mode": "sweeping",
+    "field_angle_degrees": 65.99245863766923,
+    "phase": 4.82605594698207,
+    "centre_x": -0.16627417768562985,
+    "centre_y": 0.29272035509056704,
+    "hue_families": [
+      "Hue 44°",
+      "Hue 135°",
+      "Hue 256°"
+    ],
+    "palette_stop_count": 10,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 16
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -120.87222290039062,
+  "max_land_elevation_m": 2654.351806640625,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/435/259.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/435/260.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/435/261.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/436/259.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/436/260.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/436/261.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/437/259.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/437/260.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/437/261.tif"
+  ],
+  "resolution_m": 324.30523142207034,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-3.4 +lon_0=126.65 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -72748.463718041,
+    -49167.73009140094,
+    68389.172996844,
+    38100.0270452242
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 81.07630785551758,
+  "artwork_print_scale_denominator": 957594.1872698928,
+  "color_mood": "Mist and fluorescence",
+  "background": "#d9f2ef",
+  "background_name": "World Chromatic 064",
+  "color_family": "Multicolor",
+  "palette": [
+    "#ae9d33",
+    "#43b869",
+    "#5141d4",
+    "#deb551",
+    "#6cdc82",
+    "#9d86dc",
+    "#dbc5a2",
+    "#b3e4c7",
+    "#cac1ef",
+    "#f3ebd8"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 39,
+    "shadow_distance_px": 16,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -16,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "cf4b24051ca97e152640fb66b11b4a5f48e0d1b41520765a64ffdd8d003ff337",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 10,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "coastal_rim": {
+    "width_px": 3.4,
+    "color": "#5141d4",
+    "source": "Exact physical coastline; Bouvet 3.8 scaled SVG stroke",
+    "original_artwork_sha256": "d3b2bdb0afd6e99daf3a15a54f7c3d8f4279b2a2734f12a7b04612933d9659ee"
+  }
+}

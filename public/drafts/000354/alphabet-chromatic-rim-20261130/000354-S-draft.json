@@ -1,0 +1,197 @@
+{
+  "id": "000354",
+  "letter": "G",
+  "name": "Gorom",
+  "slug": "gorom",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "Maluku",
+  "reference": [
+    131.3994,
+    -3.98422
+  ],
+  "source_id": "geonames:1643838",
+  "source_name": "Pulau Gorom (Goran) Laut",
+  "source_reference": [
+    131.3994,
+    -3.98422
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Banda Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 195,
+  "area_km2": 68.53893442409718,
+  "gshhg_area_km2": 68.53893442409718,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#11320b",
+        "#0e3946",
+        "#5a1143",
+        "#1a681f",
+        "#1b597e",
+        "#9c1466",
+        "#33ab1c",
+        "#228bbc",
+        "#c53076"
+      ],
+      "#1e0a1e",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#1c166e",
+        "#7d245a",
+        "#249a34",
+        "#3f3ba0",
+        "#d028ab",
+        "#4acc4c",
+        "#8e69c9",
+        "#d579b5",
+        "#8ddf9b",
+        "#c09fe9"
+      ],
+      "#43492c",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 075",
+    "S": "World Chromatic 076"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Oxidised accents",
+    "field_mode": "confluence",
+    "field_angle_degrees": 354.18824487832455,
+    "phase": 4.890683810866861,
+    "centre_x": 0.010159184135506871,
+    "centre_y": 0.24787749608312548,
+    "hue_families": [
+      "Hue 254°",
+      "Hue 326°",
+      "Hue 121°"
+    ],
+    "palette_stop_count": 10,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 12
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -87.8253173828125,
+  "max_land_elevation_m": 289.1064453125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1771/1046.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1771/1047.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1772/1046.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1772/1047.tif"
+  ],
+  "resolution_m": 33.8929180539702,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-3.98422 +lon_0=131.3994 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -3678.3282367843904,
+    -10824.850058676457,
+    5853.064525934873,
+    3925.3478784113713
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 8.47322951349255,
+  "artwork_print_scale_denominator": 100077.5139388884,
+  "color_mood": "Oxidised accents",
+  "background": "#43492c",
+  "background_name": "World Chromatic 076",
+  "color_family": "Multicolor",
+  "palette": [
+    "#1c166e",
+    "#7d245a",
+    "#249a34",
+    "#3f3ba0",
+    "#d028ab",
+    "#4acc4c",
+    "#8e69c9",
+    "#d579b5",
+    "#8ddf9b",
+    "#c09fe9"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "top",
+    "azimuth_degrees": 0,
+    "elevation_degrees": 54,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.0,
+      -1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      12
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "68a7861ee08e445d256b8ec50e5ae85faf8d2718a3a249d3091d1683e24e2e3d",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 10,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "coastal_rim": {
+    "width_px": 3.4,
+    "color": "#1c166e",
+    "source": "Exact physical coastline; Bouvet 3.8 scaled SVG stroke",
+    "original_artwork_sha256": "120b4cfebe749c86f4548a123718fe780a9817bb9e09f4e4e7740d0b6380343e"
+  }
+}

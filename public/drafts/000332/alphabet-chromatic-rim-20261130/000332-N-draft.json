@@ -1,0 +1,215 @@
+{
+  "id": "000332",
+  "letter": "H",
+  "name": "Hailuoto",
+  "slug": "hailuoto",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "FI",
+  "country": "Finland",
+  "region": "Northern Ostrobothnia",
+  "reference": [
+    24.73291,
+    65.02434
+  ],
+  "source_id": "geonames:659432",
+  "source_name": "Hailuoto",
+  "source_reference": [
+    24.73291,
+    65.02434
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bothnian Bay",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Hailuoto",
+  "largest_settlement_evidence": {
+    "name": "Hailuoto",
+    "country": "FI",
+    "lon": 24.71385,
+    "lat": 65.009,
+    "population": 928,
+    "source": "https://www.geonames.org/659431"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 612,
+  "area_km2": 211.6997341476928,
+  "gshhg_area_km2": 211.6997341476928,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#30504d",
+        "#583665",
+        "#7e7739",
+        "#359c9d",
+        "#a240ad",
+        "#a89c61",
+        "#6db4b7",
+        "#b278c7",
+        "#d2ae88"
+      ],
+      "#bd5551",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#a43c91",
+        "#cba030",
+        "#3dd897",
+        "#df50b2",
+        "#e0a169",
+        "#7fe4af",
+        "#dba2b9",
+        "#e7d7b0",
+        "#bff2d3",
+        "#f6d5e9"
+      ],
+      "#deede3",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 031",
+    "S": "World Chromatic 032"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Smoky pigment",
+    "field_mode": "halo",
+    "field_angle_degrees": 100.23947113449795,
+    "phase": 4.137480353766763,
+    "centre_x": 0.4043734593210463,
+    "centre_y": 0.2900938561772215,
+    "hue_families": [
+      "Hue 186°",
+      "Hue 288°",
+      "Hue 42°"
+    ],
+    "palette_stop_count": 9,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 16
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -41.73469161987305,
+  "max_land_elevation_m": 52.685550689697266,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1163/531.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1163/532.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1163/533.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1163/534.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1164/531.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1164/532.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1164/533.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1164/534.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1165/531.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1165/532.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1165/533.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1165/534.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1166/531.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1166/532.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1166/533.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1166/534.tif"
+  ],
+  "resolution_m": 55.011330095475394,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=65.02434 +lon_0=24.73291 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -8575.428596845695,
+    -10290.226382314873,
+    15365.502260705196,
+    8012.374008909001
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 13.752832523868848,
+  "artwork_print_scale_denominator": 162435.0298094746,
+  "color_mood": "Smoky pigment",
+  "background": "#bd5551",
+  "background_name": "World Chromatic 031",
+  "color_family": "Multicolor",
+  "palette": [
+    "#30504d",
+    "#583665",
+    "#7e7739",
+    "#359c9d",
+    "#a240ad",
+    "#a89c61",
+    "#6db4b7",
+    "#b278c7",
+    "#d2ae88"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 38,
+    "shadow_distance_px": 15,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      11,
+      11
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "b94740523199655d40d57de03efc08a1dc476cc842d18ec7ba756f4062a34575",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 9,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "coastal_rim": {
+    "width_px": 3.4,
+    "color": "#583665",
+    "source": "Exact physical coastline; Bouvet 3.8 scaled SVG stroke",
+    "original_artwork_sha256": "e7d187d33b2836897967ac689aa9bf95e890c671dfda179ea690f1be9ee09835"
+  }
+}
