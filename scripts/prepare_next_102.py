@@ -29,6 +29,7 @@ def main():
     p.add_argument("--start",type=int,required=True)
     p.add_argument("--end",type=int,required=True)
     p.add_argument("--render",action="store_true")
+    p.add_argument("--retry-only",action="store_true",help="Render only the 19 candidates blocked in run 46366299003")
     args=p.parse_args()
     candidates=[dict(id=f"{317+i:06d}",name=n,aliases=a.split("|"),country_code=cc,country=c,region=r,water=w,reference_seed=[x,y],area_range=[lo,hi]) for i,(n,a,cc,c,r,w,x,y,lo,hi) in enumerate(ROWS)]
     candidates+=json.loads((BASE/"candidate-seeds.json").read_text())
@@ -58,6 +59,7 @@ def main():
     for item in candidates:
         ident=item["id"];name=item["name"]
         if not args.start<=int(ident)<=args.end:continue
+        if args.retry_only and int(ident) not in {317,329,341,350,354,368,380,381,387,388,395,397,400,406,408,411,414,415,416}:continue
         try:
             if ident in ids.values() or any(normal(n)==normal(name) for n in ids):
                 raise ValueError("Already registered")
