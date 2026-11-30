@@ -6,6 +6,9 @@ export function project(lat,lon,south=false){const x=wrap((lon+180)*2),y=180-lat
 export function flipCenter(x,y){return [wrap(WIDTH-x),HEIGHT-y]}
 export function viewBounds(cx,cy,width,height){return [wrap(cx)-width/2,Math.max(0,Math.min(HEIGHT-height,cy-height/2)),width,height]}
 export function markerCopies(x){return [-WIDTH,0,WIDTH].map(d=>x+d)}
+export function atlasSize(width,height,zoom){const ratio=width/Math.max(1,height),h=Math.min(HEIGHT,WIDTH/Math.max(.1,ratio))/zoom;return [h*ratio,h]}
+export function gestureCenter(anchor,point,rect,zoom){const [w,h]=atlasSize(rect.width,rect.height,zoom);return [wrap(anchor[0]-(point.x/rect.width-.5)*w),Math.max(h/2,Math.min(HEIGHT-h/2,anchor[1]-(point.y/rect.height-.5)*h))]}
+export function pinchZoom(startZoom,startDistance,distance){return Math.max(1,Math.min(12,startZoom*distance/Math.max(1,startDistance)))}
 // Approximate continent silhouettes, in lon/lat degrees; not survey coastlines.
 export const LAND=[
 [[-168,66],[-149,71],[-130,65],[-126,50],[-124,39],[-117,32],[-106,23],[-97,19],[-86,21],[-83,11],[-77,8],[-82,18],[-90,29],[-81,25],[-75,36],[-66,45],[-56,49],[-61,57],[-76,63],[-84,73],[-108,73],[-125,73],[-144,62]],
@@ -30,7 +33,8 @@ export const LAND=[
 const NS='http://www.w3.org/2000/svg';
 function node(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el}
 export function createSchematicAtlas(host,{south=false,onSelect}={}){
- let cx=WIDTH/2,cy=HEIGHT/2,zoom=1,rows=[],drag=null,ignoreClick=false;
+ let cx=WIDTH/2,cy=HEIGHT/2,zoom=1,rows=[],gesture=null,ignoreClick=false;
+ const pointers=new Map();
  const svg=node('svg',{role:'group','aria-label':'Schematic interactive world map',tabindex:0});
  const scene=node('g'),popup=document.createElement('div'),controls=document.createElement('div');
  popup.className='schematic-popup';popup.hidden=true;
@@ -39,8 +43,8 @@ export function createSchematicAtlas(host,{south=false,onSelect}={}){
   const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-label',d>0?'Zoom in':'Zoom out');b.onclick=()=>changeZoom(d);controls.append(b);
  }
  host.replaceChildren(svg,controls,popup);
- const dimensions=()=>{const r=host.getBoundingClientRect();const ratio=r.width/Math.max(1,r.height);const h=Math.min(HEIGHT,WIDTH/Math.max(.1,ratio))/zoom;return [h*ratio,h]};
- function layout(){const [w,h]=dimensions();const b=viewBounds(cx,cy,w,h);svg.setAttribute('viewBox',b.join(' '));cy=b[1]+h/2;}
+ const dimensions=()=>{const r=svg.getBoundingClientRect();return atlasSize(Math.max(1,r.width),Math.max(1,r.height),zoom)};
+ function layout(){const [w,h]=dimensions();const b=viewBounds(cx,cy,w,h);svg.setAttribute('viewBox',b.join(' '));cy=b[1]+h/2;for(const m of scene.querySelectorAll('.atlas-marker'))m.setAttribute('r',String(3.3/zoom));}
  function render(){
   scene.replaceChildren();
   for(const d of [-WIDTH,0,WIDTH]){
@@ -64,10 +68,35 @@ export function createSchematicAtlas(host,{south=false,onSelect}={}){
  function open(row){popup.replaceChildren();const title=document.createElement('strong'),sub=document.createElement('span'),button=document.createElement('button'),close=document.createElement('button');title.textContent=row[0];sub.textContent=row[1];button.textContent='Open island details';button.type='button';button.onclick=()=>{popup.hidden=true;onSelect(row)};close.textContent='×';close.type='button';close.className='schematic-popup-close';close.setAttribute('aria-label','Close island details');close.onclick=()=>popup.hidden=true;popup.append(close,title,sub,button);popup.hidden=false;}
  function changeZoom(delta){zoom=Math.max(1,Math.min(12,zoom*Math.pow(1.5,delta)));popup.hidden=true;render()}
  svg.append(scene);
- svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx,cy,moved:false};ignoreClick=false;});
- svg.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<5)return;if(!drag.moved){drag.moved=true;svg.setPointerCapture(e.pointerId)}const [w,h]=dimensions(),r=svg.getBoundingClientRect();cx=wrap(drag.cx-dx*w/r.width);cy=drag.cy-dy*h/r.height;popup.hidden=true;layout()});
- function end(e){if(!drag||drag.id!==e.pointerId)return;ignoreClick=drag.moved;drag=null;if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId)}
+ // Pointer capture and a shared geographic anchor allow both one-finger pan
+ // and two-finger pinch, including simultaneous vertical and horizontal motion.
+ const local=e=>{const r=svg.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+ const metrics=()=>{const [a,b]=[...pointers.values()];return b?{point:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},distance:Math.hypot(a.x-b.x,a.y-b.y)}:{point:a,distance:0}};
+ function beginGesture(){const m=metrics(),r=svg.getBoundingClientRect(),[w,h]=dimensions();gesture={...m,zoom,anchor:[cx+(m.point.x/r.width-.5)*w,cy+(m.point.y/r.height-.5)*h],moved:pointers.size>1};}
+ svg.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(!pointers.size)ignoreClick=false;
+  pointers.set(e.pointerId,local(e));beginGesture();
+  if(pointers.size>1){ignoreClick=true;for(const id of pointers.keys())try{svg.setPointerCapture(id)}catch{}}
+ });
+ svg.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId)||!gesture)return;
+  pointers.set(e.pointerId,local(e));const m=metrics();
+  if(!gesture.moved&&Math.hypot(m.point.x-gesture.point.x,m.point.y-gesture.point.y)<4)return;
+  gesture.moved=true;ignoreClick=true;
+  for(const id of pointers.keys())if(!svg.hasPointerCapture(id))try{svg.setPointerCapture(id)}catch{}
+  if(pointers.size>1)zoom=pinchZoom(gesture.zoom,gesture.distance,m.distance);
+  [cx,cy]=gestureCenter(gesture.anchor,m.point,svg.getBoundingClientRect(),zoom);
+  popup.hidden=true;layout();
+ });
+ function end(e){
+  if(!pointers.has(e.pointerId))return;
+  pointers.delete(e.pointerId);
+  if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);
+  if(pointers.size)beginGesture();else gesture=null;
+ }
  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+ svg.addEventListener('lostpointercapture',end);
  svg.addEventListener('keydown',e=>{if(e.target!==svg)return;const [w,h]=dimensions();if(e.key==='ArrowLeft')cx=wrap(cx-w/5);else if(e.key==='ArrowRight')cx=wrap(cx+w/5);else if(e.key==='ArrowUp')cy-=h/5;else if(e.key==='ArrowDown')cy+=h/5;else return;e.preventDefault();layout()});
  svg.addEventListener('wheel',e=>{e.preventDefault();changeZoom(e.deltaY<0?1:-1)},{passive:false});
  const observer=new ResizeObserver(()=>layout());observer.observe(host);
