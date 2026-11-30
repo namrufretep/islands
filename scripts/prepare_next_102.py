@@ -62,6 +62,8 @@ def main():
             if ident in ids.values() or any(normal(n)==normal(name) for n in ids):
                 raise ValueError("Already registered")
             lon,lat=item["reference_seed"];cc=item["country_code"]
+            if ident=="000317":cc="AX";item["country"]="Åland (Finland)"
+            if ident=="000350":item["area_range"]=[75,115] # Batan 95.18 km²: ACRS2017 study
             if name=="Vasilievsky Island":
                 raise ValueError("Needs independently captured OSM physical riverbanks, not a sea polygon")
             level=3 if name=="Wolfe Island" else 1
@@ -109,7 +111,9 @@ def main():
                 return v
             keys={namekey(x) for x in aliases}
             nearby=[r for r in by_cc.get(cc,[]) if r.get("sourceId") not in curated and distance(r,lon,lat)<100]
-            matches=[r for r in nearby if normal(r["name"]) in aliases or namekey(r["name"]) in keys]
+            explicit={"000317":"geonames:661485","000329":"geonames:262089","000341":"geonames:253923","000354":"geonames:1643838","000400":"geonames:6631955"}
+            matches=[r for r in nearby if normal(r["name"]) in aliases or namekey(r["name"]) in keys or r["sourceId"]==explicit.get(ident)]
+            if ident in explicit:matches=[r for r in matches if r["sourceId"]==explicit[ident]]
             if not matches:
                 # A seed is not a GeoNames identity: show actual nearby names for
                 # subsequent manual verification, never invent a source ID.
@@ -146,6 +150,20 @@ def main():
                         if g.distance(Point(x,y))>.025:continue
                         if g.distance(Point(lon,lat))>.08:continue
                         options.append((r,g,[g]))
+            if not options and ident in {"000395","000397","000400","000406","000408","000368","000380","000381","000387","000388","000415","000416"}:
+                # Independently supplied seed can identify a polygon when the gazetteer
+                # reference lies offshore. Both points must be near that polygon.
+                frame=gpd.read_file(shape_dir/f"GSHHS_f_L{level}.shp",bbox=(lon-.18,lat-.18,lon+.18,lat+.18))
+                diagnostics=[]
+                for g in frame.geometry:
+                    if not g.is_valid or g.geom_type!="Polygon":continue
+                    if g.distance(Point(lon,lat))>.08:continue
+                    measured=area(g)
+                    diagnostics.append((round(measured,2),round(g.distance(Point(lon,lat)),5)))
+                    if not low<measured<high:continue
+                    for r in matches:
+                        if g.distance(Point(r["longitude"],r["latitude"]))<=.12:options.append((r,g,[g]))
+                print(ident,"seed polygon diagnostics:",diagnostics[:30],flush=True)
             if not options:
                 print(ident,"shoreline diagnostic:",[(q["name"],q["longitude"],q["latitude"]) for q in matches],flush=True)
                 raise ValueError("No physical shoreline within expected area range")
