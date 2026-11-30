@@ -1,0 +1,25 @@
+name: Organic coastline review — 89 island pairs
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/review-organic-coasts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow rasterio shapely pyproj
+      - run: python scripts/review_organic_coasts.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: organic-coast-review
+          path: review-output/organic-coasts/
+          retention-days: 30
