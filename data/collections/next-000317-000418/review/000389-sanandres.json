@@ -1,0 +1,124 @@
+{
+  "id": "000389",
+  "letter": "S",
+  "name": "San Andrés",
+  "slug": "sanandres",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CO",
+  "country": "Colombia",
+  "region": "San Andrés and Providencia",
+  "reference": [
+    -81.71913,
+    12.5429
+  ],
+  "source_id": "geonames:3670212",
+  "source_name": "San Andrés",
+  "source_reference": [
+    -81.71913,
+    12.5429
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 222,
+  "area_km2": 30.18866545815304,
+  "gshhg_area_km2": 30.18866545815304,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4d1f04",
+        "#358307",
+        "#1426af",
+        "#d45f28",
+        "#5ef144",
+        "#8592e9",
+        "#f2c5b6"
+      ],
+      "#0e2a24",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#75b29b",
+        "#a285bd",
+        "#c1a69a",
+        "#aacbc5",
+        "#b6b0de",
+        "#dfd4c8",
+        "#d4ede4",
+        "#ebe9f1"
+      ],
+      "#e1cee3",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 145",
+    "S": "World Chromatic 146"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 116.8647033796985,
+      "phase": 3.077254552108997,
+      "centre_x": 0.41348492760890776,
+      "centre_y": 0.5302935997004402,
+      "hue_families": [
+        "Hue 22°",
+        "Hue 103°",
+        "Hue 232°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 303.53181882561586,
+      "phase": 5.949084068870157,
+      "centre_x": 0.13411455310561182,
+      "centre_y": -0.290457699710963,
+      "hue_families": [
+        "Hue 160°",
+        "Hue 260°",
+        "Hue 20°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 10
+    }
+  }
+}

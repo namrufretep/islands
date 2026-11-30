@@ -1,0 +1,139 @@
+{
+  "id": "000360",
+  "letter": "M",
+  "name": "Mindanao",
+  "slug": "mindanao",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PH",
+  "country": "Philippines",
+  "region": "Mindanao",
+  "reference": [
+    125.13051,
+    7.66382
+  ],
+  "source_id": "geonames:1699597",
+  "source_name": "Mindanao",
+  "source_reference": [
+    125.13051,
+    7.66382
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [
+    "geonames:9062331"
+  ],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Philippine Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Davao",
+  "largest_settlement_evidence": {
+    "name": "Davao",
+    "country": "PH",
+    "lon": 125.61278,
+    "lat": 7.07306,
+    "population": 1848947,
+    "source": "https://www.geonames.org/1715348"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 22486,
+  "area_km2": 94149.34348463822,
+  "gshhg_area_km2": 94149.34348463822,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 6,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#57293e",
+        "#675a34",
+        "#377f72",
+        "#983a77",
+        "#ad9640",
+        "#53b69d",
+        "#b96aa2",
+        "#b9a587",
+        "#87cdd4"
+      ],
+      "#5eb170",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#6ca73a",
+        "#456fb6",
+        "#ca4aca",
+        "#68cc62",
+        "#77a6d1",
+        "#e57de6",
+        "#bae09d",
+        "#b3cce4",
+        "#e2c6eb",
+        "#e2f2d9"
+      ],
+      "#e0ddee",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 087",
+    "S": "World Chromatic 088"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Smoky pigment",
+      "field_mode": "halo",
+      "field_angle_degrees": 277.2934637932191,
+      "phase": 1.3462771026359648,
+      "centre_x": -0.06562520413071027,
+      "centre_y": -0.6243938213863809,
+      "hue_families": [
+        "Hue 327°",
+        "Hue 40°",
+        "Hue 175°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Mist and fluorescence",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 274.92357837381365,
+      "phase": 0.3720698466813873,
+      "centre_x": 0.28706154806471973,
+      "centre_y": -0.4763068553427415,
+      "hue_families": [
+        "Hue 104°",
+        "Hue 209°",
+        "Hue 291°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 16
+    }
+  }
+}

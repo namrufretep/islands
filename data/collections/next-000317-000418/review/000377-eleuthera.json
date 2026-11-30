@@ -1,0 +1,131 @@
+{
+  "id": "000377",
+  "letter": "E",
+  "name": "Eleuthera",
+  "slug": "eleuthera",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "BS",
+  "country": "Bahamas",
+  "region": "Bahamas",
+  "reference": [
+    -76.14418,
+    25.13472
+  ],
+  "source_id": "geonames:3572435",
+  "source_name": "Eleuthera Island",
+  "source_reference": [
+    -76.14418,
+    25.13472
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Freetown",
+  "largest_settlement_evidence": {
+    "name": "Freetown",
+    "country": "BS",
+    "lon": -76.27705,
+    "lat": 24.77894,
+    "population": 3137,
+    "source": "https://www.geonames.org/10793775"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2707,
+  "area_km2": 464.0291956192074,
+  "gshhg_area_km2": 464.0291956192074,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4d042c",
+        "#7e690d",
+        "#1ea64d",
+        "#d62675",
+        "#ead44c",
+        "#81edbd",
+        "#f9aee5"
+      ],
+      "#102816",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#80bc6c",
+        "#78bbca",
+        "#ce8bd0",
+        "#bdd3a1",
+        "#acd4e2",
+        "#e7c0df",
+        "#dfead6",
+        "#e7eef3"
+      ],
+      "#d1c6eb",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 121",
+    "S": "World Chromatic 122"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 283.31278257366387,
+      "phase": 1.050194579754052,
+      "centre_x": 0.15590453663725734,
+      "centre_y": 0.018610740949606353,
+      "hue_families": [
+        "Hue 322°",
+        "Hue 48°",
+        "Hue 150°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 231.3119290123192,
+      "phase": 3.4339569070235734,
+      "centre_x": 0.31989433009760315,
+      "centre_y": -0.5854945378921325,
+      "hue_families": [
+        "Hue 99°",
+        "Hue 197°",
+        "Hue 302°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 10
+    }
+  }
+}

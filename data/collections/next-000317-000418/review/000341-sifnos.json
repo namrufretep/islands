@@ -1,0 +1,131 @@
+{
+  "id": "000341",
+  "letter": "S",
+  "name": "Sifnos",
+  "slug": "sifnos",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Cyclades",
+  "reference": [
+    24.7036,
+    36.97382
+  ],
+  "source_id": "geonames:253923",
+  "source_name": "Nisí Sífnos",
+  "source_reference": [
+    24.7036,
+    36.97382
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Apollonía",
+  "largest_settlement_evidence": {
+    "name": "Apollonía",
+    "country": "GR",
+    "lon": 24.72391,
+    "lat": 36.97336,
+    "population": 869,
+    "source": "https://www.geonames.org/264748"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 449,
+  "area_km2": 80.78747733900661,
+  "gshhg_area_km2": 80.78747733900661,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0b4717",
+        "#0e2c7c",
+        "#b11332",
+        "#18e589",
+        "#535be3",
+        "#f57aab",
+        "#b0f7d4"
+      ],
+      "#1c1424",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#987bad",
+        "#bc9985",
+        "#9dc299",
+        "#b79ada",
+        "#dfc1af",
+        "#c8e6c1",
+        "#e7d6eb",
+        "#f4ede6"
+      ],
+      "#e2e4ce",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 049",
+    "S": "World Chromatic 050"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 2.382675727094017,
+      "phase": 2.194310283829722,
+      "centre_x": 0.231724287284081,
+      "centre_y": -0.41809317275232066,
+      "hue_families": [
+        "Hue 141°",
+        "Hue 230°",
+        "Hue 336°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 356.0389000569484,
+      "phase": 5.767898267390325,
+      "centre_x": -0.1170838028753588,
+      "centre_y": -0.016072102781862663,
+      "hue_families": [
+        "Hue 279°",
+        "Hue 15°",
+        "Hue 108°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 10
+    }
+  }
+}

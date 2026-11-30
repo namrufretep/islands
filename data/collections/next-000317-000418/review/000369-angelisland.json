@@ -1,0 +1,124 @@
+{
+  "id": "000369",
+  "letter": "A",
+  "name": "Angel Island",
+  "slug": "angelisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "US",
+  "country": "United States",
+  "region": "California",
+  "reference": [
+    -122.43046,
+    37.86225
+  ],
+  "source_id": "geonames:5323982",
+  "source_name": "Angel Island",
+  "source_reference": [
+    -122.43046,
+    37.86225
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "San Francisco Bay",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 56,
+  "area_km2": 3.4518207878394556,
+  "gshhg_area_km2": 3.4518207878394556,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2a074a",
+        "#7b4610",
+        "#0db66c",
+        "#9713e9",
+        "#e9934c",
+        "#88e6b4",
+        "#e0aff8"
+      ],
+      "#29240f",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#aeaa7a",
+        "#73ce8f",
+        "#a18ecc",
+        "#d4cba1",
+        "#b6d8cb",
+        "#cbc3e4",
+        "#ece8d5",
+        "#e5f5ea"
+      ],
+      "#cacee8",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 105",
+    "S": "World Chromatic 106"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 85.17674713657182,
+      "phase": 0.4221885881126139,
+      "centre_x": -0.5729965720847264,
+      "centre_y": 0.0234142528103084,
+      "hue_families": [
+        "Hue 282°",
+        "Hue 25°",
+        "Hue 142°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 150.61545494261392,
+      "phase": 5.201027769676565,
+      "centre_x": 0.26883278339187955,
+      "centre_y": -0.37703910599229445,
+      "hue_families": [
+        "Hue 59°",
+        "Hue 146°",
+        "Hue 258°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 10
+    }
+  }
+}

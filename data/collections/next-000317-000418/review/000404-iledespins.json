@@ -1,0 +1,135 @@
+{
+  "id": "000404",
+  "letter": "Î",
+  "name": "Île des Pins",
+  "slug": "iledespins",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "NC",
+  "country": "New Caledonia",
+  "region": "South Province",
+  "reference": [
+    167.47765,
+    -22.60636
+  ],
+  "source_id": "geonames:2138787",
+  "source_name": "Île des Pins",
+  "source_reference": [
+    167.47765,
+    -22.60636
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Vao",
+  "largest_settlement_evidence": {
+    "name": "Vao",
+    "country": "NC",
+    "lon": 167.49627,
+    "lat": -22.66645,
+    "population": 1862,
+    "source": "https://www.geonames.org/2137773"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 438,
+  "area_km2": 147.02940219585972,
+  "gshhg_area_km2": 147.02940219585972,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#26585a",
+        "#482e6d",
+        "#7f5d37",
+        "#4a8885",
+        "#675599",
+        "#b9874f",
+        "#61b7c3",
+        "#8f81be",
+        "#d4c186"
+      ],
+      "#b4675a",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#a23e8d",
+        "#b3c634",
+        "#45cfab",
+        "#c46aa1",
+        "#bbcc7d",
+        "#80e3b3",
+        "#df9dd1",
+        "#d9e2b5",
+        "#c8e9e6",
+        "#f1dae9"
+      ],
+      "#deede2",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 175",
+    "S": "World Chromatic 176"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Smoky pigment",
+      "field_mode": "halo",
+      "field_angle_degrees": 163.20876454227192,
+      "phase": 3.3763774955331307,
+      "centre_x": 0.12123865594160033,
+      "centre_y": -0.3890603671265453,
+      "hue_families": [
+        "Hue 187°",
+        "Hue 265°",
+        "Hue 33°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Mist and fluorescence",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 48.22628025355791,
+      "phase": 5.005798950150618,
+      "centre_x": 0.496581863841313,
+      "centre_y": -0.08309124913679966,
+      "hue_families": [
+        "Hue 325°",
+        "Hue 61°",
+        "Hue 164°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 16
+    }
+  }
+}

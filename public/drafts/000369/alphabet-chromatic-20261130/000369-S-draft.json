@@ -1,0 +1,185 @@
+{
+  "id": "000369",
+  "letter": "A",
+  "name": "Angel Island",
+  "slug": "angelisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "US",
+  "country": "United States",
+  "region": "California",
+  "reference": [
+    -122.43046,
+    37.86225
+  ],
+  "source_id": "geonames:5323982",
+  "source_name": "Angel Island",
+  "source_reference": [
+    -122.43046,
+    37.86225
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "San Francisco Bay",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 56,
+  "area_km2": 3.4518207878394556,
+  "gshhg_area_km2": 3.4518207878394556,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2a074a",
+        "#7b4610",
+        "#0db66c",
+        "#9713e9",
+        "#e9934c",
+        "#88e6b4",
+        "#e0aff8"
+      ],
+      "#29240f",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#aeaa7a",
+        "#73ce8f",
+        "#a18ecc",
+        "#d4cba1",
+        "#b6d8cb",
+        "#cbc3e4",
+        "#ece8d5",
+        "#e5f5ea"
+      ],
+      "#cacee8",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 105",
+    "S": "World Chromatic 106"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Pale mineral",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 150.61545494261392,
+    "phase": 5.201027769676565,
+    "centre_x": 0.26883278339187955,
+    "centre_y": -0.37703910599229445,
+    "hue_families": [
+      "Hue 59°",
+      "Hue 146°",
+      "Hue 258°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 10
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -44.51918411254883,
+  "max_land_elevation_m": 238.59832763671875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/654/1581.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/654/1582.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/655/1581.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/655/1582.tif"
+  ],
+  "resolution_m": 5.566407457640015,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=37.86225 +lon_0=-122.43046 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -1467.7222445914042,
+    -1042.1068777551536,
+    954.7782809735301,
+    1091.4076962123613
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 1.3916018644100037,
+  "artwork_print_scale_denominator": 16436.24249303154,
+  "color_mood": "Pale mineral",
+  "background": "#cacee8",
+  "background_name": "World Chromatic 106",
+  "color_family": "Multicolor",
+  "palette": [
+    "#aeaa7a",
+    "#73ce8f",
+    "#a18ecc",
+    "#d4cba1",
+    "#b6d8cb",
+    "#cbc3e4",
+    "#ece8d5",
+    "#e5f5ea"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 57,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      7,
+      7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "5096c8e445095e99504551710db018f8099734c6468f3ba4dc0d24da9875e7ea",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true
+}

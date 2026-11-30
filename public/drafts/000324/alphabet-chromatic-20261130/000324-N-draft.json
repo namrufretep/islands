@@ -1,0 +1,199 @@
+{
+  "id": "000324",
+  "letter": "B",
+  "name": "Benbecula",
+  "slug": "benbecula",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Outer Hebrides",
+  "reference": [
+    -7.27467,
+    57.45769
+  ],
+  "source_id": "geonames:2655911",
+  "source_name": "Benbecula Island",
+  "source_reference": [
+    -7.27467,
+    57.45769
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Benbecula",
+  "largest_settlement_evidence": {
+    "name": "Benbecula",
+    "country": "GB",
+    "lon": -7.34273,
+    "lat": 57.44737,
+    "population": 1219,
+    "source": "https://www.geonames.org/8299868"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 457,
+  "area_km2": 80.99288998467158,
+  "gshhg_area_km2": 80.99288998467158,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#235d48",
+        "#344867",
+        "#805137",
+        "#438e56",
+        "#557198",
+        "#a47065",
+        "#61c399",
+        "#799ac6",
+        "#cc948f"
+      ],
+      "#8c6ca2",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#7628b9",
+        "#b64459",
+        "#3fd6b0",
+        "#ae65ca",
+        "#d67e73",
+        "#87dcaa",
+        "#c2a0dc",
+        "#e3b3b4",
+        "#c1f0d7",
+        "#ebd8f3"
+      ],
+      "#e5ecdf",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 015",
+    "S": "World Chromatic 016"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Smoky pigment",
+    "field_mode": "halo",
+    "field_angle_degrees": 332.526278796587,
+    "phase": 6.232252311402393,
+    "centre_x": -0.007036446793045492,
+    "centre_y": -0.510938115404874,
+    "hue_families": [
+      "Hue 146°",
+      "Hue 218°",
+      "Hue 13°"
+    ],
+    "palette_stop_count": 9,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 16
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -16.059246063232422,
+  "max_land_elevation_m": 116.98272705078125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/981/622.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/981/623.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/982/622.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/982/623.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/983/622.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/983/623.tif"
+  ],
+  "resolution_m": 29.429702682856455,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=57.45769 +lon_0=-7.27467 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -8375.007233193033,
+    -6755.452022616457,
+    4432.799374386094,
+    4207.570056602565
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 7.357425670714114,
+  "artwork_print_scale_denominator": 86898.72839426118,
+  "color_mood": "Smoky pigment",
+  "background": "#8c6ca2",
+  "background_name": "World Chromatic 015",
+  "color_family": "Multicolor",
+  "palette": [
+    "#235d48",
+    "#344867",
+    "#805137",
+    "#438e56",
+    "#557198",
+    "#a47065",
+    "#61c399",
+    "#799ac6",
+    "#cc948f"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 41,
+    "shadow_distance_px": 15,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      11,
+      11
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "13dcac34bdf7a38f21de3d1918532300ebcfec366906fc99041b788d120af67f",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 9,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true
+}

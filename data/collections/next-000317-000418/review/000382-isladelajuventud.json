@@ -1,0 +1,135 @@
+{
+  "id": "000382",
+  "letter": "I",
+  "name": "Isla de la Juventud",
+  "slug": "isladelajuventud",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CU",
+  "country": "Cuba",
+  "region": "Canarreos Archipelago",
+  "reference": [
+    -82.83298,
+    21.71282
+  ],
+  "source_id": "geonames:3555601",
+  "source_name": "Isla de la Juventud",
+  "source_reference": [
+    -82.83298,
+    21.71282
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Nueva Gerona",
+  "largest_settlement_evidence": {
+    "name": "Nueva Gerona",
+    "country": "CU",
+    "lon": -82.80662,
+    "lat": 21.88759,
+    "population": 20264,
+    "source": "https://www.geonames.org/3545867"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1812,
+  "area_km2": 2233.8086493455357,
+  "gshhg_area_km2": 2233.8086493455357,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#170c31",
+        "#47120d",
+        "#165516",
+        "#311d66",
+        "#792a20",
+        "#2f8828",
+        "#5e1daa",
+        "#b0322e",
+        "#3ec034"
+      ],
+      "#191610",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#613b24",
+        "#277a33",
+        "#1f2c9f",
+        "#af8d2d",
+        "#26d241",
+        "#3c39dc",
+        "#c98e69",
+        "#72dd9a",
+        "#9594d8",
+        "#ebce9e"
+      ],
+      "#1e4c57",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 131",
+    "S": "World Chromatic 132"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 282.1337385586013,
+      "phase": 0.8900967883041119,
+      "centre_x": 0.05671566525866578,
+      "centre_y": 0.12513602853134487,
+      "hue_families": [
+        "Hue 257°",
+        "Hue 359°",
+        "Hue 112°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 249.8368215506344,
+      "phase": 4.518516529360465,
+      "centre_x": 0.6060353512626763,
+      "centre_y": -0.5996376960733979,
+      "hue_families": [
+        "Hue 35°",
+        "Hue 132°",
+        "Hue 245°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 12
+    }
+  }
+}

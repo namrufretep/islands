@@ -1,0 +1,131 @@
+{
+  "id": "000339",
+  "letter": "O",
+  "name": "Orkney Mainland",
+  "slug": "orkneymainland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Orkney",
+  "reference": [
+    -3.25,
+    59.0
+  ],
+  "source_id": "geonames:2643176",
+  "source_name": "Mainland",
+  "source_reference": [
+    -3.25,
+    59.0
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Kirkwall",
+  "largest_settlement_evidence": {
+    "name": "Kirkwall",
+    "country": "GB",
+    "lon": -2.95873,
+    "lat": 58.98479,
+    "population": 7150,
+    "source": "https://www.geonames.org/2645198"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1652,
+  "area_km2": 596.3531695169162,
+  "gshhg_area_km2": 596.3531695169162,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2c0222",
+        "#683806",
+        "#1c9245",
+        "#d6189f",
+        "#f0813c",
+        "#78f4bf",
+        "#f2bae9"
+      ],
+      "#101e10",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#435615",
+        "#1a795c",
+        "#a11b6b",
+        "#63c71c",
+        "#26e5a4",
+        "#e54edc",
+        "#b1ed6e",
+        "#93f0db"
+      ],
+      "#1e163c",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 045",
+    "S": "World Chromatic 046"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 358.0761503620819,
+      "phase": 2.5904123751510224,
+      "centre_x": 0.2753212968474674,
+      "centre_y": -0.1535664821918553,
+      "hue_families": [
+        "Hue 311°",
+        "Hue 23°",
+        "Hue 152°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 33.94775687615096,
+      "phase": 6.007422756318562,
+      "centre_x": 0.09429547151162954,
+      "centre_y": -0.22260371510197846,
+      "hue_families": [
+        "Hue 89°",
+        "Hue 172°",
+        "Hue 312°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 14
+    }
+  }
+}

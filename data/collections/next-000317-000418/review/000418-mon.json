@@ -1,0 +1,135 @@
+{
+  "id": "000418",
+  "letter": "M",
+  "name": "Møn",
+  "slug": "mon",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "DK",
+  "country": "Denmark",
+  "region": "Danish islands",
+  "reference": [
+    12.33333,
+    55.0
+  ],
+  "source_id": "geonames:2616780",
+  "source_name": "Møn",
+  "source_reference": [
+    12.33333,
+    55.0
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Baltic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Stege",
+  "largest_settlement_evidence": {
+    "name": "Stege",
+    "country": "DK",
+    "lon": 12.28461,
+    "lat": 54.98704,
+    "population": 3811,
+    "source": "https://www.geonames.org/2612689"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 627,
+  "area_km2": 225.74865717176831,
+  "gshhg_area_km2": 225.74865717176831,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#27330a",
+        "#0d4741",
+        "#431754",
+        "#517111",
+        "#227777",
+        "#6f2090",
+        "#6b9b2c",
+        "#2dabb1",
+        "#c026cf"
+      ],
+      "#0a0c1f",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#1e4a67",
+        "#7c2567",
+        "#987b26",
+        "#3973a2",
+        "#c133c5",
+        "#c6b04f",
+        "#5da3d5",
+        "#cb7ed1",
+        "#dbbe90",
+        "#a3c5e5"
+      ],
+      "#571f2d",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 203",
+    "S": "World Chromatic 204"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 259.77354999353315,
+      "phase": 0.3789520983553704,
+      "centre_x": -0.21604842883757264,
+      "centre_y": 0.5165154256744667,
+      "hue_families": [
+        "Hue 78°",
+        "Hue 184°",
+        "Hue 295°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 337.7742812116675,
+      "phase": 4.137129685083968,
+      "centre_x": -0.548629468068123,
+      "centre_y": 0.3511762218197031,
+      "hue_families": [
+        "Hue 215°",
+        "Hue 309°",
+        "Hue 47°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 12
+    }
+  }
+}

@@ -1,0 +1,113 @@
+name: Render remaining 19 islands and prepare review gallery
+on:
+  push:
+    branches:
+      - artworks/000317-000418
+    paths:
+      - '.github/workflows/render-next-102.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - start: 317
+            end: 341
+          - start: 342
+            end: 366
+          - start: 367
+            end: 391
+          - start: 392
+            end: 418
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install rendering dependencies
+        run: python -m pip install numpy scipy pillow shapely pyproj rasterio geopandas pyogrio
+      - name: Fetch physical shoreline and city datasets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/island-data/gshhg"
+          curl --fail --location --retry 3 --max-time 300 https://github.com/GenericMappingTools/gshhg-gmt/releases/download/2.3.7/gshhg-shp-2.3.7.zip -o "$RUNNER_TEMP/island-data/gshhg.zip" || curl --fail --location --retry 3 --max-time 300 https://ftp.soest.hawaii.edu/gshhg/gshhg-shp-2.3.7.zip -o "$RUNNER_TEMP/island-data/gshhg.zip"
+          unzip -q "$RUNNER_TEMP/island-data/gshhg.zip" -d "$RUNNER_TEMP/island-data/gshhg"
+          test -f "$RUNNER_TEMP/island-data/gshhg/GSHHS_shp/f/GSHHS_f_L1.shp"
+          curl --fail --location --retry 3 --max-time 300 https://download.geonames.org/export/dump/cities500.zip -o "$RUNNER_TEMP/island-data/cities500.zip"
+      - name: Render and validate individual island pairs
+        run: |
+          python scripts/prepare_next_102.py --source-dir "$RUNNER_TEMP/island-data/gshhg" --cities "$RUNNER_TEMP/island-data/cities500.zip" --cache "$RUNNER_TEMP/terrain-cache" --start ${{ matrix.start }} --end ${{ matrix.end }} --render --retry-only
+      - name: Preserve draft pairs and validation reports even if a candidate fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retry-${{ matrix.start }}-${{ matrix.end }}
+          path: |
+            data/collections/next-000317-000418/batch-*
+            public/drafts/*/alphabet-chromatic-20261130/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
+  stage:
+    needs: render
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: artworks/000317-000418
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow shapely
+      - name: Recover the 83 successful pairs from the second run
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46366299003
+          github-token: ${{ github.token }}
+          pattern: islands-*
+          path: ${{ runner.temp }}/previous-islands
+      - name: Recover the latest retry pairs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: retry-*
+          path: ${{ runner.temp }}/retry-islands
+      - name: Validate exact images and stage preview registry
+        run: |
+          python scripts/stage_next_102_review.py --archive "$RUNNER_TEMP/previous-islands" --archive "$RUNNER_TEMP/retry-islands"
+      - name: Preserve contact sheets and validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: islands-review-sheets
+          path: data/collections/next-000317-000418/review/
+          retention-days: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test and build review gallery
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Commit only to review branch after checks pass
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/data/island-index-review.json docs/index-data-review.json data/collections/next-000317-000418/review public/drafts
+          git diff --cached --stat
+          git commit -m "Stage verified ISLANDS artwork pairs for visual review"
+          git push origin HEAD:artworks/000317-000418

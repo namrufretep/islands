@@ -1,0 +1,131 @@
+{
+  "id": "000335",
+  "letter": "L",
+  "name": "Langeland",
+  "slug": "langeland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "DK",
+  "country": "Denmark",
+  "region": "Danish islands",
+  "reference": [
+    10.78572,
+    54.94252
+  ],
+  "source_id": "geonames:2617956",
+  "source_name": "Langeland",
+  "source_reference": [
+    10.78572,
+    54.94252
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Baltic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Tranekær",
+  "largest_settlement_evidence": {
+    "name": "Tranekær",
+    "country": "DK",
+    "lon": 10.84381,
+    "lat": 54.9976,
+    "population": 11841,
+    "source": "https://www.geonames.org/2611307"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 711,
+  "area_km2": 294.0229317594752,
+  "gshhg_area_km2": 294.0229317594752,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2a032a",
+        "#5f280f",
+        "#0aa460",
+        "#bf1ecf",
+        "#ef6c3e",
+        "#77f6b3",
+        "#f3b8f4"
+      ],
+      "#191d11",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#565813",
+        "#177c57",
+        "#932891",
+        "#a4bc27",
+        "#2ae180",
+        "#cd4aea",
+        "#d1df7c",
+        "#90f4c8"
+      ],
+      "#221f32",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 037",
+    "S": "World Chromatic 038"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 250.8182536109505,
+      "phase": 2.8686922858459023,
+      "centre_x": -0.037453906097862144,
+      "centre_y": 0.06222992206348632,
+      "hue_families": [
+        "Hue 291°",
+        "Hue 18°",
+        "Hue 159°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 134.4702409200165,
+      "phase": 0.29409697070270086,
+      "centre_x": -0.06594446144793864,
+      "centre_y": -0.17071956125963328,
+      "hue_families": [
+        "Hue 69°",
+        "Hue 153°",
+        "Hue 297°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 14
+    }
+  }
+}

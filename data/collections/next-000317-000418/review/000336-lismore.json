@@ -1,0 +1,128 @@
+{
+  "id": "000336",
+  "letter": "L",
+  "name": "Lismore",
+  "slug": "lismore",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Inner Hebrides",
+  "reference": [
+    -5.55,
+    56.48333
+  ],
+  "source_id": "geonames:2644406",
+  "source_name": "Lismore Island",
+  "source_reference": [
+    -5.55,
+    56.48333
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Loch Linnhe",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 186,
+  "area_km2": 24.67960497865887,
+  "gshhg_area_km2": 24.67960497865887,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2f4550",
+        "#722774",
+        "#7d7e38",
+        "#46798c",
+        "#955884",
+        "#a79661",
+        "#779aad",
+        "#ce71cc",
+        "#d4d487"
+      ],
+      "#b05e67",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#b72935",
+        "#aecc2f",
+        "#53a1c1",
+        "#d55a80",
+        "#b3d178",
+        "#8cb7d7",
+        "#e19ca0",
+        "#d0e6b1",
+        "#c3daee",
+        "#f3d8e4"
+      ],
+      "#deede0",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 039",
+    "S": "World Chromatic 040"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Smoky pigment",
+      "field_mode": "halo",
+      "field_angle_degrees": 225.13488075078575,
+      "phase": 5.366514096872303,
+      "centre_x": 0.5634645717245562,
+      "centre_y": 0.0018677010658502136,
+      "hue_families": [
+        "Hue 206°",
+        "Hue 311°",
+        "Hue 49°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Mist and fluorescence",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 5.756688050319418,
+      "phase": 2.1125275515245305,
+      "centre_x": 0.4731812606561222,
+      "centre_y": -0.58426982727312,
+      "hue_families": [
+        "Hue 344°",
+        "Hue 75°",
+        "Hue 199°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 16
+    }
+  }
+}

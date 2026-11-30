@@ -1,0 +1,131 @@
+{
+  "id": "000385",
+  "letter": "L",
+  "name": "Long Island (New York)",
+  "slug": "longislandnewyork",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "US",
+  "country": "United States",
+  "region": "New York",
+  "reference": [
+    -73.06622,
+    40.81677
+  ],
+  "source_id": "geonames:5125123",
+  "source_name": "Long Island",
+  "source_reference": [
+    -73.06622,
+    40.81677
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Brooklyn",
+  "largest_settlement_evidence": {
+    "name": "Brooklyn",
+    "country": "US",
+    "lon": -73.94958,
+    "lat": 40.6501,
+    "population": 2736074,
+    "source": "https://www.geonames.org/5110302"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 5239,
+  "area_km2": 3121.264357316502,
+  "gshhg_area_km2": 3121.264357316502,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#451a0d",
+        "#277218",
+        "#107eb3",
+        "#da3b23",
+        "#6eee47",
+        "#81bced",
+        "#f5bbb2"
+      ],
+      "#102824",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#64c48a",
+        "#7991c8",
+        "#d08aab",
+        "#aacaba",
+        "#acb8e2",
+        "#e1c6cf",
+        "#d6ebdc",
+        "#e8edf2"
+      ],
+      "#e5ccdc",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 137",
+    "S": "World Chromatic 138"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 275.72716450407046,
+      "phase": 4.909480280873003,
+      "centre_x": 0.40764685367529674,
+      "centre_y": 0.05916106409763322,
+      "hue_families": [
+        "Hue 2°",
+        "Hue 101°",
+        "Hue 203°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 212.26869129848964,
+      "phase": 4.001041845040699,
+      "centre_x": 0.11563216580602176,
+      "centre_y": -0.254265624652321,
+      "hue_families": [
+        "Hue 140°",
+        "Hue 221°",
+        "Hue 343°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 10
+    }
+  }
+}

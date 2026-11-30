@@ -1,0 +1,197 @@
+{
+  "id": "000377",
+  "letter": "E",
+  "name": "Eleuthera",
+  "slug": "eleuthera",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "BS",
+  "country": "Bahamas",
+  "region": "Bahamas",
+  "reference": [
+    -76.14418,
+    25.13472
+  ],
+  "source_id": "geonames:3572435",
+  "source_name": "Eleuthera Island",
+  "source_reference": [
+    -76.14418,
+    25.13472
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Freetown",
+  "largest_settlement_evidence": {
+    "name": "Freetown",
+    "country": "BS",
+    "lon": -76.27705,
+    "lat": 24.77894,
+    "population": 3137,
+    "source": "https://www.geonames.org/10793775"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2707,
+  "area_km2": 464.0291956192074,
+  "gshhg_area_km2": 464.0291956192074,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4d042c",
+        "#7e690d",
+        "#1ea64d",
+        "#d62675",
+        "#ead44c",
+        "#81edbd",
+        "#f9aee5"
+      ],
+      "#102816",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#80bc6c",
+        "#78bbca",
+        "#ce8bd0",
+        "#bdd3a1",
+        "#acd4e2",
+        "#e7c0df",
+        "#dfead6",
+        "#e7eef3"
+      ],
+      "#d1c6eb",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 121",
+    "S": "World Chromatic 122"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Pale mineral",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 231.3119290123192,
+    "phase": 3.4339569070235734,
+    "centre_x": 0.31989433009760315,
+    "centre_y": -0.5854945378921325,
+    "hue_families": [
+      "Hue 99°",
+      "Hue 197°",
+      "Hue 302°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 10
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -215.81179809570312,
+  "max_land_elevation_m": 140.6973876953125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/146/218.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/146/219.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/146/220.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/147/218.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/147/219.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/147/220.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/148/218.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/148/219.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/148/220.tif"
+  ],
+  "resolution_m": 243.16333713800876,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=25.13472 +lon_0=-76.14418 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -65446.99894664132,
+    -58265.31645787357,
+    3070.0242791839873,
+    47559.367864587846
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 60.79083428450219,
+  "artwork_print_scale_denominator": 718001.9797382149,
+  "color_mood": "Pale mineral",
+  "background": "#d1c6eb",
+  "background_name": "World Chromatic 122",
+  "color_family": "Multicolor",
+  "palette": [
+    "#80bc6c",
+    "#78bbca",
+    "#ce8bd0",
+    "#bdd3a1",
+    "#acd4e2",
+    "#e7c0df",
+    "#dfead6",
+    "#e7eef3"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 54,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      7,
+      7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "610fdff5d1c94f328f693518ee09d32903532798871689649268142a65e50d27",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true
+}

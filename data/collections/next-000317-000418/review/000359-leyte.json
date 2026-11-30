@@ -1,0 +1,131 @@
+{
+  "id": "000359",
+  "letter": "L",
+  "name": "Leyte",
+  "slug": "leyte",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PH",
+  "country": "Philippines",
+  "region": "Eastern Visayas",
+  "reference": [
+    124.87607,
+    10.85957
+  ],
+  "source_id": "geonames:1706802",
+  "source_name": "Leyte Island",
+  "source_reference": [
+    124.87607,
+    10.85957
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Camotes Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Tacloban",
+  "largest_settlement_evidence": {
+    "name": "Tacloban",
+    "country": "PH",
+    "lon": 125.00472,
+    "lat": 11.24333,
+    "population": 259353,
+    "source": "https://www.geonames.org/1684712"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 4175,
+  "area_km2": 7058.655217038127,
+  "gshhg_area_km2": 7058.655217038127,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#271f07",
+        "#056935",
+        "#5708a5",
+        "#c2cd20",
+        "#48e56f",
+        "#cb7af2",
+        "#f3f3b9"
+      ],
+      "#0d1521",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#145857",
+        "#33167d",
+        "#946c27",
+        "#25a4bf",
+        "#713dce",
+        "#db9459",
+        "#77bde5",
+        "#b290f3"
+      ],
+      "#351d29",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 085",
+    "S": "World Chromatic 086"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 29.830062931798032,
+      "phase": 5.3769931647139595,
+      "centre_x": 0.6065455823864071,
+      "centre_y": -0.36150393081991405,
+      "hue_families": [
+        "Hue 52°",
+        "Hue 139°",
+        "Hue 280°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 199.64626749791995,
+      "phase": 5.764204148441551,
+      "centre_x": 0.03991089033350137,
+      "centre_y": -0.465816829242556,
+      "hue_families": [
+        "Hue 189°",
+        "Hue 262°",
+        "Hue 39°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 14
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "000326",
+  "letter": "C",
+  "name": "Colonsay",
+  "slug": "colonsay",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Inner Hebrides",
+  "reference": [
+    -6.21667,
+    56.06667
+  ],
+  "source_id": "geonames:2652533",
+  "source_name": "Colonsay",
+  "source_reference": [
+    -6.21667,
+    56.06667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 275,
+  "area_km2": 41.736145246726046,
+  "gshhg_area_km2": 41.736145246726046,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#330a13",
+        "#4a3b0b",
+        "#123759",
+        "#72104a",
+        "#756724",
+        "#22688e",
+        "#9e2954",
+        "#aba832",
+        "#237ed1"
+      ],
+      "#0f1a11",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#326420",
+        "#24427e",
+        "#a11d74",
+        "#36a63e",
+        "#309cc8",
+        "#cc4992",
+        "#7cdc56",
+        "#6db6e1",
+        "#e08cc2",
+        "#b4eb9e"
+      ],
+      "#262253",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 019",
+    "S": "World Chromatic 020"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 102.59354921111535,
+      "phase": 3.090196079566048,
+      "centre_x": -0.2888609378688317,
+      "centre_y": 0.5634500709780227,
+      "hue_families": [
+        "Hue 336°",
+        "Hue 53°",
+        "Hue 205°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 186.81205637370053,
+      "phase": 5.8119548459480415,
+      "centre_x": 0.21265017777800055,
+      "centre_y": 0.30529725531235596,
+      "hue_families": [
+        "Hue 114°",
+        "Hue 208°",
+        "Hue 330°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 12
+    }
+  }
+}

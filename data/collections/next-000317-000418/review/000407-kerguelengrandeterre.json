@@ -1,0 +1,133 @@
+{
+  "id": "000407",
+  "letter": "K",
+  "name": "Kerguelen (Grande Terre)",
+  "slug": "kerguelengrandeterre",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "TF",
+  "country": "French Southern Territories",
+  "region": "Kerguelen Islands",
+  "reference": [
+    69.5,
+    -49.25
+  ],
+  "source_id": "geonames:1546557",
+  "source_name": "Île Kerguelen",
+  "source_reference": [
+    69.5,
+    -49.25
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Port-aux-Français",
+  "largest_settlement_evidence": {
+    "name": "Port-aux-Français",
+    "country": "TF",
+    "lon": 70.21937,
+    "lat": -49.34916,
+    "population": 45,
+    "source": "https://www.geonames.org/1546102"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 10197,
+  "area_km2": 6790.5307845176585,
+  "gshhg_area_km2": 6790.5307845176585,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 1,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2a042a",
+        "#680b05",
+        "#1c913a",
+        "#c525c8",
+        "#ef623e",
+        "#86e69c",
+        "#f2baf0"
+      ],
+      "#1b200e",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#445a11",
+        "#0f8438",
+        "#5a1aa1",
+        "#85bc27",
+        "#23e99a",
+        "#6d48ec",
+        "#c0e379",
+        "#95efc4"
+      ],
+      "#1d1b37",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 181",
+    "S": "World Chromatic 182"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 73.99144847478442,
+      "phase": 4.788528037491703,
+      "centre_x": 0.46297772794053393,
+      "centre_y": 0.10777276262448798,
+      "hue_families": [
+        "Hue 292°",
+        "Hue 11°",
+        "Hue 134°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 37.2830547905734,
+      "phase": 0.33426621235859005,
+      "centre_x": -0.1522783494835061,
+      "centre_y": -0.22776335076546056,
+      "hue_families": [
+        "Hue 70°",
+        "Hue 148°",
+        "Hue 260°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 14
+    }
+  }
+}

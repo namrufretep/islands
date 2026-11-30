@@ -1,0 +1,135 @@
+{
+  "id": "000378",
+  "letter": "G",
+  "name": "Grand Cayman",
+  "slug": "grandcayman",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "KY",
+  "country": "Cayman Islands",
+  "region": "Cayman Islands",
+  "reference": [
+    -81.2487,
+    19.32281
+  ],
+  "source_id": "geonames:3580656",
+  "source_name": "Grand Cayman",
+  "source_reference": [
+    -81.2487,
+    19.32281
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "George Town",
+  "largest_settlement_evidence": {
+    "name": "George Town",
+    "country": "KY",
+    "lon": -81.37436,
+    "lat": 19.2866,
+    "population": 29370,
+    "source": "https://www.geonames.org/3580661"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 723,
+  "area_km2": 209.17315050970166,
+  "gshhg_area_km2": 209.17315050970166,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0a1033",
+        "#4a0a43",
+        "#255615",
+        "#1e2364",
+        "#871268",
+        "#49951b",
+        "#304197",
+        "#bd21a5",
+        "#73cb2a"
+      ],
+      "#1f0f0a",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#682e1d",
+        "#2f7d24",
+        "#252d9a",
+        "#ba3721",
+        "#5bc533",
+        "#525dc3",
+        "#d98c59",
+        "#9bd47b",
+        "#8998e3",
+        "#e4b7a4"
+      ],
+      "#274e37",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 123",
+    "S": "World Chromatic 124"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 239.82687243250433,
+      "phase": 2.9517359754419537,
+      "centre_x": -0.07762921341289353,
+      "centre_y": 0.051641756968705765,
+      "hue_families": [
+        "Hue 237°",
+        "Hue 315°",
+        "Hue 102°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 305.3634417627548,
+      "phase": 1.6952399915181136,
+      "centre_x": 0.5486076462841002,
+      "centre_y": 0.44129162300535596,
+      "hue_families": [
+        "Hue 14°",
+        "Hue 106°",
+        "Hue 223°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 12
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "000352",
+  "letter": "D",
+  "name": "Daito (Minamidaitō-jima)",
+  "slug": "daitominamidaitojima",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Daito Islands",
+  "reference": [
+    131.23975,
+    25.84027
+  ],
+  "source_id": "geonames:1857193",
+  "source_name": "Minamidaitō Jima",
+  "source_reference": [
+    131.23975,
+    25.84027
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Philippine Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Zaisho",
+  "largest_settlement_evidence": {
+    "name": "Zaisho",
+    "country": "JP",
+    "lon": 131.23039,
+    "lat": 25.83158,
+    "population": 1285,
+    "source": "https://www.geonames.org/1848007"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 110,
+  "area_km2": 31.065813458822518,
+  "gshhg_area_km2": 31.065813458822518,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#432d53",
+        "#70382b",
+        "#40765a",
+        "#70458d",
+        "#a24b56",
+        "#5faa79",
+        "#9c77ad",
+        "#c9777f",
+        "#96c5ac"
+      ],
+      "#a6a268",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#b3b72a",
+        "#27d381",
+        "#453fd6",
+        "#cbc563",
+        "#7acfa3",
+        "#8c87dc",
+        "#e8e895",
+        "#afe8c0",
+        "#cac2ef",
+        "#f2f6d5"
+      ],
+      "#dbddf0",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 071",
+    "S": "World Chromatic 072"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Smoky pigment",
+      "field_mode": "halo",
+      "field_angle_degrees": 205.15598152785648,
+      "phase": 1.91802383482313,
+      "centre_x": 0.5767492668002582,
+      "centre_y": 0.48902506845057137,
+      "hue_families": [
+        "Hue 287°",
+        "Hue 5°",
+        "Hue 142°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Mist and fluorescence",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 217.37328021210223,
+      "phase": 4.033894653309028,
+      "centre_x": 0.4835871498203649,
+      "centre_y": 0.39152474412003657,
+      "hue_families": [
+        "Hue 64°",
+        "Hue 142°",
+        "Hue 255°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 16
+    }
+  }
+}

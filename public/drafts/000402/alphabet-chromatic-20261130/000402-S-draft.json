@@ -1,0 +1,196 @@
+{
+  "id": "000402",
+  "letter": "H",
+  "name": "Heard Island",
+  "slug": "heardisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "HM",
+  "country": "Heard Island and McDonald Islands",
+  "region": "Subantarctic",
+  "reference": [
+    73.5,
+    -53.1
+  ],
+  "source_id": "geonames:1547315",
+  "source_name": "Heard Island",
+  "source_reference": [
+    73.5,
+    -53.1
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Southern Ocean",
+  "ocean": "Southern Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 651,
+  "area_km2": 389.4933189910048,
+  "gshhg_area_km2": 389.4933189910048,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#34090e",
+        "#474a0b",
+        "#172954",
+        "#6f1913",
+        "#5f7f1a",
+        "#203790",
+        "#a23525",
+        "#adbd21",
+        "#384cbc"
+      ],
+      "#0f1a10",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#246136",
+        "#1b2387",
+        "#992532",
+        "#26b544",
+        "#3d49bb",
+        "#dc3d39",
+        "#64ce74",
+        "#6a76e5",
+        "#df8d92",
+        "#9cedb2"
+      ],
+      "#431c59",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 171",
+    "S": "World Chromatic 172"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Oxidised accents",
+    "field_mode": "confluence",
+    "field_angle_degrees": 359.6543506166317,
+    "phase": 4.085006644349966,
+    "centre_x": -0.49088513817212687,
+    "centre_y": -0.45657238771209263,
+    "hue_families": [
+      "Hue 135°",
+      "Hue 238°",
+      "Hue 4°"
+    ],
+    "palette_stop_count": 10,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 12
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -243.1863250732422,
+  "max_land_elevation_m": 2723.30859375,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/720/689.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/720/690.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/720/691.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/721/689.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/721/690.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/721/691.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/722/689.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/722/690.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/722/691.tif"
+  ],
+  "resolution_m": 93.73405144699962,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-53.1 +lon_0=73.5 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -17521.251539858098,
+    -10902.607955661771,
+    23271.807649876133,
+    15515.009423638345
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 23.433512861749904,
+  "artwork_print_scale_denominator": 276773.7739576761,
+  "color_mood": "Oxidised accents",
+  "background": "#431c59",
+  "background_name": "World Chromatic 172",
+  "color_family": "Multicolor",
+  "palette": [
+    "#246136",
+    "#1b2387",
+    "#992532",
+    "#26b544",
+    "#3d49bb",
+    "#dc3d39",
+    "#64ce74",
+    "#6a76e5",
+    "#df8d92",
+    "#9cedb2"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "top",
+    "azimuth_degrees": 0,
+    "elevation_degrees": 36,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.0,
+      -1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      12
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "b492c2189441e863ffc6710441f28812951ff3f333acff6185a74e6057acd12a",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 10,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true
+}

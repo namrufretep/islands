@@ -1,0 +1,131 @@
+{
+  "id": "000365",
+  "letter": "S",
+  "name": "Sumbawa",
+  "slug": "sumbawa",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "West Nusa Tenggara",
+  "reference": [
+    118.0,
+    -8.75
+  ],
+  "source_id": "geonames:1626187",
+  "source_name": "Pulau Sumbawa",
+  "source_reference": [
+    118.0,
+    -8.75
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Flores Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Bima",
+  "largest_settlement_evidence": {
+    "name": "Bima",
+    "country": "ID",
+    "lon": 118.72667,
+    "lat": -8.46006,
+    "population": 165113,
+    "source": "https://www.geonames.org/1648759"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 8268,
+  "area_km2": 14541.545747781429,
+  "gshhg_area_km2": 14541.545747781429,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2d0b47",
+        "#821609",
+        "#42a91a",
+        "#7a28d4",
+        "#ea4b60",
+        "#a5e985",
+        "#d4b4f3"
+      ],
+      "#222216",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#bdab6b",
+        "#75cc77",
+        "#8890d2",
+        "#cebda6",
+        "#bbd5b9",
+        "#c7c7e1",
+        "#eeead3",
+        "#e5f5e7"
+      ],
+      "#d1dde1",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 097",
+    "S": "World Chromatic 098"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 292.5029980356077,
+      "phase": 0.7563934711307091,
+      "centre_x": 0.6274887916034951,
+      "centre_y": 0.1145311374192376,
+      "hue_families": [
+        "Hue 262°",
+        "Hue 358°",
+        "Hue 98°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 161.61806903375128,
+      "phase": 5.998226935334428,
+      "centre_x": -0.22224735588859484,
+      "centre_y": -0.6344774376417895,
+      "hue_families": [
+        "Hue 39°",
+        "Hue 123°",
+        "Hue 231°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 10
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "id": "000417",
+  "letter": "A",
+  "name": "Ammassalik Island",
+  "slug": "ammassalikisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GL",
+  "country": "Greenland",
+  "region": "East Greenland",
+  "reference": [
+    -37.58333,
+    65.71667
+  ],
+  "source_id": "geonames:3424605",
+  "source_name": "Ammassalik Ø",
+  "source_reference": [
+    -37.58333,
+    65.71667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2041,
+  "area_km2": 717.1508980402779,
+  "gshhg_area_km2": 717.1508980402779,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#054d34",
+        "#0f2c7c",
+        "#a14a23",
+        "#1ae28f",
+        "#4861ee",
+        "#e89f87",
+        "#adfbe8"
+      ],
+      "#2a0e1d",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#b76dbb",
+        "#ba9287",
+        "#8fcba0",
+        "#c8abc9",
+        "#d4c5b9",
+        "#c8e0c8",
+        "#ebd6ea",
+        "#f5ece5"
+      ],
+      "#dae2d0",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 201",
+    "S": "World Chromatic 202"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Pale mineral",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 154.03827152699196,
+    "phase": 3.924776812218007,
+    "centre_x": -0.4959700062864192,
+    "centre_y": -0.13402097041184102,
+    "hue_families": [
+      "Hue 300°",
+      "Hue 25°",
+      "Hue 131°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 10
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -77.96576690673828,
+  "max_land_elevation_m": 1322.1619873046875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/403/260.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/403/261.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/403/262.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/404/260.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/404/261.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/404/262.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/405/260.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/405/261.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/405/262.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/406/260.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/406/261.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/406/262.tif"
+  ],
+  "resolution_m": 86.25772539554666,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=65.71667 +lon_0=-37.58333 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -17398.87403991882,
+    -17420.945136461116,
+    16398.829577490673,
+    20118.416955680786
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 21.564431348886664,
+  "artwork_print_scale_denominator": 254698.00805771654,
+  "color_mood": "Pale mineral",
+  "background": "#dae2d0",
+  "background_name": "World Chromatic 202",
+  "color_family": "Multicolor",
+  "palette": [
+    "#b76dbb",
+    "#ba9287",
+    "#8fcba0",
+    "#c8abc9",
+    "#d4c5b9",
+    "#c8e0c8",
+    "#ebd6ea",
+    "#f5ece5"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 39,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      7,
+      7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "5b501a4882785b67ffdb6da41fe784eafb3354ae326743b5a94332a599fd9d16",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true
+}

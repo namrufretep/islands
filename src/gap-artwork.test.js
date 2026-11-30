@@ -1,3 +1,4 @@
+import {expectedIslands,expectedEditions,additions,addedAliases} from './review-inventory-test-helper.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ const config=JSON.parse(readFileSync(new URL('../data/collections/gaps-000309-00
 
 test('the eight existing registry gaps each gain two originals without adding map entries',()=>{
  const registry=value('registry'),ids=value('draftIds'),editions=value('previewEditions');
- assert.equal(config.length,8);assert.equal(registry.length,316);assert.equal(Object.keys(ids).length,316);assert.equal(editions.length,632);
+ assert.equal(config.length,8);assert.equal(registry.length,expectedIslands);assert.equal(Object.keys(ids).length,expectedIslands);assert.equal(editions.length,expectedEditions);
  assert.ok(registry.every(r=>ids[r[0]]));
  const backgrounds=new Set(),directions=new Set();
  for(const c of config){

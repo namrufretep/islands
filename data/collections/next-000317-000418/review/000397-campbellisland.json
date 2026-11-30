@@ -1,0 +1,124 @@
+{
+  "id": "000397",
+  "letter": "C",
+  "name": "Campbell Island",
+  "slug": "campbellisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "NZ",
+  "country": "New Zealand",
+  "region": "Subantarctic islands",
+  "reference": [
+    169.1809160399061,
+    -52.540458
+  ],
+  "source_id": "geonames:2192678",
+  "source_name": "Campbell Island",
+  "source_reference": [
+    169.08333,
+    -52.5
+  ],
+  "source_reference_adjusted": true,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Southern Ocean",
+  "ocean": "Southern Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 725,
+  "area_km2": 116.572849193503,
+  "gshhg_area_km2": 116.572849193503,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#46420c",
+        "#0c7e6e",
+        "#2c17ac",
+        "#eddb0f",
+        "#4aebb8",
+        "#937fef",
+        "#f1f9ae"
+      ],
+      "#111627",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#66a1c2",
+        "#c879bd",
+        "#c2c992",
+        "#9ec8d6",
+        "#deb0dd",
+        "#dedfc8",
+        "#d4e7ed",
+        "#f5e6f0"
+      ],
+      "#e6d0cb",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 161",
+    "S": "World Chromatic 162"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 224.28420014252825,
+      "phase": 2.0616636977778975,
+      "centre_x": -0.2544719972833591,
+      "centre_y": -0.19084853117722284,
+      "hue_families": [
+        "Hue 62°",
+        "Hue 166°",
+        "Hue 249°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 3.3000422139068064,
+      "phase": 4.830115705892873,
+      "centre_x": 0.5205765791530718,
+      "centre_y": 0.03918594692489452,
+      "hue_families": [
+        "Hue 200°",
+        "Hue 305°",
+        "Hue 66°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 10
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "000353",
+  "letter": "F",
+  "name": "Fukue",
+  "slug": "fukue",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Goto Islands",
+  "reference": [
+    128.74263,
+    32.69106
+  ],
+  "source_id": "geonames:1863992",
+  "source_name": "Fukue Jima",
+  "source_reference": [
+    128.74263,
+    32.69106
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "East China Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Gotō",
+  "largest_settlement_evidence": {
+    "name": "Gotō",
+    "country": "JP",
+    "lon": 128.8068,
+    "lat": 32.68418,
+    "population": 34391,
+    "source": "https://www.geonames.org/11612559"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1352,
+  "area_km2": 340.67443772319274,
+  "gshhg_area_km2": 340.67443772319274,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#08374a",
+        "#541477",
+        "#91a123",
+        "#1874e5",
+        "#b857df",
+        "#d0f17d",
+        "#aeeafa"
+      ],
+      "#2b0d18",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#b17787",
+        "#ccc775",
+        "#8bcfd0",
+        "#cba9bc",
+        "#d4d4b9",
+        "#c9dfdc",
+        "#eed3e0",
+        "#f0f5e6"
+      ],
+      "#c9e9cf",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 073",
+    "S": "World Chromatic 074"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 233.23642213004328,
+      "phase": 5.060718637169051,
+      "centre_x": 0.6228297262264247,
+      "centre_y": 0.29981424538930523,
+      "hue_families": [
+        "Hue 202°",
+        "Hue 276°",
+        "Hue 70°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 24.770143167123358,
+      "phase": 0.6052126587870763,
+      "centre_x": 0.1652248854731797,
+      "centre_y": -0.195908815527519,
+      "hue_families": [
+        "Hue 339°",
+        "Hue 67°",
+        "Hue 170°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 10
+    }
+  }
+}

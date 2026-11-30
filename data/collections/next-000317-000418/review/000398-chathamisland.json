@@ -1,0 +1,130 @@
+{
+  "id": "000398",
+  "letter": "C",
+  "name": "Chatham Island",
+  "slug": "chathamisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "NZ",
+  "country": "New Zealand",
+  "region": "Chatham Islands",
+  "reference": [
+    -176.5,
+    -43.91667
+  ],
+  "source_id": "geonames:4033015",
+  "source_name": "Chatham Island",
+  "source_reference": [
+    -176.5,
+    -43.91667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1709,
+  "area_km2": 910.8545769869373,
+  "gshhg_area_km2": 910.8545769869373,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 2,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#310d1e",
+        "#414410",
+        "#0e475d",
+        "#661c34",
+        "#697722",
+        "#286f88",
+        "#982f63",
+        "#78bc22",
+        "#24a5d1"
+      ],
+      "#0f1910",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#226229",
+        "#2a6677",
+        "#992695",
+        "#4bba21",
+        "#33bdc5",
+        "#dc39da",
+        "#85ca68",
+        "#7fabd0",
+        "#e587cf",
+        "#a1ec9d"
+      ],
+      "#462055",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 163",
+    "S": "World Chromatic 164"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 48.50857533580724,
+      "phase": 2.6268220276902055,
+      "centre_x": -0.2749093470015925,
+      "centre_y": 0.63531534378272,
+      "hue_families": [
+        "Hue 337°",
+        "Hue 76°",
+        "Hue 194°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 204.91909856049364,
+      "phase": 2.2185143615079053,
+      "centre_x": 0.32862189196570557,
+      "centre_y": 0.0012726805253227003,
+      "hue_families": [
+        "Hue 115°",
+        "Hue 195°",
+        "Hue 306°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 12
+    }
+  }
+}

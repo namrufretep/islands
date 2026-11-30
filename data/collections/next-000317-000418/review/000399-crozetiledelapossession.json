@@ -1,0 +1,124 @@
+{
+  "id": "000399",
+  "letter": "C",
+  "name": "Crozet (Île de la Possession)",
+  "slug": "crozetiledelapossession",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "TF",
+  "country": "French Southern Territories",
+  "region": "Crozet Islands",
+  "reference": [
+    51.76145,
+    -46.4023
+  ],
+  "source_id": "geonames:936225",
+  "source_name": "Île de la Possession",
+  "source_reference": [
+    51.76145,
+    -46.4023
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 509,
+  "area_km2": 152.7644080950399,
+  "gshhg_area_km2": 152.7644080950399,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#120628",
+        "#66073e",
+        "#64a30a",
+        "#5113db",
+        "#e04db3",
+        "#9bee7f",
+        "#beb2fa"
+      ],
+      "#1f220c",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#5f2c0c",
+        "#0f8425",
+        "#421aa1",
+        "#cd7c16",
+        "#22e971",
+        "#6a53e1",
+        "#dead7d",
+        "#9de7a7"
+      ],
+      "#1e3334",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 165",
+    "S": "World Chromatic 166"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 187.1754830430271,
+      "phase": 2.5839993869079314,
+      "centre_x": 0.3230408846320504,
+      "centre_y": -0.08446444375371265,
+      "hue_families": [
+        "Hue 252°",
+        "Hue 325°",
+        "Hue 95°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 212.35308192321762,
+      "phase": 4.214630804940874,
+      "centre_x": -0.05756358881988355,
+      "centre_y": -0.5434073230671668,
+      "hue_families": [
+        "Hue 30°",
+        "Hue 133°",
+        "Hue 246°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 14
+    }
+  }
+}

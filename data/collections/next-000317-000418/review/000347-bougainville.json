@@ -1,0 +1,131 @@
+{
+  "id": "000347",
+  "letter": "B",
+  "name": "Bougainville",
+  "slug": "bougainville",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PG",
+  "country": "Papua New Guinea",
+  "region": "Bougainville",
+  "reference": [
+    155.36247,
+    -6.25182
+  ],
+  "source_id": "geonames:2099059",
+  "source_name": "Bougainville Island",
+  "source_reference": [
+    155.36247,
+    -6.25182
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Solomon Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Arawa",
+  "largest_settlement_evidence": {
+    "name": "Arawa",
+    "country": "PG",
+    "lon": 155.56598,
+    "lat": -6.22977,
+    "population": 40266,
+    "source": "https://www.geonames.org/2100633"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 3394,
+  "area_km2": 8724.333406114882,
+  "gshhg_area_km2": 8724.333406114882,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#270907",
+        "#2e5c12",
+        "#1b6392",
+        "#d9144b",
+        "#a7e14c",
+        "#84e1e9",
+        "#f4bcb8"
+      ],
+      "#121c14",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#14571f",
+        "#1c3d77",
+        "#a61f15",
+        "#20c34e",
+        "#3159da",
+        "#ea4956",
+        "#77e592",
+        "#95beee"
+      ],
+      "#322030",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 061",
+    "S": "World Chromatic 062"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 50.00231628812833,
+      "phase": 3.0609156832091076,
+      "centre_x": 0.19762173010909245,
+      "centre_y": -0.42831469973007263,
+      "hue_families": [
+        "Hue 351°",
+        "Hue 89°",
+        "Hue 193°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 39.948543469801756,
+      "phase": 5.6731684832304445,
+      "centre_x": -0.05727509696323607,
+      "centre_y": 0.37953304706849467,
+      "hue_families": [
+        "Hue 129°",
+        "Hue 213°",
+        "Hue 358°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 14
+    }
+  }
+}

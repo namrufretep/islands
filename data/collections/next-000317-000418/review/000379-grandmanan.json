@@ -1,0 +1,133 @@
+{
+  "id": "000379",
+  "letter": "G",
+  "name": "Grand Manan",
+  "slug": "grandmanan",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "New Brunswick",
+  "reference": [
+    -66.80752,
+    44.70624
+  ],
+  "source_id": "geonames:5964609",
+  "source_name": "Grand Manan Island",
+  "source_reference": [
+    -66.80752,
+    44.70624
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bay of Fundy",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Grand Manan",
+  "largest_settlement_evidence": {
+    "name": "Grand Manan",
+    "country": "CA",
+    "lon": -66.82109,
+    "lat": 44.69824,
+    "population": 2595,
+    "source": "https://www.geonames.org/5964606"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 449,
+  "area_km2": 141.62275451123747,
+  "gshhg_area_km2": 141.62275451123747,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 1,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#022b1b",
+        "#190b62",
+        "#951832",
+        "#0ce1a2",
+        "#6745e8",
+        "#f379a7",
+        "#bbf2df"
+      ],
+      "#1a111d",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#591258",
+        "#7a3619",
+        "#2f9e1e",
+        "#a727bc",
+        "#de742e",
+        "#58e251",
+        "#c87cdf",
+        "#eea696"
+      ],
+      "#323b16",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 125",
+    "S": "World Chromatic 126"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 166.05617636820773,
+      "phase": 4.3350465213567535,
+      "centre_x": -0.4086446867872693,
+      "centre_y": 0.3207872061422118,
+      "hue_families": [
+        "Hue 152°",
+        "Hue 257°",
+        "Hue 350°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 139.14326947700096,
+      "phase": 6.194643306081194,
+      "centre_x": 0.1063505199139596,
+      "centre_y": 0.4624481404161379,
+      "hue_families": [
+        "Hue 289°",
+        "Hue 12°",
+        "Hue 119°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 14
+    }
+  }
+}

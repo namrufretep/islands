@@ -1,0 +1,135 @@
+{
+  "id": "000370",
+  "letter": "B",
+  "name": "Bainbridge Island",
+  "slug": "bainbridgeisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Washington",
+  "reference": [
+    -122.54236,
+    47.64287
+  ],
+  "source_id": "geonames:5786148",
+  "source_name": "Bainbridge Island",
+  "source_reference": [
+    -122.54236,
+    47.64287
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Puget Sound",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Bainbridge Island",
+  "largest_settlement_evidence": {
+    "name": "Bainbridge Island",
+    "country": "US",
+    "lon": -122.52124,
+    "lat": 47.62621,
+    "population": 23840,
+    "source": "https://www.geonames.org/5816320"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 433,
+  "area_km2": 74.52434652063346,
+  "gshhg_area_km2": 74.52434652063346,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#082c35",
+        "#2c1242",
+        "#4f5517",
+        "#13516f",
+        "#421782",
+        "#9b9315",
+        "#297d9e",
+        "#9022bc",
+        "#c3d71e"
+      ],
+      "#1f0a13",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#612447",
+        "#807922",
+        "#269993",
+        "#b2296d",
+        "#c8c230",
+        "#4fc0c6",
+        "#df5374",
+        "#dcd773",
+        "#8cdfda",
+        "#e8a1cc"
+      ],
+      "#2c4a2e",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 107",
+    "S": "World Chromatic 108"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 208.02283346325183,
+      "phase": 0.4421846617281607,
+      "centre_x": 0.47134522430357684,
+      "centre_y": 0.38734787108043534,
+      "hue_families": [
+        "Hue 197°",
+        "Hue 271°",
+        "Hue 63°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 336.59378448936167,
+      "phase": 0.7910728447638731,
+      "centre_x": -0.33414808649994093,
+      "centre_y": 0.2562923477238598,
+      "hue_families": [
+        "Hue 334°",
+        "Hue 52°",
+        "Hue 183°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 12
+    }
+  }
+}

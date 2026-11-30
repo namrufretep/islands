@@ -1,0 +1,133 @@
+{
+  "id": "000361",
+  "letter": "N",
+  "name": "New Britain",
+  "slug": "newbritain",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PG",
+  "country": "Papua New Guinea",
+  "region": "Bismarck Archipelago",
+  "reference": [
+    150.77156,
+    -5.74307
+  ],
+  "source_id": "geonames:2089703",
+  "source_name": "New Britain Island",
+  "source_reference": [
+    150.77156,
+    -5.74307
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bismarck Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Kokopo",
+  "largest_settlement_evidence": {
+    "name": "Kokopo",
+    "country": "PG",
+    "lon": 152.26867,
+    "lat": -4.3432,
+    "population": 26273,
+    "source": "https://www.geonames.org/2093685"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 11407,
+  "area_km2": 35454.68006440592,
+  "gshhg_area_km2": 35454.68006440592,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 2,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0b0e46",
+        "#761453",
+        "#7aae15",
+        "#143ae8",
+        "#e253b5",
+        "#b9eb84",
+        "#beb2f5"
+      ],
+      "#282710",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#b89170",
+        "#8fc081",
+        "#8b8bd0",
+        "#dab39a",
+        "#bcdab4",
+        "#c8cadf",
+        "#ecdcd5",
+        "#e8f4e6"
+      ],
+      "#c6e2eb",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 089",
+    "S": "World Chromatic 090"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Electric contrast",
+      "field_mode": "sweeping",
+      "field_angle_degrees": 126.17752660428661,
+      "phase": 5.6455141053927145,
+      "centre_x": 0.20537687057361143,
+      "centre_y": 0.44048404432698185,
+      "hue_families": [
+        "Hue 242°",
+        "Hue 331°",
+        "Hue 87°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Pale mineral",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 146.14940973086118,
+      "phase": 1.428085004915315,
+      "centre_x": -0.49401716386708716,
+      "centre_y": 0.4913420589962735,
+      "hue_families": [
+        "Hue 19°",
+        "Hue 101°",
+        "Hue 238°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 10
+    }
+  }
+}

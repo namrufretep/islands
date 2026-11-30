@@ -1,0 +1,124 @@
+{
+  "id": "000327",
+  "letter": "F",
+  "name": "Foula",
+  "slug": "foula",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Shetland",
+  "reference": [
+    -2.07446,
+    60.13815
+  ],
+  "source_id": "geonames:2649152",
+  "source_name": "Foula",
+  "source_reference": [
+    -2.07446,
+    60.13815
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 108,
+  "area_km2": 14.149737302710339,
+  "gshhg_area_km2": 14.149737302710339,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#03032b",
+        "#630a4a",
+        "#8d9e0f",
+        "#5622cb",
+        "#e548a5",
+        "#c1ee7f",
+        "#beb3fa"
+      ],
+      "#1e220c",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#5e410d",
+        "#197b18",
+        "#1546a6",
+        "#cc6818",
+        "#5cd537",
+        "#469bee",
+        "#ea9372",
+        "#b8ee95"
+      ],
+      "#133a3e",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 021",
+    "S": "World Chromatic 022"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 165.09824812969785,
+      "phase": 2.6713696145133397,
+      "centre_x": -0.40336115413156975,
+      "centre_y": -0.32137425886788684,
+      "hue_families": [
+        "Hue 251°",
+        "Hue 329°",
+        "Hue 79°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 5.348842136407472,
+      "phase": 5.945684052395349,
+      "centre_x": -0.21501099449551042,
+      "centre_y": -0.4455799589305952,
+      "hue_families": [
+        "Hue 29°",
+        "Hue 108°",
+        "Hue 216°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 14
+    }
+  }
+}

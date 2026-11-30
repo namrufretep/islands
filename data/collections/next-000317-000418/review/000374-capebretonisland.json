@@ -1,0 +1,137 @@
+{
+  "id": "000374",
+  "letter": "C",
+  "name": "Cape Breton Island",
+  "slug": "capebretonisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Nova Scotia",
+  "reference": [
+    -60.80521,
+    46.0332
+  ],
+  "source_id": "geonames:5915569",
+  "source_name": "Cape Breton Island",
+  "source_reference": [
+    -60.80521,
+    46.0332
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Sydney",
+  "largest_settlement_evidence": {
+    "name": "Sydney",
+    "country": "CA",
+    "lon": -60.1831,
+    "lat": 46.1351,
+    "population": 105968,
+    "source": "https://www.geonames.org/6354908"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 11469,
+  "area_km2": 10733.860197485941,
+  "gshhg_area_km2": 10733.860197485941,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 3,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#091834",
+        "#460e46",
+        "#515e0d",
+        "#1e3264",
+        "#652277",
+        "#709a16",
+        "#2d6e9a",
+        "#b12dae",
+        "#bad421"
+      ],
+      "#1a130f",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#652220",
+        "#537c25",
+        "#2e8d91",
+        "#bb2041",
+        "#9cca2e",
+        "#48cdc5",
+        "#df535f",
+        "#b8d877",
+        "#86d5e6",
+        "#e1a8b8"
+      ],
+      "#2e4841",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 115",
+    "S": "World Chromatic 116"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 194.0824053446925,
+      "phase": 2.306339845940738,
+      "centre_x": -0.14915766688342358,
+      "centre_y": 0.02662137981092616,
+      "hue_families": [
+        "Hue 217°",
+        "Hue 298°",
+        "Hue 73°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 157.81422602523884,
+      "phase": 5.073815722082269,
+      "centre_x": 0.3313856208284903,
+      "centre_y": -0.6176335890936814,
+      "hue_families": [
+        "Hue 354°",
+        "Hue 81°",
+        "Hue 184°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 12
+    }
+  }
+}

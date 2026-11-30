@@ -1,0 +1,190 @@
+{
+  "id": "000399",
+  "letter": "C",
+  "name": "Crozet (Île de la Possession)",
+  "slug": "crozetiledelapossession",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "TF",
+  "country": "French Southern Territories",
+  "region": "Crozet Islands",
+  "reference": [
+    51.76145,
+    -46.4023
+  ],
+  "source_id": "geonames:936225",
+  "source_name": "Île de la Possession",
+  "source_reference": [
+    51.76145,
+    -46.4023
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 509,
+  "area_km2": 152.7644080950399,
+  "gshhg_area_km2": 152.7644080950399,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#120628",
+        "#66073e",
+        "#64a30a",
+        "#5113db",
+        "#e04db3",
+        "#9bee7f",
+        "#beb2fa"
+      ],
+      "#1f220c",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#5f2c0c",
+        "#0f8425",
+        "#421aa1",
+        "#cd7c16",
+        "#22e971",
+        "#6a53e1",
+        "#dead7d",
+        "#9de7a7"
+      ],
+      "#1e3334",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 165",
+    "S": "World Chromatic 166"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Jewel stone",
+    "field_mode": "halo",
+    "field_angle_degrees": 212.35308192321762,
+    "phase": 4.214630804940874,
+    "centre_x": -0.05756358881988355,
+    "centre_y": -0.5434073230671668,
+    "hue_families": [
+      "Hue 30°",
+      "Hue 133°",
+      "Hue 246°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -873.5281982421875,
+  "max_land_elevation_m": 901.0188598632812,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1317/1321.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1317/1322.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1317/1323.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1318/1321.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1318/1322.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1318/1323.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1319/1321.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1319/1322.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1319/1323.tif"
+  ],
+  "resolution_m": 41.37703207787964,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-46.4023 +lon_0=51.76145 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -8861.134557949987,
+    -7668.848154452375,
+    9146.149802343232,
+    7156.496388716127
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 10.34425801946991,
+  "artwork_print_scale_denominator": 122176.27582051077,
+  "color_mood": "Jewel stone",
+  "background": "#1e3334",
+  "background_name": "World Chromatic 166",
+  "color_family": "Multicolor",
+  "palette": [
+    "#5f2c0c",
+    "#0f8425",
+    "#421aa1",
+    "#cd7c16",
+    "#22e971",
+    "#6a53e1",
+    "#dead7d",
+    "#9de7a7"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 40,
+    "shadow_distance_px": 14,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      10,
+      -10
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "c738e7854c6dd2dd6c07cbd252c1b75342fb161ff74ff7cae31adce52a0ffcc5",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true
+}

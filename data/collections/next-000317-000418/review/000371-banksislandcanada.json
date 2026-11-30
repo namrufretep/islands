@@ -1,0 +1,126 @@
+{
+  "id": "000371",
+  "letter": "B",
+  "name": "Banks Island (Canada)",
+  "slug": "banksislandcanada",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Northwest Territories",
+  "reference": [
+    -121.50569,
+    72.75096
+  ],
+  "source_id": "geonames:5892587",
+  "source_name": "Banks Island",
+  "source_reference": [
+    -121.50569,
+    72.75096
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Arctic Ocean",
+  "ocean": "Arctic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 6846,
+  "area_km2": 70632.89980383196,
+  "gshhg_area_km2": 70632.89980383196,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 3,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0c2b03",
+        "#0b3463",
+        "#94195d",
+        "#24d31a",
+        "#4397ea",
+        "#f874c6",
+        "#c1f3b9"
+      ],
+      "#100c22",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#1c1655",
+        "#860d31",
+        "#619f1d",
+        "#2325c1",
+        "#d5366d",
+        "#91e153",
+        "#8b6fec",
+        "#ec98bb"
+      ],
+      "#382d19",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 109",
+    "S": "World Chromatic 110"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 211.36582593868872,
+      "phase": 4.254117390578846,
+      "centre_x": -0.4730934084942564,
+      "centre_y": -0.10865912592234295,
+      "hue_families": [
+        "Hue 112°",
+        "Hue 211°",
+        "Hue 323°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 180.5703786138489,
+      "phase": 0.08237463213496878,
+      "centre_x": 0.35767240790496657,
+      "centre_y": -0.16432846576618254,
+      "hue_families": [
+        "Hue 249°",
+        "Hue 335°",
+        "Hue 86°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 14
+    }
+  }
+}

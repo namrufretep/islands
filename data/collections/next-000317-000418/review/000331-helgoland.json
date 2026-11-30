@@ -1,0 +1,131 @@
+{
+  "id": "000331",
+  "letter": "H",
+  "name": "Helgoland",
+  "slug": "helgoland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "DE",
+  "country": "Germany",
+  "region": "German Bight",
+  "reference": [
+    7.88458,
+    54.18213
+  ],
+  "source_id": "geonames:2906947",
+  "source_name": "Helgoland",
+  "source_reference": [
+    7.88458,
+    54.18213
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Helgoland",
+  "largest_settlement_evidence": {
+    "name": "Helgoland",
+    "country": "DE",
+    "lon": 7.8863,
+    "lat": 54.18143,
+    "population": 1333,
+    "source": "https://www.geonames.org/3208547"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 36,
+  "area_km2": 1.5950223063172921,
+  "gshhg_area_km2": 1.5950223063172921,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#19022c",
+        "#681206",
+        "#239d11",
+        "#5f21cc",
+        "#dd5065",
+        "#9bf676",
+        "#d4b3fa"
+      ],
+      "#211c0d",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#554516",
+        "#167d31",
+        "#5c1ba0",
+        "#bf9b24",
+        "#32e823",
+        "#9d5fd5",
+        "#ecca70",
+        "#9be8ac"
+      ],
+      "#1f2b32",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 029",
+    "S": "World Chromatic 030"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Ink and acid",
+      "field_mode": "confluence",
+      "field_angle_degrees": 278.7097624497602,
+      "phase": 4.555588533904059,
+      "centre_x": -0.20169849298881393,
+      "centre_y": 0.1734710982774098,
+      "hue_families": [
+        "Hue 271°",
+        "Hue 0°",
+        "Hue 102°"
+      ],
+      "palette_stop_count": 7,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Jewel stone",
+      "field_mode": "halo",
+      "field_angle_degrees": 18.618539342295453,
+      "phase": 1.3337654411443092,
+      "centre_x": -0.3093891623747907,
+      "centre_y": -0.5131152861694087,
+      "hue_families": [
+        "Hue 49°",
+        "Hue 128°",
+        "Hue 262°"
+      ],
+      "palette_stop_count": 8,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 14
+    }
+  }
+}

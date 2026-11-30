@@ -1,0 +1,135 @@
+{
+  "id": "000322",
+  "letter": "A",
+  "name": "Averøya",
+  "slug": "averoya",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "NO",
+  "country": "Norway",
+  "region": "Møre og Romsdal",
+  "reference": [
+    7.55631,
+    62.98723
+  ],
+  "source_id": "geonames:3162232",
+  "source_name": "Averøya",
+  "source_reference": [
+    7.55631,
+    62.98723
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Norwegian Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Bruhagen",
+  "largest_settlement_evidence": {
+    "name": "Bruhagen",
+    "country": "NO",
+    "lon": 7.63416,
+    "lat": 63.05259,
+    "population": 0,
+    "source": "https://www.geonames.org/7626372"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 857,
+  "area_km2": 171.51663984884524,
+  "gshhg_area_km2": 171.51663984884524,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#320b2a",
+        "#402915",
+        "#104b5b",
+        "#6f135c",
+        "#846015",
+        "#207a90",
+        "#ae196d",
+        "#b4662a",
+        "#29accc"
+      ],
+      "#13190f",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#326421",
+        "#2a786b",
+        "#992582",
+        "#78ab30",
+        "#3dbb9c",
+        "#c35294",
+        "#a5d161",
+        "#6ce0e3",
+        "#df8dbd",
+        "#c5e6a3"
+      ],
+      "#3e1c59",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 011",
+    "S": "World Chromatic 012"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "N": {
+      "colour_profile": "Dark iridescence",
+      "field_mode": "crossflow",
+      "field_angle_degrees": 151.67215146762882,
+      "phase": 1.9865610497317316,
+      "centre_x": 0.5567226831877335,
+      "centre_y": -0.5739088800598214,
+      "hue_families": [
+        "Hue 316°",
+        "Hue 31°",
+        "Hue 180°"
+      ],
+      "palette_stop_count": 9,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    },
+    "S": {
+      "colour_profile": "Oxidised accents",
+      "field_mode": "confluence",
+      "field_angle_degrees": 357.88862786580916,
+      "phase": 0.8002582427414967,
+      "centre_x": 0.012687096234615614,
+      "centre_y": 0.276228516844818,
+      "hue_families": [
+        "Hue 94°",
+        "Hue 173°",
+        "Hue 318°"
+      ],
+      "palette_stop_count": 10,
+      "colour_placement": "artistic; not geological or land-cover classification"
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 12
+    }
+  }
+}
