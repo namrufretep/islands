@@ -106,7 +106,7 @@ test('new geographically staged originals retain exact IDs, complete pairs and t
   const hashes=[];
   for(const e of pair){
    assert.equal(e.status,'Preview');
-   const file=new URL('../public'+e.image,import.meta.url),png=readFileSync(file),m=JSON.parse(readFileSync(new URL(file.href.replace(/\\.png$/,'.json'))));
+   const file=new URL('../public'+e.image,import.meta.url),png=readFileSync(file),m=JSON.parse(readFileSync(new URL(file.href.replace(/\.png$/,'.json'))));
    assert.equal(m.id,c.id);assert.equal(m.name,c.name);assert.equal(m.canvas_px,2048);assert.equal(m.dpi_target,300);assert.ok(m.palette_stop_count>=7);assert.ok(m.land_coverage_fraction>=.995);assert.equal(m.political_boundaries,false);assert.equal(m.orientation_degrees,e.id.endsWith('-N')?0:180);
    const hash=createHash('sha256').update(png).digest('hex');assert.equal(hash,m.artwork_sha256);hashes.push(hash);
   }
