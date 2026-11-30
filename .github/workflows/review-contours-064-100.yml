@@ -1,0 +1,72 @@
+name: Annobon contour continuation — islands 64–100
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/review-contours-064-100.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  africa:
+    name: Verify corrected 64–75
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow rasterio shapely pyproj
+      - run: python scripts/review_africa_contours_064_075.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: africa-contour-064-075-fixed
+          path: review-output/africa-contour-064-075/
+          retention-days: 30
+  world:
+    name: Verify 76–100
+    needs: africa
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow rasterio shapely pyproj
+      - run: python scripts/review_world_contours_076_100.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: world-contour-076-100
+          path: review-output/world-contour-076-100/
+          retention-days: 30
+  account:
+    name: Verify complete accounting for 74 editions
+    needs: [africa,world]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-contour-*'
+          path: results
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          reports=list(Path('results').rglob('report.json'))
+          assert len(reports)==2
+          entries=[];blocked=[]
+          for p in reports:
+              r=json.loads(p.read_text())
+              entries.extend(x['id']+'-'+x['edition'] for x in r['completed'])
+              blocked.extend(x['id']+'-'+e for x in r['failed'] for e in ('N','S'))
+              assert all(x['outside_land_changes']==x['water_changes']==0 for x in r['completed'])
+          expected={f'{i:06d}-{e}' for i in range(64,101) for e in ('N','S')}
+          assert len(entries+blocked)==74 and set(entries+blocked)==expected
+          print('Completed editions:',len(entries),'Blocked editions:',len(blocked))
+          assert not blocked,blocked
+          PY
