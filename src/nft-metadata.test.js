@@ -1,3 +1,4 @@
+import {expectedIslands,expectedEditions,additions,addedAliases} from './review-inventory-test-helper.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -5,7 +6,7 @@ import {createHash} from 'node:crypto';
 
 const read=name=>JSON.parse(readFileSync(new URL(`../public/nft/${name}.json`,import.meta.url)));
 test('every prepared NFT metadata URI resolves to the intended original and its traits',()=>{
- const manifest=read('manifest');assert.equal(manifest.editions.length,632);assert.equal(manifest.release_status,'not_released');
+ const manifest=read('manifest');assert.equal(manifest.editions.length,expectedEditions);assert.equal(new Set(manifest.editions.map(e=>e.artwork_id)).size,expectedEditions);assert.equal(manifest.release_status,'not_released');
  for(const entry of manifest.editions){
   const metadata=read(entry.artwork_id),image=new URL(metadata.image);
   assert.equal(image.protocol,'https:');assert.equal(image.origin,'https://islands-kappa.vercel.app');
