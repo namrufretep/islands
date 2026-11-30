@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {keyCount,unlockLabel,renderKeyHoldings,createKeyPortfolio} from './key-portfolio.js';
+import {keyCount,unlockLabel,renderKeyHoldings,createKeyPortfolio,portfolioSummary} from './key-portfolio.js';
 function fixture(){
  const doc={createElement:tag=>({tag,ownerDocument:doc,children:[],textContent:'',append(...items){this.children.push(...items)},replaceChildren(...items){this.children=items;this.textContent='';}})};
  const out=doc.createElement('div');return {out,text:()=>flatten(out)};
@@ -19,11 +19,10 @@ test('holdings show readable names and balances without raw prices or code',()=>
  assert.ok(!text.includes('indicativeBuyPriceAtoms'));assert.ok(!text.includes('99999999999999999999'));
  assert.equal(f.out.children.find(x=>x.tag==='dl').children[5].textContent,'1');
 });
-test('load-more retains prior pages and deduplicates overlapping creators',async()=>{
+test('automatically loads every page and deduplicates overlapping creators',async()=>{
  const f=fixture(),calls=[];
  const view=createKeyPortfolio(f.out,{fetchPage:async(wallet,cursor)=>{calls.push(cursor);return cursor?{items:[holding('one'),holding('two','Second')],nextCursor:null}:{items:[holding('one')],nextCursor:'next'};}});
  await view.load('0x'+'1'.repeat(40));
- const more=f.out.children.find(x=>x.tag==='button');await more.onclick();
  assert.deepEqual(calls,[null,'next']);assert.equal(f.out.children.find(x=>x.className==='key-holdings').children.length,2);
  assert.equal(f.out.children.some(x=>x.tag==='button'),false);assert.ok(f.text().includes('Second'));
 });
@@ -36,4 +35,26 @@ test('changing wallet ignores an earlier pending portfolio response',async()=>{
 test('errors and empty portfolios have a useful message',async()=>{
  const f=fixture();renderKeyHoldings({items:[]},f.out);assert.match(f.text(),/No Creator or Club Keys/);
  const view=createKeyPortfolio(f.out,{fetchPage:async()=>{throw Error('Network')}});await view.load('0x'+'1'.repeat(40));assert.match(f.out.textContent,/Could not load your keys/);
+});
+
+test('54 fully staked keys across pages, not 44; unlocked stake is not counted twice',async()=>{
+ const f=fixture(),summaries=[];
+ const first={id:'a',username:'namrufretep',type:'creator',liquidKeys:'0',stakedKeys:'44',unlockedKeys:'8'};
+ const second={id:'b',username:'another',type:'creator',liquidKeys:'0',stakedKeys:'10',unlockedKeys:'10'};
+ const view=createKeyPortfolio(f.out,{onPortfolio:p=>{if(p)summaries.push(p)},fetchPage:async(w,c)=>c?{items:[first,second],nextCursor:null}:{items:[first],nextCursor:'two'}});
+ await view.load('0x'+'1'.repeat(40));
+ assert.equal(summaries[0].complete,false);assert.equal(summaries[0].creatorDiscount,null);
+ const p=summaries.at(-1);assert.equal(p.complete,true);assert.equal(p.total,54n);assert.equal(p.staked,54n);assert.equal(p.liquid,0n);
+ assert.equal(p.allStakeDiscount,25);assert.equal(p.creatorStake,44n);assert.equal(p.creatorDiscount,20);
+ assert.match(f.text(),/Total keys 54/);
+});
+test('54 designated creator staked keys qualify for maximum indicative tier',()=>{
+ const p=portfolioSummary([{username:'@Namrufretep',type:'creator',liquidKeys:'0',stakedKeys:'54',unlockedKeys:'54'}]);
+ assert.equal(p.total,54n);assert.equal(p.creatorStake,54n);assert.equal(p.creatorDiscount,25);
+});
+test('failed later page does not produce a discount from partial balances',async()=>{
+ const f=fixture(),summaries=[];
+ const view=createKeyPortfolio(f.out,{onPortfolio:p=>{if(p)summaries.push(p)},fetchPage:async(w,c)=>{if(c)throw Error('Network');return {items:[holding('one')],nextCursor:'two'};}});
+ await view.load('0x'+'1'.repeat(40));
+ assert.equal(summaries.at(-1).complete,false);assert.equal(summaries.at(-1).creatorDiscount,null);assert.match(f.text(),/Totals are incomplete/);
 });
