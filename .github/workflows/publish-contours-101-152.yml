@@ -1,0 +1,99 @@
+name: Integrate approved contour series 101–152
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-contours-101-152.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46508980998
+          github-token: ${{ github.token }}
+          name: annobon-contour-review-101-152
+          path: approved/alphabet
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow
+      - name: Validate every pair and replace exactly 104 preview paths
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,shutil
+          from pathlib import Path
+          from PIL import Image
+          sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          path=Path('src/main.js');source=path.read_text()
+          assert 'const collectionReleased=false;' in source and 'const publishedEditions=[];' in source
+          pattern=r'const previewEditions=(.*?);'
+          entries=json.loads(re.search(pattern,source).group(1))
+          assert len(entries)==810 and len({e['islandId'] for e in entries})==405
+          original={e['id']:dict(e) for e in entries}
+          expected={f'{i:06d}-{d}' for i in range(101,153) for d in ('N','S')}
+          records={}
+          for group,start,end in [('alphabet',101,152)]:
+              root=Path('approved')/group
+              r=json.loads((root/'report.json').read_text())
+              assert not r['failed']
+              assert len(r['completed'])==2*(end-start+1)
+              assert {x['id']+'-'+x['edition'] for x in r['completed']}=={f'{i:06d}-{d}' for i in range(start,end+1) for d in ('N','S')}
+              for item in r['completed']:
+                  key=item['id']+'-'+item['edition']
+                  if key not in expected:continue
+                  assert key not in records
+                  records[key]=(root,item)
+          assert set(records)==expected
+          staged=[]
+          for e in entries:
+              if e['id'] not in expected:continue
+              root,r=records[e['id']]
+              i,d=e['id'].rsplit('-',1)
+              assert e['status']=='Preview' and e['image']==r['original_image']
+              src=root/(e['id']+'-contour.png')
+              m=json.loads(src.with_suffix('.json').read_text())
+              old=Path('public'+e['image'])
+              om=json.loads(old.with_suffix('.json').read_text())
+              assert sha(old)==om['artwork_sha256']==r['original_sha256']==m['original_artwork_sha256']
+              assert sha(src)==r['new_sha256']==m['artwork_sha256']
+              assert m['id']==i and m['edition']==d
+              assert r['outside_land_changes']==r['water_changes']==0
+              assert r['changed_pixels']>0 and abs(r['width_px']-3.4)<1e-8 and r['opacity']==1 and r['supersample']==4
+              assert r['contour_color']==om['palette'][0]
+              for k in ('palette','background','projection','bounds_m','orientation_degrees','water_count','lighting','area_km2'):
+                  assert m.get(k)==om.get(k),(e['id'],k)
+              with Image.open(src) as im:assert im.size==(2048,2048)
+              dest=Path('public/drafts')/i/'annobon-contour-20261130'/(e['id']+'-draft.png')
+              assert not dest.exists()
+              staged.append((e,src,dest,m))
+          assert len(staged)==104
+          for e,src,dest,m in staged:
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(src,dest)
+              dest.with_suffix('.json').write_text(json.dumps({**m,'integration_status':'approved_for_preview','visual_review':'sample_review_completed'},ensure_ascii=False,indent=2)+'\n')
+              e['image']='/'+str(dest.relative_to('public'))
+          assert all(e==original[e['id']] for e in entries if e['id'] not in expected)
+          path.write_text(re.sub(pattern,lambda _: 'const previewEditions='+json.dumps(entries,ensure_ascii=False,separators=(',',':'))+';',source,count=1))
+          print('Validated and staged 104 contour previews. All other 706 entries unchanged. Mint closed.')
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test && npm run build
+      - name: Confirm release remains preparation only
+        run: |
+          node -e "const p=require('./public/launch/release-plan.json');if(p.status!=='preparation_only'||p.collection_address!==null||p.prepared_islands!==405||p.prepared_editions!==810||p.editions.some(e=>e.release_status!=='not_released'))process.exit(1)"
+      - name: Publish preview updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/drafts
+          git commit -m "Integrate 104 Annobon-standard contour previews for islands 101–152"
+          git push origin HEAD:main
