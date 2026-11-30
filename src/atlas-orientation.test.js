@@ -33,22 +33,6 @@ test('every repeated marker has identical geographic identity and south-up posit
  assert.equal(minimumAtlasZoom(390,620),1.5);
  assert.equal(minimumAtlasZoom(1440,620),2.5);
 });
-test('map configuration wraps tile and marker worlds, keeps popup details and persists orientation',()=>{
- const source=readFileSync(new URL('./main.js',import.meta.url),'utf8');
- const css=readFileSync(new URL('./impossible-atlas.css',import.meta.url),'utf8');
- assert.match(source,/worldCopyJump:true/);assert.match(source,/noWrap:false/);
- assert.match(source,/worldCopies\(lat,lon,atlasSouthUp\)/);
- assert.match(source,/displayPoint\(\.\.\.geographic,atlasSouthUp\)/);
- assert.match(source,/localStorage\.setItem\('islands-atlas-orientation'/);
- assert.match(source,/\[-MERCATOR_LIMIT,-Infinity\],\[MERCATOR_LIMIT,Infinity\]/);
- assert.doesNotMatch(css,/atlas-tile-south\{rotate:180deg/);
- assert.match(source,/context\.translate\(size\.x,size\.y\);context\.rotate\(Math\.PI\)/);
- assert.match(source,/context\.drawImage\(image,0,0,size\.x,size\.y\)/);
- assert.match(source,/const northAtlasTiles=L\.tileLayer/);
- assert.match(source,/worldMap\.removeLayer\(atlasTiles\)/);
- assert.match(source,/button\.onclick=\(\)=>openIsland\(row,null,\{fromIndex:true\}\)/);
-});
-
 test('south-up raster addresses and local pixel rotation agree with projected geographic marker',()=>{
  for(const [lat,lon] of [[51.5,0.12],[-35,151],[20,-179.9],[64,-21],[-54,3]])for(let z=1;z<=8;z++){
   const n=2**z,project=(lat,lon)=>[(lon+180)/360*n,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n];
@@ -58,4 +42,22 @@ test('south-up raster addresses and local pixel rotation agree with projected ge
   assert.ok(Math.abs((sx-south.x)+(x-north.x)-1)<1e-9);
   assert.ok(Math.abs((sy-south.y)+(y-north.y)-1)<1e-9);
  }
+});
+
+test('native illustrated atlas uses same geometry and marker projection, no tile layer',async()=>{
+ const {project,flipCenter,wrap,viewBounds,LAND,WIDTH,HEIGHT}=await import('./schematic-atlas.js');
+ for(const [lat,lon] of [[51.5,0.12],[-35,151],[20,-179.9],[64,-21],[-54,3]]){
+  const n=project(lat,lon),south=project(lat,lon,true);
+  assert.deepEqual(south,flipCenter(...n));
+  assert.ok(Math.abs(flipCenter(...south)[0]-n[0])<1e-8);
+  assert.ok(Math.abs(flipCenter(...south)[1]-n[1])<1e-8);
+  assert.ok(Math.abs(project(lat,lon+3600)[0]-n[0])<1e-8);
+ }
+ assert.equal(wrap(-10),710);assert.deepEqual(viewBounds(2,0,500,200),[-248,0,500,200]);
+ assert.ok(LAND.every(p=>p.every(([lon,lat])=>Math.abs(lon)<=180&&Math.abs(lat)<=90)));
+ assert.equal(WIDTH,720);assert.equal(HEIGHT,360);
+ const source=readFileSync(new URL('./main.js',import.meta.url),'utf8');
+ assert.match(source,/createSchematicAtlas/);assert.doesNotMatch(source,/L\.tileLayer/);
+ assert.match(source,/schematicAtlas\.setSouth\(atlasSouthUp\)/);
+ assert.match(source,/onSelect:row=>openIsland\(row,null,\{fromIndex:true\}\)/);
 });
