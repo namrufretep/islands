@@ -1,4 +1,4 @@
-name: Render next 102 island drafts
+name: Render next 102 island drafts — geographic retry
 on:
   push:
     branches:
@@ -55,5 +55,5 @@ jobs:
             data/collections/next-000317-000418/batch-*
             public/drafts/*/alphabet-chromatic-20261130/
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 30
           compression-level: 0
