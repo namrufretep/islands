@@ -1,0 +1,1465 @@
+[
+  {
+    "id": "000342",
+    "name": "Aogashima",
+    "aliases": [
+      "Aogashima"
+    ],
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Izu Islands",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      139.79,
+      32.46
+    ],
+    "area_range": [
+      4,
+      12
+    ]
+  },
+  {
+    "id": "000343",
+    "name": "Babeldaob",
+    "aliases": [
+      "Babeldaob"
+    ],
+    "country_code": "PW",
+    "country": "Palau",
+    "region": "Palau",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      134.57,
+      7.52
+    ],
+    "area_range": [
+      250,
+      450
+    ]
+  },
+  {
+    "id": "000344",
+    "name": "Bangka",
+    "aliases": [
+      "Bangka Island"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "Bangka Belitung",
+    "water": "Java Sea",
+    "reference_seed": [
+      106,
+      -2.25
+    ],
+    "area_range": [
+      9000,
+      15000
+    ]
+  },
+  {
+    "id": "000345",
+    "name": "Belitung",
+    "aliases": [
+      "Belitung"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "Bangka Belitung",
+    "water": "Java Sea",
+    "reference_seed": [
+      107.93,
+      -2.85
+    ],
+    "area_range": [
+      3500,
+      6000
+    ]
+  },
+  {
+    "id": "000346",
+    "name": "Bohol",
+    "aliases": [
+      "Bohol Island"
+    ],
+    "country_code": "PH",
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "water": "Bohol Sea",
+    "reference_seed": [
+      124.17,
+      9.85
+    ],
+    "area_range": [
+      3000,
+      5000
+    ]
+  },
+  {
+    "id": "000347",
+    "name": "Bougainville",
+    "aliases": [
+      "Bougainville Island"
+    ],
+    "country_code": "PG",
+    "country": "Papua New Guinea",
+    "region": "Bougainville",
+    "water": "Solomon Sea",
+    "reference_seed": [
+      155.3,
+      -6.1
+    ],
+    "area_range": [
+      7500,
+      11000
+    ]
+  },
+  {
+    "id": "000348",
+    "name": "Buru",
+    "aliases": [
+      "Buru Island"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "Maluku",
+    "water": "Banda Sea",
+    "reference_seed": [
+      126.65,
+      -3.4
+    ],
+    "area_range": [
+      7500,
+      11000
+    ]
+  },
+  {
+    "id": "000349",
+    "name": "Ceram (Seram)",
+    "aliases": [
+      "Seram"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "Maluku",
+    "water": "Seram Sea",
+    "reference_seed": [
+      129.2,
+      -3.05
+    ],
+    "area_range": [
+      14000,
+      21000
+    ]
+  },
+  {
+    "id": "000350",
+    "name": "Batan Island",
+    "aliases": [
+      "Batan Island"
+    ],
+    "country_code": "PH",
+    "country": "Philippines",
+    "region": "Batanes",
+    "water": "Luzon Strait",
+    "reference_seed": [
+      121.96,
+      20.42
+    ],
+    "area_range": [
+      30,
+      55
+    ]
+  },
+  {
+    "id": "000351",
+    "name": "Camiguin de Babuyanes",
+    "aliases": [
+      "Camiguin Island"
+    ],
+    "country_code": "PH",
+    "country": "Philippines",
+    "region": "Babuyan Islands",
+    "water": "Luzon Strait",
+    "reference_seed": [
+      121.9,
+      18.9
+    ],
+    "area_range": [
+      120,
+      220
+    ]
+  },
+  {
+    "id": "000352",
+    "name": "Daito (Minamidaitō-jima)",
+    "aliases": [
+      "Minamidaito"
+    ],
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Daito Islands",
+    "water": "Philippine Sea",
+    "reference_seed": [
+      131.23,
+      25.84
+    ],
+    "area_range": [
+      20,
+      40
+    ]
+  },
+  {
+    "id": "000353",
+    "name": "Fukue",
+    "aliases": [
+      "Fukue-jima"
+    ],
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Goto Islands",
+    "water": "East China Sea",
+    "reference_seed": [
+      128.76,
+      32.7
+    ],
+    "area_range": [
+      250,
+      400
+    ]
+  },
+  {
+    "id": "000354",
+    "name": "Gorom",
+    "aliases": [
+      "Gorom Island"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "Maluku",
+    "water": "Banda Sea",
+    "reference_seed": [
+      131.25,
+      -4.05
+    ],
+    "area_range": [
+      60,
+      170
+    ]
+  },
+  {
+    "id": "000355",
+    "name": "Havelock (Swaraj Dweep)",
+    "aliases": [
+      "Havelock Island"
+    ],
+    "country_code": "IN",
+    "country": "India",
+    "region": "Andaman Islands",
+    "water": "Andaman Sea",
+    "reference_seed": [
+      93,
+      12.02
+    ],
+    "area_range": [
+      70,
+      150
+    ]
+  },
+  {
+    "id": "000356",
+    "name": "Karkar",
+    "aliases": [
+      "Karkar Island"
+    ],
+    "country_code": "PG",
+    "country": "Papua New Guinea",
+    "region": "Madang",
+    "water": "Bismarck Sea",
+    "reference_seed": [
+      145.99,
+      -4.65
+    ],
+    "area_range": [
+      250,
+      500
+    ]
+  },
+  {
+    "id": "000357",
+    "name": "Koh Chang",
+    "aliases": [
+      "Ko Chang"
+    ],
+    "country_code": "TH",
+    "country": "Thailand",
+    "region": "Trat",
+    "water": "Gulf of Thailand",
+    "reference_seed": [
+      102.35,
+      12.04
+    ],
+    "area_range": [
+      150,
+      300
+    ]
+  },
+  {
+    "id": "000358",
+    "name": "Koh Tao",
+    "aliases": [
+      "Ko Tao"
+    ],
+    "country_code": "TH",
+    "country": "Thailand",
+    "region": "Surat Thani",
+    "water": "Gulf of Thailand",
+    "reference_seed": [
+      99.84,
+      10.1
+    ],
+    "area_range": [
+      14,
+      30
+    ]
+  },
+  {
+    "id": "000359",
+    "name": "Leyte",
+    "aliases": [
+      "Leyte Island"
+    ],
+    "country_code": "PH",
+    "country": "Philippines",
+    "region": "Eastern Visayas",
+    "water": "Camotes Sea",
+    "reference_seed": [
+      124.77,
+      10.8
+    ],
+    "area_range": [
+      5500,
+      8500
+    ]
+  },
+  {
+    "id": "000360",
+    "name": "Mindanao",
+    "aliases": [
+      "Mindanao"
+    ],
+    "country_code": "PH",
+    "country": "Philippines",
+    "region": "Mindanao",
+    "water": "Philippine Sea",
+    "reference_seed": [
+      125,
+      7.8
+    ],
+    "area_range": [
+      80000,
+      115000
+    ]
+  },
+  {
+    "id": "000361",
+    "name": "New Britain",
+    "aliases": [
+      "New Britain"
+    ],
+    "country_code": "PG",
+    "country": "Papua New Guinea",
+    "region": "Bismarck Archipelago",
+    "water": "Bismarck Sea",
+    "reference_seed": [
+      150.4,
+      -5.6
+    ],
+    "area_range": [
+      30000,
+      42000
+    ]
+  },
+  {
+    "id": "000362",
+    "name": "New Ireland",
+    "aliases": [
+      "New Ireland"
+    ],
+    "country_code": "PG",
+    "country": "Papua New Guinea",
+    "region": "Bismarck Archipelago",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      151.8,
+      -3.3
+    ],
+    "area_range": [
+      6500,
+      10000
+    ]
+  },
+  {
+    "id": "000363",
+    "name": "Phú Quốc",
+    "aliases": [
+      "Phu Quoc"
+    ],
+    "country_code": "VN",
+    "country": "Vietnam",
+    "region": "Kien Giang",
+    "water": "Gulf of Thailand",
+    "reference_seed": [
+      103.98,
+      10.26
+    ],
+    "area_range": [
+      450,
+      700
+    ]
+  },
+  {
+    "id": "000364",
+    "name": "Sakhalin",
+    "aliases": [
+      "Sakhalin"
+    ],
+    "country_code": "RU",
+    "country": "Russia",
+    "region": "Sakhalin Oblast",
+    "water": "Sea of Okhotsk",
+    "reference_seed": [
+      142.7,
+      50.2
+    ],
+    "area_range": [
+      65000,
+      90000
+    ]
+  },
+  {
+    "id": "000365",
+    "name": "Sumbawa",
+    "aliases": [
+      "Sumbawa"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "West Nusa Tenggara",
+    "water": "Flores Sea",
+    "reference_seed": [
+      117.7,
+      -8.7
+    ],
+    "area_range": [
+      12000,
+      18000
+    ]
+  },
+  {
+    "id": "000366",
+    "name": "Tinian",
+    "aliases": [
+      "Tinian"
+    ],
+    "country_code": "MP",
+    "country": "Northern Mariana Islands",
+    "region": "Mariana Islands",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      145.63,
+      15
+    ],
+    "area_range": [
+      70,
+      130
+    ]
+  },
+  {
+    "id": "000367",
+    "name": "Akpatok Island",
+    "aliases": [
+      "Akpatok Island"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Nunavut",
+    "water": "Ungava Bay",
+    "reference_seed": [
+      -68.2,
+      60.4
+    ],
+    "area_range": [
+      700,
+      1100
+    ]
+  },
+  {
+    "id": "000368",
+    "name": "Amelia Island",
+    "aliases": [
+      "Amelia Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Florida",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -81.45,
+      30.6
+    ],
+    "area_range": [
+      40,
+      100
+    ]
+  },
+  {
+    "id": "000369",
+    "name": "Angel Island",
+    "aliases": [
+      "Angel Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "water": "San Francisco Bay",
+    "reference_seed": [
+      -122.43,
+      37.86
+    ],
+    "area_range": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": "000370",
+    "name": "Bainbridge Island",
+    "aliases": [
+      "Bainbridge Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Washington",
+    "water": "Puget Sound",
+    "reference_seed": [
+      -122.53,
+      47.65
+    ],
+    "area_range": [
+      55,
+      85
+    ]
+  },
+  {
+    "id": "000371",
+    "name": "Banks Island (Canada)",
+    "aliases": [
+      "Banks Island"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Northwest Territories",
+    "water": "Arctic Ocean",
+    "reference_seed": [
+      -121,
+      73
+    ],
+    "area_range": [
+      60000,
+      80000
+    ]
+  },
+  {
+    "id": "000372",
+    "name": "Baranof Island",
+    "aliases": [
+      "Baranof Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Alaska",
+    "water": "North Pacific Ocean",
+    "reference_seed": [
+      -135,
+      57.1
+    ],
+    "area_range": [
+      3500,
+      6500
+    ]
+  },
+  {
+    "id": "000373",
+    "name": "Bathurst Island (Canada)",
+    "aliases": [
+      "Bathurst Island"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Nunavut",
+    "water": "Arctic Ocean",
+    "reference_seed": [
+      -100,
+      75.7
+    ],
+    "area_range": [
+      12000,
+      19000
+    ]
+  },
+  {
+    "id": "000374",
+    "name": "Cape Breton Island",
+    "aliases": [
+      "Cape Breton Island"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Nova Scotia",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -60.9,
+      46.1
+    ],
+    "area_range": [
+      8500,
+      12000
+    ]
+  },
+  {
+    "id": "000375",
+    "name": "Chichagof Island",
+    "aliases": [
+      "Chichagof Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Alaska",
+    "water": "North Pacific Ocean",
+    "reference_seed": [
+      -135.8,
+      57.8
+    ],
+    "area_range": [
+      4000,
+      7000
+    ]
+  },
+  {
+    "id": "000376",
+    "name": "Curaçao",
+    "aliases": [
+      "Curacao"
+    ],
+    "country_code": "CW",
+    "country": "Curaçao",
+    "region": "Lesser Antilles",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -69,
+      12.2
+    ],
+    "area_range": [
+      350,
+      550
+    ]
+  },
+  {
+    "id": "000377",
+    "name": "Eleuthera",
+    "aliases": [
+      "Eleuthera Island"
+    ],
+    "country_code": "BS",
+    "country": "Bahamas",
+    "region": "Bahamas",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -76.15,
+      25.15
+    ],
+    "area_range": [
+      400,
+      650
+    ]
+  },
+  {
+    "id": "000378",
+    "name": "Grand Cayman",
+    "aliases": [
+      "Grand Cayman"
+    ],
+    "country_code": "KY",
+    "country": "Cayman Islands",
+    "region": "Cayman Islands",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -81.27,
+      19.32
+    ],
+    "area_range": [
+      150,
+      250
+    ]
+  },
+  {
+    "id": "000379",
+    "name": "Grand Manan",
+    "aliases": [
+      "Grand Manan Island"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "New Brunswick",
+    "water": "Bay of Fundy",
+    "reference_seed": [
+      -66.83,
+      44.7
+    ],
+    "area_range": [
+      110,
+      200
+    ]
+  },
+  {
+    "id": "000380",
+    "name": "Guadeloupe (Basse-Terre)",
+    "aliases": [
+      "Basse-Terre Island"
+    ],
+    "country_code": "GP",
+    "country": "Guadeloupe",
+    "region": "Lesser Antilles",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -61.7,
+      16.15
+    ],
+    "area_range": [
+      700,
+      1000
+    ]
+  },
+  {
+    "id": "000381",
+    "name": "Guadeloupe (Grande-Terre)",
+    "aliases": [
+      "Grande-Terre"
+    ],
+    "country_code": "GP",
+    "country": "Guadeloupe",
+    "region": "Lesser Antilles",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -61.45,
+      16.32
+    ],
+    "area_range": [
+      450,
+      750
+    ]
+  },
+  {
+    "id": "000382",
+    "name": "Isla de la Juventud",
+    "aliases": [
+      "Isla de la Juventud"
+    ],
+    "country_code": "CU",
+    "country": "Cuba",
+    "region": "Canarreos Archipelago",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -82.85,
+      21.7
+    ],
+    "area_range": [
+      1700,
+      2600
+    ]
+  },
+  {
+    "id": "000383",
+    "name": "Isla Mujeres",
+    "aliases": [
+      "Isla Mujeres"
+    ],
+    "country_code": "MX",
+    "country": "Mexico",
+    "region": "Quintana Roo",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -86.73,
+      21.24
+    ],
+    "area_range": [
+      3,
+      10
+    ]
+  },
+  {
+    "id": "000384",
+    "name": "Kodiak Island",
+    "aliases": [
+      "Kodiak Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Alaska",
+    "water": "Gulf of Alaska",
+    "reference_seed": [
+      -153.4,
+      57.4
+    ],
+    "area_range": [
+      7500,
+      11000
+    ]
+  },
+  {
+    "id": "000385",
+    "name": "Long Island (New York)",
+    "aliases": [
+      "Long Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "New York",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -72.9,
+      40.85
+    ],
+    "area_range": [
+      3000,
+      4500
+    ]
+  },
+  {
+    "id": "000386",
+    "name": "Martha’s Vineyard",
+    "aliases": [
+      "Marthas Vineyard"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Massachusetts",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -70.65,
+      41.4
+    ],
+    "area_range": [
+      200,
+      320
+    ]
+  },
+  {
+    "id": "000387",
+    "name": "Prince Edward Island",
+    "aliases": [
+      "Prince Edward Island"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Prince Edward Island",
+    "water": "Gulf of Saint Lawrence",
+    "reference_seed": [
+      -63.2,
+      46.4
+    ],
+    "area_range": [
+      4500,
+      6500
+    ]
+  },
+  {
+    "id": "000388",
+    "name": "Roatán",
+    "aliases": [
+      "Roatan"
+    ],
+    "country_code": "HN",
+    "country": "Honduras",
+    "region": "Bay Islands",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -86.55,
+      16.35
+    ],
+    "area_range": [
+      60,
+      140
+    ]
+  },
+  {
+    "id": "000389",
+    "name": "San Andrés",
+    "aliases": [
+      "San Andres Island"
+    ],
+    "country_code": "CO",
+    "country": "Colombia",
+    "region": "San Andrés and Providencia",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -81.72,
+      12.55
+    ],
+    "area_range": [
+      15,
+      40
+    ]
+  },
+  {
+    "id": "000390",
+    "name": "Santa Cruz (Galápagos)",
+    "aliases": [
+      "Isla Santa Cruz"
+    ],
+    "country_code": "EC",
+    "country": "Ecuador",
+    "region": "Galápagos",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -90.35,
+      -0.62
+    ],
+    "area_range": [
+      800,
+      1200
+    ]
+  },
+  {
+    "id": "000391",
+    "name": "Southampton Island",
+    "aliases": [
+      "Southampton Island"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Nunavut",
+    "water": "Hudson Bay",
+    "reference_seed": [
+      -84.5,
+      64.3
+    ],
+    "area_range": [
+      35000,
+      50000
+    ]
+  },
+  {
+    "id": "000392",
+    "name": "Aldabra (Grande Terre)",
+    "aliases": [
+      "Grande Terre"
+    ],
+    "country_code": "SC",
+    "country": "Seychelles",
+    "region": "Aldabra",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      46.4,
+      -9.45
+    ],
+    "area_range": [
+      70,
+      160
+    ]
+  },
+  {
+    "id": "000393",
+    "name": "Amsterdam Island",
+    "aliases": [
+      "Ile Amsterdam"
+    ],
+    "country_code": "TF",
+    "country": "French Southern Territories",
+    "region": "Amsterdam and Saint Paul",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      77.55,
+      -37.83
+    ],
+    "area_range": [
+      45,
+      75
+    ]
+  },
+  {
+    "id": "000394",
+    "name": "Ascension Island",
+    "aliases": [
+      "Ascension Island"
+    ],
+    "country_code": "SH",
+    "country": "Saint Helena, Ascension and Tristan da Cunha",
+    "region": "Ascension",
+    "water": "South Atlantic Ocean",
+    "reference_seed": [
+      -14.36,
+      -7.95
+    ],
+    "area_range": [
+      65,
+      105
+    ]
+  },
+  {
+    "id": "000395",
+    "name": "Bering Island",
+    "aliases": [
+      "Bering Island"
+    ],
+    "country_code": "RU",
+    "country": "Russia",
+    "region": "Commander Islands",
+    "water": "Bering Sea",
+    "reference_seed": [
+      166.25,
+      55
+    ],
+    "area_range": [
+      1400,
+      2000
+    ]
+  },
+  {
+    "id": "000396",
+    "name": "Bjørnøya",
+    "aliases": [
+      "Bear Island"
+    ],
+    "country_code": "SJ",
+    "country": "Svalbard and Jan Mayen",
+    "region": "Svalbard",
+    "water": "Barents Sea",
+    "reference_seed": [
+      19,
+      74.45
+    ],
+    "area_range": [
+      130,
+      220
+    ]
+  },
+  {
+    "id": "000397",
+    "name": "Campbell Island",
+    "aliases": [
+      "Campbell Island"
+    ],
+    "country_code": "NZ",
+    "country": "New Zealand",
+    "region": "Subantarctic islands",
+    "water": "Southern Ocean",
+    "reference_seed": [
+      169.15,
+      -52.54
+    ],
+    "area_range": [
+      80,
+      150
+    ]
+  },
+  {
+    "id": "000398",
+    "name": "Chatham Island",
+    "aliases": [
+      "Chatham Island"
+    ],
+    "country_code": "NZ",
+    "country": "New Zealand",
+    "region": "Chatham Islands",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -176.5,
+      -43.9
+    ],
+    "area_range": [
+      750,
+      1100
+    ]
+  },
+  {
+    "id": "000399",
+    "name": "Crozet (Île de la Possession)",
+    "aliases": [
+      "Ile de la Possession"
+    ],
+    "country_code": "TF",
+    "country": "French Southern Territories",
+    "region": "Crozet Islands",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      51.77,
+      -46.42
+    ],
+    "area_range": [
+      110,
+      200
+    ]
+  },
+  {
+    "id": "000400",
+    "name": "Deception Island",
+    "aliases": [
+      "Deception Island"
+    ],
+    "country_code": "AQ",
+    "country": "Antarctica",
+    "region": "South Shetland Islands",
+    "water": "Southern Ocean",
+    "reference_seed": [
+      -60.65,
+      -62.97
+    ],
+    "area_range": [
+      60,
+      150
+    ]
+  },
+  {
+    "id": "000401",
+    "name": "Gough Island",
+    "aliases": [
+      "Gough Island"
+    ],
+    "country_code": "SH",
+    "country": "Saint Helena, Ascension and Tristan da Cunha",
+    "region": "Tristan da Cunha",
+    "water": "South Atlantic Ocean",
+    "reference_seed": [
+      -9.95,
+      -40.32
+    ],
+    "area_range": [
+      45,
+      80
+    ]
+  },
+  {
+    "id": "000402",
+    "name": "Heard Island",
+    "aliases": [
+      "Heard Island"
+    ],
+    "country_code": "HM",
+    "country": "Heard Island and McDonald Islands",
+    "region": "Subantarctic",
+    "water": "Southern Ocean",
+    "reference_seed": [
+      73.5,
+      -53.1
+    ],
+    "area_range": [
+      250,
+      450
+    ]
+  },
+  {
+    "id": "000403",
+    "name": "Île aux Cochons",
+    "aliases": [
+      "Ile aux Cochons"
+    ],
+    "country_code": "TF",
+    "country": "French Southern Territories",
+    "region": "Crozet Islands",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      50.24,
+      -46.12
+    ],
+    "area_range": [
+      45,
+      90
+    ]
+  },
+  {
+    "id": "000404",
+    "name": "Île des Pins",
+    "aliases": [
+      "Ile des Pins"
+    ],
+    "country_code": "NC",
+    "country": "New Caledonia",
+    "region": "South Province",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      167.45,
+      -22.61
+    ],
+    "area_range": [
+      100,
+      180
+    ]
+  },
+  {
+    "id": "000405",
+    "name": "Île du Levant",
+    "aliases": [
+      "Ile du Levant"
+    ],
+    "country_code": "FR",
+    "country": "France",
+    "region": "Hyères Islands",
+    "water": "Mediterranean Sea",
+    "reference_seed": [
+      6.46,
+      43.02
+    ],
+    "area_range": [
+      6,
+      14
+    ]
+  },
+  {
+    "id": "000406",
+    "name": "Île Saint-Paul",
+    "aliases": [
+      "Ile Saint-Paul"
+    ],
+    "country_code": "TF",
+    "country": "French Southern Territories",
+    "region": "Amsterdam and Saint Paul",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      77.53,
+      -38.72
+    ],
+    "area_range": [
+      3,
+      10
+    ]
+  },
+  {
+    "id": "000407",
+    "name": "Kerguelen (Grande Terre)",
+    "aliases": [
+      "Grande Terre"
+    ],
+    "country_code": "TF",
+    "country": "French Southern Territories",
+    "region": "Kerguelen Islands",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      69.2,
+      -49.3
+    ],
+    "area_range": [
+      5500,
+      8000
+    ]
+  },
+  {
+    "id": "000408",
+    "name": "King George Island",
+    "aliases": [
+      "King George Island"
+    ],
+    "country_code": "AQ",
+    "country": "Antarctica",
+    "region": "South Shetland Islands",
+    "water": "Southern Ocean",
+    "reference_seed": [
+      -58.4,
+      -62
+    ],
+    "area_range": [
+      900,
+      1500
+    ]
+  },
+  {
+    "id": "000409",
+    "name": "Macquarie Island",
+    "aliases": [
+      "Macquarie Island"
+    ],
+    "country_code": "AU",
+    "country": "Australia",
+    "region": "Tasmania",
+    "water": "Southern Ocean",
+    "reference_seed": [
+      158.9,
+      -54.6
+    ],
+    "area_range": [
+      95,
+      155
+    ]
+  },
+  {
+    "id": "000410",
+    "name": "Marion Island",
+    "aliases": [
+      "Marion Island"
+    ],
+    "country_code": "ZA",
+    "country": "South Africa",
+    "region": "Prince Edward Islands",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      37.75,
+      -46.9
+    ],
+    "area_range": [
+      230,
+      350
+    ]
+  },
+  {
+    "id": "000411",
+    "name": "Ross Island",
+    "aliases": [
+      "Ross Island"
+    ],
+    "country_code": "AQ",
+    "country": "Antarctica",
+    "region": "Ross Sea",
+    "water": "Southern Ocean",
+    "reference_seed": [
+      167,
+      -77.5
+    ],
+    "area_range": [
+      1700,
+      3200
+    ]
+  },
+  {
+    "id": "000412",
+    "name": "Saint Helena",
+    "aliases": [
+      "Saint Helena"
+    ],
+    "country_code": "SH",
+    "country": "Saint Helena, Ascension and Tristan da Cunha",
+    "region": "Saint Helena",
+    "water": "South Atlantic Ocean",
+    "reference_seed": [
+      -5.72,
+      -15.96
+    ],
+    "area_range": [
+      95,
+      150
+    ]
+  },
+  {
+    "id": "000413",
+    "name": "Tristan da Cunha",
+    "aliases": [
+      "Tristan da Cunha"
+    ],
+    "country_code": "SH",
+    "country": "Saint Helena, Ascension and Tristan da Cunha",
+    "region": "Tristan da Cunha",
+    "water": "South Atlantic Ocean",
+    "reference_seed": [
+      -12.28,
+      -37.11
+    ],
+    "area_range": [
+      75,
+      125
+    ]
+  },
+  {
+    "id": "000414",
+    "name": "Vasilievsky Island",
+    "aliases": [
+      "Vasilyevsky Island"
+    ],
+    "country_code": "RU",
+    "country": "Russia",
+    "region": "Saint Petersburg",
+    "water": "Neva River",
+    "reference_seed": [
+      30.24,
+      59.94
+    ],
+    "area_range": [
+      6,
+      20
+    ]
+  },
+  {
+    "id": "000415",
+    "name": "Wadmalaw Island",
+    "aliases": [
+      "Wadmalaw Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "South Carolina",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -80.19,
+      32.65
+    ],
+    "area_range": [
+      60,
+      130
+    ]
+  },
+  {
+    "id": "000416",
+    "name": "Wolfe Island",
+    "aliases": [
+      "Wolfe Island"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Ontario",
+    "water": "Lake Ontario",
+    "reference_seed": [
+      -76.4,
+      44.15
+    ],
+    "area_range": [
+      90,
+      160
+    ]
+  },
+  {
+    "id": "000417",
+    "name": "Ammassalik Island",
+    "aliases": [
+      "Ammassalik Island"
+    ],
+    "country_code": "GL",
+    "country": "Greenland",
+    "region": "East Greenland",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -37.6,
+      65.75
+    ],
+    "area_range": [
+      600,
+      900
+    ]
+  },
+  {
+    "id": "000418",
+    "name": "Møn",
+    "aliases": [
+      "Mon"
+    ],
+    "country_code": "DK",
+    "country": "Denmark",
+    "region": "Danish islands",
+    "water": "Baltic Sea",
+    "reference_seed": [
+      12.34,
+      54.99
+    ],
+    "area_range": [
+      180,
+      270
+    ]
+  }
+]
