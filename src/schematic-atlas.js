@@ -33,7 +33,7 @@ export const LAND=[
 const NS='http://www.w3.org/2000/svg';
 function node(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el}
 export function createSchematicAtlas(host,{south=false,onSelect}={}){
- let cx=WIDTH/2,cy=HEIGHT/2,zoom=1,rows=[],gesture=null,ignoreClick=false;
+ let cx=WIDTH/2,cy=HEIGHT/2,zoom=1,rows=[],gesture=null,ignoreClick=false,lastMarkerZoom=0;
  const pointers=new Map();
  const svg=node('svg',{role:'group','aria-label':'Schematic interactive world map',tabindex:0});
  const scene=node('g'),popup=document.createElement('div'),controls=document.createElement('div');
@@ -44,7 +44,7 @@ export function createSchematicAtlas(host,{south=false,onSelect}={}){
  }
  host.replaceChildren(svg,controls,popup);
  const dimensions=()=>{const r=svg.getBoundingClientRect();return atlasSize(Math.max(1,r.width),Math.max(1,r.height),zoom)};
- function layout(){const [w,h]=dimensions();const b=viewBounds(cx,cy,w,h);svg.setAttribute('viewBox',b.join(' '));cy=b[1]+h/2;for(const m of scene.querySelectorAll('.atlas-marker'))m.setAttribute('r',String(3.3/zoom));}
+ function layout(){const [w,h]=dimensions();const b=viewBounds(cx,cy,w,h);svg.setAttribute('viewBox',b.join(' '));cy=b[1]+h/2;if(zoom!==lastMarkerZoom){for(const m of scene.querySelectorAll('.atlas-marker'))m.setAttribute('r',String(3.3/zoom));lastMarkerZoom=zoom;}}
  function render(){
   scene.replaceChildren();
   for(const d of [-WIDTH,0,WIDTH]){
@@ -96,7 +96,7 @@ export function createSchematicAtlas(host,{south=false,onSelect}={}){
   if(pointers.size)beginGesture();else gesture=null;
  }
  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
- svg.addEventListener('lostpointercapture',end);
+ svg.addEventListener('lostpointercapture',e=>{if(e.target===svg)end(e)});
  svg.addEventListener('keydown',e=>{if(e.target!==svg)return;const [w,h]=dimensions();if(e.key==='ArrowLeft')cx=wrap(cx-w/5);else if(e.key==='ArrowRight')cx=wrap(cx+w/5);else if(e.key==='ArrowUp')cy-=h/5;else if(e.key==='ArrowDown')cy+=h/5;else return;e.preventDefault();layout()});
  svg.addEventListener('wheel',e=>{e.preventDefault();changeZoom(e.deltaY<0?1:-1)},{passive:false});
  const observer=new ResizeObserver(()=>layout());observer.observe(host);
