@@ -6,10 +6,12 @@ export function createAdminPreview({verify,origin,onChange=()=>{},now=Date.now,n
  const state=()=>({eligible:same(account,administratorWallet),active:active&&now()<expires,busy});
  const notify=()=>onChange(state());
  function revoke(){revision++;active=false;busy=false;expires=0;if(timer)cancel(timer);timer=null;notify()}
- const accountsChanged=accounts=>{account=accounts?.[0]||null;revoke()};
+ const accountsChanged=accounts=>{const next=accounts?.[0]||null;if(same(account,next))return;account=next;revoke()};
  const disconnected=()=>{account=null;revoke()};
- const chainChanged=()=>revoke();
+ // Preview signature is origin/address-bound, read-only and chain independent.
+ const chainChanged=()=>{};
  function bind(next,accounts=[]){
+  if(provider===next&&same(account,accounts[0]))return;
   if(provider){provider.removeListener?.('accountsChanged',accountsChanged);provider.removeListener?.('disconnect',disconnected);provider.removeListener?.('chainChanged',chainChanged)}
   provider=next;account=accounts[0]||null;revoke();
   provider?.on?.('accountsChanged',accountsChanged);provider?.on?.('disconnect',disconnected);provider?.on?.('chainChanged',chainChanged);
