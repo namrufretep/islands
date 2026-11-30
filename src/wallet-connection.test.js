@@ -31,3 +31,11 @@ test('root page is a Mini App embed and the referenced identity images exist',as
  assert.equal(embed.button.action.type,'launch_miniapp');assert.equal(embed.button.action.url,'https://islands-kappa.vercel.app/');
  for(const path of ['/app-preview.png','/icon.png'])assert.ok((await readFile(new URL('../public'+path,import.meta.url))).length>100);
 });
+
+test('authorized wallet reuses eth_accounts without opening native connection sheet',async()=>{
+ const calls=[];const account='0x'+'ab'.repeat(20);
+ const p={request:async({method})=>{calls.push(method);return [account]}};
+ assert.deepEqual(await requestWalletAccounts(p),[account]);assert.deepEqual(calls,['eth_accounts']);
+ const q={request:async({method})=>method==='eth_accounts'?[]:[account]};
+ assert.deepEqual(await requestWalletAccounts(q),[account]);
+});
