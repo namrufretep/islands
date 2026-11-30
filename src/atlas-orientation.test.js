@@ -41,6 +41,21 @@ test('map configuration wraps tile and marker worlds, keeps popup details and pe
  assert.match(source,/displayPoint\(\.\.\.geographic,atlasSouthUp\)/);
  assert.match(source,/localStorage\.setItem\('islands-atlas-orientation'/);
  assert.match(source,/\[-MERCATOR_LIMIT,-Infinity\],\[MERCATOR_LIMIT,Infinity\]/);
- assert.match(css,/atlas-tile-south\{rotate:180deg/);
+ assert.doesNotMatch(css,/atlas-tile-south\{rotate:180deg/);
+ assert.match(source,/context\.translate\(size\.x,size\.y\);context\.rotate\(Math\.PI\)/);
+ assert.match(source,/context\.drawImage\(image,0,0,size\.x,size\.y\)/);
+ assert.match(source,/const northAtlasTiles=L\.tileLayer/);
+ assert.match(source,/worldMap\.removeLayer\(atlasTiles\)/);
  assert.match(source,/button\.onclick=\(\)=>openIsland\(row,null,\{fromIndex:true\}\)/);
+});
+
+test('south-up raster addresses and local pixel rotation agree with projected geographic marker',()=>{
+ for(const [lat,lon] of [[51.5,0.12],[-35,151],[20,-179.9],[64,-21],[-54,3]])for(let z=1;z<=8;z++){
+  const n=2**z,project=(lat,lon)=>[(lon+180)/360*n,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n];
+  const [x,y]=project(lat,lon),[sx,sy]=project(...displayPoint(lat,lon,true));
+  const north={x:Math.floor(x),y:Math.floor(y),z},south={x:Math.floor(sx),y:Math.floor(sy),z};
+  assert.deepEqual(tileAddress(south,true),north);
+  assert.ok(Math.abs((sx-south.x)+(x-north.x)-1)<1e-9);
+  assert.ok(Math.abs((sy-south.y)+(y-north.y)-1)<1e-9);
+ }
 });
