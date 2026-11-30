@@ -135,11 +135,21 @@ function renderGallery(){
   grid.append(card);
  }
  if(pages>1){
-  const previous=document.createElement('button'),next=document.createElement('button'),label=document.createElement('span');
-  previous.className=next.className='outline';previous.textContent='← Previous';next.textContent='Next →';previous.disabled=galleryPage===0;next.disabled=galleryPage===pages-1;
-  label.textContent='Page '+(galleryPage+1)+' of '+pages+' · '+matches.length+' editions';label.setAttribute('aria-live','polite');
-  const changePage=step=>{galleryPage+=step;renderGallery();grid.scrollIntoView({block:'start'})};
-  previous.onclick=()=>changePage(-1);next.onclick=()=>changePage(1);pager.append(previous,label,next);
+  const toolbar=document.createElement('div'),numbers=document.createElement('div'),label=document.createElement('span');
+  toolbar.className='gallery-pagination-controls';numbers.className='gallery-page-numbers';numbers.setAttribute('role','group');numbers.setAttribute('aria-label','Gallery pages');
+  label.className='gallery-page-label';label.textContent='Page '+(galleryPage+1)+' of '+pages+' · '+matches.length+' editions';label.setAttribute('aria-live','polite');
+  const changePage=page=>{galleryPage=Math.max(0,Math.min(pages-1,page));renderGallery();grid.scrollIntoView({block:'start'});};
+  function navButton(text,page,disabled=false){const button=document.createElement('button');button.type='button';button.className='outline';button.textContent=text;button.disabled=disabled;button.onclick=()=>changePage(page);return button}
+  toolbar.append(navButton('← Previous',galleryPage-1,galleryPage===0),label,navButton('Next →',galleryPage+1,galleryPage===pages-1));
+  for(let page=0;page<pages;page++){
+   const button=navButton(String(page+1),page);button.setAttribute('aria-label','Page '+(page+1));
+   if(page===galleryPage){button.setAttribute('aria-current','page');button.classList.add('current-page')}
+   numbers.append(button);
+  }
+  pager.append(toolbar,numbers);
+  const selected=numbers.querySelector('[aria-current="page"]');
+  if(selected)numbers.scrollLeft=Math.max(0,selected.offsetLeft-numbers.offsetLeft-numbers.clientWidth/2+selected.offsetWidth/2);
+
  }
 }
 $('gallerySearch').oninput=()=>{galleryPage=0;renderGallery()};$('galleryFilter').onchange=()=>{galleryPage=0;renderGallery()};renderGallery();
