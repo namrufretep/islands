@@ -38,8 +38,9 @@ test('wallet changes during verification invalidate the pending signature',async
  const attempt=f.admin.enter();while(!finish)await Promise.resolve();f.provider.accounts=[stranger.address];f.provider.emit('accountsChanged',f.provider.accounts);finish(true);
  await assert.rejects(attempt,/Wallet changed/);assert.equal(f.admin.state().active,false);assert.equal(f.admin.state().eligible,false);
 });
-test('disconnect and chain changes revoke an active preview; cancellation stays closed',async()=>{
- const f=setup();await f.admin.enter();f.provider.emit('chainChanged','0x1');assert.equal(f.admin.state().active,false);
+test('same account and chain changes preserve verified read-only preview; disconnect revokes',async()=>{
+ const f=setup();await f.admin.enter();f.provider.emit('chainChanged','0x1');assert.equal(f.admin.state().active,true);
+ f.provider.emit('accountsChanged',[administratorWallet.toUpperCase()]);assert.equal(f.admin.state().active,true);
  await f.admin.enter();f.provider.emit('disconnect');assert.equal(f.admin.state().active,false);assert.equal(f.admin.state().eligible,false);
  const g=setup();g.provider.request=async({method})=>{if(method==='eth_accounts')return [administratorWallet];throw Error('User rejected signature')};
  await assert.rejects(g.admin.enter(),/rejected/);assert.equal(g.admin.state().active,false);assert.equal(g.admin.state().busy,false);
