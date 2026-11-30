@@ -9,6 +9,9 @@ jobs:
   rim:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    concurrency:
+      group: bouvet-rim-main
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,4 +34,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/main.js public/drafts
           git commit -m "Restore Bouvet-style coastline rim to 178 recent unminted artworks"
+          git pull --rebase origin main
           git push origin HEAD:main
