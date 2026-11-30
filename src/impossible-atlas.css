@@ -17,7 +17,7 @@ header{background:transparent!important;border-bottom:1px solid #235137!importan
 .atlasfacts small,.atlasrow small,.indexrow small,.editionstatus,.maplegend{color:#1d5137!important;font-family:"Courier New",monospace!important}
 .atlasrow,.indexrow{border-color:#2b583e!important}
 .atlasrow strong,.indexrow strong{font:italic 400 clamp(25px,6vw,39px)/1.05 Georgia,serif!important;color:#103521!important;letter-spacing:-.045em!important}
-#worldMap{border:2px solid #28543c!important;border-radius:0!important;filter:sepia(.45) hue-rotate(60deg) saturate(.8)!important}
+#worldMap{border:2px solid #28543c!important;border-radius:0!important;filter:none!important}
 #atlasSearch,#atlasFilter,#indexSearch,#indexSort,.mintselection select,.panel input:not([type=range]){background:var(--atlas-panel,#ed3b29)!important;color:#103521!important;border:1px solid #235037!important;border-radius:0!important}
 #atlasSearch::placeholder,#indexSearch::placeholder{color:#28553a!important}
 .panel,.mintmode,.pricecard,.galleryempty,.empty,.galleryedition{background:var(--atlas-panel,#ed3b29)!important;border:1px solid #28553a!important;color:#103521!important;border-radius:0!important}
@@ -384,3 +384,20 @@ body nav button[data-page="cheers"]{
 .atlas-orientation .atlas-compass{font-size:17px;line-height:1}
 .atlas-orientation:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /* South-up is rotated inside each tile canvas; Leaflet positions the outer tile normally. */
+
+/* Local illustrated atlas: its geometry and markers share a single SVG viewport. */
+#worldMap{position:relative;overflow:hidden;background:#c6d9d4;box-sizing:border-box;min-height:150px;isolation:isolate}
+#worldMap>svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#worldMap>svg:active{cursor:grabbing}
+#worldMap .atlas-grid-line{fill:none;stroke:#688579;stroke-opacity:.28;stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}
+#worldMap .atlas-land{fill:#91ab89;stroke:#4e735b;stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#worldMap .atlas-marker{fill:#184e37;stroke:#e1eddc;stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer}
+#worldMap .atlas-marker:hover,#worldMap .atlas-marker:focus{fill:#fa1b0b;stroke:#fff;outline:none}
+.schematic-map-controls{position:absolute;left:8px;top:8px;display:grid;gap:2px}
+.schematic-map-controls button{width:36px!important;height:36px;padding:0!important;background:#e4efe4!important;color:#082818!important;border:1px solid #4e735b!important;font:700 22px/1 monospace!important;cursor:pointer}
+.schematic-popup{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(270px,calc(100% - 24px));box-sizing:border-box;padding:12px;background:#edf3e6;color:#082818;border:1px solid #4e735b;box-shadow:0 3px 12px #08281833;display:grid;gap:7px;z-index:2;overflow-wrap:anywhere}
+.schematic-popup[hidden]{display:none!important}
+.schematic-popup button{white-space:normal!important;font-size:12px!important;padding:7px!important}
+.schematic-popup .schematic-popup-close{position:absolute;top:2px;right:4px;width:auto!important;padding:3px 6px!important}
+.schematic-popup strong{padding-right:20px}
+.wallet-dialog[open]{position:fixed;inset:auto 12px max(16px,env(safe-area-inset-bottom)) 12px;margin:0 auto;width:min(420px,calc(100% - 24px));max-height:70dvh;overflow:auto;box-sizing:border-box;z-index:10000}
