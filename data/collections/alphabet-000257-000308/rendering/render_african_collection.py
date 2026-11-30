@@ -19,8 +19,9 @@ from shapely.ops import transform as shape_transform
 from pyproj import Transformer
 from island_lighting import hillshade, directional_component, horizontal_unit, shadow_offset, validate_design
 from chromatic_surface import chromatic_surface
+from coastal_mask import smooth_coast, inner_rim, darkest
 
-p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--id');p.add_argument('--resume',action='store_true');p.add_argument('--source',type=Path,default=Path('public/drafts/africa-sources-20261126'));p.add_argument('--edition-dir',default='africa-20261126');p.add_argument('--style',choices=['rounded','bouvet-original'],default='rounded');p.add_argument('--variable-lighting',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--id');p.add_argument('--resume',action='store_true');p.add_argument('--source',type=Path,default=Path('public/drafts/africa-sources-20261126'));p.add_argument('--edition-dir',default='africa-20261126');p.add_argument('--style',choices=['rounded','bouvet-original'],default='rounded');p.add_argument('--variable-lighting',action='store_true');p.add_argument('--smooth-coast',action='store_true',help='Use 4x supersampled rounded shoreline and subtle inner rim');a=p.parse_args()
 if a.variable_lighting and a.style!='bouvet-original':p.error('Variable lighting requires the Bouvet surface')
 source=a.source
 configs=json.loads((source/'geography-validation.json').read_text())
@@ -60,7 +61,7 @@ for c in configs:
      lighting_matches=lighting_matches and all(meta.get('lighting',{}).get(k)==design[k] for k in ['azimuth_degrees','elevation_degrees']) and meta.get('lighting',{}).get('shadow_offset_px')==list(shadow_offset(design['azimuth_degrees'],design['shadow_distance_px']))
     colour_matches=meta.get('palette')==c['palettes'][e][0] and meta.get('chromatic_design')==c.get('chromatic_design',{}).get(e)
     if c.get('chromatic_design'):colour_matches=colour_matches and meta.get('chromatic_model_revision')==3
-    if lighting_matches and colour_matches and meta.get('source')==c['coastline_source'] and meta.get('water_count')==c['water_count'] and meta.get('background')==c['palettes'][e][1] and meta.get('render_style','rounded')==a.style and meta['artwork_sha256']==hashlib.sha256(png_file.read_bytes()).hexdigest():existing.append(meta)
+    if meta.get('smooth_coast',False)==a.smooth_coast and lighting_matches and colour_matches and meta.get('source')==c['coastline_source'] and meta.get('water_count')==c['water_count'] and meta.get('background')==c['palettes'][e][1] and meta.get('render_style','rounded')==a.style and meta['artwork_sha256']==hashlib.sha256(png_file.read_bytes()).hexdigest():existing.append(meta)
   if len(existing)==2:
    validations.append({k:existing[0][k] for k in ['id','name','land_coverage_fraction','min_land_elevation_m','max_land_elevation_m','terrain_tiles','resolution_m']})
    print(c['id'],c['name'],'verified existing pair',flush=True);continue
@@ -120,6 +121,7 @@ for c in configs:
   edge_y,edge_x=np.gradient(coast_distance,resolution)
  # Rasterize the exact physical silhouette independently at final resolution.
  alpha=Image.fromarray(rasterize([(coast,255)],out_shape=(2048,2048),transform=from_bounds(*bounds,2048,2048),dtype='uint8'))
+ if a.smooth_coast:alpha=smooth_coast(coast,bounds)
  water_mask=Image.fromarray(rasterize([(water,255)],out_shape=(2048,2048),transform=from_bounds(*bounds,2048,2048),dtype='uint8')) if not water.is_empty else None
  out=Path('public/drafts')/c['id']/a.edition_dir;out.mkdir(parents=True,exist_ok=True)
  validation=dict(id=c['id'],name=c['name'],land_coverage_fraction=coverage,min_land_elevation_m=float(terrain[land].min()),max_land_elevation_m=float(terrain[land].max()),terrain_tiles=[url for _,url in tiles],resolution_m=resolution)
@@ -164,12 +166,14 @@ for c in configs:
   shadow=Image.new('RGBA',(2048,2048),tuple(np.maximum(hexrgb(background)*.36,8).astype('uint8'))+(0,));shadow.putalpha(blurred)
   offset=shadow_offset(design['azimuth_degrees'],design['shadow_distance_px']) if a.variable_lighting else (4,7) if a.style=='bouvet-original' else (11,19)
   canvas.alpha_composite(shadow,dest=offset)
+  if a.smooth_coast:art=Image.composite(Image.new('RGB',art.size,darkest(palette)),art,inner_rim(current_alpha))
   art=art.convert('RGBA');art.putalpha(current_alpha);canvas.alpha_composite(art)
   if current_water:
    surface=Image.new('RGBA',(2048,2048),tuple(np.clip(hexrgb(background)*.96,0,255).astype('uint8'))+(255,));surface.putalpha(current_water);canvas.alpha_composite(surface)
   stem=out/(c['id']+'-'+edition+'-draft');png=stem.with_suffix('.png');canvas.convert('RGB').save(png,dpi=(300,300),optimize=True)
   metadata={**c,**validation,'id':c['id'],'edition':edition,'orientation_degrees':angle,'status':'verified_coastline','source':c['coastline_source'],'projection':crs,'bounds_m':[x0,y0,x1,y1],'canvas_px':2048,'dpi_target':300,'artwork_extent_px':1740.8,'artwork_meters_per_pixel':full/2048,'artwork_print_scale_denominator':full/2048*300/.0254,'color_mood':mood,'background':background,'background_name':c['background_names'][edition],'color_family':c['color_families'][edition],'palette':palette,'art_version':'4.5-alphabet' if a.edition_dir.startswith('alphabet') else '4.4-africa','art_status':'experimental_draft','terrain_guided':True,'whole_island_terrain':True,'surface_finish':'bouvet_wash','surface_model':'Soft Stone: continuous rounded mineral relief from physical shoreline and public elevation','lighting':{'screen_direction':'upper_left','elevation_degrees':45,'shared_surface':True},'political_boundaries':False,'attribution':('GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles'+('; © OpenStreetMap contributors, ODbL' if any('openstreetmap.org' in url for url in c.get('water_sources',[])) else '')) if a.edition_dir.startswith('alphabet') else '© OpenStreetMap contributors, ODbL; GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; Mapzen elevation tiles','artwork_sha256':hashlib.sha256(png.read_bytes()).hexdigest(),'geography_note':'Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.'}
   metadata['render_style']=a.style
+  if a.smooth_coast:metadata.update(smooth_coast=True,coastal_mask_supersample=4,coastal_rounding_max_px=6,coastal_rim_width_px=1.8,coastal_rim_color=darkest(palette))
   if a.style=='bouvet-original':
    metadata.update(art_version='4.6-bouvet',surface_finish='bouvet_original',surface_model='Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome',style_reference={'island_id':'000001','art_version':'3.8','reference':'Bouvetøya original North-Up and South-Up'},shadow_opacity=shadow_opacity)
    metadata['attribution']='GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles'
