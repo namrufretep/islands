@@ -1,5 +1,5 @@
 """Apply the approved Annobón contour to African islands 64–75. Review only; original files remain untouched."""
-import json, hashlib, re
+import json, hashlib, re, traceback
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -33,6 +33,8 @@ def render_pair(ID,registry):
     for k,e in enumerate(entries):
         direction=e["id"][-1]
         src=Path("public"+e["image"])
+        if ID=="000064" and src.parent.name=="africa-contour-20261130":
+            src=Path("public/drafts")/ID/"africa-20261126"/(ID+"-"+direction+"-draft.png")
         m=json.loads(src.with_suffix(".json").read_text())
         assert digest(src)==m["artwork_sha256"] and m["id"]==ID and m["edition"]==direction
         assert e["status"]=="Preview" and src.parent.name=="africa-20261126"
@@ -98,7 +100,8 @@ def main():
             report.extend(pair)
             print(ident,"verified pair",flush=True)
         except Exception as exc:
-            failed.append({"id":ident,"error":repr(exc)})
+            failed.append({"id":ident,"error":repr(exc),"traceback":traceback.format_exc()})
+            traceback.print_exc()
             for p in OUT.glob(ident+"-*"):p.unlink()
             print(ident,"BLOCKED",repr(exc),flush=True)
     assert len(report)+2*len(failed)==24
