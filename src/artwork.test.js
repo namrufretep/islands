@@ -1,3 +1,4 @@
+import {expectedIslands,expectedEditions,additions,addedAliases} from './review-inventory-test-helper.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -28,7 +29,7 @@ test('latest approved islands each appear once as a pair in the gallery',()=>{
  }
 });
 test('approved batch through Rapa Nui is complete and uses reviewed assets',()=>{
- assert.equal(editions.length,632);
+ assert.equal(editions.length,expectedEditions);
  for(let n=15;n<=25;n++){
   const id=String(n).padStart(6,'0'),pair=editions.filter(x=>x.islandId===id);
   assert.equal(pair.length,2);
@@ -60,10 +61,13 @@ test('freshwater collection preserves each island type and 26 distinct backgroun
 test('freshwater aliases collapse into their curated island without hiding nearby islands',()=>{
  const aliases=value('curatedGeoNamesIds');
  const global=JSON.parse(readFileSync(new URL('../public/data/world-islands.json',import.meta.url)));
- assert.equal(new Set(aliases).size,273);
+ assert.equal(new Set(aliases).size,aliases.length);
+ assert.equal(aliases.length,273+addedAliases.size);
+ assert.ok([...addedAliases].every(id=>aliases.includes(id)));
  for(const id of aliases){
   const item=global.find(x=>x.sourceId===id);assert.ok(item,id);
-  assert.ok(registry.some(r=>Number(ids[r[0]])>=51&&Math.abs(r[3]-item.latitude)<.3&&Math.abs(r[4]-item.longitude)<.3),id);
+  if(!addedAliases.has(id))assert.ok(registry.some(r=>Number(ids[r[0]])>=51&&Math.abs(r[3]-item.latitude)<.3&&Math.abs(r[4]-item.longitude)<.3),id);
+  else assert.ok(additions.some(c=>[c.source_id,...(c.source_aliases||[])].includes(id)&&ids[c.name]===c.id),id);
  }
  assert.ok(aliases.includes('geonames:3470986'));
  for(const id of ['geonames:12966122','geonames:3406525','geonames:3470985','geonames:930473'])assert.ok(!aliases.includes(id));
@@ -87,4 +91,25 @@ test('African collection has twelve complete pairs, distinct backgrounds and com
   assert.notEqual(hashes[0],hashes[1]);
  }
  assert.equal(backgrounds.size,24);
+});
+
+test('new geographically staged originals retain exact IDs, complete pairs and technical integrity',()=>{
+ const expected=new Set(additions.map(c=>c.id));
+ assert.equal(expected.size,additions.length);
+ const newEditions=editions.filter(e=>Number(e.islandId)>316);
+ assert.equal(newEditions.length,2*expected.size);
+ assert.equal(new Set(newEditions.map(e=>e.islandId)).size,expected.size);
+ for(const c of additions){
+  assert.equal(ids[c.name],c.id);assert.ok(Number(c.id)>=317&&Number(c.id)<=418);
+  const pair=newEditions.filter(e=>e.islandId===c.id);assert.equal(pair.length,2);
+  assert.equal(new Set(pair.map(e=>e.orientation)).size,2);
+  const hashes=[];
+  for(const e of pair){
+   assert.equal(e.status,'Preview');
+   const file=new URL('../public'+e.image,import.meta.url),png=readFileSync(file),m=JSON.parse(readFileSync(new URL(file.href.replace(/\\.png$/,'.json'))));
+   assert.equal(m.id,c.id);assert.equal(m.name,c.name);assert.equal(m.canvas_px,2048);assert.equal(m.dpi_target,300);assert.ok(m.palette_stop_count>=7);assert.ok(m.land_coverage_fraction>=.995);assert.equal(m.political_boundaries,false);assert.equal(m.orientation_degrees,e.id.endsWith('-N')?0:180);
+   const hash=createHash('sha256').update(png).digest('hex');assert.equal(hash,m.artwork_sha256);hashes.push(hash);
+  }
+  assert.notEqual(hashes[0],hashes[1]);
+ }
 });
