@@ -62,7 +62,11 @@ def render_pair(ID,registry):
         if direction=="S":
             land=land[::-1,::-1].copy();wet=wet[::-1,::-1].copy();coverage=coverage[::-1,::-1].copy()
         protected=distance_transform_edt(~wet)<=2 if wet.any() else wet
-        coverage[~land|protected]=0
+        depth=distance_transform_edt(land)
+        # Subpixel channels can disappear in the final binary mask. Never paint
+        # a vector band across their apparent interior in the actual PNG.
+        clipped=int(np.count_nonzero((coverage>0)&land&~protected&(depth>WIDTH+2)))
+        coverage[~land|protected|(depth>WIDTH+2)]=0
         # Madagascar uses the first palette color at full opacity. The raster
         # coverage supplies subpixel antialiasing without a gray/black outline.
         color=m["palette"][0]
@@ -74,7 +78,7 @@ def render_pair(ID,registry):
         assert changed.any()
         target=OUT/(ID+"-"+direction+"-contour.png")
         result.save(target,dpi=(300,300),optimize=True)
-        stats={"id":ID,"name":e["name"],"original_image":e["image"],"edition":direction,"contour_color":color,"width_px":WIDTH,"opacity":1,"supersample":SS,"changed_pixels":int(changed.sum()),"outside_land_changes":0,"water_changes":0,"original_sha256":digest(src),"new_sha256":digest(target),"visual_review":"pending"}
+        stats={"id":ID,"name":e["name"],"original_image":e["image"],"edition":direction,"contour_color":color,"width_px":WIDTH,"opacity":1,"supersample":SS,"changed_pixels":int(changed.sum()),"clipped_subpixel_interior_pixels":clipped,"outside_land_changes":0,"water_changes":0,"original_sha256":digest(src),"new_sha256":digest(target),"visual_review":"pending"}
         report.append(stats)
         (target.with_suffix(".json")).write_text(json.dumps({**m,"artwork_sha256":digest(target),"original_artwork_sha256":digest(src),"contour":stats},indent=2,ensure_ascii=False)+"\n")
         # Paired full view and equal-scale 2x crops of the actual northern coast.
