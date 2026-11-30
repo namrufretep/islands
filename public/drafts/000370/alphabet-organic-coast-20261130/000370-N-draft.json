@@ -1,0 +1,204 @@
+{
+  "id": "000370",
+  "letter": "B",
+  "name": "Bainbridge Island",
+  "slug": "bainbridgeisland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Washington",
+  "reference": [
+    -122.54236,
+    47.64287
+  ],
+  "source_id": "geonames:5786148",
+  "source_name": "Bainbridge Island",
+  "source_reference": [
+    -122.54236,
+    47.64287
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Puget Sound",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Bainbridge Island",
+  "largest_settlement_evidence": {
+    "name": "Bainbridge Island",
+    "country": "US",
+    "lon": -122.52124,
+    "lat": 47.62621,
+    "population": 23840,
+    "source": "https://www.geonames.org/5816320"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 433,
+  "area_km2": 74.52434652063346,
+  "gshhg_area_km2": 74.52434652063346,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#082c35",
+        "#2c1242",
+        "#4f5517",
+        "#13516f",
+        "#421782",
+        "#9b9315",
+        "#297d9e",
+        "#9022bc",
+        "#c3d71e"
+      ],
+      "#1f0a13",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#612447",
+        "#807922",
+        "#269993",
+        "#b2296d",
+        "#c8c230",
+        "#4fc0c6",
+        "#df5374",
+        "#dcd773",
+        "#8cdfda",
+        "#e8a1cc"
+      ],
+      "#2c4a2e",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 107",
+    "S": "World Chromatic 108"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Dark iridescence",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 208.02283346325183,
+    "phase": 0.4421846617281607,
+    "centre_x": 0.47134522430357684,
+    "centre_y": 0.38734787108043534,
+    "hue_families": [
+      "Hue 197°",
+      "Hue 271°",
+      "Hue 63°"
+    ],
+    "palette_stop_count": 9,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 12
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -43.06962203979492,
+  "max_land_elevation_m": 127.95895385742188,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/326/714.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/326/715.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/327/714.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/327/715.tif"
+  ],
+  "resolution_m": 38.108379932980355,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=47.64287 +lon_0=-122.54236 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -3928.819324538751,
+    -7687.887182480477,
+    4718.143924460567,
+    8896.879764352574
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 9.527094983245089,
+  "artwork_print_scale_denominator": 112524.74389659555,
+  "color_mood": "Dark iridescence",
+  "background": "#1f0a13",
+  "background_name": "World Chromatic 107",
+  "color_family": "Multicolor",
+  "palette": [
+    "#082c35",
+    "#2c1242",
+    "#4f5517",
+    "#13516f",
+    "#421782",
+    "#9b9315",
+    "#297d9e",
+    "#9022bc",
+    "#c3d71e"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 41,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      8,
+      -8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "e8bea80158f48d95c5765d3dce6cd96ce8be1184f71122a7c1cf6dd2a50e9cc6",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 9,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "a47a22b42455514a52622f099bc365b6bf533ca687e1e0a476fd464fc2e8bd14",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#2c1242",
+  "visual_review": "pending"
+}

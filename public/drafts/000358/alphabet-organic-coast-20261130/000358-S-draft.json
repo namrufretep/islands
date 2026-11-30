@@ -1,0 +1,205 @@
+{
+  "id": "000358",
+  "letter": "K",
+  "name": "Koh Tao",
+  "slug": "kohtao",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "TH",
+  "country": "Thailand",
+  "region": "Surat Thani",
+  "reference": [
+    99.83774,
+    10.09166
+  ],
+  "source_id": "geonames:1150389",
+  "source_name": "Ko Tao",
+  "source_reference": [
+    99.83774,
+    10.09166
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Gulf of Thailand",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Koh Tao",
+  "largest_settlement_evidence": {
+    "name": "Koh Tao",
+    "country": "TH",
+    "lon": 99.83809,
+    "lat": 10.09808,
+    "population": 1382,
+    "source": "https://www.geonames.org/6698659"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 148,
+  "area_km2": 19.604504863856643,
+  "gshhg_area_km2": 19.604504863856643,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#083519",
+        "#0f2245",
+        "#5d0f14",
+        "#12703a",
+        "#1b257e",
+        "#8c2430",
+        "#1bac27",
+        "#3165ad",
+        "#d81d4c"
+      ],
+      "#150b1e",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#40156f",
+        "#87281b",
+        "#29a11d",
+        "#7a35a6",
+        "#c73139",
+        "#57c154",
+        "#a156dc",
+        "#da7585",
+        "#84e89a",
+        "#c2a4e5"
+      ],
+      "#37581d",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 083",
+    "S": "World Chromatic 084"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Oxidised accents",
+    "field_mode": "confluence",
+    "field_angle_degrees": 290.5825781701895,
+    "phase": 4.090397661260056,
+    "centre_x": -0.2014233507608288,
+    "centre_y": -0.47081104553021835,
+    "hue_families": [
+      "Hue 274°",
+      "Hue 1°",
+      "Hue 126°"
+    ],
+    "palette_stop_count": 10,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 12
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -6.807960033416748,
+  "max_land_elevation_m": 371.9761657714844,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3183/1932.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3183/1933.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3184/1932.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3184/1933.tif"
+  ],
+  "resolution_m": 17.578904456088907,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=10.09166 +lon_0=99.83774 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -2166.9083373910235,
+    -3925.8156558656437,
+    2494.7346913278716,
+    3724.523563424249
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 4.394726114022227,
+  "artwork_print_scale_denominator": 51906.21394514441,
+  "color_mood": "Oxidised accents",
+  "background": "#37581d",
+  "background_name": "World Chromatic 084",
+  "color_family": "Multicolor",
+  "palette": [
+    "#40156f",
+    "#87281b",
+    "#29a11d",
+    "#7a35a6",
+    "#c73139",
+    "#57c154",
+    "#a156dc",
+    "#da7585",
+    "#84e89a",
+    "#c2a4e5"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 41,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -12
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "d32d220fbd99dcddf774d7bed8bd4160c8937a75c95890fab73f496fe206f513",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 10,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "5c6ac8cd98619f9ebe3e695cf12bf858a7b4ae9db034992e772778512fb6237b",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#40156f",
+  "visual_review": "pending"
+}

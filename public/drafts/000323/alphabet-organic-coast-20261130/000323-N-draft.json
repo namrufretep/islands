@@ -1,0 +1,203 @@
+{
+  "id": "000323",
+  "letter": "B",
+  "name": "Barra",
+  "slug": "barra",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Outer Hebrides",
+  "reference": [
+    -7.48333,
+    56.96667
+  ],
+  "source_id": "geonames:2656263",
+  "source_name": "Isle of Barra",
+  "source_reference": [
+    -7.48333,
+    56.96667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Barra",
+  "largest_settlement_evidence": {
+    "name": "Barra",
+    "country": "GB",
+    "lon": -7.45731,
+    "lat": 56.98035,
+    "population": 1078,
+    "source": "https://www.geonames.org/8299866"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 348,
+  "area_km2": 62.94355010814644,
+  "gshhg_area_km2": 62.94355010814644,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#03022c",
+        "#630b2e",
+        "#7aa20b",
+        "#1a20d4",
+        "#f13c92",
+        "#a8f775",
+        "#b3c5fa"
+      ],
+      "#1e1a10",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#5d230f",
+        "#537f14",
+        "#204b9b",
+        "#ba2929",
+        "#87ce3d",
+        "#5699de",
+        "#de9f7d",
+        "#abf291"
+      ],
+      "#1b372c",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 013",
+    "S": "World Chromatic 014"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Ink and acid",
+    "field_mode": "confluence",
+    "field_angle_degrees": 67.42833303560678,
+    "phase": 1.4596285997332286,
+    "centre_x": -0.5997618217170363,
+    "centre_y": -0.4825307897529134,
+    "hue_families": [
+      "Hue 231°",
+      "Hue 326°",
+      "Hue 86°"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -12.194022178649902,
+  "max_land_elevation_m": 360.23992919921875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/980/626.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/980/627.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/980/628.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/981/626.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/981/627.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/981/628.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/982/626.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/982/627.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/982/628.tif"
+  ],
+  "resolution_m": 29.43397213446511,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=56.96667 +lon_0=-7.48333 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -4921.592415163771,
+    -2555.2268167285224,
+    6537.099564307797,
+    10254.437856190694
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 7.358493033616278,
+  "artwork_print_scale_denominator": 86911.33504271194,
+  "color_mood": "Ink and acid",
+  "background": "#1e1a10",
+  "background_name": "World Chromatic 013",
+  "color_family": "Multicolor",
+  "palette": [
+    "#03022c",
+    "#630b2e",
+    "#7aa20b",
+    "#1a20d4",
+    "#f13c92",
+    "#a8f775",
+    "#b3c5fa"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "left",
+    "azimuth_degrees": 270,
+    "elevation_degrees": 50,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -1.0,
+      1.8369701987210297e-16
+    ],
+    "shadow_offset_px": [
+      13,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "760358453e6cd7f866613127d9d49954266cf22c03cb018aaf64dac165e7dc34",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "4e1afc8a4a9ab8f40b8f57cbe8d759f47feae250470abdc9bd0f00d94784261f",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#03022c",
+  "visual_review": "pending"
+}

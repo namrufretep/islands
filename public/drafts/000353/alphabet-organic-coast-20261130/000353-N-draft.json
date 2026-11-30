@@ -1,0 +1,203 @@
+{
+  "id": "000353",
+  "letter": "F",
+  "name": "Fukue",
+  "slug": "fukue",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Goto Islands",
+  "reference": [
+    128.74263,
+    32.69106
+  ],
+  "source_id": "geonames:1863992",
+  "source_name": "Fukue Jima",
+  "source_reference": [
+    128.74263,
+    32.69106
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "East China Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Gotō",
+  "largest_settlement_evidence": {
+    "name": "Gotō",
+    "country": "JP",
+    "lon": 128.8068,
+    "lat": 32.68418,
+    "population": 34391,
+    "source": "https://www.geonames.org/11612559"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1352,
+  "area_km2": 340.67443772319274,
+  "gshhg_area_km2": 340.67443772319274,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#08374a",
+        "#541477",
+        "#91a123",
+        "#1874e5",
+        "#b857df",
+        "#d0f17d",
+        "#aeeafa"
+      ],
+      "#2b0d18",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#b17787",
+        "#ccc775",
+        "#8bcfd0",
+        "#cba9bc",
+        "#d4d4b9",
+        "#c9dfdc",
+        "#eed3e0",
+        "#f0f5e6"
+      ],
+      "#c9e9cf",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 073",
+    "S": "World Chromatic 074"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Electric contrast",
+    "field_mode": "sweeping",
+    "field_angle_degrees": 233.23642213004328,
+    "phase": 5.060718637169051,
+    "centre_x": 0.6228297262264247,
+    "centre_y": 0.29981424538930523,
+    "hue_families": [
+      "Hue 202°",
+      "Hue 276°",
+      "Hue 70°"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 10
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -448.2967224121094,
+  "max_land_elevation_m": 433.6571350097656,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1755/826.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1755/827.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1755/828.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1756/826.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1756/827.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1756/828.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1757/826.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1757/827.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1757/828.tif"
+  ],
+  "resolution_m": 64.6864296953281,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=32.69106 +lon_0=128.74263 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -13585.204468116759,
+    -12916.870280714133,
+    14566.329735290032,
+    11849.384854161906
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 16.171607423832025,
+  "artwork_print_scale_denominator": 191003.23728935464,
+  "color_mood": "Electric contrast",
+  "background": "#2b0d18",
+  "background_name": "World Chromatic 073",
+  "color_family": "Multicolor",
+  "palette": [
+    "#08374a",
+    "#541477",
+    "#91a123",
+    "#1874e5",
+    "#b857df",
+    "#d0f17d",
+    "#aeeafa"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 56,
+    "shadow_distance_px": 9,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -9
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "684bbd5530d52093bc4b97b518fb1eea2caddc225371a90ac0cfec9125da61d8",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "5bf4d25565a7a0687ad0b7b214426fd5cabf0a23b0e9748b98544ccf253f0490",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#08374a",
+  "visual_review": "pending"
+}

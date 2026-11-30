@@ -1,0 +1,212 @@
+{
+  "id": "000390",
+  "letter": "S",
+  "name": "Santa Cruz (Galápagos)",
+  "slug": "santacruzgalapagos",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "EC",
+  "country": "Ecuador",
+  "region": "Galápagos",
+  "reference": [
+    -90.3382,
+    -0.61912
+  ],
+  "source_id": "geonames:3651445",
+  "source_name": "Isla Santa Cruz",
+  "source_reference": [
+    -90.3382,
+    -0.61912
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Puerto Ayora",
+  "largest_settlement_evidence": {
+    "name": "Puerto Ayora",
+    "country": "EC",
+    "lon": -90.3138,
+    "lat": -0.74018,
+    "population": 12696,
+    "source": "https://www.geonames.org/3652764"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 840,
+  "area_km2": 995.4350196720967,
+  "gshhg_area_km2": 995.4350196720967,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#310c2b",
+        "#48370c",
+        "#115a4b",
+        "#681a5d",
+        "#806119",
+        "#199758",
+        "#a52291",
+        "#be6d20",
+        "#34c19c"
+      ],
+      "#191a0f",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#657114",
+        "#247d78",
+        "#56308f",
+        "#88a239",
+        "#42b6b7",
+        "#6643d3",
+        "#acc969",
+        "#6ee1de",
+        "#a786e6",
+        "#dfe5a4"
+      ],
+      "#1c445a",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 147",
+    "S": "World Chromatic 148"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Dark iridescence",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 94.14896796500335,
+    "phase": 1.7666572548282764,
+    "centre_x": 0.04123030709201758,
+    "centre_y": -0.2020077987654078,
+    "hue_families": [
+      "Hue 297°",
+      "Hue 34°",
+      "Hue 155°"
+    ],
+    "palette_stop_count": 9,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 12
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -55.61904525756836,
+  "max_land_elevation_m": 853.4710083007812,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1026.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1027.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/508/1028.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1026.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1027.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/509/1028.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1026.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1027.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/510/1028.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/511/1026.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/511/1027.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/511/1028.tif"
+  ],
+  "resolution_m": 97.61376853424753,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-0.61912 +lon_0=-90.3382 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -23718.32141554899,
+    -17380.75874845055,
+    18763.190650555527,
+    15241.724937311725
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 24.40344213356188,
+  "artwork_print_scale_denominator": 288229.6314987624,
+  "color_mood": "Dark iridescence",
+  "background": "#191a0f",
+  "background_name": "World Chromatic 147",
+  "color_family": "Multicolor",
+  "palette": [
+    "#310c2b",
+    "#48370c",
+    "#115a4b",
+    "#681a5d",
+    "#806119",
+    "#199758",
+    "#a52291",
+    "#be6d20",
+    "#34c19c"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 45,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -8,
+      8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "532c32ce83eb36756be675f832562f3caa8b2da801f0529a668a6b0ad50ff64f",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 9,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "a8ea94bfcb82a44385c96751b79420e618c75877b6a5059977b380792c55d22e",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#310c2b",
+  "visual_review": "pending"
+}

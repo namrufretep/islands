@@ -1,0 +1,213 @@
+{
+  "id": "000360",
+  "letter": "M",
+  "name": "Mindanao",
+  "slug": "mindanao",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PH",
+  "country": "Philippines",
+  "region": "Mindanao",
+  "reference": [
+    125.13051,
+    7.66382
+  ],
+  "source_id": "geonames:1699597",
+  "source_name": "Mindanao",
+  "source_reference": [
+    125.13051,
+    7.66382
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [
+    "geonames:9062331"
+  ],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Philippine Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Davao",
+  "largest_settlement_evidence": {
+    "name": "Davao",
+    "country": "PH",
+    "lon": 125.61278,
+    "lat": 7.07306,
+    "population": 1848947,
+    "source": "https://www.geonames.org/1715348"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 22486,
+  "area_km2": 94149.34348463822,
+  "gshhg_area_km2": 94149.34348463822,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 6,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#57293e",
+        "#675a34",
+        "#377f72",
+        "#983a77",
+        "#ad9640",
+        "#53b69d",
+        "#b96aa2",
+        "#b9a587",
+        "#87cdd4"
+      ],
+      "#5eb170",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#6ca73a",
+        "#456fb6",
+        "#ca4aca",
+        "#68cc62",
+        "#77a6d1",
+        "#e57de6",
+        "#bae09d",
+        "#b3cce4",
+        "#e2c6eb",
+        "#e2f2d9"
+      ],
+      "#e0ddee",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 087",
+    "S": "World Chromatic 088"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Smoky pigment",
+    "field_mode": "halo",
+    "field_angle_degrees": 277.2934637932191,
+    "phase": 1.3462771026359648,
+    "centre_x": -0.06562520413071027,
+    "centre_y": -0.6243938213863809,
+    "hue_families": [
+      "Hue 327°",
+      "Hue 40°",
+      "Hue 175°"
+    ],
+    "palette_stop_count": 9,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 16
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -183.00833129882812,
+  "max_land_elevation_m": 2609.729248046875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/7/107/60.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/7/107/61.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/7/107/62.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/7/108/60.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/7/108/61.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/7/108/62.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/7/109/60.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/7/109/61.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/7/109/62.tif"
+  ],
+  "resolution_m": 1195.0517183413,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=7.66382 +lon_0=125.13051 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -357311.4792751265,
+    -233164.8822738857,
+    162775.02854700733,
+    239359.50777183095
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 298.762929585325,
+  "artwork_print_scale_denominator": 3528696.0187243116,
+  "color_mood": "Smoky pigment",
+  "background": "#5eb170",
+  "background_name": "World Chromatic 087",
+  "color_family": "Multicolor",
+  "palette": [
+    "#57293e",
+    "#675a34",
+    "#377f72",
+    "#983a77",
+    "#ad9640",
+    "#53b69d",
+    "#b96aa2",
+    "#b9a587",
+    "#87cdd4"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 39,
+    "shadow_distance_px": 15,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -11,
+      -11
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "947bd7355344cea61acaddb1fed676169dfbbdba48bb3bfd99ba912937718ac8",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 9,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "f7cb03aa2010d405d7253f65435a519141c90f44d685fc45b88ecdf2ca1e26f8",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#57293e",
+  "visual_review": "pending"
+}

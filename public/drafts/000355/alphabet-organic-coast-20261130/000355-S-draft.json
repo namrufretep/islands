@@ -1,0 +1,194 @@
+{
+  "id": "000355",
+  "letter": "H",
+  "name": "Havelock (Swaraj Dweep)",
+  "slug": "havelockswarajdweep",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "IN",
+  "country": "India",
+  "region": "Andaman Islands",
+  "reference": [
+    93.0,
+    11.96667
+  ],
+  "source_id": "geonames:1270172",
+  "source_name": "Havelock Island",
+  "source_reference": [
+    93.0,
+    11.96667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Andaman Sea",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 482,
+  "area_km2": 93.11020699691437,
+  "gshhg_area_km2": 93.11020699691437,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2a1304",
+        "#156707",
+        "#181d95",
+        "#e05e0e",
+        "#3fee53",
+        "#829ceb",
+        "#f2d6bb"
+      ],
+      "#0c221b",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#0d5e51",
+        "#2c157e",
+        "#a1631b",
+        "#2eb591",
+        "#692cdf",
+        "#dfb454",
+        "#78e4ba",
+        "#b59ce7"
+      ],
+      "#312032",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 077",
+    "S": "World Chromatic 078"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Jewel stone",
+    "field_mode": "halo",
+    "field_angle_degrees": 48.0136175871238,
+    "phase": 0.9893812049369967,
+    "centre_x": -0.5509092787851055,
+    "centre_y": 0.5500794950830982,
+    "hue_families": [
+      "Hue 169°",
+      "Hue 254°",
+      "Hue 38°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -11.269993782043457,
+  "max_land_elevation_m": 200.55337524414062,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1552/954.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1552/955.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1552/956.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1553/954.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1553/955.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1553/956.tif"
+  ],
+  "resolution_m": 42.77322805034201,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=11.96667 +lon_0=93.0 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -7575.042317988122,
+    -9636.299280007046,
+    6669.789419190851,
+    8978.609567501795
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 10.693307012585503,
+  "artwork_print_scale_denominator": 126298.90172345082,
+  "color_mood": "Jewel stone",
+  "background": "#312032",
+  "background_name": "World Chromatic 078",
+  "color_family": "Multicolor",
+  "palette": [
+    "#0d5e51",
+    "#2c157e",
+    "#a1631b",
+    "#2eb591",
+    "#692cdf",
+    "#dfb454",
+    "#78e4ba",
+    "#b59ce7"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 45,
+    "shadow_distance_px": 14,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -10,
+      10
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "56f71399b0a6f21ce2ac33f560b2510fa83f25596e44e4f52940e13db97438b8",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "2596b42130d3c6458cdde7e3dfe877b00678ea6b50d467de0ce004c021c8351f",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#2c157e",
+  "visual_review": "pending"
+}
