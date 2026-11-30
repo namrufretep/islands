@@ -383,5 +383,4 @@ body nav button[data-page="cheers"]{
 .atlas-orientation{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;min-height:34px;padding:5px 9px!important;font:700 12px/1.3 'Courier New',monospace!important;white-space:nowrap;cursor:pointer}
 .atlas-orientation .atlas-compass{font-size:17px;line-height:1}
 .atlas-orientation:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-/* Individual rotate is composed with Leaflet's own translate transform. */
-#worldMap .leaflet-tile.atlas-tile-south{rotate:180deg;transform-origin:50% 50%}
+/* South-up is rotated inside each tile canvas; Leaflet positions the outer tile normally. */
