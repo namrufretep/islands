@@ -1,0 +1,25 @@
+name: Annobon contour pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/annobon-contour-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow rasterio shapely pyproj
+      - run: python scripts/pilot_annobon_contour.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: annobon-contour-pilot
+          path: review-output/annobon-rim/
+          retention-days: 30
