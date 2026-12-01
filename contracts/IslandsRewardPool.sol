@@ -6,8 +6,8 @@ import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
 /// @notice Segregated KEY accounting for completed primary mints only.
-/// @dev Ranking is attested by an immutable external verifier, NOT proven onchain.
-/// A separate security review of the verifier and deployment is mandatory.
+/// @dev Ranking is attested by the immutable creator wallet, NOT proven onchain.
+/// Creator approval is centralized; a separate security review is mandatory.
 contract IslandsRewardPool is ReentrancyGuard {
     using SafeERC20 for IERC20;
     IERC20 public immutable key;
@@ -29,7 +29,7 @@ contract IslandsRewardPool is ReentrancyGuard {
     event PrizeAllocated(uint256 indexed round,uint256 rank,address indexed winner,uint256 amount);
     event PrizeClaimed(address indexed winner,uint256 amount);
     constructor(address key_,address collection_,address creator_,address verifier_) {
-        require(key_!=address(0)&&collection_!=address(0)&&creator_!=address(0)&&verifier_!=address(0)&&verifier_!=creator_&&verifier_!=collection_,"Invalid reward configuration");
+        require(key_!=address(0)&&collection_!=address(0)&&creator_!=address(0)&&verifier_!=address(0)&&verifier_==creator_&&verifier_!=collection_,"Invalid reward configuration");
         key=IERC20(key_);collection=collection_;creator=creator_;rankingVerifier=verifier_;
     }
     function contribution(uint256 actualPrice) public pure returns(uint256) { return Math.mulDiv(actualPrice,15,100); }
@@ -44,10 +44,10 @@ contract IslandsRewardPool is ReentrancyGuard {
         emit PurchaseRecorded(id,tokenId,actualPrice,amount);
         if(paidPurchases%ROUND_SIZE==0){rounds[id].closeBlock=block.number;emit RoundClosed(id,block.number,rounds[id].funds);}
     }
-    /// @notice Verifier attests the end-of-block ownership ranking and an externally reproducible evidence file.
+    /// @notice Creator attests the end-of-block ownership ranking and an externally reproducible evidence file.
     /// Empty trailing slots and integer rounding residue carry to the round open at finalization.
     function finalize(uint256 id,address[5] calldata ranked,bytes32 evidenceHash) external nonReentrant {
-        require(msg.sender==rankingVerifier,"Ranking verifier only");
+        require(msg.sender==rankingVerifier,"Creator approval only");
         Round storage r=rounds[id];
         require(r.closeBlock!=0&&!r.finalized&&block.number>=r.closeBlock+FINALITY_DELAY&&evidenceHash!=bytes32(0),"Round not finalizable");
         uint256[5] memory shares=[uint256(60),25,10,3,2];
