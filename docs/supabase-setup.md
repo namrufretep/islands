@@ -1,0 +1,8 @@
+# ISLANDS shared Supabase setup
+
+Status: prepared only; no connected Supabase/Vercel project or production credentials available in chat.
+1. Create a dedicated ISLANDS project at https://supabase.com/dashboard. Keep database password and service credentials private.
+2. In SQL Editor run server/wishlist-schema.sql. In Storage create reward-evidence, public read, 3,000,000 byte limit, application/json only. Run server/reward-storage-policy.sql, then server/supabase-preflight.sql. Do not reuse a shared production project without reviewing existing policies. SQL setup and live API permissions must be tested separately.
+3. In Vercel server environment set ISLANDS_WISHLIST_DB_URL to the project HTTPS origin and ISLANDS_WISHLIST_SERVICE_KEY to the server-only secret. Set ISLANDS_WISHLIST_ENABLED=true only in staging after tests. Use an isolated project if a narrowly scoped credential is unavailable. Test signed request, approval, vote, withdrawal, duplicates and rejected anonymous mutations. Pending requests require moderation.
+4. For reward evidence, use the same project's Storage with restricted write credentials, public immutable object read. Configure the GitHub workflow and Vercel read API as documented in ranking-verifier-operations.md. Do not enable until actual deployed collection/pool and exact approved policy digest are known. Test unauthorized upload/overwrite/delete denial and a valid publisher upload using a separate test bucket/project.
+5. Keep all paid checkout, creator approval and publication flags false until review and configuration are complete. No wallet private keys or seed phrases are required. No test or sample winner data in the production bucket.
