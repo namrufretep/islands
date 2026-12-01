@@ -1,0 +1,40 @@
+'use strict';
+const OWNER='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1';
+const EXPECTED='6b585c041f7812695a738fa28f7d4eae5a1db29e034852b7a99446e3b11a3e68';
+const COMMIT='d3f14ca471553aeb29facad807a073b58b3cce29';
+const $=id=>document.getElementById(id);
+let candidate=null,busy=false;
+const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
+const eth=n=>{const s=BigInt(n).toString().padStart(19,'0');return s.slice(0,-18)+'.'+(s.slice(-18).replace(/0+$/,'')||'0')+' ETH';};
+async function load(){
+ try{
+  const response=await fetch('./checked-candidate.json',{cache:'no-store'});if(!response.ok)throw Error('Candidate publication not available');
+  const a=await response.json();
+  if(a.status!=='unsigned_review_only'||a.sourceCommit!==COMMIT||a.chainId!==8453||!same(a.from,OWNER)||a.to!==null||a.value!=='0x0'||!/^0x[0-9a-f]{50292}$/i.test(a.data))throw Error('Candidate identity mismatch');
+  const bytes=Uint8Array.from(a.data.slice(2).match(/../g),x=>parseInt(x,16));
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(digest!==EXPECTED)throw Error('Creation code hash mismatch');
+  candidate=a;$('artifact').textContent='Checked creation code matches the pinned CI SHA-256. Deployment remains disabled.';$('connect').disabled=false;
+ }catch(e){$('artifact').textContent='Review blocked: '+e.message;}
+}
+function details(rows){const out=$('details');out.replaceChildren();for(const [k,v] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;out.append(dt,dd);}}
+async function inspect(connect){
+ if(busy||!candidate)return;
+ busy=true;$('connect').disabled=$('recheck').disabled=true;details([]);
+ try{
+  const provider=window.ethereum;if(!provider?.request)throw Error('Open this page in the MetaMask mobile browser.');
+  const accounts=await provider.request({method:connect?'eth_requestAccounts':'eth_accounts'});
+  if(!same(accounts?.[0],OWNER))throw Error('Select the administrator wallet '+OWNER+'.');
+  if(BigInt(await provider.request({method:'eth_chainId'}))!==8453n)throw Error('Switch to Base mainnet in MetaMask, then refresh.');
+  const balance=BigInt(await provider.request({method:'eth_getBalance',params:[OWNER,'latest']}));
+  const gas=BigInt(await provider.request({method:'eth_estimateGas',params:[{from:OWNER,data:candidate.data,value:'0x0'}]}));
+  const price=BigInt(await provider.request({method:'eth_gasPrice'}));
+  const latest=await provider.request({method:'eth_accounts'});
+  if(!same(latest?.[0],OWNER)||BigInt(await provider.request({method:'eth_chainId'}))!==8453n)throw Error('Wallet or network changed.');
+  details([['Wallet',OWNER],['Balance on Base',eth(balance)],['Estimated deployment gas',gas.toString()+' units'],['Estimated execution fee',eth(gas*price)]]);
+  $('status').textContent=balance>gas*price?'Wallet and network match. Estimated execution fee covered; L1 fees remain additional. No transaction sent.':'Wallet matches, but estimated execution gas is not covered.';
+ }catch(e){$('status').textContent=e.message||'Read-only wallet check failed.';}
+ finally{busy=false;$('connect').disabled=$('recheck').disabled=false;}
+}
+$('connect').onclick=()=>void inspect(true);$('recheck').onclick=()=>void inspect(false);
+void load();

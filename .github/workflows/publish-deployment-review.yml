@@ -1,0 +1,49 @@
+name: Publish pinned deployment review
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-deployment-review.yml'
+      - 'public/deploy-review/review.js'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: islands-mainnet-preparation
+          run-id: 46588551363
+          github-token: ${{ github.token }}
+          path: checked
+      - name: Verify pinned CI artifact and current contract source
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path
+          a=json.loads(p('checked/unsigned-deployment.json').read_text())
+          b=json.loads(p('checked/artifacts.json').read_text())
+          assert a['sourceCommit']==b['sourceCommit']=='d3f14ca471553aeb29facad807a073b58b3cce29'
+          assert a['status']=='unsigned_review_only' and a['chainId']==8453
+          assert a['from'].lower()=='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1' and a['to'] is None and a['value']=='0x0'
+          assert a['data']==b['bytecode']
+          assert hashlib.sha256(bytes.fromhex(a['data'][2:])).hexdigest()=='6b585c041f7812695a738fa28f7d4eae5a1db29e034852b7a99446e3b11a3e68'
+          for name,sha in b['sourceSha256'].items():
+              assert hashlib.sha256(p('contracts',name).read_bytes()).hexdigest()==sha
+          fields=['status','sourceCommit','chainId','from','to','value','data','creationCodeHash']
+          p('public/deploy-review/checked-candidate.json').write_text(json.dumps({k:a[k] for k in fields},separators=(',',':'))+'\n')
+          PY
+      - name: Publish read-only artifact
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/deploy-review/checked-candidate.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish pinned read-only deployment candidate"
+          git push origin HEAD:main
