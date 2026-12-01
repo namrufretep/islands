@@ -9,7 +9,7 @@ const hash=s=>{if(typeof s!=='string'||!/^0x[0-9a-f]{64}$/i.test(s))throw Error(
 export function loadVerifierPolicy(bytes,expectedSha256){
  if(!Buffer.isBuffer(bytes)||!/^([0-9a-f]{64})$/.test(expectedSha256??'')||createHash('sha256').update(bytes).digest('hex')!==expectedSha256)throw Error('Approved verifier policy digest mismatch');
  const p=JSON.parse(bytes.toString());
- if(p.version!==1||p.chainId!==8453||p.status!=='approved_independently_reviewed'||!Array.isArray(p.excluded))throw Error('Policy not approved');
+ if(p.version!==1||p.rankingRule!=='paid_artworks_v1'||p.chainId!==8453||p.status!=='approved_independently_reviewed'||!Array.isArray(p.excluded))throw Error('Policy not approved');
  const collection=address(p.collection),pool=address(p.pool),verifier=address(p.verifier);
  if(verifier!==CREATOR_ADDRESS.toLowerCase()||new Set([collection,pool,verifier]).size!==3)throw Error('Verifier or contract identity conflict');
  if(typeof p.deploymentBlock!=='string'||!/^\d+$/.test(p.deploymentBlock)||BigInt(p.deploymentBlock)<1n)throw Error('Invalid deployment block');
@@ -20,7 +20,7 @@ export function reviewRewardPackage(p,round,published,recomputed){
  if(!published?.evidence||!recomputed?.evidence||JSON.stringify(published)!==JSON.stringify(recomputed))throw Error('Independent evidence mismatch');
  const {evidence:e,evidenceHash}=recomputed;
  if(hash(evidenceHash)!==keccak256(toHex(JSON.stringify(e))))throw Error('Evidence hash mismatch');
- if(e.version!==2||e.chainId!==8453||e.round!==round||e.collection!==p.collection||e.pool!==p.pool||e.verifier!==p.verifier||e.creator!==CREATOR_ADDRESS.toLowerCase()||e.collectionCodeHash!==p.collectionCodeHash||e.poolCodeHash!==p.poolCodeHash||e.deploymentBlock!==p.deploymentBlock)throw Error('Evidence does not match approved policy');
+ if(e.version!==3||e.chainId!==8453||e.round!==round||e.collection!==p.collection||e.pool!==p.pool||e.verifier!==p.verifier||e.creator!==CREATOR_ADDRESS.toLowerCase()||e.collectionCodeHash!==p.collectionCodeHash||e.poolCodeHash!==p.poolCodeHash||e.deploymentBlock!==p.deploymentBlock)throw Error('Evidence does not match approved policy');
  const excluded=[...new Set([e.creator,p.collection,p.pool,...p.excluded])].sort();
  if(JSON.stringify(e.exclusions)!==JSON.stringify(excluded))throw Error('Exclusion policy mismatch');
  if(!Array.isArray(e.ranked)||e.ranked.length!==5)throw Error('Invalid winners');
