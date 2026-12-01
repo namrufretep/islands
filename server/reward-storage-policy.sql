@@ -2,8 +2,8 @@
 begin;
 do $$
 begin
- if not exists(select 1 from storage.buckets where id='reward-evidence' and public=true and file_size_limit=3000000 and allowed_mime_types=array['application/json']::text[]) then
-  raise exception 'Create public reward-evidence bucket: 3000000 bytes, application/json only';
+ if not exists(select 1 from storage.buckets where id='reward-evidence' and public=true and file_size_limit in (3000000,3145728) and allowed_mime_types=array['application/json']::text[]) then
+  raise exception 'Create public reward-evidence bucket: 3 MB or 3 MiB, application/json only';
  end if;
  if not exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='storage' and c.relname='objects' and c.relrowsecurity) then raise exception 'Storage RLS must be enabled';end if;
 end $$;
