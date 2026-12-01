@@ -338,7 +338,7 @@ function show(page){if(page==='cheers')updateLeaderboards();if(page==='index')lo
 document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>show(el.dataset.page));
 let walletPortfolio=null,connectedAddress='';
 const mintModeLabels={blind:'Discovery',regional:'Expedition',direct:'Destination'};
-const modeKeyAmount=(mode,keys)=>modePriceForStake(mode,keys)/10n**18n;
+const modeKeyAmount=(mode,keys)=>modePriceForStake(mode,typeof keys==='bigint'?Number(keys>=50n?50n:keys):keys)/10n**18n;
 const allModePrices=keys=>Object.keys(mintModeLabels).map(mode=>mintModeLabels[mode]+': '+modeKeyAmount(mode,keys).toLocaleString('en-US')+' $KEY').join(' · ');
 function render(){const k=Number($('keysRange').value);$('price').textContent=k+' keys · '+discount(k)+'% off · '+allModePrices(k)+' (simulation)'}$('keysRange').oninput=render;render();
 function updateWalletPricing(){
