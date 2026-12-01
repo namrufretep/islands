@@ -1,0 +1,7 @@
+# ISLANDS random mint inventory / Pyth Entropy v2 candidate
+
+The collection has no fixed launch supply cap. Each geographical ID has two canonical ERC-721 slots: North = 2*ID-1, South = 2*ID. Registration binds metadata URI and image hash. Assign the region before releasing an offer; release adds the slot to the global and regional pools. Direct settlement, owner issuance and random allocation remove the slot from both pools. Allocated slots are reserved until delivery. Already minted slots cannot be relisted. Existing artworks and royalties are unchanged.
+
+Pyth supplies randomness only. Official Base Entropy address documented at https://docs.pyth.network/entropy/chainlist; verify on Base before configuring. The live fee is read on-chain, paid by the requester in ETH, separately from KEY escrow. No subscription. Provider and sequence are authenticated on callback. The prior Chainlink implementation is preserved in commit 2311c7e437ad90357f48bb007b3ce61c090b7baf.
+
+Release blockers: this first migration retains a single active draw and freezes pool mutation until allocation. No timeout or refund for an unavailable provider is implemented yet. Do not enable public random mint until parallel processing, objective timeout/refund and callback recovery are designed, tested, and reviewed for selective abort / reroll risk. The same applies to the actual staking verifier and Base integration. Mock tests do not establish production readiness. See https://docs.pyth.network/entropy/protocol-design and https://docs.pyth.network/entropy/debug-callback-failures.

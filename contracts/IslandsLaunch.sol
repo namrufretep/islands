@@ -7,13 +7,13 @@ import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import {SignatureChecker} from "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol";
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 
-// ABI-compatible subset of the Chainlink VRF v2.5 subscription coordinator.
-interface IIslandsVRF {
-    struct RandomWordsRequest { bytes32 keyHash; uint256 subId; uint16 requestConfirmations; uint32 callbackGasLimit; uint32 numWords; bytes extraArgs; }
-    function requestRandomWords(RandomWordsRequest calldata req) external returns(uint256 requestId);
+// ABI-compatible subset of Pyth Entropy v2. The caller pays the live native fee.
+interface IIslandsEntropy {
+    function getFeeV2(address provider,uint32 gasLimit) external view returns(uint128);
+    function requestV2(address provider,uint32 gasLimit) external payable returns(uint64);
 }
 /// @notice Base launch candidate: direct and asynchronous random mints with authenticated staking discounts.
-/// @dev VRF and staking verifier must be configured and tested before production use.
+/// @dev Pyth Entropy and staking verifier must be configured and tested before production use.
 contract IslandsLaunch is IslandsCore, EIP712 {
     uint256 public constant CHAIN_ID = 8453;
     uint256 public constant DIRECT_PRICE = 750000 ether;
@@ -21,7 +21,7 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     uint256 public constant REGIONAL_PRICE = 500000 ether;
     bytes32 public constant RANDOM_QUOTE_TYPEHASH = keccak256("RandomMintQuote(address payer,address recipient,bytes32 region,uint256 basePrice,uint256 stakedKeys,uint256 stakeBlock,uint256 issuedAt,uint256 deadline,uint256 nonce,uint256 verifierVersion)");
     struct RandomMintQuote { address payer; address recipient; bytes32 region; uint256 basePrice; uint256 stakedKeys; uint256 stakeBlock; uint256 issuedAt; uint256 deadline; uint256 nonce; uint256 verifierVersion; }
-    struct Draw { uint256 id; uint256 vrfId; address payer; address recipient; bytes32 region; uint256 price; uint256 word; bool ready; }
+    struct Draw { uint256 id; uint64 sequence; address payer; address recipient; bytes32 region; uint256 price; uint256 word; bool ready; }
     struct Claim { uint256 tokenId; address payer; address recipient; uint256 price; }
     mapping(uint256=>bytes32) public editionRegion;
     mapping(bytes32=>uint256[]) private pools;
@@ -30,25 +30,23 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     mapping(uint256=>Claim) public randomClaims;
     Draw public activeDraw;
     uint256 public drawCount;
-    address public vrfCoordinator;
-    bytes32 public vrfKeyHash;
-    uint256 public vrfSubscription;
-    uint16 public vrfConfirmations;
-    uint32 public vrfCallbackGas;
-    bool public vrfNativePayment;
+    address public entropy;
+    address public entropyProvider;
+    uint32 public entropyCallbackGas;
+    error IncorrectEntropyFee();
     bool public randomMintEnabled;
     error RandomUnavailable();
     error InventoryLocked();
     error InvalidRandomConfig();
     error InvalidRandomQuote();
     error InvalidRandomClaim();
-    event RandomMintRequested(uint256 indexed drawId,uint256 indexed vrfId,address indexed payer,bytes32 region,uint256 price);
+    event RandomMintRequested(uint256 indexed drawId,uint64 indexed sequence,address indexed payer,bytes32 region,uint256 price);
     event RandomnessReceived(uint256 indexed drawId);
     event RandomMintAllocated(uint256 indexed drawId,uint256 indexed tokenId);
     event RandomMintClaimed(uint256 indexed drawId,uint256 indexed tokenId);
     event EditionRegionSet(uint256 indexed tokenId,bytes32 indexed region);
     event RandomMintEnabled(bool enabled);
-    event RandomnessConfigured(address indexed coordinator,uint256 subscription);
+    event RandomnessConfigured(address indexed entropyContract,address indexed provider,uint32 callbackGas);
     uint256 public constant MAX_QUOTE_AGE = 600;
     bytes32 public constant QUOTE_TYPEHASH = keccak256("MintQuote(address payer,address recipient,uint256 tokenId,uint256 basePrice,uint256 stakedKeys,uint256 stakeBlock,uint256 issuedAt,uint256 deadline,uint256 nonce,uint256 verifierVersion,bytes32 metadataHash)");
 
@@ -176,14 +174,18 @@ contract IslandsLaunch is IslandsCore, EIP712 {
         bytes32 region=editionRegion[tokenId];
         if(region!=bytes32(0)) _addPool(region,tokenId);
     }
-    function configureRandomness(address coordinator,bytes32 keyHash,uint256 subscription,uint16 confirmations,uint32 callbackGas,bool nativePayment) external onlyOwner {
+    function configureRandomness(address entropyContract,address provider,uint32 callbackGas) external onlyOwner {
         if(activeDraw.id!=0 || randomMintEnabled) revert InventoryLocked();
-        if(coordinator.code.length==0 || keyHash==bytes32(0) || subscription==0 || confirmations<3 || callbackGas<100000) revert InvalidRandomConfig();
-        vrfCoordinator=coordinator;vrfKeyHash=keyHash;vrfSubscription=subscription;vrfConfirmations=confirmations;vrfCallbackGas=callbackGas;vrfNativePayment=nativePayment;
-        emit RandomnessConfigured(coordinator,subscription);
+        if(entropyContract.code.length==0 || provider==address(0) || callbackGas<100000) revert InvalidRandomConfig();
+        entropy=entropyContract;entropyProvider=provider;entropyCallbackGas=callbackGas;
+        emit RandomnessConfigured(entropyContract,provider,callbackGas);
+    }
+    function entropyFee() public view returns(uint256) {
+        if(entropy==address(0)) revert InvalidRandomConfig();
+        return IIslandsEntropy(entropy).getFeeV2(entropyProvider,entropyCallbackGas);
     }
     function setRandomMintEnabled(bool enabled) external onlyOwner {
-        if(enabled && vrfCoordinator==address(0)) revert InvalidRandomConfig();
+        if(enabled && entropy==address(0)) revert InvalidRandomConfig();
         randomMintEnabled=enabled;
         emit RandomMintEnabled(enabled);
     }
@@ -193,11 +195,11 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     function randomQuoteDigest(RandomMintQuote calldata q) public view returns(bytes32) {
         return _hashTypedDataV4(keccak256(abi.encode(RANDOM_QUOTE_TYPEHASH,q)));
     }
-    function requestRandomMint(bytes32 region,address recipient,uint256 expectedPrice) external nonReentrant returns(uint256) {
+    function requestRandomMint(bytes32 region,address recipient,uint256 expectedPrice) external payable nonReentrant returns(uint256) {
         if(expectedPrice!=randomPriceForStake(region,0)) revert InvalidRandomQuote();
         return _requestDraw(region,recipient,expectedPrice);
     }
-    function requestRandomMintWithQuote(RandomMintQuote calldata q,bytes calldata signature,uint256 expectedPrice) external nonReentrant returns(uint256) {
+    function requestRandomMintWithQuote(RandomMintQuote calldata q,bytes calldata signature,uint256 expectedPrice) external payable nonReentrant returns(uint256) {
         if(q.payer!=msg.sender || discountVerifier==address(0) || q.verifierVersion!=verifierVersion || q.nonce!=quoteNonces[msg.sender]) revert InvalidRandomQuote();
         if(q.issuedAt>block.timestamp || q.deadline<block.timestamp || q.deadline<=q.issuedAt || q.deadline-q.issuedAt>MAX_QUOTE_AGE || q.stakeBlock==0 || q.stakeBlock>block.number || block.number-q.stakeBlock>300) revert InvalidRandomQuote();
         if(q.basePrice!=randomPriceForStake(q.region,0) || expectedPrice!=randomPriceForStake(q.region,q.stakedKeys) || !SignatureChecker.isValidSignatureNow(discountVerifier,randomQuoteDigest(q),signature)) revert InvalidRandomQuote();
@@ -206,20 +208,21 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     }
     function _requestDraw(bytes32 region,address recipient,uint256 price) private returns(uint256 id) {
         if(!keyMintEnabled || !randomMintEnabled || activeDraw.id!=0 || pools[region].length==0 || recipient==address(0) || msg.sender==MINT_PROCEEDS_RECIPIENT) revert RandomUnavailable();
+        uint256 fee=entropyFee();
+        if(msg.value!=fee) revert IncorrectEntropyFee();
         id=++drawCount;
         activeDraw=Draw(id,0,msg.sender,recipient,region,price,0,false);
         _payExact(msg.sender,address(this),price);
-        IIslandsVRF.RandomWordsRequest memory req=IIslandsVRF.RandomWordsRequest(vrfKeyHash,vrfSubscription,vrfConfirmations,vrfCallbackGas,1,abi.encodeWithSelector(bytes4(keccak256("VRF ExtraArgsV1")),vrfNativePayment));
-        uint256 vrfId=IIslandsVRF(vrfCoordinator).requestRandomWords(req);
-        if(vrfId==0) revert InvalidRandomConfig();
-        activeDraw.vrfId=vrfId;
-        emit RandomMintRequested(id,vrfId,msg.sender,region,price);
+        uint64 sequence=IIslandsEntropy(entropy).requestV2{value:fee}(entropyProvider,entropyCallbackGas);
+        if(sequence==0) revert InvalidRandomConfig();
+        activeDraw.sequence=sequence;
+        emit RandomMintRequested(id,sequence,msg.sender,region,price);
     }
     // Callback only stores randomness. No token transfers, mint callbacks or loops here.
-    function rawFulfillRandomWords(uint256 requestId,uint256[] calldata words) external {
-        if(msg.sender!=vrfCoordinator) revert InvalidRandomConfig();
-        if(activeDraw.id==0 || activeDraw.vrfId==0 || activeDraw.vrfId!=requestId || activeDraw.ready || words.length!=1) return;
-        activeDraw.word=words[0];activeDraw.ready=true;
+    function _entropyCallback(uint64 sequence,address provider,bytes32 randomNumber) external {
+        if(msg.sender!=entropy) revert InvalidRandomConfig();
+        if(activeDraw.id==0 || activeDraw.sequence==0 || activeDraw.sequence!=sequence || provider!=entropyProvider || activeDraw.ready) return;
+        activeDraw.word=uint256(randomNumber);activeDraw.ready=true;
         emit RandomnessReceived(activeDraw.id);
     }
     // Anyone can allocate the committed draw; inventory cannot change until this step.
