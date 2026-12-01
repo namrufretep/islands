@@ -11,7 +11,7 @@ const ZERO32='0x'+'00'.repeat(32);
 const keyAbi=parseAbi(['function decimals() view returns (uint8)','function balanceOf(address) view returns (uint256)','function allowance(address,address) view returns (uint256)','function approve(address,uint256) returns (bool)']);
 export const mintAbi=parseAbi([
  'function CREATOR() view returns (address)','function KEY() view returns (address)','function MINT_PROCEEDS_RECIPIENT() view returns (address)',
- 'function keyMintEnabled() view returns (bool)','function randomMintEnabled() view returns (bool)',
+ 'function rewardPool() view returns (address)','function keyMintEnabled() view returns (bool)','function randomMintEnabled() view returns (bool)',
  'function discountVerifier() view returns (address)','function verifierVersion() view returns (uint256)','function quoteNonces(address) view returns (uint256)',
  'function mintOffers(uint256) view returns (uint256 price,string metadataURI)','function availableInPool(bytes32) view returns (uint256)',
  'function entropyFee() view returns (uint256)','function pendingDrawForPayer(address) view returns (uint256)',
@@ -22,11 +22,23 @@ export const mintAbi=parseAbi([
  'event RandomMintRequested(uint256 indexed drawId,uint64 indexed sequence,address indexed payer,bytes32 region,uint256 price)',
  'event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)'
 ]);
+const rewardAbi=parseAbi(['function collection() view returns (address)','function creator() view returns (address)','function key() view returns (address)','function rankingVerifier() view returns (address)','function ROUND_SIZE() view returns (uint256)','function contribution(uint256) pure returns (uint256)']);
+export async function assertRewardBinding(client,config){
+ const read=(address,abi,functionName,args=[])=>client.readContract({address,abi,functionName,args});
+ const [pool,code]=await Promise.all([read(config.collection,mintAbi,'rewardPool'),client.getBytecode({address:config.pool})]);
+ if(!same(pool,config.pool)||!code||!same(keccak256(code),config.poolCodeHash))throw Error('Reward pool identity mismatch.');
+ const [collection,creator,key,verifier,size,contribution]=await Promise.all([
+  read(pool,rewardAbi,'collection'),read(pool,rewardAbi,'creator'),read(pool,rewardAbi,'key'),
+  read(pool,rewardAbi,'rankingVerifier'),read(pool,rewardAbi,'ROUND_SIZE'),read(pool,rewardAbi,'contribution',[100n])
+ ]);
+ if(!same(collection,config.collection)||!same(creator,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||!same(verifier,config.rankingVerifier)||size!==100n||contribution!==15n)throw Error('Reward configuration mismatch.');
+}
 export function checkoutConfig(env){
  if(env.VITE_ISLANDS_KEY_CHECKOUT_ENABLED!=='true')return null;
  const collection=env.VITE_ISLANDS_COLLECTION_ADDRESS,codeHash=env.VITE_ISLANDS_COLLECTION_CODE_HASH;
- if(!validAddress(collection)||!hash32(codeHash))return null;
- return {collection,codeHash};
+ const pool=env.VITE_ISLANDS_REWARD_POOL_ADDRESS,poolCodeHash=env.VITE_ISLANDS_REWARD_POOL_CODE_HASH,rankingVerifier=env.VITE_ISLANDS_RANKING_VERIFIER;
+ if(!validAddress(collection)||!hash32(codeHash)||!validAddress(pool)||same(pool,collection)||!hash32(poolCodeHash)||!validAddress(rankingVerifier)||same(rankingVerifier,CREATOR_ADDRESS)||same(rankingVerifier,collection)||same(rankingVerifier,pool))return null;
+ return {collection,codeHash,pool,poolCodeHash,rankingVerifier};
 }
 export function normalizeSelection({mode,editionId,regionLabel}){
  if(!Object.hasOwn(MODE_KEY_PRICES,mode))throw Error('Unknown mint mode');
@@ -75,7 +87,7 @@ export function mountKeyCheckout({button,getWallet,getSelection,config,onConnect
  const client=createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})});
  const dialog=document.createElement('dialog');
  dialog.className='owner-tip-dialog';
- dialog.innerHTML='<h2>Review KEY mint</h2><p id="checkoutSelection"></p><p id="checkoutSummary" aria-live="polite"></p><p>Verified Creator + Club staking discount. Network gas is separate. A random mint also pays the current Pyth fee. No unlimited approval.</p><label><input id="checkoutFullPrice" type="checkbox"> Use full price instead of a staking quote</label><p id="checkoutMessage" role="status" aria-live="polite"></p><p><a id="checkoutTx" hidden target="_blank" rel="noopener noreferrer">View transaction on BaseScan</a></p><div class="tip-dialog-buttons"><button id="checkoutReview" type="button">Refresh quote</button><button id="checkoutApprove" type="button" hidden>Approve exact KEY amount</button><button id="checkoutReset" type="button" hidden>Reset previous allowance</button><button id="checkoutSend" type="button" hidden>Confirm mint in wallet</button><button id="checkoutClose" type="button">Close</button></div>';
+ dialog.innerHTML='<h2>Review KEY mint</h2><p id="checkoutSelection"></p><p id="checkoutSummary" aria-live="polite"></p><p>Verified Creator + Club staking discount. 15% of each completed mint goes to the verified collector reward pool; 85% goes to the creator. Network gas is separate. A random mint also pays the current Pyth fee. No unlimited approval.</p><label><input id="checkoutFullPrice" type="checkbox"> Use full price instead of a staking quote</label><p id="checkoutMessage" role="status" aria-live="polite"></p><p><a id="checkoutTx" hidden target="_blank" rel="noopener noreferrer">View transaction on BaseScan</a></p><div class="tip-dialog-buttons"><button id="checkoutReview" type="button">Refresh quote</button><button id="checkoutApprove" type="button" hidden>Approve exact KEY amount</button><button id="checkoutReset" type="button" hidden>Reset previous allowance</button><button id="checkoutSend" type="button" hidden>Confirm mint in wallet</button><button id="checkoutClose" type="button">Close</button></div>';
  document.body.append(dialog);
  const el=id=>dialog.querySelector('#'+id),msg=el('checkoutMessage'),summary=el('checkoutSummary'),review=el('checkoutReview'),approve=el('checkoutApprove'),reset=el('checkoutReset'),send=el('checkoutSend'),full=el('checkoutFullPrice'),close=el('checkoutClose'),txLink=el('checkoutTx');
  const collection=config.collection;
@@ -95,6 +107,7 @@ export function mountKeyCheckout({button,getWallet,getSelection,config,onConnect
  async function assertCollection(){
   const [code,creator,key,payout,enabled,decimals]=await Promise.all([client.getBytecode({address:collection}),read('CREATOR'),read('KEY'),read('MINT_PROCEEDS_RECIPIENT'),read('keyMintEnabled'),keyRead('decimals')]);
   if(!code||!same(keccak256(code),config.codeHash)||!same(creator,CREATOR_ADDRESS)||!same(payout,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||decimals!==18||enabled!==true)throw Error('Verified KEY mint is not open.');
+  await assertRewardBinding(client,config);
  }
  async function resolvePending(w){
   let stored;try{stored=localStorage.getItem(txKey(w.address));}catch{throw Error('Transaction history storage unavailable. Checkout disabled for safety.');}
