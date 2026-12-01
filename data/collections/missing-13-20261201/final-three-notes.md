@@ -1,0 +1,2 @@
+# Final three recovery
+Bering Island: independently documented remote-sensing areas 1174.71 and 1187.41 km², replacing erroneous 1400–2000 range with 1100–1350 and extent check. Basse-Terre: regional Geofabrik OSM physical coastline, independent reported 848 km². Wolfe: official CGNDB FDEQW natural island polygon, reference point and area check; source scale 1:2,000,000 is a limitation and must be visually reviewed, higher-detail shoreline preferred if available. Preserve existing IDs and colors, draft only, no mint activation. Rendering not yet verified.

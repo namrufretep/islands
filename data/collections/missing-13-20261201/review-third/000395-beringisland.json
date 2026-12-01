@@ -1,0 +1,110 @@
+{
+  "id": "000395",
+  "letter": "B",
+  "name": "Bering Island",
+  "slug": "beringisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "RU",
+  "country": "Russia",
+  "region": "Commander Islands",
+  "reference": [
+    166.27306,
+    55.00083
+  ],
+  "source_id": "geonames:2126712",
+  "source_name": "Ostrov Beringa",
+  "source_reference": [
+    166.27306,
+    55.00083
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bering Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Nikol’skoye",
+  "largest_settlement_evidence": {
+    "name": "Nikol’skoye",
+    "country": "RU",
+    "lon": 165.99779,
+    "lat": 55.19683,
+    "population": 613,
+    "source": "https://www.geonames.org/2122843"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1237,
+  "area_km2": 1228.5825042698543,
+  "gshhg_area_km2": 1228.5825042698543,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 1,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#151e40",
+        "#38538a",
+        "#7f9ed0"
+      ],
+      "#22232b",
+      "Midnight cobalt"
+    ],
+    "S": [
+      [
+        "#434d65",
+        "#969db2",
+        "#ded3c7"
+      ],
+      "#c1c5d1",
+      "Midnight cobalt"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000395-N",
+    "S": "Gap Mineral 000395-S"
+  },
+  "color_families": {
+    "N": "Midnight cobalt",
+    "S": "Midnight cobalt"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 205,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 276,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 14
+    }
+  },
+  "area_validation_sources": [
+    "https://geodoi.ac.cn/weben/doi.aspx?Id=1593",
+    "https://geodoi.ac.cn/DOIPaper/ENHTML/2018139401/201801139418.htm"
+  ],
+  "area_validation_note": "Published remote-sensing area 1174.71–1187.41 km²; GSHHG approximate 1228.58 km². Validate physical extent as well."
+}

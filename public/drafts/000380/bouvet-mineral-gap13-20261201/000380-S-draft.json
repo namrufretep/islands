@@ -1,0 +1,192 @@
+{
+  "id": "000380",
+  "letter": "G",
+  "name": "Guadeloupe (Basse-Terre)",
+  "slug": "guadeloupebasseterre",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "GP",
+  "country": "Guadeloupe",
+  "region": "Lesser Antilles",
+  "reference": [
+    -61.67806,
+    16.14943
+  ],
+  "source_id": "geonames:3579733",
+  "source_name": "Basse-Terre",
+  "source_reference": [
+    -61.67806,
+    16.14943
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Baie-Mahault",
+  "largest_settlement_evidence": {
+    "name": "Baie-Mahault",
+    "country": "GP",
+    "lon": -61.58543,
+    "lat": 16.26738,
+    "population": 30837,
+    "source": "https://www.geonames.org/3579767"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://download.geofabrik.de/europe/france/guadeloupe-latest.osm.pbf",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges via Geofabrik regional extract",
+  "coastline_points": 17218,
+  "area_km2": 847.4528935829662,
+  "area_source": "OpenStreetMap physical shoreline; approximate geodesic area",
+  "water_count": 345,
+  "water_sources": [
+    "OpenStreetMap enclosed water ways"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#244f43",
+        "#7f9d79",
+        "#d5d0bc",
+        "#9090ac"
+      ],
+      "#e3d3ca",
+      "Jade and smoke"
+    ],
+    "S": [
+      [
+        "#26392e",
+        "#777a4d",
+        "#b8c2a0"
+      ],
+      "#352842",
+      "Jade and smoke"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000380-N",
+    "S": "Gap Mineral 000380-S"
+  },
+  "color_families": {
+    "N": "Jade and smoke",
+    "S": "Jade and smoke"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "tonal",
+    "angle_degrees": 297,
+    "relief_mix": 0.36
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 11
+    }
+  },
+  "coastline_capture": "000380-source.json.gz",
+  "coastline_capture_sha256": "f7942f2d3c77613e70722f9b7f67d081bc28ea58732206c02b8bde9be0a44951",
+  "area_validation_sources": [
+    "https://www.comite-eau-biodiversite-guadeloupe.fr/contexte-geographique"
+  ],
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -78.22044372558594,
+  "max_land_elevation_m": 1448.582275390625,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/671/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/671/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/671/931.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/671/932.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/672/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/672/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/672/931.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/672/932.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/673/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/673/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/673/931.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/673/932.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/674/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/674/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/674/931.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/674/932.tif"
+  ],
+  "resolution_m": 105.65309707031084,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://download.geofabrik.de/europe/france/guadeloupe-latest.osm.pbf",
+  "projection": "+proj=aeqd +lat_0=16.14943 +lon_0=-61.67806 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -14077.587799855559,
+    -22462.03017050872,
+    14571.791280158513,
+    23518.19767449056
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 26.41327426757771,
+  "artwork_print_scale_denominator": 311967.80630997295,
+  "color_mood": "Jade and smoke",
+  "background": "#352842",
+  "background_name": "Gap Mineral 000380-S",
+  "color_family": "Jade and smoke",
+  "palette": [
+    "#26392e",
+    "#777a4d",
+    "#b8c2a0"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 55,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -8,
+      -8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "4c67fd8cbbe323a13597d29a0c531ed47eae85429395d0ca6c869d833aab88b5",
+  "geography_note": "Physical shoreline captured from OpenStreetMap water edges; mapped waters are not exhaustive.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#26392e",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0
+}

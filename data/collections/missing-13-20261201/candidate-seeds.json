@@ -74,10 +74,13 @@
     ],
     "ocean": "Atlantic Ocean",
     "osm_bbox": [
-      15.88,
-      -61.94,
-      16.4,
-      -61.5
+      15.8,
+      -62.05,
+      16.55,
+      -61.35
+    ],
+    "area_validation_sources": [
+      "https://www.comite-eau-biodiversite-guadeloupe.fr/contexte-geographique"
     ]
   },
   {
@@ -147,8 +150,8 @@
       55
     ],
     "area_range": [
-      1400,
-      2000
+      1100,
+      1350
     ],
     "ocean": "Pacific Ocean",
     "osm_bbox": [
@@ -156,7 +159,18 @@
       165.7,
       55.45,
       167.12
-    ]
+    ],
+    "area_validation_sources": [
+      "https://geodoi.ac.cn/weben/doi.aspx?Id=1593",
+      "https://geodoi.ac.cn/DOIPaper/ENHTML/2018139401/201801139418.htm"
+    ],
+    "independent_bounds": [
+      165.7,
+      54.64,
+      166.73,
+      55.4
+    ],
+    "area_validation_note": "Published remote-sensing area 1174.71–1187.41 km²; GSHHG approximate 1228.58 km². Validate physical extent as well."
   },
   {
     "id": "000400",
@@ -316,10 +330,18 @@
     ],
     "ocean": null,
     "osm_bbox": [
-      44.04,
-      -76.55,
-      44.3,
-      -76.15
+      43.99,
+      -76.65,
+      44.38,
+      -76
+    ],
+    "independent_reference": [
+      -76.4080556,
+      44.1702778
+    ],
+    "area_validation_sources": [
+      "https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDEQW",
+      "https://en.wikipedia.org/wiki/Wolfe_Island"
     ]
   }
 ]
