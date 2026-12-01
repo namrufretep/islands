@@ -110,7 +110,7 @@ def main():
                 return v
             keys={namekey(x) for x in aliases}
             nearby=[r for r in by_cc.get(cc,[]) if r.get("sourceId") not in curated and distance(r,lon,lat)<100]
-            explicit={"000317":"geonames:661485","000400":"geonames:6631955"}
+            explicit={"000317":"geonames:661485","000400":"geonames:6631955","000414":"geonames:476551"}
             matches=[r for r in nearby if normal(r["name"]) in aliases or namekey(r["name"]) in keys or r["sourceId"]==explicit.get(ident)]
             if ident in explicit:matches=[r for r in matches if r["sourceId"]==explicit[ident]]
             if not matches:
@@ -154,11 +154,21 @@ def main():
             if not options and cc=="AQ":
                 # L6 grounding-line polygons exclude floating shelves. Accept only a
                 # unique physical polygon near both independently sourced points.
-                frame=gpd.read_file(shape_dir/"GSHHS_f_L6.shp",bbox=(lon-1.6,lat-.6,lon+1.6,lat+.6))
+                frame=gpd.read_file(shape_dir/"GSHHS_f_L6.shp",bbox=(lon-2.0,lat-.9,lon+2.0,lat+.9))
                 for g in frame.geometry:
                     if not g.is_valid or g.geom_type!="Polygon" or not low<area(g)<high:continue
                     for r in matches:
                         if g.distance(Point(r["longitude"],r["latitude"]))<=.12 and g.distance(Point(lon,lat))<=.18:options.append((r,g,[g]))
+            antarctic_level=6
+            if not options and ident in {"000400","000408"}:
+                # Ice-front data are a distinct physical source, not a grounding line.
+                # Only isolated, area-validated polygons qualify; flag for visual review.
+                frame=gpd.read_file(shape_dir/"GSHHS_f_L5.shp",bbox=(lon-2,lat-.9,lon+2,lat+.9))
+                for g in frame.geometry:
+                    if not g.is_valid or g.geom_type!="Polygon" or not low<area(g)<high:continue
+                    for r in matches:
+                        if g.distance(Point(r["longitude"],r["latitude"]))<=.12 and g.distance(Point(lon,lat))<=.18:options.append((r,g,[g]))
+                if options:antarctic_level=5
             if options:
                 r,g,parts=min(options,key=lambda o:distance(o[0],lon,lat))
                 if any(not g.equals(other) for _,other,_ in options):raise ValueError("Multiple distinct physical islands match candidate")
@@ -166,7 +176,7 @@ def main():
                     for part in parts:
                         for w in gpd.read_file(shape_dir/f"GSHHS_f_L{level+1}.shp",bbox=part.bounds).geometry:
                             if w.is_valid and part.covers(w.representative_point()):waters.append(w.intersection(part))
-                else:provenance={"coastline_feature_type":"GSHHG 2.3.7 full-resolution L6 Antarctic grounding line (excludes floating ice shelves)","water_sources":[]}
+                else:provenance={"coastline_feature_type":"GSHHG 2.3.7 full-resolution L6 Antarctic grounding line (excludes floating ice shelves)" if antarctic_level==6 else "GSHHG 2.3.7 full-resolution L5 Antarctic ice-front isolated island polygon; floating shelf distinction requires visual review","water_sources":[]}
             elif item.get("osm_bbox"):
                 r,g,waters,provenance=capture(item,matches,root,area)
                 parts=[g]

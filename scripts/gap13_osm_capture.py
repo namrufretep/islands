@@ -6,11 +6,13 @@ from shapely.ops import polygonize,unary_union
 def capture(item, matches, root, area):
     b=item["osm_bbox"]; box=",".join(str(x) for x in b)
     # Include physical river banks for bridged or river islands and lake boundaries.
-    query=f'[out:json][timeout:120];(way["natural"="coastline"]({box});way["natural"="water"]({box});way["waterway"="riverbank"]({box});relation["natural"="water"]({box});relation["waterway"="riverbank"]({box}););out geom;'
+    query=f'[out:json][timeout:90];(way["natural"="coastline"]({box});way["natural"="water"]({box});way["waterway"="riverbank"]({box});relation["natural"="water"]({box});relation["waterway"="riverbank"]({box}););out geom;'
+    if item["id"] in {"000317","000380","000395","000406"}:
+        query=f'[out:json][timeout:90];way["natural"="coastline"]({box});out geom;'
     raw=None
-    for url in ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]:
+    for url in ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass-api.de/api/interpreter"]:
         try:
-            request=urllib.request.Request(url,data=urllib.parse.urlencode({"data":query}).encode(),headers={"User-Agent":"ISLANDS geographic validation / public open data"})
+            request=urllib.request.Request(url+"?"+urllib.parse.urlencode({"data":query}),headers={"User-Agent":"ISLANDS geographic validation / public open data"})
             with urllib.request.urlopen(request,timeout=170) as response:raw=response.read(50_000_001)
             if len(raw)>50_000_000:raise ValueError("OSM capture too large")
             data=json.loads(raw)
