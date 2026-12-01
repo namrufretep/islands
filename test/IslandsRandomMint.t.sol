@@ -20,6 +20,7 @@ contract IslandsRandomMintTest is Test {
     address constant KEY=address(bytes20(hex"b0ca1e094a1779018b194ac6151ece8d6f05db07"));
     address alice=address(0xA11CE);
     address bob=address(0xB0B);
+    string constant URI="https://islands-kappa.vercel.app/nft/000001-N.json";
     bytes32 constant EUROPE=keccak256("Europe");
     bytes32 constant ASIA=keccak256("Asia");
     uint256 constant SIGNER=0xBEEF;
@@ -59,7 +60,7 @@ contract IslandsRandomMintTest is Test {
         vrf.fulfill(nft,1,1);assertEq(nft.allocateRandomMint(),3);
         nft.claimRandomMint(id,address(0));assertEq(nft.ownerOf(3),bob);
         assertEq(nft.availableInPool(EUROPE),1);assertEq(nft.availableInPool(ASIA),1);
-        vm.prank(alice);nft.mintWithKey(1,750000 ether,keccak256(bytes(nft.editionMetadataURI(1,false))),alice);
+        vm.prank(alice);nft.mintWithKey(1,750000 ether,keccak256(bytes(URI)),alice);
         assertEq(nft.availableInPool(EUROPE),0);
         vm.expectRevert();request(EUROPE,500000 ether);
     }
@@ -67,8 +68,8 @@ contract IslandsRandomMintTest is Test {
         request(bytes32(0),250000 ether);
         vm.expectRevert();request(EUROPE,500000 ether);
         vm.prank(CREATOR);vm.expectRevert();nft.cancelMintOffer(1);
-        vm.prank(CREATOR);vm.expectRevert();nft.issue(bob,1,nft.editionMetadataURI(1,false));
-        vm.prank(alice);vm.expectRevert();nft.mintWithKey(1,750000 ether,keccak256(bytes(nft.editionMetadataURI(1,false))),alice);
+        vm.prank(CREATOR);vm.expectRevert();nft.issue(bob,1,URI);
+        vm.prank(alice);vm.expectRevert();nft.mintWithKey(1,750000 ether,keccak256(bytes(URI)),alice);
         uint256[] memory words=new uint256[](1);
         vm.expectRevert();nft.rawFulfillRandomWords(1,words);
         vrf.fulfill(nft,999,1);vm.expectRevert();nft.allocateRandomMint();
