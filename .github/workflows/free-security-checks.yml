@@ -1,0 +1,82 @@
+name: Free security checks
+on:
+  push:
+    paths:
+      - 'contracts/**'
+      - 'test/**'
+      - 'foundry.toml'
+      - 'scripts/summarize-slither.py'
+      - '.github/workflows/free-security-checks.yml'
+  pull_request:
+    paths:
+      - 'contracts/**'
+      - 'test/**'
+      - 'foundry.toml'
+      - 'scripts/summarize-slither.py'
+      - '.github/workflows/free-security-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  slither:
+    name: Slither static security analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: python -m pip install slither-analyzer==0.11.6
+      - name: Run static analysis
+        shell: bash
+        run: |
+          mkdir -p security-reports
+          slither --version | tee security-reports/slither-version.txt
+          git rev-parse HEAD > security-reports/source-commit.txt
+          slither . --filter-paths '(^|/)(lib|test|script)/' --json security-reports/slither.json --fail-none 2>&1 | tee security-reports/slither.log
+      - name: Review severity gate
+        if: always()
+        run: python scripts/summarize-slither.py security-reports/slither.json
+      - name: Save security reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: islands-slither-report
+          path: security-reports/
+          if-no-files-found: warn
+  fuzz:
+    name: Extended Foundry fuzz tests (4096 runs per property)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - name: Run launch security properties
+        shell: bash
+        run: |
+          mkdir -p security-reports
+          forge --version | tee security-reports/forge-version.txt
+          git rev-parse HEAD > security-reports/source-commit.txt
+          forge test --match-contract 'Islands(Launch|RandomMint)Test' --match-test 'testFuzz' --fuzz-runs 4096 -vvv 2>&1 | tee security-reports/fuzz.log
+          grep -q 'testFuzzCanonicalSlotsDoNotCollide' security-reports/fuzz.log
+          grep -q 'testFuzzMaximumDiscount' security-reports/fuzz.log
+          grep -q 'testFuzzTwoDrawsPreserveUniqueSlotsAndEscrow' security-reports/fuzz.log
+      - name: Save fuzz reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: islands-extended-fuzz-report
+          path: security-reports/
+          if-no-files-found: warn
