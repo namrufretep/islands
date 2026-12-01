@@ -11,7 +11,7 @@ export function mountWishlist(parent,{getWallet,connect}){
  const submit=el(doc,'button','Request an Island');submit.type='submit';submit.className='outline';
  const refresh=el(doc,'button','Refresh wishlist');refresh.type='button';refresh.className='outline';
  const withdraw=el(doc,'button','Withdraw my vote');withdraw.type='button';withdraw.className='outline';
- form.append(name,country,submit,withdraw);panel.append(heading,intro,form,refresh,status,list);parent.append(panel);
+ form.append(name,country,submit,withdraw);panel.append(heading,intro,form,refresh,status,list);parent.insertBefore(panel,parent.querySelector('#indexList'));
  let available=false,busy=false;
  const setEnabled=()=>{submit.disabled=withdraw.disabled=!available||busy;for(const b of list.querySelectorAll('button'))b.disabled=!available||busy;};
  async function load(){
