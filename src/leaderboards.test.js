@@ -40,3 +40,14 @@ test('trade rankings count executed sales/swaps, never minting, gifts, failed or
  assert.equal(data.recordedTrades,2);assert.equal(data.byTrades[0].islandId,'000001');assert.equal(data.byTrades[0].trades,2);assert.equal(data.byTrades[1].trades,1);
  const sameIsland=buildLeaderboards(editions,[],[{...swap,editionIds:['000001-N','000001-S']}]);assert.equal(sameIsland.byTrades[0].trades,1);
 });
+
+import {CREATOR_ADDRESS} from './launch-config.js';
+test('creator remains visible but cannot occupy or tie a ranked collector position',()=>{
+ const creator=CREATOR_ADDRESS;
+ const data=buildLeaderboards([edition('000001-N',creator.toUpperCase().replace('0X','0x')),edition('000002-N',creator),edition('000003-N',creator),edition('000004-N',a),edition('000005-N',b)]);
+ assert.deepEqual(data.collectors.map(row=>[row.address,row.rank]),[[a,1],[b,1],[creator.toLowerCase(),null]]);
+ assert.equal(data.collectors[2].islands,3);assert.equal(data.collectors[2].isCreator,true);
+ assert.equal(data.mintedIslands,5);
+ const only=buildLeaderboards([edition('000001-N',creator)]);
+ assert.equal(only.collectors[0].rank,null);
+});
