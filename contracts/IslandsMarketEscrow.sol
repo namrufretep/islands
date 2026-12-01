@@ -68,7 +68,6 @@ contract IslandsMarketEscrow is ReentrancyGuard {
     }
     function offerSwap(address taker,uint256 offered,uint256 wanted,uint256 deadline) external nonReentrant returns(uint256 id) {
         require(taker!=msg.sender&&taker!=address(0)&&offered!=wanted&&deadline>block.timestamp,"Invalid offer");
-        require(msg.sender!=IslandsFees.CREATOR&&taker!=IslandsFees.CREATOR,"Creator swap unsupported");
         require(collection.ownerOf(offered)==msg.sender&&collection.ownerOf(wanted)==taker,"Invalid owners");
         id=++nextSwap;
         swaps[id]=Swap(msg.sender,taker,offered,wanted,deadline);
