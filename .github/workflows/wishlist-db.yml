@@ -1,0 +1,36 @@
+name: Wishlist database checks
+on:
+  pull_request:
+    paths:
+      - 'server/wishlist-schema*'
+      - 'api/wishlist.js'
+      - '.github/workflows/wishlist-db.yml'
+  push:
+    paths:
+      - 'server/wishlist-schema*'
+      - '.github/workflows/wishlist-db.yml'
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: localtest
+          POSTGRES_DB: islands_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      PGPASSWORD: localtest
+      PGHOST: localhost
+      PGUSER: postgres
+      PGDATABASE: islands_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role bypassrls;'
+      - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema.sql
+      - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema.test.sql
