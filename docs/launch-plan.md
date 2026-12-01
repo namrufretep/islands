@@ -14,6 +14,6 @@ Initial deployment must be closed: owner/primary proceeds creator wallet, separa
 - Genuine Pyth callback and keeper/recovery test, real paid checkout test in each mode, wallet UX, ownership index/Gallery/Atlas/leaderboards, OpenSea verification and royalty enforcement review.
 - No production payment or deployment in this preparation. No private key in chat or browser. CHEERS payment is deferred.
 
-The actual deployment interface is now separated from read-only review at /deploy-review/deploy.html. Its release gate remains blocked pending independent review and owner release. The wallet must explicitly confirm a single creation transaction; receipt and two-RPC verification precede all configuration.
+The actual deployment interface is now separated from read-only review at /deploy-review/deploy.html. The owner has authorized closed creation only following internal pre-review (see closed-deployment-decision-2026-12-01.md). Independent review is outstanding; public paid activation remains blocked. The wallet must explicitly confirm a single creation transaction; receipt and two-RPC verification precede all configuration.
 
 Security pre-review findings and residual release blockers: see docs/security-pre-review.md. Server quote signing also requires ISLANDS_COLLECTION_CODE_HASH from actual two-RPC deployment verification. Unknown checkout submission results remain locked pending reconciliation. Neither change opens paid minting or authorizes deployment.

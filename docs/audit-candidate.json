@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_independent_review",
+  "status": "approved_for_closed_deployment",
   "sourceCommit": "d3f14ca471553aeb29facad807a073b58b3cce29",
   "creationCodeSha256": "6b585c041f7812695a738fa28f7d4eae5a1db29e034852b7a99446e3b11a3e68",
   "creationCodeKeccak256": "0x818ef0022f35bbbd10b570f98b0c1e6139a1b1894fd88e612ee3122c4d76d65a",
@@ -22,6 +22,10 @@
     "foundry.toml": "dd7f82f2e29363429d312cd559363a351172d371",
     "scripts/export-launch-artifacts.py": "87d0d047151c9341dfc561d4e3b003e4b8e6c774"
   },
-  "ownerApproval": false,
-  "publicMintApproved": false
+  "ownerApproval": true,
+  "publicMintApproved": false,
+  "independentReview": "pending",
+  "closedDeploymentRiskAccepted": true,
+  "reviewMode": "internal_pre_review_only",
+  "reviewReference": "docs/closed-deployment-decision-2026-12-01.md"
 }

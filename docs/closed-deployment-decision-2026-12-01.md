@@ -1,0 +1,9 @@
+# Owner decision — closed deployment only, 1 December 2026
+
+The project owner explicitly approved proceeding with closed deployment after discussing that an external audit is not a technical prerequisite. This is a risk acceptance for the pinned creation transaction only, not an independent review or authorization for paid mint. The owner's personal checkbox and MetaMask signature are still required. No transaction has been sent.
+
+Candidate: d3f14ca471553aeb29facad807a073b58b3cce29; SHA-256 6b585c041f7812695a738fa28f7d4eae5a1db29e034852b7a99446e3b11a3e68; Base 8453. Zero ETH value, network fees only. No token approvals, no inventory, no minting, no verifier, no oracle configured. Both mint flags start false. Do not send funds or configure payment until a successful receipt and two-RPC runtime/initial state verification. Never repeat an ambiguous deployment attempt.
+
+Evidence: regular tests 81 passed, local Base-fork tests 2 passed separately, 4096-case fuzz properties and stateful invariants passed, Echidna fee tests passed. Halmos discount checks passed; royalty check timed out again at 180 seconds (not proven). Slither severity gate remains red (1 high draft marketplace, 2 medium exact settlement balance-delta checks); see automated-security-triage-2026-12-01.md. No independent audit; GitHub issue #4 remains open. Draft marketplace excluded. Internal review is not an independent clearance. Contract sources, compiler and bytecode unchanged.
+
+This decision supersedes the earlier requirement to obtain independent review before **closed creation only**. All previous paid-activation blockers remain. Verify contract address, bytecode, owner and closed flags after mining. Public mint approval stays false. Owner privileges and irreversibility of deployed code remain risks; do not activate or accept payments based on this decision alone.
