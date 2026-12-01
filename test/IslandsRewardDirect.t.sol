@@ -17,7 +17,7 @@ contract IslandsRewardDirectTest is Test {
     function setUp() public {
         vm.chainId(8453);vm.warp(1000);vm.roll(1000);
         MintTestKey template=new MintTestKey();vm.etch(KEY,address(template).code);key=MintTestKey(KEY);
-        nft=new IslandsRewardLaunch(address(0xC1));key.mint(alice,1000000 ether);
+        nft=new IslandsRewardLaunch(CREATOR);key.mint(alice,1000000 ether);
         vm.prank(alice);key.approve(address(nft),750000 ether);
         vm.startPrank(CREATOR);
         nft.registerEdition(1,false,URI,bytes32(uint256(123)));
@@ -44,7 +44,7 @@ contract IslandsRewardDirectTest is Test {
         assertEq(nft.ROYALTY_RECIPIENT(),royaltyRecipient);
     }
     function testRejectOtherNetwork() public {
-        vm.chainId(84532);vm.expectRevert("Base mainnet only");new IslandsRewardLaunch(address(0xC1));
+        vm.chainId(84532);vm.expectRevert("Base mainnet only");new IslandsRewardLaunch(CREATOR);
     }
     function testStableNorthSouthAllocation() public view {
         assertEq(nft.editionTokenId(1,false),1);assertEq(nft.editionTokenId(1,true),2);
@@ -137,7 +137,7 @@ contract IslandsRewardDirectTest is Test {
     }
     function testQuoteCannotBeUsedOnDifferentContractOrChain() public {
         enable();IslandsRewardLaunchBase.MintQuote memory q=quote();bytes memory sig=sign(q);
-        IslandsRewardLaunchBase other=new IslandsRewardLaunch(address(0xC1));assertTrue(other.quoteDigest(q)!=nft.quoteDigest(q));
+        IslandsRewardLaunchBase other=new IslandsRewardLaunch(CREATOR);assertTrue(other.quoteDigest(q)!=nft.quoteDigest(q));
         vm.chainId(84532);vm.expectRevert("Invalid staking proof");mint(q,sig,562500 ether);
     }
     function testReceiverFailureRollsBackPaymentNonceAndOffer() public {
