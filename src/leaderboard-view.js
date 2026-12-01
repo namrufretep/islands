@@ -3,7 +3,7 @@ function el(doc,tag,text,className){const node=doc.createElement(tag);if(text!=n
 export function renderLeaderboards(data,out,{mode='collectors',onIsland=()=>{}}={}){
  const doc=out.ownerDocument;out.replaceChildren();
  const stats=el(doc,'dl',null,'leaderboard-stats');
- for(const [label,value] of [['Minted islands',data.mintedIslands],['Collectors',data.collectors.length],['Recorded CHEERS',formatCheers(data.recordedCheersUnits)],['Completed trades',data.recordedTrades]]){
+ for(const [label,value] of [['Minted islands',data.mintedIslands],['Collectors',data.collectors.filter(row=>row.rank!==null).length],['Recorded CHEERS',formatCheers(data.recordedCheersUnits)],['Completed trades',data.recordedTrades]]){
   const cell=el(doc,'div');cell.append(el(doc,'dt',label),el(doc,'dd',String(value)));stats.append(cell);
  }
  out.append(stats);
@@ -14,9 +14,9 @@ export function renderLeaderboards(data,out,{mode='collectors',onIsland=()=>{}}=
  const head=el(doc,'thead'),header=el(doc,'tr');for(const name of config.columns){const th=el(doc,'th',name);th.scope='col';header.append(th);}head.append(header);table.append(head);
  const body=el(doc,'tbody');
  for(const row of config.rows){
-  const tr=el(doc,'tr');tr.append(el(doc,'td',String(row.rank)));
+  const tr=el(doc,'tr');tr.append(el(doc,'td',row.rank===null?'—':String(row.rank)));
   const identity=el(doc,'td');
-  if(mode==='collectors'){const wallet=el(doc,'span',row.address.slice(0,6)+'…'+row.address.slice(-4));wallet.title=row.address;identity.append(wallet);tr.append(identity,el(doc,'td',String(row.islands)),el(doc,'td',String(row.editions)));}
+  if(mode==='collectors'){const wallet=el(doc,'span',row.address.slice(0,6)+'…'+row.address.slice(-4));wallet.title=row.address;identity.append(wallet);if(row.isCreator)identity.append(el(doc,'small',' · Creator (unranked)'));tr.append(identity,el(doc,'td',String(row.islands)),el(doc,'td',String(row.editions)));}
   else{
    const button=el(doc,'button',row.name,'leaderboard-island');button.type='button';button.onclick=()=>onIsland(row.editionId);identity.append(button);tr.append(identity,el(doc,'td',mode==='cheers'?formatCheers(row.amountUnits):String(row.trades)));
   }
