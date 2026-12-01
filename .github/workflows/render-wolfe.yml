@@ -1,4 +1,4 @@
-name: Render Wolfe Island from authoritative Ontario shoreline
+name: Render Wolfe Island using verified CGNDB FDEQW identity
 on:
   push:
     branches: [artworks/recover-wolfe-000416]

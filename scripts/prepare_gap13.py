@@ -196,7 +196,8 @@ def main():
                     raise ValueError("Possible physical duplicate: "+label)
             original_point=[r["longitude"],r["latitude"]]
             interior=g.representative_point() if not g.covers(Point(*original_point)) else Point(*original_point)
-            point=[interior.x,interior.y]
+            point=item["independent_reference"] if ident=="000416" else [interior.x,interior.y]
+            assert g.covers(Point(*point))
             settlements=[s for s in cities if s["country"]==cc and g.covers(Point(s["lon"],s["lat"]))]
             settlement=max(settlements,key=lambda s:s["population"]) if settlements else None
             # Include only source aliases physically inside the chosen island.

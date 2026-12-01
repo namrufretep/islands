@@ -47,12 +47,23 @@ def capture(item,matches,root,area):
                 candidates=list(parts(local.difference(union)))
                 water_polys=list(parts(union))
             print("OHN layer",layer,"features",len(geometries),"polygons containing official reference",[(round(area(p),3),p.bounds,any(p.covers(Point(r["longitude"],r["latitude"])) for r in matches)) for p in candidates if p.covers(ref)],flush=True)
-            g=choose(candidates,item,matches,area)
+            # The Canadian government identifies FDEQW as an island in Frontenac.
+            # The legacy GeoNames point is outside its measured shoreline.
+            # Preserve the named source ID, log its discrepancy, and validate
+            # against the independent authoritative identity instead.
+            official={"longitude":ref.x,"latitude":ref.y}
+            g=choose(candidates,item,[official],area)
+            assert g.covers(ref)
+            assert -76.55<g.bounds[0]<-76.45 and -76.25<g.bounds[2]<-76.12
+            assert 44.06<g.bounds[1]<44.13 and 44.20<g.bounds[3]<44.27
+            assert len(matches)==1,"Ambiguous legacy named record"
+            r=matches[0]
+            print("Official CGNDB FDEQW supersedes legacy point:",r["sourceId"],r["name"],r["longitude"],r["latitude"],flush=True)
             assert not g.intersects(local.boundary),"Clipped island not allowed"
             assert len(g.exterior.coords)>=100,"Insufficient shoreline detail"
             waters=[w for w in water_polys if g.contains(w) and not g.boundary.intersects(w.boundary)]
-            r=next(r for r in matches if g.covers(Point(r["longitude"],r["latitude"])))
-            return r,g,waters,dict(coastline_source=SERVICE+str(layer),coastline_feature_type="Ontario Hydro Network physical shoreline" if layer==14 else "Ontario Hydro Network land complement of physical waterbody polygons",area_source="Ontario Hydro Network geodesic physical shoreline area; approximate",coastline_capture=evidence.name,coastline_capture_sha256=hashlib.sha256(raw).hexdigest(),water_sources=[SERVICE+"25"] if waters else [],attribution="Contains information licensed under the Open Government Licence – Ontario; GeoNames CC BY 4.0; Mapzen elevation tiles")
+            
+            return r,g,waters,dict(official_reference_source="https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDEQW",official_reference=[ref.x,ref.y],legacy_reference_discrepancy="Legacy GeoNames named record is outside authoritative physical island polygon; official CGNDB FDEQW reference used instead",coastline_source=SERVICE+str(layer),coastline_feature_type="Ontario Hydro Network physical shoreline" if layer==14 else "Ontario Hydro Network land complement of physical waterbody polygons",area_source="Ontario Hydro Network geodesic physical shoreline area; approximate",coastline_capture=evidence.name,coastline_capture_sha256=hashlib.sha256(raw).hexdigest(),water_sources=[SERVICE+"25"] if waters else [],attribution="Contains information licensed under the Open Government Licence – Ontario; GeoNames CC BY 4.0; Mapzen elevation tiles")
         except Exception as exc:
             errors.append(str(exc));print("OHN layer",layer,"failed:",exc,flush=True)
     raise ValueError("OHN shoreline validation failed: "+"; ".join(errors))

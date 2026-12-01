@@ -1,0 +1,66 @@
+name: Stage final Wolfe Island pair
+on:
+  workflow_dispatch:
+    inputs:
+      render_run_id:
+        description: Successful Wolfe render run ID
+        required: true
+  workflow_run:
+    workflows: ["Render Wolfe Island using verified CGNDB FDEQW identity"]
+    types: [completed]
+    branches: [artworks/recover-wolfe-000416]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: artworks/recover-wolfe-000416
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow shapely
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.render_run_id || github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          pattern: wolfe-ohn-*
+          path: ${{ runner.temp }}/bouvet-artifacts
+      - name: Validate across both batches and register only draft previews
+        run: python scripts/stage_wolfe.py --archive "$RUNNER_TEMP/bouvet-artifacts"
+      - name: Preserve actual visual review sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouvet-26-visual-review
+          path: data/collections/missing-13-20261201/review-final/
+          retention-days: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Verify draft inventory stays closed
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          s=Path('src/main.js').read_text()
+          assert len(json.loads(re.search(r'const draftIds=(.*?);',s).group(1)))==444
+          assert len(json.loads(re.search(r'const previewEditions=(.*?);',s).group(1)))==888
+          m=json.loads(Path('public/nft/manifest.json').read_text())
+          assert m['release_status']=='not_released'
+          assert len(m['editions'])==888
+          PY
+      - name: Commit verified previews to review branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/data/island-index-review.json docs/index-data-review.json data/collections/missing-13-20261201/review-final public/drafts
+          git commit -m "Stage final recovered Wolfe Island pair for visual review only"
+          git push origin HEAD:artworks/recover-wolfe-000416
