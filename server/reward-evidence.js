@@ -39,9 +39,9 @@ export function rankTransfers(logs,excluded=[],paidIds){
   if(!eligible.has(owner))eligible.set(owner,{address:owner,islands:new Set(),editions:0});
   const w=eligible.get(owner);w.islands.add(((BigInt(id)+1n)/2n).toString());w.editions++;
  }
- const order=(a,b)=>b.islands-a.islands||b.editions-a.editions||(a.address<b.address?-1:a.address>b.address?1:0);
+ const order=(a,b)=>b.editions-a.editions||(a.address<b.address?-1:a.address>b.address?1:0);
  const rewardBalances=[...eligible.values()].map(w=>({address:w.address,islands:w.islands.size,editions:w.editions})).sort(order);
- const rows=[...wallets.values()].map(w=>({address:w.address,islands:w.islands.size,editions:w.editions})).sort((a,b)=>b.islands-a.islands||b.editions-a.editions||(a.address<b.address?-1:a.address>b.address?1:0));
+ const rows=[...wallets.values()].map(w=>({address:w.address,islands:w.islands.size,editions:w.editions})).sort((a,b)=>b.editions-a.editions||(a.address<b.address?-1:a.address>b.address?1:0));
  return {mintedCount:minted.size,mintedIds:[...minted].sort((a,b)=>BigInt(a)<BigInt(b)?-1:1),owners:[...owners.entries()].sort((a,b)=>BigInt(a[0])<BigInt(b[0])?-1:1),balances:rows,rewardBalances,ranked:rewardBalances.filter(r=>!banned.has(r.address)).slice(0,5).map(r=>r.address)};
 }
 const same=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Independent RPC disagreement');return a;};
@@ -101,7 +101,7 @@ export async function buildRewardEvidence({clients,collection,pool,collectionCod
   if(actual!==owner)throw Error('Historical ownership mismatch');
  }
  if(await pair(clients,async c=>hash((await c.getBlock({blockNumber:close})).hash))!==state.blockHash)throw Error('Snapshot changed');
- const evidence={version:2,chainId:8453,collection,pool,collectionCodeHash,poolCodeHash,deploymentBlock:deploymentBlock.toString(),round:round.toString(),...state,exclusions,logs,paidTokenIds:[...paidIds],rewardBalances:result.rewardBalances,ranked:result.ranked.concat(Array(5-result.ranked.length).fill(ZERO)),balances:result.balances};
+ const evidence={version:3,chainId:8453,collection,pool,collectionCodeHash,poolCodeHash,deploymentBlock:deploymentBlock.toString(),round:round.toString(),...state,exclusions,logs,paidTokenIds:[...paidIds],rewardBalances:result.rewardBalances,ranked:result.ranked.concat(Array(5-result.ranked.length).fill(ZERO)),balances:result.balances};
  const evidenceHash=keccak256(toHex(JSON.stringify(evidence)));
  if(allowFinalized){
   const finalState=await pair(clients,async c=>{const r=await c.readContract({address:pool,abi:poolAbi,functionName:'rounds',args:[round],blockNumber:commonTip});return {finalized:r[2],hash:hash(r[3])};});
