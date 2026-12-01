@@ -42,7 +42,7 @@ contract IslandsMarket is ReentrancyGuard {
         require(msg.sender!=s.seller && collection.ownerOf(id)==s.seller,"Invalid owner");
         delete sales[id];
         uint256 fee=IslandsFees.royalty(s.price);
-        key.safeTransferFrom(msg.sender,IslandsFees.CREATOR,fee);
+        key.safeTransferFrom(msg.sender,IslandsFees.ROYALTY_RECIPIENT,fee);
         key.safeTransferFrom(msg.sender,s.seller,s.price-fee);
         collection.safeTransferFrom(s.seller,msg.sender,id);
         emit Sold(id,s.seller,msg.sender,s.price,fee);

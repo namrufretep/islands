@@ -23,7 +23,7 @@ test('all mint modes apply the same staking tiers',()=>{
 });
 test('released-plan candidate hashes match every actual metadata file and artwork',()=>{
  const plan=JSON.parse(readFileSync(new URL('../public/launch/release-plan.json',import.meta.url)));
- assert.equal(plan.status,'preparation_only');assert.equal(plan.collection_address,null);assert.equal(plan.target_islands,500);assert.equal(plan.prepared_islands,expectedIslands);assert.equal(plan.prepared_editions,expectedEditions);
+ assert.equal(plan.status,'preparation_only');assert.equal(plan.collection_address,null);assert.equal(plan.secondary_royalty_bps,1000);assert.equal(plan.secondary_royalty_recipient,'0x69d77152842eff2642af99cde5b8513e7c77b1b3');assert.equal(plan.primary_proceeds_recipient,'0xfc5708cb64604dcf6f62de5d63a051ed577e10c1');assert.equal(plan.target_islands,500);assert.equal(plan.prepared_islands,expectedIslands);assert.equal(plan.prepared_editions,expectedEditions);
  assert.equal(plan.editions.length,expectedEditions);assert.equal(new Set(plan.editions.map(e=>e.token_id)).size,expectedEditions);
  for(const e of plan.editions){
   assert.equal(e.release_status,'not_released');assert.equal(e.token_id,canonicalTokenId(e.artwork_id));

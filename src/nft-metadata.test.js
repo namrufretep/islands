@@ -22,6 +22,7 @@ test('every prepared NFT metadata URI resolves to the intended original and its 
 test('collection metadata declares the preferred 10% recipient without claiming enforcement',()=>{
  const collection=read('collection'),manifest=read('manifest');
  assert.equal(collection.seller_fee_basis_points,1000);
- assert.equal(collection.fee_recipient,'0xfc5708cb64604dcf6f62de5d63a051ed577e10c1');
+ assert.equal(collection.fee_recipient,'0x69d77152842eff2642af99cde5b8513e7c77b1b3');
+ assert.equal(manifest.preferred_creator_fee_recipient,'0x69d77152842eff2642af99cde5b8513e7c77b1b3');
  assert.equal(manifest.creator_fee_enforcement,'not_configured');
 });

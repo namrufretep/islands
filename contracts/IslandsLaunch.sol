@@ -37,7 +37,7 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     event DiscountVerifierChanged(address indexed verifier,uint256 version);
     event StakingDiscountApplied(address indexed payer,uint256 indexed tokenId,uint256 stakedKeys,uint256 stakeBlock,uint256 price);
 
-    constructor() IslandsCore(IslandsFees.KEY,IslandsFees.CREATOR,IslandsFees.MINT_PROCEEDS_RECIPIENT,"ISLANDS","ISLANDS") EIP712("ISLANDS Mint","1") {
+    constructor() IslandsCore(IslandsFees.KEY,IslandsFees.CREATOR,IslandsFees.MINT_PROCEEDS_RECIPIENT,IslandsFees.ROYALTY_RECIPIENT,"ISLANDS","ISLANDS") EIP712("ISLANDS Mint","1") {
         require(block.chainid == CHAIN_ID,"Base mainnet only");
     }
 

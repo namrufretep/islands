@@ -9,6 +9,7 @@ library IslandsFees {
     // Primary mint: the creator receives the entire amount actually paid.
     // This policy does not by itself enable public minting.
     address internal constant MINT_PROCEEDS_RECIPIENT = CREATOR;
+    address internal constant ROYALTY_RECIPIENT = address(bytes20(hex"69d77152842eff2642af99cde5b8513e7c77b1b3"));
     uint256 internal constant MINT_KEY = 500000;
     uint256 internal constant SWAP_KEY_PER_PARTICIPANT = 25000;
     uint256 internal constant ROYALTY_BPS = 1000;

@@ -16,7 +16,7 @@ contract IslandsTestTreasury {}
 contract IslandsTestCollection is IslandsCore {
     uint256 public constant TESTNET_CHAIN_ID = 84532;
     constructor(address testKey,address creator,address treasury)
-        IslandsCore(testKey,creator,treasury,"ISLANDS TEST ONLY","ISLANDS-TEST") {
+        IslandsCore(testKey,creator,treasury,creator,"ISLANDS TEST ONLY","ISLANDS-TEST") {
         require(block.chainid == 84532,"Base Sepolia only");
         collectionMetadataURI = "https://islands-kappa.vercel.app/testnet/collection.json";
     }

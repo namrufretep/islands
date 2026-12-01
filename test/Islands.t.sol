@@ -14,7 +14,9 @@ contract IslandsTest is Test {
     }
     function testRoyalty() public view {
         (address recipient,uint256 amount)=collection.royaltyInfo(1,500000);
-        assertEq(recipient,address(bytes20(hex"fc5708cb64604dcf6f62de5d63a051ed577e10c1")));
+        assertEq(recipient,address(bytes20(hex"69d77152842eff2642af99cde5b8513e7c77b1b3")));
+        assertEq(collection.MINT_PROCEEDS_RECIPIENT(),creator);
+        assertEq(collection.ROYALTY_RECIPIENT(),recipient);
         assertEq(amount,50000);
     }
     function testIssue() public {
@@ -34,7 +36,7 @@ contract IslandsTest is Test {
         assertEq(collection.ownerOf(1),address(0xB0B));
         assertEq(collection.owner(),creator);
         (address recipient,uint256 amount)=collection.royaltyInfo(1,10000);
-        assertEq(recipient,creator);
+        assertEq(recipient,address(bytes20(hex"69d77152842eff2642af99cde5b8513e7c77b1b3")));
         assertEq(amount,1000);
     }
     function testCollectionMetadata() public {

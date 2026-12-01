@@ -57,7 +57,8 @@ contract IslandsMintTest is Test {
         assertEq(nft.tokenURI(9001),URI);
         (uint256 price,)=nft.mintOffers(9001);assertEq(price,0);
         (address recipient,uint256 fee)=nft.royaltyInfo(9001,PRICE);
-        assertEq(recipient,CREATOR);assertEq(fee,PRICE/10);
+        assertEq(recipient,address(bytes20(hex"69d77152842eff2642af99cde5b8513e7c77b1b3")));assertEq(fee,PRICE/10);
+        assertEq(key.balanceOf(recipient),0);
     }
     function testConfirmedLowerPriceIsEntirelyPaidToCreator() public {
         uint256 approvedPrice=375000 ether;

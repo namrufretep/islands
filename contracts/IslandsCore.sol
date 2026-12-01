@@ -14,6 +14,7 @@ abstract contract IslandsCore is ERC721, ERC2981, Ownable, ReentrancyGuard {
     address public immutable CREATOR;
     address public immutable MINT_PROCEEDS_RECIPIENT;
     address public immutable KEY;
+    address public immutable ROYALTY_RECIPIENT;
     uint96 public constant CREATOR_FEE_BPS = 1000;
     string internal collectionMetadataURI = "https://islands-kappa.vercel.app/nft/collection.json";
     event ContractURIUpdated();
@@ -25,12 +26,13 @@ abstract contract IslandsCore is ERC721, ERC2981, Ownable, ReentrancyGuard {
     mapping(uint256 => MintOffer) public mintOffers;
     bool public keyMintEnabled;
     mapping(uint256 => string) private metadata;
-    constructor(address key,address creator,address payout,string memory name_,string memory symbol_) ERC721(name_, symbol_) Ownable(creator) {
-        require(key != address(0) && creator != address(0) && payout != address(0), "Invalid configuration");
+    constructor(address key,address creator,address payout,address royaltyRecipient,string memory name_,string memory symbol_) ERC721(name_, symbol_) Ownable(creator) {
+        require(key != address(0) && creator != address(0) && payout != address(0) && royaltyRecipient != address(0), "Invalid configuration");
         KEY = key;
         CREATOR = creator;
         MINT_PROCEEDS_RECIPIENT = payout;
-        _setDefaultRoyalty(creator, CREATOR_FEE_BPS);
+        ROYALTY_RECIPIENT = royaltyRecipient;
+        _setDefaultRoyalty(royaltyRecipient, CREATOR_FEE_BPS);
     }
     function contractURI() external view returns (string memory) {
         return collectionMetadataURI;

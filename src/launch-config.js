@@ -4,6 +4,7 @@ export const MAINNET_CHAIN_ID=8453;
 export const MAINNET_RPC='https://mainnet.base.org';
 export const KEY_ADDRESS='0xb0ca1e094a1779018b194ac6151ece8d6f05db07';
 export const CREATOR_ADDRESS='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1';
+export const ROYALTY_RECIPIENT='0x69d77152842eff2642af99cde5b8513e7c77b1b3';
 export const MODE_KEY_PRICES=Object.freeze({blind:250000n*10n**18n,regional:500000n*10n**18n,direct:750000n*10n**18n});
 export const DIRECT_KEY_PRICE=MODE_KEY_PRICES.direct;
 export const LAUNCH_ISLAND_TARGET=500;

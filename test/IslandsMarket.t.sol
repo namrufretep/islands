@@ -41,7 +41,8 @@ contract IslandsMarketTest is Test {
         vm.prank(alice); market.list(1,500000 ether,block.timestamp+1 days);
         vm.prank(bob); market.buy(1,alice,500000 ether);
         assertEq(nft.ownerOf(1),bob);
-        assertEq(key.balanceOf(CREATOR),50000 ether);
+        assertEq(key.balanceOf(address(bytes20(hex"69d77152842eff2642af99cde5b8513e7c77b1b3"))),50000 ether);
+        assertEq(key.balanceOf(CREATOR),0);
         assertEq(key.balanceOf(alice),1450000 ether);
         assertEq(key.balanceOf(bob),1500000 ether);
     }
@@ -53,6 +54,7 @@ contract IslandsMarketTest is Test {
         assertEq(key.balanceOf(CREATOR),50000 ether);
         assertEq(key.balanceOf(alice),975000 ether);
         assertEq(key.balanceOf(bob),1975000 ether);
+        assertEq(key.balanceOf(address(bytes20(hex"69d77152842eff2642af99cde5b8513e7c77b1b3"))),0);
     }
     function testSwapRollback() public {
         vm.prank(alice); uint256 id=market.offerSwap(bob,1,2,block.timestamp+1 days);

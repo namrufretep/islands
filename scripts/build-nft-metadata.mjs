@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {editionUrl} from '../src/sharing.js';
+import {ROYALTY_RECIPIENT} from '../src/launch-config.js';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const source=readFileSync(`${root}src/main.js`,'utf8');
@@ -9,7 +10,7 @@ const editions=JSON.parse(source.match(/const previewEditions=(.*?);/)[1]);
 const traits=JSON.parse(source.match(/const draftTraits=(.*?);/)[1]);
 const registry=JSON.parse(source.match(/const registry=(.*?);/)[1]);
 const origin=new URL(process.env.ISLANDS_PUBLIC_URL||'https://islands-kappa.vercel.app').origin;
-const creator='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1';
+
 const directory=`${root}public/nft`;mkdirSync(directory,{recursive:true});
 const write=(name,value)=>writeFileSync(`${directory}/${name}.json`,JSON.stringify(value,null,2)+'\n');
 const manifest=[];
@@ -22,7 +23,7 @@ for(const edition of editions){
  write(edition.id,{name:`ISLANDS #${edition.id} · ${edition.name}`,description:`${edition.name} · ${edition.orientation}. A Soft Stone island artwork based on physical shoreline and elevation data. Artistic relief; approximate geographic scale. ${art.attribution||''}`,image:new URL(edition.image,origin).href,external_url:editionUrl(edition.id,origin),attributes,properties:{artwork_sha256:imageHash,canvas_px:2048,dpi:300}});
  manifest.push({artwork_id:edition.id,metadata_uri:`${origin}/nft/${edition.id}.json`,image_sha256:imageHash});
 }
-write('collection',{name:'ISLANDS',description:'Collect the world, one island at a time. Geographic Soft Stone artworks in individually designed North-Up and South-Up orientations.',image:new URL(editions[0].image,origin).href,external_link:origin,seller_fee_basis_points:1000,fee_recipient:creator});
+write('collection',{name:'ISLANDS',description:'Collect the world, one island at a time. Geographic Soft Stone artworks in individually designed North-Up and South-Up orientations.',image:new URL(editions[0].image,origin).href,external_link:origin,seller_fee_basis_points:1000,fee_recipient:ROYALTY_RECIPIENT});
 // This catalog prepares URIs; it is not released mint inventory or token-ID allocation.
-write('manifest',{release_status:'not_released',preferred_creator_fee_bps:1000,preferred_creator_fee_recipient:creator,creator_fee_enforcement:'not_configured',editions:manifest});
+write('manifest',{release_status:'not_released',preferred_creator_fee_bps:1000,preferred_creator_fee_recipient:ROYALTY_RECIPIENT,creator_fee_enforcement:'not_configured',editions:manifest});
 console.log(`Prepared ${manifest.length} NFT metadata documents and collection metadata.`);

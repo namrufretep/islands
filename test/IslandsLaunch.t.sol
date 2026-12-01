@@ -38,6 +38,9 @@ contract IslandsLaunchTest is Test {
     function testLaunchStartsClosedAndVerifierUnset() public view {
         assertFalse(nft.keyMintEnabled());assertEq(nft.discountVerifier(),address(0));
         assertEq(nft.owner(),CREATOR);assertEq(nft.MINT_PROCEEDS_RECIPIENT(),CREATOR);
+        (address royaltyRecipient,uint256 royaltyAmount)=nft.royaltyInfo(1,10000);
+        assertEq(royaltyRecipient,address(bytes20(hex"69d77152842eff2642af99cde5b8513e7c77b1b3")));assertEq(royaltyAmount,1000);
+        assertEq(nft.ROYALTY_RECIPIENT(),royaltyRecipient);
     }
     function testRejectOtherNetwork() public {
         vm.chainId(84532);vm.expectRevert("Base mainnet only");new IslandsLaunch();
