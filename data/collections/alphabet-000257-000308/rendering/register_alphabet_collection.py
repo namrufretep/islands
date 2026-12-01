@@ -24,6 +24,7 @@ for c in configs:
  review['curated'][name]=dict(areaKm2=c['area_km2'],areaSource=c.get('area_source','GSHHG 2.3.7 physical shoreline; geodesic polygon area; approximate'))
  for alias in [c['source_id'],*c.get('source_aliases',[])]:
   if alias not in review['curatedAliases']:review['curatedAliases'].append(alias)
+v['previewEditions'].sort(key=lambda e:e['id'])
 for key,value in v.items():source=re.sub('const '+key+'=.*?;',lambda m:'const '+key+'='+json.dumps(value,ensure_ascii=False,separators=(',',':'))+';',source,count=1)
 source=source.replace('any of the 100 original islands','any original island')
 p.write_text(source)

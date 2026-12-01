@@ -1,0 +1,48 @@
+name: Correct Deception Island physical coastline and gallery order
+on:
+  push:
+    branches: [fix/gallery-order-deception-000400]
+    paths: ['.github/workflows/fix-deception-order.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/gallery-order-deception-000400
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow shapely pyproj rasterio
+      - run: python scripts/revise_deception_000400.py "$RUNNER_TEMP/terrain-cache"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deception-before-after
+          path: data/collections/deception-000400-revision/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Confirm closed complete inventory and commit review branch
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          s=Path('src/main.js').read_text()
+          e=json.loads(re.search(r'const previewEditions=(.*?);',s).group(1))
+          assert [x['id'] for x in e]==[f'{i:06d}-{d}' for i in range(1,445) for d in ['N','S']]
+          assert all('bouvet-mineral-deception' in x['image'] for x in e if x['islandId']=='000400')
+          assert json.loads(Path('public/nft/manifest.json').read_text())['release_status']=='not_released'
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/drafts/000400 public/data/island-index-review.json docs/index-data-review.json data/collections/deception-000400-revision
+          git commit -m "Review corrected Deception Island coastline and canonical inventory order"
+          git push origin HEAD:fix/gallery-order-deception-000400

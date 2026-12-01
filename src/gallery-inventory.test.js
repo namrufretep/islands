@@ -12,3 +12,10 @@ test('administrator sees all prepared artwork while published metadata wins ID c
  const preview={id:'000001-N',status:'Preview'},minted={id:'000001-N',chain:{verified:true,minted:true}};
  assert.deepEqual(galleryInventory([minted],[preview],{administrator:true}),[minted]);
 });
+
+test('backfilled islands return to their numbered position before pagination, N before S',()=>{
+ const previews=['000399-N','000399-S','000401-N','000401-S','000444-N','000400-S','000400-N'].map(id=>({id,status:'Preview'}));
+ assert.deepEqual(galleryInventory([],previews,{administrator:true}).map(e=>e.id),['000399-N','000399-S','000400-N','000400-S','000401-N','000401-S','000444-N']);
+ const minted=previews.filter(e=>e.id.startsWith('000400')||e.id.startsWith('000401')).map(e=>({...e,chain:{verified:true,minted:true}}));
+ assert.deepEqual(galleryInventory(minted,[]).map(e=>e.id),['000400-N','000400-S','000401-N','000401-S']);
+});
