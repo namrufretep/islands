@@ -4,7 +4,8 @@ export const MAINNET_CHAIN_ID=8453;
 export const MAINNET_RPC='https://mainnet.base.org';
 export const KEY_ADDRESS='0xb0ca1e094a1779018b194ac6151ece8d6f05db07';
 export const CREATOR_ADDRESS='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1';
-export const DIRECT_KEY_PRICE=750000n*10n**18n;
+export const MODE_KEY_PRICES=Object.freeze({blind:250000n*10n**18n,regional:500000n*10n**18n,direct:750000n*10n**18n});
+export const DIRECT_KEY_PRICE=MODE_KEY_PRICES.direct;
 export const LAUNCH_ISLAND_TARGET=500;
 export const STAKE_TIERS=[0,1,5,15,30,50];
 export const mintQuoteFields=[
@@ -18,7 +19,8 @@ export function canonicalTokenId(artworkId){
  if(!match||Number(match[1])<1)throw Error('Invalid canonical artwork ID');
  return Number(match[1])*2-(match[2]==='N'?1:0);
 }
-export function directPriceForStake(verifiedCount){return mintPrice(DIRECT_KEY_PRICE,verifiedCount);}
+export function modePriceForStake(mode,verifiedCount){if(!Object.hasOwn(MODE_KEY_PRICES,mode))throw Error('Invalid mint mode');return mintPrice(MODE_KEY_PRICES[mode],verifiedCount);}
+export function directPriceForStake(verifiedCount){return modePriceForStake('direct',verifiedCount);}
 // Constructing this data does not prove eligibility. Only the configured verifier may sign it.
 export function stakingQuoteTypedData(collection,message){
  if(!/^0x[0-9a-fA-F]{40}$/.test(collection))throw Error('Invalid collection address');

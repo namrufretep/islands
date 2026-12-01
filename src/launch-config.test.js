@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {canonicalTokenId,directPriceForStake,stakingQuoteTypedData} from './launch-config.js';
+import {canonicalTokenId,directPriceForStake,modePriceForStake,stakingQuoteTypedData} from './launch-config.js';
 import {hashTypedData} from 'viem';
 
 test('canonical allocation gives two unique independent slots and permits future expansion',()=>{
@@ -14,6 +14,12 @@ test('canonical allocation gives two unique independent slots and permits future
 test('staking tiers use the direct price, including exact threshold boundaries',()=>{
  for(const [keys,price] of [[0,750000],[1,712500],[4,712500],[5,675000],[14,675000],[15,637500],[29,637500],[30,600000],[49,600000],[50,562500]])assert.equal(directPriceForStake(keys),BigInt(price)*10n**18n);
  assert.throws(()=>directPriceForStake(-1));
+});
+test('all mint modes apply the same staking tiers',()=>{
+ for(const [keys,blind,regional,direct] of [[0,250000,500000,750000],[1,237500,475000,712500],[4,237500,475000,712500],[5,225000,450000,675000],[14,225000,450000,675000],[15,212500,425000,637500],[29,212500,425000,637500],[30,200000,400000,600000],[49,200000,400000,600000],[50,187500,375000,562500]]){
+  for(const [mode,price] of Object.entries({blind,regional,direct}))assert.equal(modePriceForStake(mode,keys),BigInt(price)*10n**18n);
+ }
+ assert.throws(()=>modePriceForStake('unknown',0));assert.throws(()=>modePriceForStake('blind',-1));
 });
 test('released-plan candidate hashes match every actual metadata file and artwork',()=>{
  const plan=JSON.parse(readFileSync(new URL('../public/launch/release-plan.json',import.meta.url)));
