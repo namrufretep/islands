@@ -1,6 +1,6 @@
 import {createPublicClient,http,keccak256,parseAbi,zeroAddress} from 'viem';
 import {base} from 'viem/chains';
-import {verifiedStake,readConfig,BASEFRIEND_CREATOR_TOKEN_ID} from '../server/stake-verifier.js';
+import {verifiedStake,readConfig,discoverStakeMarkets} from '../server/stake-verifier.js';
 const contract='0x2df05c3238f5d1edf8c03ff78698ff41b84f3997';
 const payer='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1';
 const urls=['https://mainnet.base.org','https://base-rpc.publicnode.com'];
@@ -15,7 +15,7 @@ const storage=await Promise.all(clients.map(c=>Promise.all(slots.map(slot=>c.get
 if(JSON.stringify(storage[0])!==JSON.stringify(storage[1]))throw Error('Market proxy storage mismatch');
 if((storage[0][1]||zero)!==zero)throw Error('Beacon proxy requires separate review');
 const implementationSlot=storage[0][0]||zero;
-const raw={chainId:8453,creator:'namrufretep',tokenId:'163',unit:'whole-staked-creator-keys',reviewed:true,contract,codeHash:keccak256(codes[0])};
+const raw={chainId:8453,scope:'all-basefriend-markets',unit:'whole-staked-basefriend-keys',reviewed:true,contract,codeHash:keccak256(codes[0])};
 if(implementationSlot!==zero){
  raw.implementation='0x'+implementationSlot.slice(-40);
  const implementations=await Promise.all(clients.map(c=>c.getBytecode({address:raw.implementation,blockNumber})));
@@ -23,9 +23,10 @@ if(implementationSlot!==zero){
  raw.implementationCodeHash=keccak256(implementations[0]);
 }
 const cfg=readConfig({ISLANDS_STAKE_SOURCE_JSON:JSON.stringify(raw),ISLANDS_BASE_RPC_A:urls[0],ISLANDS_BASE_RPC_B:urls[1]});
-const stake=await verifiedStake(clients,cfg,payer);
+const load=async wallet=>discoverStakeMarkets(async cursor=>{const q=new URLSearchParams({wallet});if(cursor)q.set('cursor',cursor);const key=process.env.BASEFRIEND_APP_API_KEY;const r=await fetch('https://basefriend.tech/api/public/basefriend/v1/wallet?'+q,{headers:key?{Authorization:'Bearer '+key}:{},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Wallet index unavailable');return (await r.json()).data;});
+const ids=await load(payer);const stake=await verifiedStake(clients,cfg,payer,{marketIds:ids});
 const abi=parseAbi(['function paymentToken() view returns (address)','function balanceOf(address wallet,uint256 tokenId) view returns(uint256)']);
-const [payment,liquid,empty]=await Promise.all([Promise.all(clients.map(c=>c.readContract({address:contract,abi,functionName:'paymentToken',blockNumber:stake.stakeBlock}))),Promise.all(clients.map(c=>c.readContract({address:contract,abi,functionName:'balanceOf',args:[payer,BASEFRIEND_CREATOR_TOKEN_ID],blockNumber:stake.stakeBlock}))),verifiedStake(clients,cfg,'0x0000000000000000000000000000000000000001')]);
+const [payment,liquid,empty]=await Promise.all([Promise.all(clients.map(c=>c.readContract({address:contract,abi,functionName:'paymentToken',blockNumber:stake.stakeBlock}))),Promise.all(clients.map(c=>c.readContract({address:contract,abi,functionName:'balanceOf',args:[payer,163n],blockNumber:stake.stakeBlock}))),verifiedStake(clients,cfg,'0x0000000000000000000000000000000000000001',{marketIds:ids})]);
 if(payment.some(x=>x.toLowerCase()!=='0xb0ca1e094a1779018b194ac6151ece8d6f05db07')||liquid[0]!==liquid[1]||empty.stakedKeys!==0n)throw Error('Market sanity check failed');
-const report={status:'dual_rpc_read_success',source:{...raw,reviewed:false},snapshot:{block:String(stake.stakeBlock),hash:stake.stakeBlockHash,creatorStaked:String(stake.stakedKeys),creatorLiquid:String(liquid[0]),emptyWalletStaked:String(empty.stakedKeys)},notes:'Source code and upgrade authority review still required before signing. No transactions.'};
+const report={status:'dual_rpc_read_success',source:{...raw,reviewed:false},snapshot:{block:String(stake.stakeBlock),hash:stake.stakeBlockHash,totalStaked:String(stake.stakedKeys),marketsChecked:stake.marketsChecked,creator163Liquid:String(liquid[0]),emptyWalletStaked:String(empty.stakedKeys)},notes:'Source code and upgrade authority review still required before signing. No transactions.'};
 console.log('BASEFRIEND_SOURCE_REPORT '+JSON.stringify(report));

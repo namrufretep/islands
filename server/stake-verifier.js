@@ -18,19 +18,18 @@ const collectionAbi=parseAbi([
  'function randomMintEnabled() view returns (bool)','function availableInPool(bytes32) view returns (uint256)',
  'function mintOffers(uint256) view returns (uint256 price,string metadataURI)'
 ]);
-// Deployment operator pins an independently reviewed onchain getter for all creator markets.
+// Deployment operator pins an independently reviewed onchain getter for all BaseFriend markets.
 // No arbitrary calldata, selector, market, count, block, or price is supplied by the browser.
 export function readConfig(env){
  const raw=JSON.parse(env.ISLANDS_STAKE_SOURCE_JSON||'null');
- if(!raw||raw.chainId!==8453||raw.scope!=='all-creator-markets'||raw.reviewed!==true||!hash32(raw.codeHash))throw Error('Stake source not configured');
+ if(!raw||raw.chainId!==8453||raw.scope!=='all-basefriend-markets'||raw.reviewed!==true||!hash32(raw.codeHash))throw Error('Stake source not configured');
  const contract=address(raw.contract);
  if(!same(contract,BASEFRIEND_MARKET))throw Error('Wrong BaseFriend contract');
- // The official BaseFriend configuration declares this exact function and the market search
- // returns token ID 163 for the Creator market @namrufretep (FID 649360).
- if(Object.hasOwn(raw,'tokenId')||Object.hasOwn(raw,'creator'))throw Error('Obsolete single-creator configuration');
+ // The official BaseFriend configuration declares this exact stakePosition function.
+ if(Object.hasOwn(raw,'tokenId')||Object.hasOwn(raw,'creator'))throw Error('Obsolete restricted-market configuration');
  const abi=STAKE_POSITION_ABI;
  // Count must be an unscaled whole-key uint256, excluding liquid balances.
- if(raw.unit!=='whole-staked-creator-keys')throw Error('Unverified stake units');
+ if(raw.unit!=='whole-staked-basefriend-keys')throw Error('Unverified stake units');
  const implementation=raw.implementation?address(raw.implementation):null;
  if(implementation&&!hash32(raw.implementationCodeHash))throw Error('Implementation hash required');
  const rpcUrls=[env.ISLANDS_BASE_RPC_A,env.ISLANDS_BASE_RPC_B].map(x=>new URL(x||''));
@@ -51,7 +50,7 @@ export function normalizeRequest(body){
 const allEqual=values=>values.every(x=>typeof x==='bigint'?x===values[0]:same(x,values[0]));
 async function pair(clients,fn){return Promise.all(clients.map(fn));}
 // The official BaseFriend index enumerates market IDs and types, never authoritative amounts.
-export async function discoverCreatorMarkets(fetchPage){
+export async function discoverStakeMarkets(fetchPage){
  const types=new Map(),seen=new Set();let cursor=null;
  for(let page=0;page<100;page++){
   const data=await fetchPage(cursor);
@@ -67,15 +66,15 @@ export async function discoverCreatorMarkets(fetchPage){
    if(types.size>1000)throw Error('Market index exceeds safety limit');
   }
   const next=data.nextCursor;
-  if(next===null||next===undefined)return [...types].filter(([,type])=>type==='creator').map(([id])=>BigInt(id));
+  if(next===null||next===undefined)return [...types.keys()].map(id=>BigInt(id));
   if(typeof next!=='string'||!next.length||next.length>2048||seen.has(next))throw Error('Invalid market pagination');
   seen.add(next);cursor=next;
  }
  throw Error('Incomplete wallet market index');
 }
-async function loadCreatorMarkets(payer,env){
+async function loadStakeMarkets(payer,env){
  const key=env.BASEFRIEND_APP_API_KEY;
- return discoverCreatorMarkets(async cursor=>{
+ return discoverStakeMarkets(async cursor=>{
   const q=new URLSearchParams({wallet:payer});if(cursor!==null)q.set('cursor',cursor);
   const response=await fetch('https://basefriend.tech/api/public/basefriend/v1/wallet?'+q,{headers:key?{Authorization:'Bearer '+key}:{},cache:'no-store',signal:AbortSignal.timeout(8000)});
   if(!response.ok)throw Error('BaseFriend wallet index unavailable');
@@ -83,7 +82,7 @@ async function loadCreatorMarkets(payer,env){
  });
 }
 export async function verifiedStake(clients,cfg,payer,{marketIds,now=BigInt(Math.floor(Date.now()/1000))}={}){
- if(!Array.isArray(marketIds)||marketIds.length>1000||marketIds.some(id=>typeof id!=='bigint'||id<=0n||id>=2n**256n))throw Error('Creator market index required');
+ if(!Array.isArray(marketIds)||marketIds.length>1000||marketIds.some(id=>typeof id!=='bigint'||id<=0n||id>=2n**256n))throw Error('BaseFriend market index required');
  const ids=[...new Set(marketIds)];
  if(clients.length!==2)throw Error('Two RPCs required');
  const chains=await pair(clients,c=>c.getChainId());if(chains.some(x=>x!==8453))throw Error('Wrong chain');
@@ -115,7 +114,7 @@ export async function verifiedStake(clients,cfg,payer,{marketIds,now=BigInt(Math
  // Recheck block hashes after reads, to fail on a detected reorg.
  const after=await pair(clients,c=>c.getBlock({blockNumber}));
  if(after.some(x=>!same(x.hash,blocks[0].hash)))throw Error('Stake snapshot reorganized');
- return {stakedKeys:total,stakeBlock:blockNumber,stakeBlockHash:blocks[0].hash,creatorMarketsChecked:ids.length,marketIndex:'basefriend-wallet'};
+ return {stakedKeys:total,stakeBlock:blockNumber,stakeBlockHash:blocks[0].hash,marketsChecked:ids.length,marketIndex:'basefriend-wallet'};
 }
 const serialize=x=>JSON.parse(JSON.stringify(x,(_,v)=>typeof v==='bigint'?v.toString():v));
 export async function buildQuote({clients,collection,signer,request,stake,now=BigInt(Math.floor(Date.now()/1000))}){
@@ -148,7 +147,7 @@ export async function buildQuote({clients,collection,signer,request,stake,now=Bi
 export async function evaluateRequest(body,env=process.env){
  const request=normalizeRequest(body),cfg=readConfig(env);
  const clients=cfg.rpcUrls.map(url=>createPublicClient({chain:base,transport:http(url,{timeout:8000,retryCount:0})}));
- const marketIds=await loadCreatorMarkets(request.payer,env);
+ const marketIds=await loadStakeMarkets(request.payer,env);
  const stake=await verifiedStake(clients,cfg,request.payer,{marketIds});
  if(request.action==='preview')return serialize({verified:true,...stake,prices:Object.fromEntries(Object.keys(MODE_KEY_PRICES).map(mode=>[mode,modePriceForStake(mode,stake.stakedKeys)]))});
  // The signer is a separate, restricted service key, not the owner's wallet; never expose it.

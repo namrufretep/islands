@@ -7,7 +7,8 @@ export function unlockLabel(value){
 }
 const creatorName=item=>String(item.username??'').replace(/^@/,'').toLowerCase();
 export function portfolioSummary(items,{complete=true}={}){
- const sum=field=>{const values=items.map(i=>integer(i[field]));return values.some(v=>v===null)?null:values.reduce((a,b)=>a+b,0n);};
+ const unique=[...new Map(items.map(i=>[marketKey(i),i])).values()];
+ const sum=field=>{const values=unique.map(i=>integer(i[field]));return values.some(v=>v===null)?null:values.reduce((a,b)=>a+b,0n);};
  const liquid=sum('liquidKeys'),staked=sum('stakedKeys');
  const eligibleItems=[...new Map(items.filter(i=>i.type==='creator').map(i=>[marketKey(i),i])).values()];
  const eligibleValues=eligibleItems.map(i=>integer(i.stakedKeys));
@@ -16,6 +17,7 @@ export function portfolioSummary(items,{complete=true}={}){
  const tier=count=>count===null?null:discount(Number(count>50n?50n:count));
  return {complete,liquid,staked,total:liquid===null||staked===null?null:liquid+staked,
   creatorStake:complete?creatorStake:null,creatorDiscount:complete?tier(creatorStake):null,
+  eligibleStake:complete?staked:null,eligibleDiscount:complete?tier(staked):null,
   allStakeDiscount:complete?tier(staked):null};
 }
 function marketKey(item){
