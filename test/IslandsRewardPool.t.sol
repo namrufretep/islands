@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 import {Test} from "forge-std/Test.sol";
-import {MintTestKey} from "./KeyMintMocks.sol";
+import {MintTestKey,MintFeeKey,MintSenderFeeKey} from "./KeyMintMocks.sol";
 import {IslandsRewardPool} from "../contracts/IslandsRewardPool.sol";
 
 contract IslandsRewardPoolTest is Test {
@@ -50,6 +50,22 @@ contract IslandsRewardPoolTest is Test {
         finalize(few);
         (uint256 funds,,,)=pool.rounds(2);
         assertEq(funds,3000000 ether);assertEq(pool.liabilities(),7500000 ether);
+    }
+    function testTaxedRewardClaimRetainsEntireEntitlement() public {
+        closeRound();finalize(ranked);
+        uint256 prize=pool.claimable(ranked[0]);uint256 liabilities=pool.liabilities();
+        MintFeeKey taxed=new MintFeeKey();vm.etch(address(key),address(taxed).code);
+        vm.prank(ranked[0]);vm.expectRevert("Incomplete reward");pool.claim();
+        assertEq(pool.claimable(ranked[0]),prize);assertEq(pool.liabilities(),liabilities);
+        assertEq(key.balanceOf(ranked[0]),0);assertEq(key.balanceOf(address(pool)),liabilities);
+    }
+    function testSenderTaxRewardClaimCannotConsumeOthersPrizes() public {
+        closeRound();finalize(ranked);
+        uint256 prize=pool.claimable(ranked[0]);uint256 liabilities=pool.liabilities();
+        MintSenderFeeKey taxed=new MintSenderFeeKey();vm.etch(address(key),address(taxed).code);
+        vm.prank(ranked[0]);vm.expectRevert("Incomplete reward");pool.claim();
+        assertEq(pool.claimable(ranked[0]),prize);assertEq(pool.liabilities(),liabilities);
+        assertEq(key.balanceOf(address(pool)),liabilities);
     }
     function testFuzzContribution(uint128 amount) public view { assertEq(pool.contribution(amount),uint256(amount)*15/100); }
 }
