@@ -1,0 +1,96 @@
+{
+  "id": "000448",
+  "letter": "V",
+  "name": "Ven",
+  "slug": "ven",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "SE",
+  "country": "Sweden",
+  "region": "Skåne",
+  "reference": [
+    12.69878,
+    55.91004
+  ],
+  "source_id": "geonames:2663383",
+  "source_name": "Ven",
+  "source_reference": [
+    12.69878,
+    55.91004
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Øresund",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 65,
+  "area_km2": 8.225331681306145,
+  "gshhg_area_km2": 8.225331681306145,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#3f547a",
+        "#94a4b7",
+        "#e9e9df"
+      ],
+      "#dbe1ec",
+      "Silver lapis"
+    ],
+    "S": [
+      [
+        "#1b2c57",
+        "#51679a",
+        "#b3c1dc"
+      ],
+      "#303b65",
+      "Silver lapis"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000448-N",
+    "S": "Composed Mineral 000448-S"
+  },
+  "color_families": {
+    "N": "Silver lapis",
+    "S": "Silver lapis"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 339,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 50,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 12
+    }
+  }
+}

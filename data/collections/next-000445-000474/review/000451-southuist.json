@@ -1,0 +1,104 @@
+{
+  "id": "000451",
+  "letter": "S",
+  "name": "South Uist",
+  "slug": "southuist",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Outer Hebrides",
+  "reference": [
+    -7.35,
+    57.25
+  ],
+  "source_id": "geonames:2637305",
+  "source_name": "South Uist",
+  "source_reference": [
+    -7.35,
+    57.25
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Isle of South Uist",
+  "largest_settlement_evidence": {
+    "name": "Isle of South Uist",
+    "country": "GB",
+    "lon": -7.33337,
+    "lat": 57.24562,
+    "population": 1818,
+    "source": "https://www.geonames.org/8299850"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 980,
+  "area_km2": 317.75121823934967,
+  "gshhg_area_km2": 317.75121823934967,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#343b42",
+        "#8a9297",
+        "#c7d6d3",
+        "#f1eee1"
+      ],
+      "#e7e5df",
+      "Charcoal opal"
+    ],
+    "S": [
+      [
+        "#242a2e",
+        "#606969",
+        "#aab4ae"
+      ],
+      "#171e24",
+      "Charcoal opal"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000451-N",
+    "S": "Composed Mineral 000451-S"
+  },
+  "color_families": {
+    "N": "Charcoal opal",
+    "S": "Charcoal opal"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 318,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 29,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 15
+    }
+  }
+}

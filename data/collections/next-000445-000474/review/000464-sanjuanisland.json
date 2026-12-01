@@ -1,0 +1,103 @@
+{
+  "id": "000464",
+  "letter": "S",
+  "name": "San Juan Island",
+  "slug": "sanjuanisland",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Washington",
+  "reference": [
+    -123.08602,
+    48.54093
+  ],
+  "source_id": "geonames:5809425",
+  "source_name": "San Juan Island",
+  "source_reference": [
+    -123.08602,
+    48.54093
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Salish Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Friday Harbor",
+  "largest_settlement_evidence": {
+    "name": "Friday Harbor",
+    "country": "US",
+    "lon": -123.01712,
+    "lat": 48.53427,
+    "population": 2340,
+    "source": "https://www.geonames.org/5795104"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 745,
+  "area_km2": 148.6728103227143,
+  "gshhg_area_km2": 148.6728103227143,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#705166",
+        "#b88b6d",
+        "#e3c893"
+      ],
+      "#b4c1ac",
+      "Ochre and plum"
+    ],
+    "S": [
+      [
+        "#513959",
+        "#9e78a1",
+        "#d8b8b2"
+      ],
+      "#573c58",
+      "Ochre and plum"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000464-N",
+    "S": "Composed Mineral 000464-S"
+  },
+  "color_families": {
+    "N": "Ochre and plum",
+    "S": "Ochre and plum"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 347,
+      "relief_mix": 0.3
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 58,
+      "relief_mix": 0.3
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 10
+    }
+  }
+}

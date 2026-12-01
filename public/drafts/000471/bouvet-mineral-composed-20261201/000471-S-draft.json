@@ -1,0 +1,191 @@
+{
+  "id": "000471",
+  "letter": "N",
+  "name": "Nias",
+  "slug": "nias",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "North Sumatra",
+  "reference": [
+    97.6181,
+    1.1215
+  ],
+  "source_id": "geonames:1214404",
+  "source_name": "Pulau Nias",
+  "source_reference": [
+    97.6181,
+    1.1215
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Gunungsitoli",
+  "largest_settlement_evidence": {
+    "name": "Gunungsitoli",
+    "country": "ID",
+    "lon": 97.6143,
+    "lat": 1.2888,
+    "population": 136707,
+    "source": "https://www.geonames.org/1215102"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2311,
+  "area_km2": 4058.209898527126,
+  "gshhg_area_km2": 4058.209898527126,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#315845",
+        "#86a17b",
+        "#b88360"
+      ],
+      "#c6b6aa",
+      "Deep jade and cinnamon"
+    ],
+    "S": [
+      [
+        "#2e4539",
+        "#5d8066",
+        "#acc49c"
+      ],
+      "#1e332c",
+      "Deep jade and cinnamon"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000471-N",
+    "S": "Composed Mineral 000471-S"
+  },
+  "color_families": {
+    "N": "Deep jade and cinnamon",
+    "S": "Deep jade and cinnamon"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "tonal",
+    "angle_degrees": 129,
+    "relief_mix": 0.36
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 8
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -87.8428955078125,
+  "max_land_elevation_m": 817.7568969726562,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/787/507.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/787/508.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/787/509.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/787/510.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/788/507.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/788/508.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/788/509.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/788/510.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/789/507.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/789/508.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/789/509.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/789/510.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/790/507.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/790/508.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/790/509.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/790/510.tif"
+  ],
+  "resolution_m": 253.52991192921624,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=1.1215 +lon_0=97.6181 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -62161.26247615363,
+    -63831.71280402506,
+    34406.593500779476,
+    46504.50486756984
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 63.38247798230406,
+  "artwork_print_scale_denominator": 748611.9446728826,
+  "color_mood": "Deep jade and cinnamon",
+  "background": "#1e332c",
+  "background_name": "Composed Mineral 000471-S",
+  "color_family": "Deep jade and cinnamon",
+  "palette": [
+    "#2e4539",
+    "#5d8066",
+    "#acc49c"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 49,
+    "shadow_distance_px": 8,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -6,
+      -6
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "01c5778b8a1fd59fdfb78b28641389adb3e97190cf8c7b1a8f8c27807a89067d",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#2e4539",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 12379,
+    "matching_darkest_colour_pixels": 12379,
+    "match_fraction": 1.0
+  }
+}

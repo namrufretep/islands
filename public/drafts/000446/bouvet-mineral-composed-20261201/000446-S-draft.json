@@ -1,0 +1,187 @@
+{
+  "id": "000446",
+  "letter": "Æ",
+  "name": "Ærø",
+  "slug": "aero",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "DK",
+  "country": "Denmark",
+  "region": "Southern Denmark",
+  "reference": [
+    10.33333,
+    54.88333
+  ],
+  "source_id": "geonames:2625003",
+  "source_name": "Ærø",
+  "source_reference": [
+    10.33333,
+    54.88333
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Baltic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Marstal",
+  "largest_settlement_evidence": {
+    "name": "Marstal",
+    "country": "DK",
+    "lon": 10.51726,
+    "lat": 54.85621,
+    "population": 1989,
+    "source": "https://www.geonames.org/2617030"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 426,
+  "area_km2": 94.28561315565769,
+  "gshhg_area_km2": 94.28561315565769,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#484269",
+        "#b86f63",
+        "#eac895"
+      ],
+      "#263d54",
+      "Apricot ink"
+    ],
+    "S": [
+      [
+        "#803d39",
+        "#c38968",
+        "#f0d7b4"
+      ],
+      "#f0dfc7",
+      "Apricot ink"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000446-N",
+    "S": "Composed Mineral 000446-S"
+  },
+  "color_families": {
+    "N": "Apricot ink",
+    "S": "Apricot ink"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "tonal",
+    "angle_degrees": 184,
+    "relief_mix": 0.3
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 10
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -6.230263710021973,
+  "max_land_elevation_m": 60.0944709777832,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1081/647.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1081/648.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1081/649.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1082/647.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1082/648.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1082/649.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1083/647.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1083/648.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1083/649.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1084/647.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1084/648.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1084/649.tif"
+  ],
+  "resolution_m": 49.39006028921415,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=54.88333 +lon_0=10.33333 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -8272.009351958104,
+    -7562.916325195871,
+    13222.544885907893,
+    9884.513096648909
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 12.347515072303537,
+  "artwork_print_scale_denominator": 145836.79219256146,
+  "color_mood": "Apricot ink",
+  "background": "#f0dfc7",
+  "background_name": "Composed Mineral 000446-S",
+  "color_family": "Apricot ink",
+  "palette": [
+    "#803d39",
+    "#c38968",
+    "#f0d7b4"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "top",
+    "azimuth_degrees": 0,
+    "elevation_degrees": 50,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.0,
+      -1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      10
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "f721604726b086dc91ae596c15c13365ee650b6c9b26d1f6749fb3b3e0edb223",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#803d39",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 13659,
+    "matching_darkest_colour_pixels": 13659,
+    "match_fraction": 1.0
+  }
+}

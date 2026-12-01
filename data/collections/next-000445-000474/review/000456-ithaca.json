@@ -1,0 +1,104 @@
+{
+  "id": "000456",
+  "letter": "I",
+  "name": "Ithaca",
+  "slug": "ithaca",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Ionian Islands",
+  "reference": [
+    20.67078,
+    38.38419
+  ],
+  "source_id": "geonames:261707",
+  "source_name": "Ithaca",
+  "source_reference": [
+    20.67078,
+    38.38419
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Ionian Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Itháki",
+  "largest_settlement_evidence": {
+    "name": "Itháki",
+    "country": "GR",
+    "lon": 20.71848,
+    "lat": 38.36421,
+    "population": 1843,
+    "source": "https://www.geonames.org/261708"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 683,
+  "area_km2": 102.2542369699656,
+  "gshhg_area_km2": 102.2542369699656,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#397574",
+        "#91c2ad",
+        "#d8a19a",
+        "#f2decc"
+      ],
+      "#d1e4df",
+      "Sea foam and coral"
+    ],
+    "S": [
+      [
+        "#643649",
+        "#bc7f86",
+        "#e8c1ad"
+      ],
+      "#572d41",
+      "Sea foam and coral"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000456-N",
+    "S": "Composed Mineral 000456-S"
+  },
+  "color_families": {
+    "N": "Sea foam and coral",
+    "S": "Sea foam and coral"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 163,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 234,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 11
+    }
+  }
+}

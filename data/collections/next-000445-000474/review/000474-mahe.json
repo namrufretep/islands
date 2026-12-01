@@ -1,0 +1,103 @@
+{
+  "id": "000474",
+  "letter": "M",
+  "name": "Mahé",
+  "slug": "mahe",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "SC",
+  "country": "Seychelles",
+  "region": "Inner Islands",
+  "reference": [
+    55.47426,
+    -4.67643
+  ],
+  "source_id": "geonames:241274",
+  "source_name": "Mahé",
+  "source_reference": [
+    55.47426,
+    -4.67643
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Victoria",
+  "largest_settlement_evidence": {
+    "name": "Victoria",
+    "country": "SC",
+    "lon": 55.45501,
+    "lat": -4.62001,
+    "population": 22881,
+    "source": "https://www.geonames.org/241131"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 669,
+  "area_km2": 158.6932109960141,
+  "gshhg_area_km2": 158.6932109960141,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#276a70",
+        "#77b0ae",
+        "#d4d9b8"
+      ],
+      "#e0c3c0",
+      "Aquamarine silk"
+    ],
+    "S": [
+      [
+        "#2d4764",
+        "#7b95b1",
+        "#c8c4db"
+      ],
+      "#223443",
+      "Aquamarine silk"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000474-N",
+    "S": "Composed Mineral 000474-S"
+  },
+  "color_families": {
+    "N": "Aquamarine silk",
+    "S": "Aquamarine silk"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 37,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 108,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 11
+    }
+  }
+}

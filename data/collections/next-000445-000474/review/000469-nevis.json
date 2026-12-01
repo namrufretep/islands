@@ -1,0 +1,103 @@
+{
+  "id": "000469",
+  "letter": "N",
+  "name": "Nevis",
+  "slug": "nevis",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "KN",
+  "country": "Saint Kitts and Nevis",
+  "region": "Leeward Islands",
+  "reference": [
+    -62.58673,
+    17.15249
+  ],
+  "source_id": "geonames:3575263",
+  "source_name": "Nevis",
+  "source_reference": [
+    -62.58673,
+    17.15249
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Fig Tree",
+  "largest_settlement_evidence": {
+    "name": "Fig Tree",
+    "country": "KN",
+    "lon": -62.60265,
+    "lat": 17.12623,
+    "population": 2922,
+    "source": "https://www.geonames.org/3575423"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 189,
+  "area_km2": 96.32374261816942,
+  "gshhg_area_km2": 96.32374261816942,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#784c4c",
+        "#bf8a8b",
+        "#f2e2cf"
+      ],
+      "#cfdddf",
+      "Rosewood porcelain"
+    ],
+    "S": [
+      [
+        "#744a38",
+        "#bd8f6c",
+        "#e5bd9e"
+      ],
+      "#623e31",
+      "Rosewood porcelain"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000469-N",
+    "S": "Composed Mineral 000469-S"
+  },
+  "color_families": {
+    "N": "Rosewood porcelain",
+    "S": "Rosewood porcelain"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 192,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 263,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 15
+    }
+  }
+}

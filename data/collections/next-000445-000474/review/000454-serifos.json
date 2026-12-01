@@ -1,0 +1,103 @@
+{
+  "id": "000454",
+  "letter": "S",
+  "name": "Serifos",
+  "slug": "serifos",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Cyclades",
+  "reference": [
+    24.48119,
+    37.16486
+  ],
+  "source_id": "geonames:253995",
+  "source_name": "Nisí Sérifos",
+  "source_reference": [
+    24.48119,
+    37.16486
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Livádion",
+  "largest_settlement_evidence": {
+    "name": "Livádion",
+    "country": "GR",
+    "lon": 24.51475,
+    "lat": 37.14602,
+    "population": 605,
+    "source": "https://www.geonames.org/258191"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 426,
+  "area_km2": 77.95539605927017,
+  "gshhg_area_km2": 77.95539605927017,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#696d4e",
+        "#aaa47e",
+        "#eeebd6"
+      ],
+      "#edebdf",
+      "Marble and moss"
+    ],
+    "S": [
+      [
+        "#394d45",
+        "#6d9883",
+        "#d5d4ba"
+      ],
+      "#535249",
+      "Marble and moss"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000454-N",
+    "S": "Composed Mineral 000454-S"
+  },
+  "color_families": {
+    "N": "Marble and moss",
+    "S": "Marble and moss"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 297,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 8,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 9
+    }
+  }
+}

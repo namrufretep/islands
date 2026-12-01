@@ -1,0 +1,96 @@
+{
+  "id": "000449",
+  "letter": "T",
+  "name": "Tiree",
+  "slug": "tiree",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Inner Hebrides",
+  "reference": [
+    -6.91006,
+    56.49434
+  ],
+  "source_id": "geonames:2635781",
+  "source_name": "Tiree",
+  "source_reference": [
+    -6.91006,
+    56.49434
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 375,
+  "area_km2": 83.552923742487,
+  "gshhg_area_km2": 83.552923742487,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#815046",
+        "#c29066",
+        "#dcdad4"
+      ],
+      "#bac8cc",
+      "Cinnamon and fog"
+    ],
+    "S": [
+      [
+        "#492f27",
+        "#985e42",
+        "#e1a77a"
+      ],
+      "#482e26",
+      "Cinnamon and fog"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000449-N",
+    "S": "Composed Mineral 000449-S"
+  },
+  "color_families": {
+    "N": "Cinnamon and fog",
+    "S": "Cinnamon and fog"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 92,
+      "relief_mix": 0.3
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 163,
+      "relief_mix": 0.3
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 13
+    }
+  }
+}

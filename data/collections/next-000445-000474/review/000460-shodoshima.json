@@ -1,0 +1,103 @@
+{
+  "id": "000460",
+  "letter": "S",
+  "name": "Shōdoshima",
+  "slug": "shodoshima",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Kagawa",
+  "reference": [
+    134.26632,
+    34.50784
+  ],
+  "source_id": "geonames:1851704",
+  "source_name": "Shōdo Shima",
+  "source_reference": [
+    134.26632,
+    34.50784
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Seto Inland Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Horikoshi",
+  "largest_settlement_evidence": {
+    "name": "Horikoshi",
+    "country": "JP",
+    "lon": 134.30126,
+    "lat": 34.4575,
+    "population": 13870,
+    "source": "https://www.geonames.org/6417759"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 674,
+  "area_km2": 158.80326401804018,
+  "gshhg_area_km2": 158.80326401804018,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2b3861",
+        "#7f90b2",
+        "#e9e3dd"
+      ],
+      "#ead9d7",
+      "Indigo and chalk"
+    ],
+    "S": [
+      [
+        "#383760",
+        "#7162a0",
+        "#c1aed3"
+      ],
+      "#252b52",
+      "Indigo and chalk"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000460-N",
+    "S": "Composed Mineral 000460-S"
+  },
+  "color_families": {
+    "N": "Indigo and chalk",
+    "S": "Indigo and chalk"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 255,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 326,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 15
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "000458",
+  "letter": "M",
+  "name": "Mljet",
+  "slug": "mljet",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "HR",
+  "country": "Croatia",
+  "region": "Dalmatia",
+  "reference": [
+    17.54028,
+    42.74556
+  ],
+  "source_id": "geonames:3194965",
+  "source_name": "Mljet",
+  "source_reference": [
+    17.54028,
+    42.74556
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Adriatic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Babino Polje",
+  "largest_settlement_evidence": {
+    "name": "Babino Polje",
+    "country": "HR",
+    "lon": 17.55068,
+    "lat": 42.73538,
+    "population": 262,
+    "source": "https://www.geonames.org/3204712"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 689,
+  "area_km2": 104.92561283158597,
+  "gshhg_area_km2": 104.92561283158597,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2e5042",
+        "#729979",
+        "#c6d5aa"
+      ],
+      "#d4c7b2",
+      "Forest jade"
+    ],
+    "S": [
+      [
+        "#264238",
+        "#5f8c71",
+        "#b8ceac"
+      ],
+      "#202f28",
+      "Forest jade"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000458-N",
+    "S": "Composed Mineral 000458-S"
+  },
+  "color_families": {
+    "N": "Forest jade",
+    "S": "Forest jade"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 29,
+      "relief_mix": 0.3
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 100,
+      "relief_mix": 0.3
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 13
+    }
+  }
+}

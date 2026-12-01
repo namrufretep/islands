@@ -1,0 +1,106 @@
+{
+  "id": "000472",
+  "letter": "S",
+  "name": "São Vicente",
+  "slug": "saovicente",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "CV",
+  "country": "Cabo Verde",
+  "region": "Barlavento",
+  "reference": [
+    -24.97398,
+    16.84414
+  ],
+  "source_id": "geonames:3374197",
+  "source_name": "São Vicente",
+  "source_reference": [
+    -24.97398,
+    16.84414
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Mindelo",
+  "largest_settlement_evidence": {
+    "name": "Mindelo",
+    "country": "CV",
+    "lon": -24.98042,
+    "lat": 16.89014,
+    "population": 69013,
+    "source": "https://www.geonames.org/3374462"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 504,
+  "area_km2": 234.2447120492707,
+  "gshhg_area_km2": 234.2447120492707,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4b4472",
+        "#43858d",
+        "#87a982",
+        "#d0aa62",
+        "#d99b88"
+      ],
+      "#28263c",
+      "Quiet mineral spectrum"
+    ],
+    "S": [
+      [
+        "#856151",
+        "#b38e7b",
+        "#c9bea0",
+        "#e6d9c8"
+      ],
+      "#e7d7b0",
+      "Quiet mineral spectrum"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000472-N",
+    "S": "Composed Mineral 000472-S"
+  },
+  "color_families": {
+    "N": "Quiet mineral spectrum",
+    "S": "Quiet mineral spectrum"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 171,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 242,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 9
+    }
+  }
+}

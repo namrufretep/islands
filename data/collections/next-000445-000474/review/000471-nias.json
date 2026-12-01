@@ -1,0 +1,103 @@
+{
+  "id": "000471",
+  "letter": "N",
+  "name": "Nias",
+  "slug": "nias",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "North Sumatra",
+  "reference": [
+    97.6181,
+    1.1215
+  ],
+  "source_id": "geonames:1214404",
+  "source_name": "Pulau Nias",
+  "source_reference": [
+    97.6181,
+    1.1215
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Gunungsitoli",
+  "largest_settlement_evidence": {
+    "name": "Gunungsitoli",
+    "country": "ID",
+    "lon": 97.6143,
+    "lat": 1.2888,
+    "population": 136707,
+    "source": "https://www.geonames.org/1215102"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2311,
+  "area_km2": 4058.209898527126,
+  "gshhg_area_km2": 4058.209898527126,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#315845",
+        "#86a17b",
+        "#b88360"
+      ],
+      "#c6b6aa",
+      "Deep jade and cinnamon"
+    ],
+    "S": [
+      [
+        "#2e4539",
+        "#5d8066",
+        "#acc49c"
+      ],
+      "#1e332c",
+      "Deep jade and cinnamon"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000471-N",
+    "S": "Composed Mineral 000471-S"
+  },
+  "color_families": {
+    "N": "Deep jade and cinnamon",
+    "S": "Deep jade and cinnamon"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 58,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 129,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 8
+    }
+  }
+}

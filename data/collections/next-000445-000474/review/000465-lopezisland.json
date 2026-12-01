@@ -1,0 +1,96 @@
+{
+  "id": "000465",
+  "letter": "L",
+  "name": "Lopez Island",
+  "slug": "lopezisland",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Washington",
+  "reference": [
+    -122.89296,
+    48.47871
+  ],
+  "source_id": "geonames:5801680",
+  "source_name": "Lopez Island",
+  "source_reference": [
+    -122.89296,
+    48.47871
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Salish Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 738,
+  "area_km2": 82.22738170714598,
+  "gshhg_area_km2": 82.22738170714598,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#536274",
+        "#a4bdc8",
+        "#edf3ee"
+      ],
+      "#dadfe6",
+      "Graphite and ice"
+    ],
+    "S": [
+      [
+        "#314459",
+        "#688ca0",
+        "#c0ced4"
+      ],
+      "#3b4c60",
+      "Graphite and ice"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000465-N",
+    "S": "Composed Mineral 000465-S"
+  },
+  "color_families": {
+    "N": "Graphite and ice",
+    "S": "Graphite and ice"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 100,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 171,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 11
+    }
+  }
+}

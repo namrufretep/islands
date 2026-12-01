@@ -1,0 +1,103 @@
+{
+  "id": "000445",
+  "letter": "S",
+  "name": "Samsø",
+  "slug": "samso",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "DK",
+  "country": "Denmark",
+  "region": "Central Denmark",
+  "reference": [
+    10.61667,
+    55.86667
+  ],
+  "source_id": "geonames:2614280",
+  "source_name": "Samsø",
+  "source_reference": [
+    10.61667,
+    55.86667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Kattegat",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Tranebjerg",
+  "largest_settlement_evidence": {
+    "name": "Tranebjerg",
+    "country": "DK",
+    "lon": 10.59723,
+    "lat": 55.8326,
+    "population": 839,
+    "source": "https://www.geonames.org/2611311"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 368,
+  "area_km2": 116.47523139011011,
+  "gshhg_area_km2": 116.47523139011011,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#214c52",
+        "#749a96",
+        "#d7c6ad"
+      ],
+      "#cfdbd5",
+      "Petrol porcelain"
+    ],
+    "S": [
+      [
+        "#273e42",
+        "#607d77",
+        "#aec8bb"
+      ],
+      "#293d40",
+      "Petrol porcelain"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000445-N",
+    "S": "Composed Mineral 000445-S"
+  },
+  "color_families": {
+    "N": "Petrol porcelain",
+    "S": "Petrol porcelain"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 0,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 71,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 9
+    }
+  }
+}

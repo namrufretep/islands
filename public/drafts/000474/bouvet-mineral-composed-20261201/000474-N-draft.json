@@ -1,0 +1,184 @@
+{
+  "id": "000474",
+  "letter": "M",
+  "name": "Mahé",
+  "slug": "mahe",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "SC",
+  "country": "Seychelles",
+  "region": "Inner Islands",
+  "reference": [
+    55.47426,
+    -4.67643
+  ],
+  "source_id": "geonames:241274",
+  "source_name": "Mahé",
+  "source_reference": [
+    55.47426,
+    -4.67643
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Victoria",
+  "largest_settlement_evidence": {
+    "name": "Victoria",
+    "country": "SC",
+    "lon": 55.45501,
+    "lat": -4.62001,
+    "population": 22881,
+    "source": "https://www.geonames.org/241131"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 669,
+  "area_km2": 158.6932109960141,
+  "gshhg_area_km2": 158.6932109960141,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#276a70",
+        "#77b0ae",
+        "#d4d9b8"
+      ],
+      "#e0c3c0",
+      "Aquamarine silk"
+    ],
+    "S": [
+      [
+        "#2d4764",
+        "#7b95b1",
+        "#c8c4db"
+      ],
+      "#223443",
+      "Aquamarine silk"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000474-N",
+    "S": "Composed Mineral 000474-S"
+  },
+  "color_families": {
+    "N": "Aquamarine silk",
+    "S": "Aquamarine silk"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "tonal",
+    "angle_degrees": 37,
+    "relief_mix": 0.36
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 11
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -8.727134704589844,
+  "max_land_elevation_m": 896.5631103515625,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1338/1049.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1338/1050.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1338/1051.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1339/1049.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1339/1050.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1339/1051.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1340/1049.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1340/1050.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1340/1051.tif"
+  ],
+  "resolution_m": 62.690801527293075,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-4.67643 +lon_0=55.47426 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -11984.475813992218,
+    -14266.800313917805,
+    7428.203772599406,
+    13016.236510760144
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 15.672700381823269,
+  "artwork_print_scale_denominator": 185110.6344309835,
+  "color_mood": "Aquamarine silk",
+  "background": "#e0c3c0",
+  "background_name": "Composed Mineral 000474-N",
+  "color_family": "Aquamarine silk",
+  "palette": [
+    "#276a70",
+    "#77b0ae",
+    "#d4d9b8"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 57,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      7,
+      7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "53811371dd96ff3d974e501d3108b94252ce4789247e1cfdc7b1e79c230955c8",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#276a70",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 13675,
+    "matching_darkest_colour_pixels": 13675,
+    "match_fraction": 1.0
+  }
+}
