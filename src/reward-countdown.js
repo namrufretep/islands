@@ -41,7 +41,8 @@ export function mountRewardCountdown(root,{config}){
  }
  const onVisible=()=>{if(!document.hidden)void refresh();};
  document.addEventListener('visibilitychange',onVisible);
+ document.addEventListener('islands-page-changed',onVisible);
  const timer=setInterval(onVisible,30000);
  void refresh();
- return {refresh,dispose:()=>{clearInterval(timer);document.removeEventListener('visibilitychange',onVisible);}};
+ return {refresh,dispose:()=>{clearInterval(timer);document.removeEventListener('visibilitychange',onVisible);document.removeEventListener('islands-page-changed',onVisible);}};
 }
