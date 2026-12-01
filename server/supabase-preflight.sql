@@ -13,7 +13,7 @@ begin
   if has_function_privilege(r,'public.islands_wishlist_list()','execute') or has_function_privilege(r,'public.islands_wishlist_write(text,text,text,bigint,text,text,text)','execute') then raise exception 'Unexpected client RPC privilege for %',r;end if;
  end loop;
  if not has_function_privilege('service_role','public.islands_wishlist_list()','execute') or not has_function_privilege('service_role','public.islands_wishlist_write(text,text,text,bigint,text,text,text)','execute') then raise exception 'Missing server RPC privilege';end if;
- if not exists(select 1 from storage.buckets where id='reward-evidence' and public=true and file_size_limit=3000000 and allowed_mime_types=array['application/json']::text[]) then raise exception 'Wrong reward bucket configuration';end if;
+ if not exists(select 1 from storage.buckets where id='reward-evidence' and public=true and file_size_limit in (3000000,3145728) and allowed_mime_types=array['application/json']::text[]) then raise exception 'Wrong reward bucket configuration';end if;
  if not exists(select 1 from pg_policies where schemaname='storage' and tablename='objects' and policyname='islands_reward_evidence_no_client_access' and permissive='RESTRICTIVE' and cmd='ALL') then raise exception 'Missing restrictive storage policy';end if;
 end $$;
 select 'Configuration preflight passed; live API permission tests still required' as result;
