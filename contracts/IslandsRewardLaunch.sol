@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
-import {IslandsLaunch} from "./IslandsLaunch.sol";
+import {IslandsRewardLaunchBase} from "./IslandsRewardLaunchBase.sol";
 import {IslandsRewardPool} from "./IslandsRewardPool.sol";
 
-/// @notice NEW, unapproved launch candidate. Never substitute for pinned IslandsLaunch bytecode.
-contract IslandsRewardLaunch is IslandsLaunch {
+/// @notice NEW, unapproved launch candidate. Never substitute for pinned IslandsRewardLaunchBase bytecode.
+contract IslandsRewardLaunch is IslandsRewardLaunchBase {
     IslandsRewardPool public immutable rewardPool;
     constructor(address rankingVerifier) {
         rewardPool=new IslandsRewardPool(KEY,address(this),CREATOR,rankingVerifier);
