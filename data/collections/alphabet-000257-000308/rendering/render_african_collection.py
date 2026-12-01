@@ -18,7 +18,7 @@ from shapely.geometry import shape,mapping
 from shapely.ops import transform as shape_transform
 from pyproj import Transformer
 from island_lighting import hillshade, directional_component, horizontal_unit, shadow_offset, validate_design
-from chromatic_surface import chromatic_surface
+from chromatic_surface import chromatic_surface, interpolate_palette
 from coastal_mask import smooth_coast, inner_rim, darkest
 
 p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--id');p.add_argument('--resume',action='store_true');p.add_argument('--source',type=Path,default=Path('public/drafts/africa-sources-20261126'));p.add_argument('--edition-dir',default='africa-20261126');p.add_argument('--style',choices=['rounded','bouvet-original'],default='rounded');p.add_argument('--variable-lighting',action='store_true');p.add_argument('--smooth-coast',action='store_true',help='Use 4x supersampled rounded shoreline and subtle inner rim');a=p.parse_args()
@@ -147,7 +147,18 @@ for c in configs:
    lighting=gaussian_filter(.68*hill+.32*elevation,4)
    lo,hi=np.percentile(lighting[land],[3,97]);tone=np.clip((lighting-lo)/max(hi-lo,.025),0,1)
    tone=.10+.80*(.55*tone*tone*(3-2*tone)+.45*tone);tone=gaussian_filter(tone,.8)
-  if c.get('chromatic_design'):
+  if c.get('mineral_design') and c['mineral_design'][edition]['mode']=='spatial':
+   design_colour=c['mineral_design'][edition]
+   yy,xx=np.mgrid[-1:1:complex(land.shape[0]),-1:1:complex(land.shape[1])]
+   theta=math.radians(design_colour['angle_degrees'])
+   field=gaussian_filter(xx*math.cos(theta)+yy*math.sin(theta),6)
+   low,high=np.percentile(field[land],[2,98])
+   field=np.clip((field-low)/max(float(high-low),1e-6),0,1)
+   field=(1-design_colour['relief_mix'])*field+design_colour['relief_mix']*relief
+   low,high=np.percentile(field[land],[2,98])
+   field=np.clip((field-low)/max(float(high-low),1e-6),0,1)
+   rgb=np.clip(interpolate_palette(field,palette)*(.77+.27*tone[...,None]),0,255)
+  elif c.get('chromatic_design'):
    rgb,colour_field=chromatic_surface(relief,coast_distance,land,tone,palette,c['chromatic_design'][edition])
   else:
    colors=np.array([hexrgb(color) for color in palette]);position=tone*(len(colors)-1);index=np.minimum(position.astype(int),len(colors)-2);fraction=(position-index)[...,None]
@@ -187,6 +198,11 @@ for c in configs:
    metadata.update(art_version='4.8-bouvet-chromatic',chromatic_model_revision=3,chromatic_design=c['chromatic_design'][edition],palette_stop_count=len(palette),colour_model='Continuous spatial/terrain colour field; directional sculptural light applied independently',chromatic_artistic_field=True)
   if a.edition_dir.startswith('bouvet-mineral'):
    metadata.update(art_version='4.9-bouvet-mineral',palette_stop_count=len(palette),palette_with_background_count=len(palette)+1,colour_model='Single continuous mineral tonal field; soft transitions; original Bouvet reference')
+  if c.get('mineral_design'):
+   metadata.update(art_version='4.10-bouvet-composed',mineral_design=c['mineral_design'][edition],coastal_rim_opacity=1.0,colour_model='Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover')
+   if c['coastline_feature_type'].startswith('OpenStreetMap'):
+    metadata['attribution']='© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles'
+    metadata['geography_note']='Physical shoreline captured from OpenStreetMap water edges; mapped waters are not exhaustive.'
   stem.with_suffix('.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
   print(c['id'],c['name'],edition,'rendered',png.stat().st_size,'bytes',flush=True)
  del canvas,art,alpha,terrain,mosaic
