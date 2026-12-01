@@ -8,12 +8,19 @@ contract IslandsRewardPoolTest is Test {
     MintTestKey key;
     IslandsRewardPool pool;
     address creator=address(0xc0);
-    address verifier=address(0xc1);
+    address verifier=address(0xc0);
     address[5] ranked=[address(0xa1),address(0xa2),address(0xa3),address(0xa4),address(0xa5)];
     function setUp() public { key=new MintTestKey();pool=new IslandsRewardPool(address(key),address(this),creator,verifier); }
     function purchase(uint256 id,uint256 price) internal { key.mint(address(pool),pool.contribution(price));pool.recordPurchase(id,price); }
     function closeRound() internal { for(uint256 i=1;i<=100;i++)purchase(i,500000 ether); }
     function finalize(address[5] memory addresses) internal { vm.roll(block.number+256);vm.prank(verifier);pool.finalize(1,addresses,keccak256("ranking evidence")); }
+    function testRejectOtherVerifier() public {
+        vm.expectRevert("Invalid reward configuration");new IslandsRewardPool(address(key),address(this),creator,address(0xc1));
+    }
+    function testCreatorCannotClaim() public {
+        closeRound();finalize(ranked);
+        vm.prank(creator);vm.expectRevert("No reward");pool.claim();
+    }
     function testExactRoundAndClaim() public {
         for(uint256 i=1;i<100;i++)purchase(i,500000 ether);
         assertEq(pool.openRound(),1);assertEq(pool.paidPurchases(),99);
