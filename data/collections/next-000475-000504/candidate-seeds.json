@@ -1,0 +1,642 @@
+[
+  {
+    "id": "000475",
+    "name": "Krk",
+    "aliases": [
+      "Otok Krk",
+      "Veglia"
+    ],
+    "country_code": "HR",
+    "country": "Croatia",
+    "region": "Kvarner",
+    "water": "Adriatic Sea",
+    "reference_seed": [
+      14.58,
+      45.08
+    ],
+    "area_range": [
+      330,
+      480
+    ],
+    "ocean": "Atlantic Ocean"
+  },
+  {
+    "id": "000476",
+    "name": "Pag",
+    "aliases": [
+      "Otok Pag",
+      "Pago"
+    ],
+    "country_code": "HR",
+    "country": "Croatia",
+    "region": "Dalmatia",
+    "water": "Adriatic Sea",
+    "reference_seed": [
+      15.05,
+      44.47
+    ],
+    "area_range": [
+      230,
+      340
+    ],
+    "ocean": "Atlantic Ocean"
+  },
+  {
+    "id": "000477",
+    "name": "Lošinj",
+    "aliases": [
+      "Losinj",
+      "Otok Lošinj",
+      "Lussino"
+    ],
+    "country_code": "HR",
+    "country": "Croatia",
+    "region": "Kvarner",
+    "water": "Adriatic Sea",
+    "reference_seed": [
+      14.4,
+      44.59
+    ],
+    "area_range": [
+      55,
+      90
+    ],
+    "ocean": "Atlantic Ocean"
+  },
+  {
+    "id": "000478",
+    "name": "Symi",
+    "aliases": [
+      "Simi",
+      "Nisí Sými",
+      "Nisos Symi",
+      "Sými"
+    ],
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Dodecanese",
+    "water": "Aegean Sea",
+    "reference_seed": [
+      27.85,
+      36.57
+    ],
+    "area_range": [
+      45,
+      75
+    ],
+    "ocean": "Atlantic Ocean"
+  },
+  {
+    "id": "000479",
+    "name": "Lamu Island",
+    "aliases": [
+      "Lamu",
+      "Lamu Island"
+    ],
+    "country_code": "KE",
+    "country": "Kenya",
+    "region": "Lamu Archipelago",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      40.88,
+      -2.3
+    ],
+    "area_range": [
+      40,
+      75
+    ],
+    "ocean": "Indian Ocean"
+  },
+  {
+    "id": "000480",
+    "name": "Mafia Island",
+    "aliases": [
+      "Mafia",
+      "Kisiwa cha Mafia"
+    ],
+    "country_code": "TZ",
+    "country": "Tanzania",
+    "region": "Pwani",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      39.78,
+      -7.85
+    ],
+    "area_range": [
+      325,
+      490
+    ],
+    "ocean": "Indian Ocean"
+  },
+  {
+    "id": "000481",
+    "name": "Nosy Boraha",
+    "aliases": [
+      "Ile Sainte Marie",
+      "Île Sainte-Marie",
+      "Sainte Marie",
+      "Nosy-Boraha"
+    ],
+    "country_code": "MG",
+    "country": "Madagascar",
+    "region": "Analanjirofo",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      49.89,
+      -16.88
+    ],
+    "area_range": [
+      155,
+      255
+    ],
+    "ocean": "Indian Ocean"
+  },
+  {
+    "id": "000482",
+    "name": "Nosy Komba",
+    "aliases": [
+      "Nosy Ambariovato",
+      "Nosy-Komba",
+      "Ambariovato"
+    ],
+    "country_code": "MG",
+    "country": "Madagascar",
+    "region": "Diana",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      48.35,
+      -13.48
+    ],
+    "area_range": [
+      18,
+      35
+    ],
+    "ocean": "Indian Ocean"
+  },
+  {
+    "id": "000483",
+    "name": "Siberut",
+    "aliases": [
+      "Pulau Siberut",
+      "Siberut Island"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "Mentawai Islands",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      99.03,
+      -1.45
+    ],
+    "area_range": [
+      3200,
+      4600
+    ],
+    "ocean": "Indian Ocean"
+  },
+  {
+    "id": "000484",
+    "name": "Sipora",
+    "aliases": [
+      "Sipura",
+      "Pulau Sipora",
+      "Pulau Sipura"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "Mentawai Islands",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      99.67,
+      -2.24
+    ],
+    "area_range": [
+      520,
+      790
+    ],
+    "ocean": "Indian Ocean"
+  },
+  {
+    "id": "000485",
+    "name": "Komodo",
+    "aliases": [
+      "Pulau Komodo",
+      "Komodo Island"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "East Nusa Tenggara",
+    "water": "Flores Sea",
+    "reference_seed": [
+      119.47,
+      -8.59
+    ],
+    "area_range": [
+      310,
+      490
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000486",
+    "name": "Rinca",
+    "aliases": [
+      "Pulau Rinca",
+      "Rintja",
+      "Rinca Island"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "East Nusa Tenggara",
+    "water": "Flores Sea",
+    "reference_seed": [
+      119.67,
+      -8.73
+    ],
+    "area_range": [
+      145,
+      240
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000487",
+    "name": "Alor",
+    "aliases": [
+      "Pulau Alor",
+      "Alor Island"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "East Nusa Tenggara",
+    "water": "Banda Sea",
+    "reference_seed": [
+      124.75,
+      -8.26
+    ],
+    "area_range": [
+      1700,
+      2500
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000488",
+    "name": "Pantar",
+    "aliases": [
+      "Pulau Pantar",
+      "Pantar Island"
+    ],
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "East Nusa Tenggara",
+    "water": "Banda Sea",
+    "reference_seed": [
+      124.16,
+      -8.35
+    ],
+    "area_range": [
+      560,
+      870
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000489",
+    "name": "Margarita Island",
+    "aliases": [
+      "Isla Margarita",
+      "Isla de Margarita",
+      "Margarita"
+    ],
+    "country_code": "VE",
+    "country": "Venezuela",
+    "region": "Nueva Esparta",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -64.05,
+      10.99
+    ],
+    "area_range": [
+      850,
+      1250
+    ],
+    "ocean": "Atlantic Ocean"
+  },
+  {
+    "id": "000490",
+    "name": "Coche Island",
+    "aliases": [
+      "Isla de Coche",
+      "Isla Coche",
+      "Coche"
+    ],
+    "country_code": "VE",
+    "country": "Venezuela",
+    "region": "Nueva Esparta",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -63.95,
+      10.78
+    ],
+    "area_range": [
+      40,
+      75
+    ],
+    "ocean": "Atlantic Ocean"
+  },
+  {
+    "id": "000491",
+    "name": "Santa Catalina Island",
+    "aliases": [
+      "Catalina Island",
+      "Santa Catalina"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -118.42,
+      33.39
+    ],
+    "area_range": [
+      150,
+      240
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000492",
+    "name": "Santa Cruz Island (California)",
+    "aliases": [
+      "Santa Cruz Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -119.74,
+      34.02
+    ],
+    "area_range": [
+      200,
+      310
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000493",
+    "name": "Santa Rosa Island (California)",
+    "aliases": [
+      "Santa Rosa Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -120.1,
+      33.97
+    ],
+    "area_range": [
+      170,
+      260
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000494",
+    "name": "San Miguel Island",
+    "aliases": [
+      "San Miguel"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -120.38,
+      34.04
+    ],
+    "area_range": [
+      30,
+      55
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000495",
+    "name": "San Clemente Island",
+    "aliases": [
+      "San Clemente"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -118.5,
+      32.91
+    ],
+    "area_range": [
+      120,
+      190
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000496",
+    "name": "Niʻihau",
+    "aliases": [
+      "Niihau",
+      "Ni‘ihau",
+      "Niihau Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Hawaii",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -160.16,
+      21.9
+    ],
+    "area_range": [
+      145,
+      225
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000497",
+    "name": "Lānaʻi",
+    "aliases": [
+      "Lanai",
+      "Lāna‘i",
+      "Lanai Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Hawaii",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -156.91,
+      20.83
+    ],
+    "area_range": [
+      290,
+      430
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000498",
+    "name": "Kahoʻolawe",
+    "aliases": [
+      "Kahoolawe",
+      "Kaho‘olawe",
+      "Kahoolawe Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Hawaii",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -156.6,
+      20.55
+    ],
+    "area_range": [
+      90,
+      145
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000499",
+    "name": "Aitutaki",
+    "aliases": [
+      "Aitutaki Island",
+      "Araura"
+    ],
+    "country_code": "CK",
+    "country": "Cook Islands",
+    "region": "Southern Cook Islands",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -159.78,
+      -18.86
+    ],
+    "area_range": [
+      12,
+      22
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000500",
+    "name": "Mangaia",
+    "aliases": [
+      "Mangaia Island"
+    ],
+    "country_code": "CK",
+    "country": "Cook Islands",
+    "region": "Southern Cook Islands",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -157.93,
+      -21.92
+    ],
+    "area_range": [
+      40,
+      65
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000501",
+    "name": "Tubuai",
+    "aliases": [
+      "Île Tubuai",
+      "Ile Tubuai",
+      "Toubouai"
+    ],
+    "country_code": "PF",
+    "country": "French Polynesia",
+    "region": "Austral Islands",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -149.48,
+      -23.38
+    ],
+    "area_range": [
+      35,
+      60
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000502",
+    "name": "Rurutu",
+    "aliases": [
+      "Île Rurutu",
+      "Ile Rurutu"
+    ],
+    "country_code": "PF",
+    "country": "French Polynesia",
+    "region": "Austral Islands",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -151.34,
+      -22.46
+    ],
+    "area_range": [
+      24,
+      40
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000503",
+    "name": "Raivavae",
+    "aliases": [
+      "Île Raivavae",
+      "Ile Raivavae",
+      "Vavitu"
+    ],
+    "country_code": "PF",
+    "country": "French Polynesia",
+    "region": "Austral Islands",
+    "water": "Pacific Ocean",
+    "reference_seed": [
+      -147.65,
+      -23.87
+    ],
+    "area_range": [
+      12,
+      22
+    ],
+    "ocean": "Pacific Ocean"
+  },
+  {
+    "id": "000504",
+    "name": "Salt Spring Island",
+    "aliases": [
+      "Saltspring Island",
+      "Salt Spring"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "British Columbia",
+    "water": "Salish Sea",
+    "reference_seed": [
+      -123.52,
+      48.85
+    ],
+    "area_range": [
+      145,
+      230
+    ],
+    "ocean": "Pacific Ocean"
+  }
+]
