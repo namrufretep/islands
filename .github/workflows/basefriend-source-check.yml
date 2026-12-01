@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'scripts/verify-basefriend-source.mjs'
+      - 'server/stake-verifier.js'
       - '.github/workflows/basefriend-source-check.yml'
   workflow_dispatch:
 permissions:
@@ -18,3 +19,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: node scripts/verify-basefriend-source.mjs
+        env:
+          BASEFRIEND_APP_API_KEY: ${{ secrets.BASEFRIEND_APP_API_KEY }}
+          ISLANDS_BASE_RPC_A: ${{ secrets.ISLANDS_BASE_RPC_A }}
+          ISLANDS_BASE_RPC_B: ${{ secrets.ISLANDS_BASE_RPC_B }}

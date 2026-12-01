@@ -49,6 +49,15 @@ export function normalizeRequest(body){
 }
 const allEqual=values=>values.every(x=>typeof x==='bigint'?x===values[0]:same(x,values[0]));
 async function pair(clients,fn){return Promise.all(clients.map(fn));}
+// One eth_call per provider and chunk, rather than one HTTP request per market.
+// Never fall back to a single provider or trust a partial multicall.
+export async function readStakeBatch(client,cfg,ids,payer,blockNumber){
+ const contracts=ids.map(id=>({address:cfg.contract,abi:[cfg.abi],functionName:cfg.abi.name,args:[id,payer]}));
+ const results=await client.multicall({contracts,blockNumber,allowFailure:false,batchSize:0});
+ if(!Array.isArray(results)||results.length!==ids.length)throw Error('Incomplete stake batch');
+ if(results.some(x=>!Array.isArray(x)||x.length!==5||x.some(v=>typeof v!=='bigint'||v<0n)||x[1]>x[0]))throw Error('Invalid stake position');
+ return results.map(x=>x[0]);
+}
 // The official BaseFriend index enumerates market IDs and types, never authoritative amounts.
 export async function discoverStakeMarkets(fetchPage){
  const types=new Map(),seen=new Set();let cursor=null;
@@ -102,13 +111,11 @@ export async function verifiedStake(clients,cfg,payer,{marketIds,now=BigInt(Math
   if(implementationCode.some(x=>!x||!same(keccak256(x),cfg.implementationCodeHash)))throw Error('Stake implementation code changed');
  }
  let total=0n;
- for(let start=0;start<ids.length;start+=8){
-  const amounts=await Promise.all(ids.slice(start,start+8).map(async id=>{
-   const positions=await pair(clients,c=>c.readContract({address:cfg.contract,abi:[cfg.abi],functionName:cfg.abi.name,args:[id,payer],blockNumber}));
-   if(positions.some(x=>!Array.isArray(x)||x.length!==5||x.some(v=>typeof v!=='bigint'||v<0n)||x[1]>x[0]))throw Error('Invalid stake position');
-   const counts=positions.map(x=>x[0]);if(!allEqual(counts))throw Error('RPC stake results disagree');return counts[0];
-  }));
-  total+=amounts.reduce((a,b)=>a+b,0n);
+ for(let start=0;start<ids.length;start+=40){
+  const chunk=ids.slice(start,start+40);
+  const [a,b]=await pair(clients,c=>readStakeBatch(c,cfg,chunk,payer,blockNumber));
+  if(a.some((x,i)=>x!==b[i]))throw Error('RPC stake results disagree');
+  total+=a.reduce((x,y)=>x+y,0n);
   if(total>=2n**256n)throw Error('Stake total overflow');
  }
  // Recheck block hashes after reads, to fail on a detected reorg.
@@ -146,7 +153,7 @@ export async function buildQuote({clients,collection,signer,request,stake,now=Bi
 }
 export async function evaluateRequest(body,env=process.env){
  const request=normalizeRequest(body),cfg=readConfig(env);
- const clients=cfg.rpcUrls.map(url=>createPublicClient({chain:base,transport:http(url,{timeout:8000,retryCount:0})}));
+ const clients=cfg.rpcUrls.map(url=>createPublicClient({chain:base,transport:http(url,{timeout:12000,retryCount:2,retryDelay:750})}));
  const marketIds=await loadStakeMarkets(request.payer,env);
  const stake=await verifiedStake(clients,cfg,request.payer,{marketIds});
  if(request.action==='preview')return serialize({verified:true,...stake,prices:Object.fromEntries(Object.keys(MODE_KEY_PRICES).map(mode=>[mode,modePriceForStake(mode,stake.stakedKeys)]))});
