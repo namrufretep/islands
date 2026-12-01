@@ -1,0 +1,2 @@
+# Bouvet Mineral 26
+Provisional IDs 419–444, 26 new geographic candidates. IDs 317–418 not reused. 52 unique backgrounds, 3–6 island color stops plus background, soft continuous relief, 4x supersampled coastline, darkest pigment rim, independent orientations, directional lighting, 2048px / 300dpi. Geographic seeds and area intervals provisional; no artwork counted until actual physical shoreline, DEM and output validation. No automatic registration, no public mint. Review contact sheets before integration.

@@ -140,6 +140,9 @@ for c in configs:
    if hi-lo<.025:raise RuntimeError('Insufficient broad relief contrast: '+c['name'])
    tone=np.clip((lighting-lo)/(hi-lo),0,1)
    tone=tone*tone*(3-2*tone)
+   if a.edition_dir.startswith("bouvet-mineral"):
+    # Broad, restrained transitions; preserve the physical coastline separately.
+    tone=.04+.92*gaussian_filter(tone,1.8)
   else:
    lighting=gaussian_filter(.68*hill+.32*elevation,4)
    lo,hi=np.percentile(lighting[land],[3,97]);tone=np.clip((lighting-lo)/max(hi-lo,.025),0,1)
@@ -182,6 +185,8 @@ for c in configs:
    metadata['lighting']={**design,'shared_surface':True,'azimuth_convention':'clockwise from screen top','horizontal_light_vector':[lx,ly],'shadow_offset_px':list(offset),'consistent_relief_and_cast_shadow':True}
   if c.get('chromatic_design'):
    metadata.update(art_version='4.8-bouvet-chromatic',chromatic_model_revision=3,chromatic_design=c['chromatic_design'][edition],palette_stop_count=len(palette),colour_model='Continuous spatial/terrain colour field; directional sculptural light applied independently',chromatic_artistic_field=True)
+  if a.edition_dir.startswith('bouvet-mineral'):
+   metadata.update(art_version='4.9-bouvet-mineral',palette_stop_count=len(palette),palette_with_background_count=len(palette)+1,colour_model='Single continuous mineral tonal field; soft transitions; original Bouvet reference')
   stem.with_suffix('.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
   print(c['id'],c['name'],edition,'rendered',png.stat().st_size,'bytes',flush=True)
  del canvas,art,alpha,terrain,mosaic
