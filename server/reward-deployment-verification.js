@@ -39,7 +39,7 @@ export async function verifyClosedRewardDeployment({clients,manifest,manifestSha
  assert(manifest.status==='review_only_not_deployed'&&manifest.chainId===8453&&manifest.compiler==='0.8.24'&&manifest.optimizerRuns===1&&manifest.viaIR===true,'Wrong review manifest');
  assert(Array.isArray(clients)&&clients.length===2&&clients[0]!==clients[1],'Two RPC clients required');
  verifier=addr(verifier);txHash=hash(txHash);
- assert(![zeroAddress,CREATOR_ADDRESS,KEY_ADDRESS,ROYALTY_RECIPIENT].map(addr).includes(verifier),'Invalid independent verifier');
+ assert(verifier===addr(CREATOR_ADDRESS),'Creator approval wallet required');
  const creator=addr(CREATOR_ADDRESS),key=addr(KEY_ADDRESS),royalty=addr(ROYALTY_RECIPIENT);
  const creation=hex(manifest.collection.creationTemplate);
  assert(sha(creation)===manifest.collection.creationTemplateSha256&&manifest.collection.constructorArgumentBytes===32,'Creation template mismatch');
