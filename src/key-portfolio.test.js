@@ -45,10 +45,10 @@ test('54 fully staked keys across pages, not 44; unlocked stake is not counted t
  await view.load('0x'+'1'.repeat(40));
  assert.equal(summaries[0].complete,false);assert.equal(summaries[0].creatorDiscount,null);
  const p=summaries.at(-1);assert.equal(p.complete,true);assert.equal(p.total,54n);assert.equal(p.staked,54n);assert.equal(p.liquid,0n);
- assert.equal(p.allStakeDiscount,25);assert.equal(p.creatorStake,44n);assert.equal(p.creatorDiscount,20);
+ assert.equal(p.allStakeDiscount,25);assert.equal(p.creatorStake,54n);assert.equal(p.creatorDiscount,25);
  assert.match(f.text(),/Total keys 54/);
 });
-test('54 designated creator staked keys qualify for maximum indicative tier',()=>{
+test('54 staked creator keys qualify for maximum indicative tier',()=>{
  const p=portfolioSummary([{username:'@Namrufretep',type:'creator',liquidKeys:'0',stakedKeys:'54',unlockedKeys:'54'}]);
  assert.equal(p.total,54n);assert.equal(p.creatorStake,54n);assert.equal(p.creatorDiscount,25);
 });
@@ -58,3 +58,5 @@ test('failed later page does not produce a discount from partial balances',async
  await view.load('0x'+'1'.repeat(40));
  assert.equal(summaries.at(-1).complete,false);assert.equal(summaries.at(-1).creatorDiscount,null);assert.match(f.text(),/Totals are incomplete/);
 });
+
+test('all creator stakes qualify; liquid balances and club stakes do not',()=>{const p=portfolioSummary([{tokenId:'163',type:'creator',liquidKeys:'100',stakedKeys:'5'},{tokenId:'164',type:'creator',liquidKeys:'0',stakedKeys:'10'},{tokenId:'165',type:'creator',liquidKeys:'5',stakedKeys:'15'},{tokenId:'900',type:'club',liquidKeys:'0',stakedKeys:'90'},{tokenId:'163',type:'creator',liquidKeys:'100',stakedKeys:'5'}]);assert.equal(p.creatorStake,30n);assert.equal(p.creatorDiscount,20);});

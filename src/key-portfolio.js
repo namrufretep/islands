@@ -9,7 +9,7 @@ const creatorName=item=>String(item.username??'').replace(/^@/,'').toLowerCase()
 export function portfolioSummary(items,{complete=true}={}){
  const sum=field=>{const values=items.map(i=>integer(i[field]));return values.some(v=>v===null)?null:values.reduce((a,b)=>a+b,0n);};
  const liquid=sum('liquidKeys'),staked=sum('stakedKeys');
- const eligibleItems=items.filter(i=>creatorName(i)==='namrufretep'&&i.type==='creator');
+ const eligibleItems=[...new Map(items.filter(i=>i.type==='creator').map(i=>[marketKey(i),i])).values()];
  const eligibleValues=eligibleItems.map(i=>integer(i.stakedKeys));
  const creatorStake=eligibleValues.some(v=>v===null)?null:eligibleValues.reduce((a,b)=>a+b,0n);
  // This is an indexed preview, not a verified or signed mint quote.
@@ -19,7 +19,7 @@ export function portfolioSummary(items,{complete=true}={}){
   allStakeDiscount:complete?tier(staked):null};
 }
 function marketKey(item){
- const id=item.id??item.marketId??item.tokenId;
+ const id=item.tokenId??item.id??item.marketId;
  if(id!=null&&String(id).length)return String(id);
  if(item.type&&item.username)return item.type+':'+creatorName(item);
  throw Error('Market identity unavailable');

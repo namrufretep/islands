@@ -140,7 +140,7 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     function invalidateMyQuotes() external { quoteNonces[msg.sender]++; }
 
     /// @notice A short-lived, buyer-bound verifier signature is required for a discount.
-    /// @dev The signing service must independently verify the designated creator's staked keys.
+    /// @dev The signing service must independently verify the payer's staked Creator Keys across eligible BaseFriend creator markets.
     /// Holding liquid keys, a UI slider or self-reported counts are not eligibility proofs.
     function mintWithStakingQuote(MintQuote calldata quote,bytes calldata signature,uint256 expectedPrice) external nonReentrant {
         require(keyMintEnabled,"KEY mint disabled");
