@@ -25,6 +25,8 @@ abstract contract IslandsRewardCore is ERC721, ERC2981, Ownable, ReentrancyGuard
     // Prices are in KEY base units. Never trust client-supplied staking counts.
     mapping(uint256 => MintOffer) public mintOffers;
     bool public keyMintEnabled;
+    // Monotonic total issuance: verifies complete historical Transfer reconstruction.
+    uint256 public issuedCount;
     mapping(uint256 => string) private metadata;
     constructor(address key,address creator,address payout,address royaltyRecipient,string memory name_,string memory symbol_) ERC721(name_, symbol_) Ownable(creator) {
         require(key != address(0) && creator != address(0) && payout != address(0) && royaltyRecipient != address(0), "Invalid configuration");
@@ -92,6 +94,7 @@ abstract contract IslandsRewardCore is ERC721, ERC2981, Ownable, ReentrancyGuard
     }
     function _deliverMint(uint256 tokenId,address payer,address recipient,string memory uri,uint256 price) internal {
         metadata[tokenId] = uri;
+        issuedCount++;
         _safeMint(recipient,tokenId);
         emit MintedWithKey(tokenId,payer,recipient,price,MINT_PROCEEDS_RECIPIENT);
     }
@@ -101,6 +104,7 @@ abstract contract IslandsRewardCore is ERC721, ERC2981, Ownable, ReentrancyGuard
         _onOfferChange(islandId,false);
         delete mintOffers[islandId];
         metadata[islandId] = uri;
+        issuedCount++;
         _safeMint(recipient, islandId);
     }
     function _onOfferChange(uint256,bool) internal virtual {}
