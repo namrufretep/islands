@@ -1,0 +1,60 @@
+name: Stage 26 Bouvet artwork pairs for review
+on:
+  push:
+    branches: [artworks/000419-000444-bouvet]
+    paths: ['.github/workflows/stage-bouvet-26.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: artworks/000419-000444-bouvet
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow shapely
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46637973602
+          github-token: ${{ github.token }}
+          pattern: bouvet-mineral-*
+          path: ${{ runner.temp }}/bouvet-artifacts
+      - name: Validate across both batches and register only draft previews
+        run: python scripts/stage_bouvet_26_review.py --archive "$RUNNER_TEMP/bouvet-artifacts"
+      - name: Preserve actual visual review sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouvet-26-visual-review
+          path: data/collections/next-000419-000444/review/
+          retention-days: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Verify draft inventory stays closed
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          s=Path('src/main.js').read_text()
+          assert len(json.loads(re.search(r'const draftIds=(.*?);',s).group(1)))==431
+          assert len(json.loads(re.search(r'const previewEditions=(.*?);',s).group(1)))==862
+          m=json.loads(Path('public/nft/manifest.json').read_text())
+          assert m['release_status']=='not_released'
+          assert len(m['editions'])==862
+          PY
+      - name: Commit verified previews to review branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/data/island-index-review.json docs/index-data-review.json data/collections/next-000419-000444/review public/drafts
+          git commit -m "Stage 26 verified Bouvet artwork pairs for visual review only"
+          git push origin HEAD:artworks/000419-000444-bouvet

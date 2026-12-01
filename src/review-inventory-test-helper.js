@@ -1,7 +1,8 @@
 // Historical inventory is the fixed floor; additions are authorized only by the staged geographic review manifest.
 import {readFileSync,existsSync} from 'node:fs';
 const path=new URL('../data/collections/next-000317-000418/review/geography-validation.json',import.meta.url);
-export const additions=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[];
+const next=new URL('../data/collections/next-000419-000444/review/geography-validation.json',import.meta.url);
+export const additions=[path,next].flatMap(p=>existsSync(p)?JSON.parse(readFileSync(p,'utf8')):[]);
 export const baselineIslands=316;
 export const expectedIslands=baselineIslands+additions.length;
 export const expectedEditions=2*expectedIslands;

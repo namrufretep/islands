@@ -100,14 +100,14 @@ test('new geographically staged originals retain exact IDs, complete pairs and t
  assert.equal(newEditions.length,2*expected.size);
  assert.equal(new Set(newEditions.map(e=>e.islandId)).size,expected.size);
  for(const c of additions){
-  assert.equal(ids[c.name],c.id);assert.ok(Number(c.id)>=317&&Number(c.id)<=418);
+  assert.equal(ids[c.name],c.id);assert.ok(Number(c.id)>=317&&Number(c.id)<=444);
   const pair=newEditions.filter(e=>e.islandId===c.id);assert.equal(pair.length,2);
   assert.equal(new Set(pair.map(e=>e.orientation)).size,2);
   const hashes=[];
   for(const e of pair){
    assert.equal(e.status,'Preview');
    const file=new URL('../public'+e.image,import.meta.url),png=readFileSync(file),m=JSON.parse(readFileSync(new URL(file.href.replace(/\.png$/,'.json'))));
-   assert.equal(m.id,c.id);assert.equal(m.name,c.name);assert.equal(m.canvas_px,2048);assert.equal(m.dpi_target,300);assert.ok(m.palette_stop_count>=7);assert.ok(m.land_coverage_fraction>=.995);assert.equal(m.political_boundaries,false);assert.equal(m.orientation_degrees,e.id.endsWith('-N')?0:180);
+   assert.equal(m.id,c.id);assert.equal(m.name,c.name);assert.equal(m.canvas_px,2048);assert.equal(m.dpi_target,300);if(Number(c.id)<=418){assert.ok(m.palette_stop_count>=7);}else{assert.ok(m.palette_stop_count>=3&&m.palette_stop_count<=6);assert.equal(m.palette_with_background_count,m.palette_stop_count+1);assert.equal(m.smooth_coast,true);assert.equal(m.coastal_rim_width_px,1.8);assert.ok(m.palette.includes(m.coastal_rim_color));assert.match(m.style_reference.reference,/Bouvetøya/);}assert.ok(m.land_coverage_fraction>=.995);assert.equal(m.political_boundaries,false);assert.equal(m.orientation_degrees,e.id.endsWith('-N')?0:180);
    const hash=createHash('sha256').update(png).digest('hex');assert.equal(hash,m.artwork_sha256);hashes.push(hash);
   }
   assert.notEqual(hashes[0],hashes[1]);
