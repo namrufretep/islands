@@ -6,10 +6,10 @@ import {loadVerifierPolicy,reviewRewardPackage} from '../server/reward-verifier-
 import {CREATOR_ADDRESS} from './launch-config.js';
 const a=n=>'0x'+n.toString(16).padStart(40,'0'),h=n=>'0x'+n.toString(16).padStart(64,'0');
 const creator=CREATOR_ADDRESS.toLowerCase(),collection=a(20),pool=a(21),verifier=creator,excluded=[a(23)];
-const raw={version:1,chainId:8453,status:'approved_independently_reviewed',collection,pool,verifier,collectionCodeHash:h(1),poolCodeHash:h(2),deploymentBlock:'10',excluded};
+const raw={version:1,rankingRule:'paid_artworks_v1',chainId:8453,status:'approved_independently_reviewed',collection,pool,verifier,collectionCodeHash:h(1),poolCodeHash:h(2),deploymentBlock:'10',excluded};
 const bytes=Buffer.from(JSON.stringify(raw)),digest=createHash('sha256').update(bytes).digest('hex');
 const p=loadVerifierPolicy(bytes,digest);
-const evidence={version:2,chainId:8453,collection,pool,verifier,creator,collectionCodeHash:h(1),poolCodeHash:h(2),deploymentBlock:'10',round:'1',close:'100',funds:'1000000',exclusions:[creator,collection,pool,...excluded].sort(),ranked:[a(1),a(2),zeroAddress,zeroAddress,zeroAddress]};
+const evidence={version:3,chainId:8453,collection,pool,verifier,creator,collectionCodeHash:h(1),poolCodeHash:h(2),deploymentBlock:'10',round:'1',close:'100',funds:'1000000',exclusions:[creator,collection,pool,...excluded].sort(),ranked:[a(1),a(2),zeroAddress,zeroAddress,zeroAddress]};
 const wrap=e=>({evidence:e,evidenceHash:keccak256(toHex(JSON.stringify(e)))});
 test('policy requires an externally pinned digest and requires creator as sole approver',()=>{
  assert.throws(()=>loadVerifierPolicy(bytes,'0'.repeat(64)));
