@@ -6,7 +6,7 @@ if(!out)throw Error('Usage: node scripts/review-reward-round.mjs POLICY.json PIN
 const policy=loadVerifierPolicy(await readFile(policyFile),policyDigest);
 const published=JSON.parse(await readFile(publishedFile,'utf8'));
 const result=await independentlyReviewRound({clients:rewardClients(process.env.ISLANDS_BASE_RPC_A,process.env.ISLANDS_BASE_RPC_B),policy,round,published});
-await writeFile(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+await writeFile(out,JSON.stringify({...published,review:result},null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(result,null,2));
 // The proposal is unsigned. Independent operators must separately inspect it.
 // No private key, wallet access, transaction signing or broadcast.
