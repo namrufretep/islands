@@ -1,0 +1,74 @@
+name: Independent engine checks
+on:
+  push:
+    paths:
+      - 'contracts/**'
+      - 'test/IslandsFeeProperties.t.sol'
+      - '.github/workflows/independent-engine-checks.yml'
+  pull_request:
+    paths:
+      - 'contracts/**'
+      - 'test/IslandsFeeProperties.t.sol'
+      - '.github/workflows/independent-engine-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  halmos:
+    name: Halmos symbolic fee properties
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: python -m pip install halmos==0.3.3
+      - name: Run symbolic assertions
+        shell: bash
+        run: |
+          mkdir -p security-reports
+          git rev-parse HEAD > security-reports/source-commit.txt
+          halmos --version | tee security-reports/halmos-version.txt
+          halmos --contract IslandsFeeProperties --function check 2>&1 | tee security-reports/halmos.log
+          for fn in checkDiscountTiers checkDiscountMonotonic checkRoyalty; do
+            grep -q "\\[PASS\\].*$fn" security-reports/halmos.log
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: islands-halmos-report
+          path: security-reports/
+  echidna:
+    name: Echidna fee-policy assertions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir -p security-reports
+          git rev-parse HEAD > security-reports/source-commit.txt
+      - uses: crytic/echidna-action@v2
+        with:
+          echidna-version: v2.4.0
+          files: test/IslandsFeeProperties.t.sol
+          contract: IslandsFeeProperties
+          solc-version: 0.8.24
+          test-mode: assertion
+          test-limit: 25000
+          seq-len: 1
+          format: text
+          output-file: security-reports/echidna.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: islands-echidna-report
+          path: security-reports/
