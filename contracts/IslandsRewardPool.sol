@@ -51,7 +51,7 @@ contract IslandsRewardPool is ReentrancyGuard {
         Round storage r=rounds[id];
         require(r.closeBlock!=0&&!r.finalized&&block.number>=r.closeBlock+FINALITY_DELAY&&evidenceHash!=bytes32(0),"Round not finalizable");
         uint256[5] memory shares=[uint256(60),25,10,3,2];
-        uint256 allocated; bool empty;
+        uint256 allocated=0; bool empty=false;
         r.finalized=true;r.evidenceHash=evidenceHash;
         for(uint256 i;i<5;i++){
             address winner=ranked[i];
