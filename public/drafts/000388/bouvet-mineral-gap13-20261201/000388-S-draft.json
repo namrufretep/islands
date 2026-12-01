@@ -1,0 +1,183 @@
+{
+  "id": "000388",
+  "letter": "R",
+  "name": "Roatán",
+  "slug": "roatan",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "HN",
+  "country": "Honduras",
+  "region": "Bay Islands",
+  "reference": [
+    -86.42807,
+    16.37219
+  ],
+  "source_id": "geonames:3602735",
+  "source_name": "Roatan Island",
+  "source_reference": [
+    -86.42807,
+    16.37219
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Coxen Hole",
+  "largest_settlement_evidence": {
+    "name": "Coxen Hole",
+    "country": "HN",
+    "lon": -86.53966,
+    "lat": 16.31553,
+    "population": 7514,
+    "source": "https://www.geonames.org/3602736"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 5621,
+  "area_km2": 116.28564753027256,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 11,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#17565c",
+        "#7eaca1",
+        "#c98c5e"
+      ],
+      "#dfca8f",
+      "Teal and copper"
+    ],
+    "S": [
+      [
+        "#20374e",
+        "#426c87",
+        "#a1b5b6",
+        "#e7c39b"
+      ],
+      "#122b36",
+      "Teal and copper"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000388-N",
+    "S": "Gap Mineral 000388-S"
+  },
+  "color_families": {
+    "N": "Teal and copper",
+    "S": "Teal and copper"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 163,
+    "relief_mix": 0.3
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 13
+    }
+  },
+  "coastline_capture_sha256": "26815358a13bf59bc462f802cf5c32a2121b2aabc176abc9813e8ecb01a6abbc",
+  "coastline_capture": "000388-osm.json.gz",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -14.572263717651367,
+  "max_land_elevation_m": 219.06954956054688,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/531/928.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/531/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/531/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/532/928.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/532/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/532/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/533/928.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/533/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/533/930.tif"
+  ],
+  "resolution_m": 93.05248553941522,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=16.37219 +lon_0=-86.42807 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -18701.298790047527,
+    -11659.644624471164,
+    21795.142916705976,
+    6548.901003703394
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 23.263121384853804,
+  "artwork_print_scale_denominator": 274761.27619906067,
+  "color_mood": "Teal and copper",
+  "background": "#122b36",
+  "background_name": "Gap Mineral 000388-S",
+  "color_family": "Teal and copper",
+  "palette": [
+    "#20374e",
+    "#426c87",
+    "#a1b5b6",
+    "#e7c39b"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 44,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -9,
+      9
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "b7478c759512c6929b8565c2c1e555d9aa2e0f748638b76741d377555db0ae1d",
+  "geography_note": "Physical shoreline captured from OpenStreetMap water edges; mapped waters are not exhaustive.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#20374e",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0
+}

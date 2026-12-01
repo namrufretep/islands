@@ -1,0 +1,417 @@
+[
+  {
+    "id": "000368",
+    "letter": "A",
+    "name": "Amelia Island",
+    "slug": "ameliaisland",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "US",
+    "country": "United States",
+    "region": "Florida",
+    "reference": [
+      -81.46009,
+      30.60774
+    ],
+    "source_id": "geonames:4145972",
+    "source_name": "Amelia Island",
+    "source_reference": [
+      -81.46009,
+      30.60774
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "North Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Fernandina Beach",
+    "largest_settlement_evidence": {
+      "name": "Fernandina Beach",
+      "country": "US",
+      "lon": -81.46259,
+      "lat": 30.66968,
+      "population": 12339,
+      "source": "https://www.geonames.org/4155006"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 2250,
+    "area_km2": 61.94978144279247,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 194,
+    "water_sources": [
+      "OpenStreetMap mapped enclosed waters"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#703627",
+          "#ca783c",
+          "#f3d37e"
+        ],
+        "#314451",
+        "Saffron and terracotta"
+      ],
+      "S": [
+        [
+          "#80552d",
+          "#bb8251",
+          "#edd6a0"
+        ],
+        "#eed9ba",
+        "Saffron and terracotta"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000368-N",
+      "S": "Gap Mineral 000368-S"
+    },
+    "color_families": {
+      "N": "Saffron and terracotta",
+      "S": "Saffron and terracotta"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 113,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 184,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 50,
+        "shadow_distance_px": 10
+      }
+    },
+    "coastline_capture_sha256": "e0f56ee244938272b53f89215d9c3f77b05c437edaa4d1313f6b7bf5de88f5de",
+    "coastline_capture": "000368-osm.json.gz"
+  },
+  {
+    "id": "000381",
+    "letter": "G",
+    "name": "Guadeloupe (Grande-Terre)",
+    "slug": "guadeloupegrandeterre",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "GP",
+    "country": "Guadeloupe",
+    "region": "Lesser Antilles",
+    "reference": [
+      -61.42873,
+      16.31754
+    ],
+    "source_id": "geonames:3579202",
+    "source_name": "Grande-Terre",
+    "source_reference": [
+      -61.42873,
+      16.31754
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "North Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Les Abymes",
+    "largest_settlement_evidence": {
+      "name": "Les Abymes",
+      "country": "GP",
+      "lon": -61.50507,
+      "lat": 16.273,
+      "population": 53514,
+      "source": "https://www.geonames.org/3578959"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 23650,
+    "area_km2": 591.7672547979719,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 1723,
+    "water_sources": [
+      "OpenStreetMap mapped enclosed waters"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#7b4557",
+          "#c88591",
+          "#f3e5d7"
+        ],
+        "#b7cfdb",
+        "Porcelain rose"
+      ],
+      "S": [
+        [
+          "#43272e",
+          "#a25969",
+          "#d4b0a3"
+        ],
+        "#511e31",
+        "Porcelain rose"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000381-N",
+      "S": "Gap Mineral 000381-S"
+    },
+    "color_families": {
+      "N": "Porcelain rose",
+      "S": "Porcelain rose"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 339,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 50,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 39,
+        "shadow_distance_px": 12
+      }
+    },
+    "coastline_capture_sha256": "007a44ac214f1daef5839d4b0d895f2ceb9b0e04c0ec0b9767678cbe4d7135cc",
+    "coastline_capture": "000381-osm.json.gz"
+  },
+  {
+    "id": "000388",
+    "letter": "R",
+    "name": "Roatán",
+    "slug": "roatan",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "HN",
+    "country": "Honduras",
+    "region": "Bay Islands",
+    "reference": [
+      -86.42807,
+      16.37219
+    ],
+    "source_id": "geonames:3602735",
+    "source_name": "Roatan Island",
+    "source_reference": [
+      -86.42807,
+      16.37219
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Caribbean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Coxen Hole",
+    "largest_settlement_evidence": {
+      "name": "Coxen Hole",
+      "country": "HN",
+      "lon": -86.53966,
+      "lat": 16.31553,
+      "population": 7514,
+      "source": "https://www.geonames.org/3602736"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 5621,
+    "area_km2": 116.28564753027256,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 11,
+    "water_sources": [
+      "OpenStreetMap mapped enclosed waters"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#17565c",
+          "#7eaca1",
+          "#c98c5e"
+        ],
+        "#dfca8f",
+        "Teal and copper"
+      ],
+      "S": [
+        [
+          "#20374e",
+          "#426c87",
+          "#a1b5b6",
+          "#e7c39b"
+        ],
+        "#122b36",
+        "Teal and copper"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000388-N",
+      "S": "Gap Mineral 000388-S"
+    },
+    "color_families": {
+      "N": "Teal and copper",
+      "S": "Teal and copper"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 92,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 163,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 58,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 44,
+        "shadow_distance_px": 13
+      }
+    },
+    "coastline_capture_sha256": "26815358a13bf59bc462f802cf5c32a2121b2aabc176abc9813e8ecb01a6abbc",
+    "coastline_capture": "000388-osm.json.gz"
+  },
+  {
+    "id": "000411",
+    "letter": "R",
+    "name": "Ross Island",
+    "slug": "rossisland",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "AQ",
+    "country": "Antarctica",
+    "region": "Ross Sea",
+    "reference": [
+      167.78339,
+      -77.50844
+    ],
+    "source_id": "geonames:6620714",
+    "source_name": "Ross Island",
+    "source_reference": [
+      167.78339,
+      -77.50844
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Southern Ocean",
+    "ocean": "Southern Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L6 Antarctic grounding line (excludes floating ice shelves)",
+    "coastline_points": 1942,
+    "area_km2": 2453.6060837790956,
+    "gshhg_area_km2": 2453.6060837790956,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#3a526a",
+          "#609c9e",
+          "#a6b583",
+          "#d5b578",
+          "#e8d7c6"
+        ],
+        "#493e50",
+        "Quiet mineral spectrum"
+      ],
+      "S": [
+        [
+          "#57435e",
+          "#ac7985",
+          "#d8ab8a",
+          "#9db9af"
+        ],
+        "#e7c8ad",
+        "Quiet mineral spectrum"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000411-N",
+      "S": "Gap Mineral 000411-S"
+    },
+    "color_families": {
+      "N": "Quiet mineral spectrum",
+      "S": "Quiet mineral spectrum"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 297,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 8,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 9
+      }
+    }
+  }
+]

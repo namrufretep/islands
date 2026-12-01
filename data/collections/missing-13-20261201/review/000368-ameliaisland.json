@@ -1,0 +1,105 @@
+{
+  "id": "000368",
+  "letter": "A",
+  "name": "Amelia Island",
+  "slug": "ameliaisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Florida",
+  "reference": [
+    -81.46009,
+    30.60774
+  ],
+  "source_id": "geonames:4145972",
+  "source_name": "Amelia Island",
+  "source_reference": [
+    -81.46009,
+    30.60774
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Fernandina Beach",
+  "largest_settlement_evidence": {
+    "name": "Fernandina Beach",
+    "country": "US",
+    "lon": -81.46259,
+    "lat": 30.66968,
+    "population": 12339,
+    "source": "https://www.geonames.org/4155006"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 2250,
+  "area_km2": 61.94978144279247,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 194,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#703627",
+        "#ca783c",
+        "#f3d37e"
+      ],
+      "#314451",
+      "Saffron and terracotta"
+    ],
+    "S": [
+      [
+        "#80552d",
+        "#bb8251",
+        "#edd6a0"
+      ],
+      "#eed9ba",
+      "Saffron and terracotta"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000368-N",
+    "S": "Gap Mineral 000368-S"
+  },
+  "color_families": {
+    "N": "Saffron and terracotta",
+    "S": "Saffron and terracotta"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 113,
+      "relief_mix": 0.3
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 184,
+      "relief_mix": 0.3
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 10
+    }
+  },
+  "coastline_capture_sha256": "e0f56ee244938272b53f89215d9c3f77b05c437edaa4d1313f6b7bf5de88f5de",
+  "coastline_capture": "000368-osm.json.gz"
+}
