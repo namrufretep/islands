@@ -1,0 +1,98 @@
+{
+  "id": "000415",
+  "letter": "W",
+  "name": "Wadmalaw Island",
+  "slug": "wadmalawisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "US",
+  "country": "United States",
+  "region": "South Carolina",
+  "reference": [
+    -80.17843,
+    32.67351
+  ],
+  "source_id": "geonames:4599950",
+  "source_name": "Wadmalaw Island",
+  "source_reference": [
+    -80.17843,
+    32.67351
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 4961,
+  "area_km2": 116.32463083185623,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 61,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#325a38",
+        "#8ba06c",
+        "#dbd3ad"
+      ],
+      "#f1e7d4",
+      "Forest porcelain"
+    ],
+    "S": [
+      [
+        "#74472b",
+        "#b68856",
+        "#e8c99a"
+      ],
+      "#713b36",
+      "Forest porcelain"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000415-N",
+    "S": "Gap Mineral 000415-S"
+  },
+  "color_families": {
+    "N": "Forest porcelain",
+    "S": "Forest porcelain"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 163,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 234,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 11
+    }
+  },
+  "coastline_capture_sha256": "3ca2e24a7bfd3b8cbe71d5b9de59642b3d94340831c441ef5206d8165d15eb20",
+  "coastline_capture": "000415-osm.json.gz"
+}

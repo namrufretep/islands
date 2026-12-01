@@ -1,0 +1,105 @@
+{
+  "id": "000414",
+  "letter": "V",
+  "name": "Vasilievsky Island",
+  "slug": "vasilievskyisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "RU",
+  "country": "Russia",
+  "region": "Saint Petersburg",
+  "reference": [
+    30.25639,
+    59.93861
+  ],
+  "source_id": "geonames:476551",
+  "source_name": "Ostrov Vasil’yevskiy",
+  "source_reference": [
+    30.25639,
+    59.93861
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "River Island",
+  "water_type": "Freshwater",
+  "water_body": "Neva River",
+  "ocean": null,
+  "largest_settlement": "Vasyl'evsky Ostrov",
+  "largest_settlement_evidence": {
+    "name": "Vasyl'evsky Ostrov",
+    "country": "RU",
+    "lon": 30.25377,
+    "lat": 59.94091,
+    "population": 203058,
+    "source": "https://www.geonames.org/8504949"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass.kumi.systems/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 728,
+  "area_km2": 13.984563221843821,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 4,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4a4650",
+        "#94676c",
+        "#e5bba2"
+      ],
+      "#d1d1c6",
+      "Charcoal and coral"
+    ],
+    "S": [
+      [
+        "#343b42",
+        "#707c7e",
+        "#c5c6b6"
+      ],
+      "#343833",
+      "Charcoal and coral"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000414-N",
+    "S": "Gap Mineral 000414-S"
+  },
+  "color_families": {
+    "N": "Charcoal and coral",
+    "S": "Charcoal and coral"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 50,
+      "relief_mix": 0.3
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 121,
+      "relief_mix": 0.3
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 10
+    }
+  },
+  "coastline_capture_sha256": "59cd8c6b36df2ae3369fc917786fa209d68954e1cc86e275c0fcbe40bab98cc3",
+  "coastline_capture": "000414-osm.json.gz"
+}

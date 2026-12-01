@@ -1,0 +1,176 @@
+{
+  "id": "000414",
+  "letter": "V",
+  "name": "Vasilievsky Island",
+  "slug": "vasilievskyisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "RU",
+  "country": "Russia",
+  "region": "Saint Petersburg",
+  "reference": [
+    30.25639,
+    59.93861
+  ],
+  "source_id": "geonames:476551",
+  "source_name": "Ostrov Vasil’yevskiy",
+  "source_reference": [
+    30.25639,
+    59.93861
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "River Island",
+  "water_type": "Freshwater",
+  "water_body": "Neva River",
+  "ocean": null,
+  "largest_settlement": "Vasyl'evsky Ostrov",
+  "largest_settlement_evidence": {
+    "name": "Vasyl'evsky Ostrov",
+    "country": "RU",
+    "lon": 30.25377,
+    "lat": 59.94091,
+    "population": 203058,
+    "source": "https://www.geonames.org/8504949"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass.kumi.systems/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 728,
+  "area_km2": 13.984563221843821,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 4,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4a4650",
+        "#94676c",
+        "#e5bba2"
+      ],
+      "#d1d1c6",
+      "Charcoal and coral"
+    ],
+    "S": [
+      [
+        "#343b42",
+        "#707c7e",
+        "#c5c6b6"
+      ],
+      "#343833",
+      "Charcoal and coral"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000414-N",
+    "S": "Gap Mineral 000414-S"
+  },
+  "color_families": {
+    "N": "Charcoal and coral",
+    "S": "Charcoal and coral"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 50,
+    "relief_mix": 0.3
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 10
+    }
+  },
+  "coastline_capture_sha256": "59cd8c6b36df2ae3369fc917786fa209d68954e1cc86e275c0fcbe40bab98cc3",
+  "coastline_capture": "000414-osm.json.gz",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -2.0,
+  "max_land_elevation_m": 48.26579666137695,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2391/1190.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2391/1191.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2392/1190.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2392/1191.tif"
+  ],
+  "resolution_m": 16.686404315341743,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://overpass.kumi.systems/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=59.93861 +lon_0=30.25639 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -4393.75151078314,
+    -2245.5544482299333,
+    2868.171647253587,
+    1765.0138360412086
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 4.171601078835436,
+  "artwork_print_scale_denominator": 49270.8788838831,
+  "color_mood": "Charcoal and coral",
+  "background": "#d1d1c6",
+  "background_name": "Gap Mineral 000414-N",
+  "color_family": "Charcoal and coral",
+  "palette": [
+    "#4a4650",
+    "#94676c",
+    "#e5bba2"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "left",
+    "azimuth_degrees": 270,
+    "elevation_degrees": 46,
+    "shadow_distance_px": 9,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -1.0,
+      1.8369701987210297e-16
+    ],
+    "shadow_offset_px": [
+      9,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "439216a16e104be8124a878fb569f23a83ef46676c5c461554aadcbf36eef225",
+  "geography_note": "Physical shoreline captured from OpenStreetMap water edges; mapped waters are not exhaustive.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#4a4650",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0
+}

@@ -1,0 +1,599 @@
+[
+  {
+    "id": "000317",
+    "letter": "Å",
+    "name": "Åland (Fasta Åland)",
+    "slug": "alandfastaaland",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "AX",
+    "country": "Åland (Finland)",
+    "region": "Åland",
+    "reference": [
+      19.9024,
+      60.1786
+    ],
+    "source_id": "geonames:661485",
+    "source_name": "Åland",
+    "source_reference": [
+      19.9024,
+      60.1786
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Baltic Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Mariehamn",
+    "largest_settlement_evidence": {
+      "name": "Mariehamn",
+      "country": "AX",
+      "lon": 19.93481,
+      "lat": 60.09726,
+      "population": 10682,
+      "source": "https://www.geonames.org/3041732"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass.private.coffee/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 45487,
+    "area_km2": 693.2679855177141,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#2e555d",
+          "#82b9ae",
+          "#bba7cc",
+          "#e7d8ce"
+        ],
+        "#ddcdb8",
+        "Sea glass and lilac"
+      ],
+      "S": [
+        [
+          "#273244",
+          "#77759a",
+          "#d0c0dc"
+        ],
+        "#233640",
+        "Sea glass and lilac"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000317-N",
+      "S": "Gap Mineral 000317-S"
+    },
+    "color_families": {
+      "N": "Sea glass and lilac",
+      "S": "Sea glass and lilac"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 0,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 71,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 9
+      }
+    },
+    "coastline_capture_sha256": "d08b58a1ec10d3d562b97aaedf9795911c873afe143f82d69f0048d623f10633",
+    "coastline_capture": "000317-osm.json.gz"
+  },
+  {
+    "id": "000400",
+    "letter": "D",
+    "name": "Deception Island",
+    "slug": "deceptionisland",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "AQ",
+    "country": "Antarctica",
+    "region": "South Shetland Islands",
+    "reference": [
+      -60.5482093232161,
+      -62.9548335
+    ],
+    "source_id": "geonames:6631955",
+    "source_name": "Decepción, isla",
+    "source_reference": [
+      -60.633,
+      -62.95
+    ],
+    "source_reference_adjusted": true,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Southern Ocean",
+    "ocean": "Southern Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L5 Antarctic ice-front isolated island polygon; floating shelf distinction requires visual review",
+    "coastline_points": 444,
+    "area_km2": 89.60810440001583,
+    "gshhg_area_km2": 89.60810440001583,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#4d4140",
+          "#8f6a60",
+          "#d2b0a0",
+          "#ded4bd"
+        ],
+        "#dcd7d0",
+        "Volcanic slate"
+      ],
+      "S": [
+        [
+          "#251e29",
+          "#61516e",
+          "#ad95b5"
+        ],
+        "#342b2c",
+        "Volcanic slate"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000400-N",
+      "S": "Gap Mineral 000400-S"
+    },
+    "color_families": {
+      "N": "Volcanic slate",
+      "S": "Volcanic slate"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 318,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 29,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 47,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 54,
+        "shadow_distance_px": 15
+      }
+    }
+  },
+  {
+    "id": "000406",
+    "letter": "Î",
+    "name": "Île Saint-Paul",
+    "slug": "ilesaintpaul",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "TF",
+    "country": "French Southern Territories",
+    "region": "Amsterdam and Saint Paul",
+    "reference": [
+      77.51667,
+      -38.71667
+    ],
+    "source_id": "geonames:1545990",
+    "source_name": "Île Saint-Paul",
+    "source_reference": [
+      77.51667,
+      -38.71667
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 853,
+    "area_km2": 8.361690541036008,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#52532b",
+          "#c0a253",
+          "#e2d5a3"
+        ],
+        "#c2d7cf",
+        "Amber moss"
+      ],
+      "S": [
+        [
+          "#253b32",
+          "#748a57",
+          "#afbb92"
+        ],
+        "#4a4b2d",
+        "Amber moss"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000406-N",
+      "S": "Gap Mineral 000406-S"
+    },
+    "color_families": {
+      "N": "Amber moss",
+      "S": "Amber moss"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 71,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 142,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 52,
+        "shadow_distance_px": 15
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 16
+      }
+    },
+    "coastline_capture_sha256": "7352f42963704ddc90c007957acab397781c354376dbf573f12e2c94149be3f5",
+    "coastline_capture": "000406-osm.json.gz"
+  },
+  {
+    "id": "000408",
+    "letter": "K",
+    "name": "King George Island",
+    "slug": "kinggeorgeisland",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "AQ",
+    "country": "Antarctica",
+    "region": "South Shetland Islands",
+    "reference": [
+      -58.1,
+      -62.0
+    ],
+    "source_id": "geonames:6620718",
+    "source_name": "King George Island",
+    "source_reference": [
+      -58.1,
+      -62.0
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Southern Ocean",
+    "ocean": "Southern Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L5 Antarctic ice-front isolated island polygon; floating shelf distinction requires visual review",
+    "coastline_points": 2099,
+    "area_km2": 1112.9698549760099,
+    "gshhg_area_km2": 1112.9698549760099,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#527f95",
+          "#aac8d7",
+          "#f2f0e2"
+        ],
+        "#e5edf0",
+        "Glacier and pearl"
+      ],
+      "S": [
+        [
+          "#233453",
+          "#586d9a",
+          "#c8cfe1",
+          "#e4d6db"
+        ],
+        "#19263b",
+        "Glacier and pearl"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000408-N",
+      "S": "Gap Mineral 000408-S"
+    },
+    "color_families": {
+      "N": "Glacier and pearl",
+      "S": "Glacier and pearl"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 184,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 255,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 57,
+        "shadow_distance_px": 16
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 8
+      }
+    }
+  },
+  {
+    "id": "000414",
+    "letter": "V",
+    "name": "Vasilievsky Island",
+    "slug": "vasilievskyisland",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "RU",
+    "country": "Russia",
+    "region": "Saint Petersburg",
+    "reference": [
+      30.25639,
+      59.93861
+    ],
+    "source_id": "geonames:476551",
+    "source_name": "Ostrov Vasil’yevskiy",
+    "source_reference": [
+      30.25639,
+      59.93861
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "River Island",
+    "water_type": "Freshwater",
+    "water_body": "Neva River",
+    "ocean": null,
+    "largest_settlement": "Vasyl'evsky Ostrov",
+    "largest_settlement_evidence": {
+      "name": "Vasyl'evsky Ostrov",
+      "country": "RU",
+      "lon": 30.25377,
+      "lat": 59.94091,
+      "population": 203058,
+      "source": "https://www.geonames.org/8504949"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass.kumi.systems/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 728,
+    "area_km2": 13.984563221843821,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 4,
+    "water_sources": [
+      "OpenStreetMap mapped enclosed waters"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#4a4650",
+          "#94676c",
+          "#e5bba2"
+        ],
+        "#d1d1c6",
+        "Charcoal and coral"
+      ],
+      "S": [
+        [
+          "#343b42",
+          "#707c7e",
+          "#c5c6b6"
+        ],
+        "#343833",
+        "Charcoal and coral"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000414-N",
+      "S": "Gap Mineral 000414-S"
+    },
+    "color_families": {
+      "N": "Charcoal and coral",
+      "S": "Charcoal and coral"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 50,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 121,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 46,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 10
+      }
+    },
+    "coastline_capture_sha256": "59cd8c6b36df2ae3369fc917786fa209d68954e1cc86e275c0fcbe40bab98cc3",
+    "coastline_capture": "000414-osm.json.gz"
+  },
+  {
+    "id": "000415",
+    "letter": "W",
+    "name": "Wadmalaw Island",
+    "slug": "wadmalawisland",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "US",
+    "country": "United States",
+    "region": "South Carolina",
+    "reference": [
+      -80.17843,
+      32.67351
+    ],
+    "source_id": "geonames:4599950",
+    "source_name": "Wadmalaw Island",
+    "source_reference": [
+      -80.17843,
+      32.67351
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "North Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 4961,
+    "area_km2": 116.32463083185623,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 61,
+    "water_sources": [
+      "OpenStreetMap mapped enclosed waters"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#325a38",
+          "#8ba06c",
+          "#dbd3ad"
+        ],
+        "#f1e7d4",
+        "Forest porcelain"
+      ],
+      "S": [
+        [
+          "#74472b",
+          "#b68856",
+          "#e8c99a"
+        ],
+        "#713b36",
+        "Forest porcelain"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000415-N",
+      "S": "Gap Mineral 000415-S"
+    },
+    "color_families": {
+      "N": "Forest porcelain",
+      "S": "Forest porcelain"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 163,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 234,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 51,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 58,
+        "shadow_distance_px": 11
+      }
+    },
+    "coastline_capture_sha256": "3ca2e24a7bfd3b8cbe71d5b9de59642b3d94340831c441ef5206d8165d15eb20",
+    "coastline_capture": "000415-osm.json.gz"
+  }
+]

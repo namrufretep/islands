@@ -1,0 +1,97 @@
+{
+  "id": "000400",
+  "letter": "D",
+  "name": "Deception Island",
+  "slug": "deceptionisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "AQ",
+  "country": "Antarctica",
+  "region": "South Shetland Islands",
+  "reference": [
+    -60.5482093232161,
+    -62.9548335
+  ],
+  "source_id": "geonames:6631955",
+  "source_name": "Decepción, isla",
+  "source_reference": [
+    -60.633,
+    -62.95
+  ],
+  "source_reference_adjusted": true,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Southern Ocean",
+  "ocean": "Southern Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L5 Antarctic ice-front isolated island polygon; floating shelf distinction requires visual review",
+  "coastline_points": 444,
+  "area_km2": 89.60810440001583,
+  "gshhg_area_km2": 89.60810440001583,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4d4140",
+        "#8f6a60",
+        "#d2b0a0",
+        "#ded4bd"
+      ],
+      "#dcd7d0",
+      "Volcanic slate"
+    ],
+    "S": [
+      [
+        "#251e29",
+        "#61516e",
+        "#ad95b5"
+      ],
+      "#342b2c",
+      "Volcanic slate"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000400-N",
+    "S": "Gap Mineral 000400-S"
+  },
+  "color_families": {
+    "N": "Volcanic slate",
+    "S": "Volcanic slate"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 318,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 29,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 15
+    }
+  }
+}
