@@ -1,3 +1,4 @@
+import {mountWishlistModeration} from './wishlist-moderation-view.js';
 import {normalizeWish,wishlistMessage} from './wishlist.js';
 const el=(doc,tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n;};
 const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
@@ -49,5 +50,5 @@ export function mountWishlist(parent,{getWallet,connect}){
  }
  form.onsubmit=e=>{e.preventDefault();void write('request',name.value,country.value);};
  withdraw.onclick=()=>{if(form.reportValidity())void write('withdraw',name.value,country.value);};
- refresh.onclick=load;setEnabled();void load();
+ refresh.onclick=load;mountWishlistModeration(panel,{getWallet,onUpdated:load});setEnabled();void load();
 }
