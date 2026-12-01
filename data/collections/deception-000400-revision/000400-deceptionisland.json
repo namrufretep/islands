@@ -27,10 +27,10 @@
   "largest_settlement_evidence": null,
   "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
   "coastline_source": "https://services7.arcgis.com/tPxy1hrFDhJfZ0Mf/arcgis/rest/services/High_resolution_vector_polygons_of_the_Antarctic_coastline/FeatureServer",
-  "coastline_feature_type": "SCAR Antarctic Digital Database high resolution land polygon",
-  "coastline_points": 3523,
-  "area_km2": 98.41377978952632,
-  "area_source": "SCAR ADD physical land polygon; geodesic area, approximate",
+  "coastline_feature_type": "SCAR ADD high-resolution physical land polygon with independently sourced eastern arc",
+  "coastline_points": 3379,
+  "area_km2": 94.0359351097049,
+  "area_source": "Composite physical shoreline geodesic area; SCAR ADD with measured east arc from GSHHG 2.3.7 original physical eastern shoreline; approximate",
   "water_count": 0,
   "water_sources": [],
   "reference_checked": true,
@@ -94,5 +94,25 @@
   },
   "coastline_capture_sha256": "56dd12e5cb3911557139f7a1eac8a0d660d48e281df58f74ff0eb08f697666cf",
   "coastline_capture": "add-capture.json.gz",
-  "attribution": "Data from the SCAR Antarctic Digital Database, 2026; GeoNames CC BY 4.0; Mapzen elevation tiles"
+  "attribution": "Data from the SCAR Antarctic Digital Database, 2026; GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "east_coast_revision": {
+    "east_source": "GSHHG 2.3.7 original physical eastern shoreline",
+    "east_intersections": [
+      [
+        -60.581994667685905,
+        -62.897212009982944
+      ],
+      [
+        -60.498633039982636,
+        -62.963763349089454
+      ]
+    ],
+    "longest_east_segment_40m_before_m": 3890.58888411915,
+    "longest_east_segment_40m_after_m": 971.8123777012119,
+    "add_overlap": 0.9551957314099626,
+    "legacy_overlap": 0.8896775100681722,
+    "method": "Measured boundary arcs joined at real intersections; other ADD coastline retained",
+    "source_url": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "source_sha256": "c7bdf26d04f089cb4eacfc2f91f49c738c34dc26f5bdeb8a6e65e9271eb7f9c6"
+  }
 }
