@@ -1,0 +1,188 @@
+{
+  "id": "000317",
+  "letter": "Å",
+  "name": "Åland (Fasta Åland)",
+  "slug": "alandfastaaland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "AX",
+  "country": "Åland (Finland)",
+  "region": "Åland",
+  "reference": [
+    19.9024,
+    60.1786
+  ],
+  "source_id": "geonames:661485",
+  "source_name": "Åland",
+  "source_reference": [
+    19.9024,
+    60.1786
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Baltic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Mariehamn",
+  "largest_settlement_evidence": {
+    "name": "Mariehamn",
+    "country": "AX",
+    "lon": 19.93481,
+    "lat": 60.09726,
+    "population": 10682,
+    "source": "https://www.geonames.org/3041732"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass.private.coffee/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 45487,
+  "area_km2": 693.2679855177141,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2e555d",
+        "#82b9ae",
+        "#bba7cc",
+        "#e7d8ce"
+      ],
+      "#ddcdb8",
+      "Sea glass and lilac"
+    ],
+    "S": [
+      [
+        "#273244",
+        "#77759a",
+        "#d0c0dc"
+      ],
+      "#233640",
+      "Sea glass and lilac"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000317-N",
+    "S": "Gap Mineral 000317-S"
+  },
+  "color_families": {
+    "N": "Sea glass and lilac",
+    "S": "Sea glass and lilac"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 0,
+    "relief_mix": 0.24
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 9
+    }
+  },
+  "coastline_capture_sha256": "d08b58a1ec10d3d562b97aaedf9795911c873afe143f82d69f0048d623f10633",
+  "coastline_capture": "000317-osm.json.gz",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -56.76921844482422,
+  "max_land_elevation_m": 167.3971710205078,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/567/294.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/567/295.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/567/296.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/567/297.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/568/294.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/568/295.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/568/296.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/568/297.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/569/294.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/569/295.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/569/296.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/569/297.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/570/294.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/570/295.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/570/296.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/570/297.tif"
+  ],
+  "resolution_m": 94.91600181395512,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://overpass.private.coffee/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=60.1786 +lon_0=19.9024 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -14806.563751179023,
+    -13537.284233903867,
+    20631.99332059535,
+    27770.1597555294
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 23.72900045348878,
+  "artwork_print_scale_denominator": 280263.78488372575,
+  "color_mood": "Sea glass and lilac",
+  "background": "#ddcdb8",
+  "background_name": "Gap Mineral 000317-N",
+  "color_family": "Sea glass and lilac",
+  "palette": [
+    "#2e555d",
+    "#82b9ae",
+    "#bba7cc",
+    "#e7d8ce"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "top",
+    "azimuth_degrees": 0,
+    "elevation_degrees": 38,
+    "shadow_distance_px": 8,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.0,
+      -1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "d8056d82949532b9a0f3f4644e9a2041c506692bc4b2fdfc928ad02aa432b0ba",
+  "geography_note": "Physical shoreline captured from OpenStreetMap water edges; mapped waters are not exhaustive.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#2e555d",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0
+}

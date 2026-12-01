@@ -1,0 +1,165 @@
+{
+  "id": "000406",
+  "letter": "Î",
+  "name": "Île Saint-Paul",
+  "slug": "ilesaintpaul",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "TF",
+  "country": "French Southern Territories",
+  "region": "Amsterdam and Saint Paul",
+  "reference": [
+    77.51667,
+    -38.71667
+  ],
+  "source_id": "geonames:1545990",
+  "source_name": "Île Saint-Paul",
+  "source_reference": [
+    77.51667,
+    -38.71667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 853,
+  "area_km2": 8.361690541036008,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#52532b",
+        "#c0a253",
+        "#e2d5a3"
+      ],
+      "#c2d7cf",
+      "Amber moss"
+    ],
+    "S": [
+      [
+        "#253b32",
+        "#748a57",
+        "#afbb92"
+      ],
+      "#4a4b2d",
+      "Amber moss"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000406-N",
+    "S": "Gap Mineral 000406-S"
+  },
+  "color_families": {
+    "N": "Amber moss",
+    "S": "Amber moss"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 71,
+    "relief_mix": 0.3
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 16
+    }
+  },
+  "coastline_capture_sha256": "7352f42963704ddc90c007957acab397781c354376dbf573f12e2c94149be3f5",
+  "coastline_capture": "000406-osm.json.gz",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -24.796852111816406,
+  "max_land_elevation_m": 266.3493347167969,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2929/2526.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2930/2526.tif"
+  ],
+  "resolution_m": 9.427593658848833,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=-38.71667 +lon_0=77.51667 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -1051.9486736754807,
+    -2495.5306464911696,
+    2785.487062542883,
+    1607.3581138398424
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 2.3568984147122083,
+  "artwork_print_scale_denominator": 27837.382850931597,
+  "color_mood": "Amber moss",
+  "background": "#c2d7cf",
+  "background_name": "Gap Mineral 000406-N",
+  "color_family": "Amber moss",
+  "palette": [
+    "#52532b",
+    "#c0a253",
+    "#e2d5a3"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 52,
+    "shadow_distance_px": 15,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      11,
+      -11
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "f217c3f8e6c93411df81d0386aecb9879795c042e78a86dc9bb3e5315eb143b5",
+  "geography_note": "Physical shoreline captured from OpenStreetMap water edges; mapped waters are not exhaustive.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#52532b",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0
+}

@@ -1,0 +1,97 @@
+{
+  "id": "000408",
+  "letter": "K",
+  "name": "King George Island",
+  "slug": "kinggeorgeisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "AQ",
+  "country": "Antarctica",
+  "region": "South Shetland Islands",
+  "reference": [
+    -58.1,
+    -62.0
+  ],
+  "source_id": "geonames:6620718",
+  "source_name": "King George Island",
+  "source_reference": [
+    -58.1,
+    -62.0
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Southern Ocean",
+  "ocean": "Southern Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L5 Antarctic ice-front isolated island polygon; floating shelf distinction requires visual review",
+  "coastline_points": 2099,
+  "area_km2": 1112.9698549760099,
+  "gshhg_area_km2": 1112.9698549760099,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#527f95",
+        "#aac8d7",
+        "#f2f0e2"
+      ],
+      "#e5edf0",
+      "Glacier and pearl"
+    ],
+    "S": [
+      [
+        "#233453",
+        "#586d9a",
+        "#c8cfe1",
+        "#e4d6db"
+      ],
+      "#19263b",
+      "Glacier and pearl"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000408-N",
+    "S": "Gap Mineral 000408-S"
+  },
+  "color_families": {
+    "N": "Glacier and pearl",
+    "S": "Glacier and pearl"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 184,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 255,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 8
+    }
+  }
+}

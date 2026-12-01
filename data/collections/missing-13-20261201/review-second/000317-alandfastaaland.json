@@ -1,0 +1,104 @@
+{
+  "id": "000317",
+  "letter": "Å",
+  "name": "Åland (Fasta Åland)",
+  "slug": "alandfastaaland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "AX",
+  "country": "Åland (Finland)",
+  "region": "Åland",
+  "reference": [
+    19.9024,
+    60.1786
+  ],
+  "source_id": "geonames:661485",
+  "source_name": "Åland",
+  "source_reference": [
+    19.9024,
+    60.1786
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Baltic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Mariehamn",
+  "largest_settlement_evidence": {
+    "name": "Mariehamn",
+    "country": "AX",
+    "lon": 19.93481,
+    "lat": 60.09726,
+    "population": 10682,
+    "source": "https://www.geonames.org/3041732"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass.private.coffee/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 45487,
+  "area_km2": 693.2679855177141,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2e555d",
+        "#82b9ae",
+        "#bba7cc",
+        "#e7d8ce"
+      ],
+      "#ddcdb8",
+      "Sea glass and lilac"
+    ],
+    "S": [
+      [
+        "#273244",
+        "#77759a",
+        "#d0c0dc"
+      ],
+      "#233640",
+      "Sea glass and lilac"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000317-N",
+    "S": "Gap Mineral 000317-S"
+  },
+  "color_families": {
+    "N": "Sea glass and lilac",
+    "S": "Sea glass and lilac"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 0,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 71,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 9
+    }
+  },
+  "coastline_capture_sha256": "d08b58a1ec10d3d562b97aaedf9795911c873afe143f82d69f0048d623f10633",
+  "coastline_capture": "000317-osm.json.gz"
+}
