@@ -1,0 +1,212 @@
+[
+  {
+    "id": "000475",
+    "name": "Krk",
+    "max_straight_fraction": 0.1125,
+    "review_flag": false,
+    "coastline_points": 1202
+  },
+  {
+    "id": "000476",
+    "name": "Pag",
+    "max_straight_fraction": 0.0993,
+    "review_flag": false,
+    "coastline_points": 2027
+  },
+  {
+    "id": "000477",
+    "name": "Lošinj",
+    "max_straight_fraction": 0.0969,
+    "review_flag": false,
+    "coastline_points": 775
+  },
+  {
+    "id": "000478",
+    "name": "Symi",
+    "max_straight_fraction": 0.1188,
+    "review_flag": false,
+    "coastline_points": 457
+  },
+  {
+    "id": "000479",
+    "name": "Lamu Island",
+    "max_straight_fraction": 0.1371,
+    "review_flag": false,
+    "coastline_points": 183
+  },
+  {
+    "id": "000480",
+    "name": "Mafia Island",
+    "max_straight_fraction": 0.0843,
+    "review_flag": false,
+    "coastline_points": 829
+  },
+  {
+    "id": "000481",
+    "name": "Nosy Boraha",
+    "max_straight_fraction": 0.1399,
+    "review_flag": false,
+    "coastline_points": 731
+  },
+  {
+    "id": "000482",
+    "name": "Nosy Komba",
+    "max_straight_fraction": 0.1534,
+    "review_flag": false,
+    "coastline_points": 110
+  },
+  {
+    "id": "000483",
+    "name": "Siberut",
+    "max_straight_fraction": 0.092,
+    "review_flag": false,
+    "coastline_points": 2643
+  },
+  {
+    "id": "000484",
+    "name": "Sipora",
+    "max_straight_fraction": 0.0582,
+    "review_flag": false,
+    "coastline_points": 1185
+  },
+  {
+    "id": "000485",
+    "name": "Komodo",
+    "max_straight_fraction": 0.0829,
+    "review_flag": false,
+    "coastline_points": 1179
+  },
+  {
+    "id": "000486",
+    "name": "Rinca",
+    "max_straight_fraction": 0.0591,
+    "review_flag": false,
+    "coastline_points": 1132
+  },
+  {
+    "id": "000487",
+    "name": "Alor",
+    "max_straight_fraction": 0.0692,
+    "review_flag": false,
+    "coastline_points": 1517
+  },
+  {
+    "id": "000488",
+    "name": "Pantar",
+    "max_straight_fraction": 0.0809,
+    "review_flag": false,
+    "coastline_points": 995
+  },
+  {
+    "id": "000489",
+    "name": "Margarita Island",
+    "max_straight_fraction": 0.1181,
+    "review_flag": false,
+    "coastline_points": 1270
+  },
+  {
+    "id": "000490",
+    "name": "Coche Island",
+    "max_straight_fraction": 0.0664,
+    "review_flag": false,
+    "coastline_points": 224
+  },
+  {
+    "id": "000491",
+    "name": "Santa Catalina Island",
+    "max_straight_fraction": 0.0948,
+    "review_flag": false,
+    "coastline_points": 555
+  },
+  {
+    "id": "000492",
+    "name": "Santa Cruz Island (California)",
+    "max_straight_fraction": 0.0872,
+    "review_flag": false,
+    "coastline_points": 789
+  },
+  {
+    "id": "000493",
+    "name": "Santa Rosa Island (California)",
+    "max_straight_fraction": 0.1018,
+    "review_flag": false,
+    "coastline_points": 500
+  },
+  {
+    "id": "000494",
+    "name": "San Miguel Island",
+    "max_straight_fraction": 0.1037,
+    "review_flag": false,
+    "coastline_points": 316
+  },
+  {
+    "id": "000495",
+    "name": "San Clemente Island",
+    "max_straight_fraction": 0.0718,
+    "review_flag": false,
+    "coastline_points": 444
+  },
+  {
+    "id": "000496",
+    "name": "Niʻihau",
+    "max_straight_fraction": 0.0815,
+    "review_flag": false,
+    "coastline_points": 479
+  },
+  {
+    "id": "000497",
+    "name": "Lānaʻi",
+    "max_straight_fraction": 0.1292,
+    "review_flag": false,
+    "coastline_points": 560
+  },
+  {
+    "id": "000498",
+    "name": "Kahoʻolawe",
+    "max_straight_fraction": 0.0578,
+    "review_flag": false,
+    "coastline_points": 402
+  },
+  {
+    "id": "000499",
+    "name": "Aitutaki",
+    "max_straight_fraction": 0.0986,
+    "review_flag": false,
+    "coastline_points": 143
+  },
+  {
+    "id": "000500",
+    "name": "Mangaia",
+    "max_straight_fraction": 0.1521,
+    "review_flag": false,
+    "coastline_points": 155
+  },
+  {
+    "id": "000501",
+    "name": "Tubuai",
+    "max_straight_fraction": 0.1243,
+    "review_flag": false,
+    "coastline_points": 142
+  },
+  {
+    "id": "000502",
+    "name": "Rurutu",
+    "max_straight_fraction": 0.1652,
+    "review_flag": false,
+    "coastline_points": 165
+  },
+  {
+    "id": "000503",
+    "name": "Raivavae",
+    "max_straight_fraction": 0.0748,
+    "review_flag": false,
+    "coastline_points": 121
+  },
+  {
+    "id": "000504",
+    "name": "Salt Spring Island",
+    "max_straight_fraction": 0.0755,
+    "review_flag": false,
+    "coastline_points": 926
+  }
+]

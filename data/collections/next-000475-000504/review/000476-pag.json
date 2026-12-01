@@ -1,0 +1,103 @@
+{
+  "id": "000476",
+  "letter": "P",
+  "name": "Pag",
+  "slug": "pag",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "HR",
+  "country": "Croatia",
+  "region": "Dalmatia",
+  "reference": [
+    14.97139,
+    44.48583
+  ],
+  "source_id": "geonames:3193725",
+  "source_name": "Otok Pag",
+  "source_reference": [
+    14.97139,
+    44.48583
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Adriatic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Novalja",
+  "largest_settlement_evidence": {
+    "name": "Novalja",
+    "country": "HR",
+    "lon": 14.88667,
+    "lat": 44.55778,
+    "population": 2415,
+    "source": "https://www.geonames.org/3194422"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2027,
+  "area_km2": 294.90622594933876,
+  "gshhg_area_km2": 294.90622594933876,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#07123b",
+        "#142b78",
+        "#3156b2"
+      ],
+      "#e9bc42",
+      "Saturated lapis"
+    ],
+    "S": [
+      [
+        "#101d48",
+        "#263c83",
+        "#5278d4"
+      ],
+      "#090d21",
+      "Saturated lapis"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000476-N",
+    "S": "Bold Mineral 000476-S"
+  },
+  "color_families": {
+    "N": "Saturated lapis",
+    "S": "Saturated lapis"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 137,
+      "relief_mix": 0.28
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 220,
+      "relief_mix": 0.28
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 10
+    }
+  }
+}

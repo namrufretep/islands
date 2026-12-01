@@ -1,0 +1,103 @@
+{
+  "id": "000483",
+  "letter": "S",
+  "name": "Siberut",
+  "slug": "siberut",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "Mentawai Islands",
+  "reference": [
+    98.92242,
+    -1.36535
+  ],
+  "source_id": "geonames:1213862",
+  "source_name": "Pulau Siberut",
+  "source_reference": [
+    98.92242,
+    -1.36535
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Sikabaluan",
+  "largest_settlement_evidence": {
+    "name": "Sikabaluan",
+    "country": "ID",
+    "lon": 98.99217,
+    "lat": -1.11961,
+    "population": 0,
+    "source": "https://www.geonames.org/1214449"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2643,
+  "area_km2": 3831.817633837618,
+  "gshhg_area_km2": 3831.817633837618,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#210a17",
+        "#501a2e",
+        "#a06b26"
+      ],
+      "#b9a593",
+      "Black cherry / gold"
+    ],
+    "S": [
+      [
+        "#240b1e",
+        "#602040",
+        "#ba7b37"
+      ],
+      "#171316",
+      "Black cherry / gold"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000483-N",
+    "S": "Bold Mineral 000483-S"
+  },
+  "color_families": {
+    "N": "Black cherry / gold",
+    "S": "Black cherry / gold"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 16,
+      "relief_mix": 0.2
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 99,
+      "relief_mix": 0.2
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 8
+    }
+  }
+}

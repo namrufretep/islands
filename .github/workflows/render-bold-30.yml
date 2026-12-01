@@ -1,0 +1,62 @@
+name: Render 30 bold mineral island pairs
+on:
+  push:
+    branches: [artworks/000475-000504-bold-minerals]
+    paths: ['.github/workflows/render-bold-30.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - start: 475
+            end: 479
+          - start: 480
+            end: 484
+          - start: 485
+            end: 489
+          - start: 490
+            end: 494
+          - start: 495
+            end: 499
+          - start: 500
+            end: 504
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow shapely pyproj rasterio geopandas pyogrio osmium
+      - run: |
+          python -m py_compile scripts/prepare_bold_30.py scripts/bold_30_design.py data/collections/alphabet-000257-000308/rendering/render_african_collection.py
+          python scripts/bold_30_design.py
+      - name: Fetch physical shoreline and settlement data
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/island-data/gshhg"
+          curl --fail --location --retry 3 --max-time 300 https://github.com/GenericMappingTools/gshhg-gmt/releases/download/2.3.7/gshhg-shp-2.3.7.zip -o "$RUNNER_TEMP/island-data/gshhg.zip" || curl --fail --location --retry 3 --max-time 300 https://ftp.soest.hawaii.edu/gshhg/gshhg-shp-2.3.7.zip -o "$RUNNER_TEMP/island-data/gshhg.zip"
+          unzip -q "$RUNNER_TEMP/island-data/gshhg.zip" -d "$RUNNER_TEMP/island-data/gshhg"
+          test -f "$RUNNER_TEMP/island-data/gshhg/GSHHS_shp/f/GSHHS_f_L6.shp"
+          curl --fail --location --retry 3 --max-time 300 https://download.geonames.org/export/dump/cities500.zip -o "$RUNNER_TEMP/island-data/cities500.zip"
+      - name: Render independently verified missing identities
+        run: python scripts/prepare_bold_30.py --source-dir "$RUNNER_TEMP/island-data/gshhg" --cities "$RUNNER_TEMP/island-data/cities500.zip" --cache "$RUNNER_TEMP/terrain-cache" --start ${{ matrix.start }} --end ${{ matrix.end }} --render
+      - name: Create contact sheets
+        if: always()
+        run: python scripts/bold_30_sheet.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bold-30-${{ matrix.start }}-${{ matrix.end }}
+          path: |
+            data/collections/next-000475-000504/batch-*
+            public/drafts/*/bouvet-mineral-composed-bold-20261201/
+          retention-days: 30
+          if-no-files-found: warn

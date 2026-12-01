@@ -1,0 +1,103 @@
+{
+  "id": "000491",
+  "letter": "S",
+  "name": "Santa Catalina Island",
+  "slug": "santacatalinaisland",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "US",
+  "country": "United States",
+  "region": "California",
+  "reference": [
+    -118.41758,
+    33.38336
+  ],
+  "source_id": "geonames:5393012",
+  "source_name": "Santa Catalina Island",
+  "source_reference": [
+    -118.41758,
+    33.38336
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Avalon",
+  "largest_settlement_evidence": {
+    "name": "Avalon",
+    "country": "US",
+    "lon": -118.32785,
+    "lat": 33.34281,
+    "population": 3799,
+    "source": "https://www.geonames.org/5325305"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 555,
+  "area_km2": 201.35670303543222,
+  "gshhg_area_km2": 201.35670303543222,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0a142a",
+        "#253651",
+        "#52657c"
+      ],
+      "#b9a18f",
+      "Blackened indigo / steel"
+    ],
+    "S": [
+      [
+        "#0d1523",
+        "#283a58",
+        "#637a9f"
+      ],
+      "#101322",
+      "Blackened indigo / steel"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000491-N",
+    "S": "Bold Mineral 000491-S"
+  },
+  "color_families": {
+    "N": "Blackened indigo / steel",
+    "S": "Blackened indigo / steel"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 32,
+      "relief_mix": 0.2
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 115,
+      "relief_mix": 0.2
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 16
+    }
+  }
+}

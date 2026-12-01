@@ -1,0 +1,103 @@
+{
+  "id": "000480",
+  "letter": "M",
+  "name": "Mafia Island",
+  "slug": "mafiaisland",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "TZ",
+  "country": "Tanzania",
+  "region": "Pwani",
+  "reference": [
+    39.78041,
+    -7.85378
+  ],
+  "source_id": "geonames:155410",
+  "source_name": "Mafia Island",
+  "source_reference": [
+    39.78041,
+    -7.85378
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Kilindoni",
+  "largest_settlement_evidence": {
+    "name": "Kilindoni",
+    "country": "TZ",
+    "lon": 39.66204,
+    "lat": -7.91446,
+    "population": 23426,
+    "source": "https://www.geonames.org/157429"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 829,
+  "area_km2": 447.42818051031907,
+  "gshhg_area_km2": 447.42818051031907,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#100e21",
+        "#302044",
+        "#60427d"
+      ],
+      "#261a38",
+      "Deep violet basalt"
+    ],
+    "S": [
+      [
+        "#261440",
+        "#52346e",
+        "#8b669f"
+      ],
+      "#a7bbd9",
+      "Deep violet basalt"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000480-N",
+    "S": "Bold Mineral 000480-S"
+  },
+  "color_families": {
+    "N": "Deep violet basalt",
+    "S": "Deep violet basalt"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 325,
+      "relief_mix": 0.28
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 48,
+      "relief_mix": 0.28
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 14
+    }
+  }
+}

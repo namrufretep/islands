@@ -1,0 +1,174 @@
+{
+  "id": "000495",
+  "letter": "S",
+  "name": "San Clemente Island",
+  "slug": "sanclementeisland",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "US",
+  "country": "United States",
+  "region": "California",
+  "reference": [
+    -118.50091,
+    32.90004
+  ],
+  "source_id": "geonames:5391801",
+  "source_name": "San Clemente Island",
+  "source_reference": [
+    -118.50091,
+    32.90004
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 444,
+  "area_km2": 153.7710214682077,
+  "gshhg_area_km2": 153.7710214682077,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#201b0d",
+        "#4b3b19",
+        "#8b7135"
+      ],
+      "#1b2520",
+      "Dark brass"
+    ],
+    "S": [
+      [
+        "#45331b",
+        "#8d6935",
+        "#c6a14e"
+      ],
+      "#c1a57d",
+      "Dark brass"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000495-N",
+    "S": "Bold Mineral 000495-S"
+  },
+  "color_families": {
+    "N": "Dark brass",
+    "S": "Dark brass"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "tonal",
+    "angle_degrees": 303,
+    "relief_mix": 0.2
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 11
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -275.6244201660156,
+  "max_land_elevation_m": 595.6392822265625,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/349/824.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/349/825.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/349/826.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/350/824.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/350/825.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/350/826.tif"
+  ],
+  "resolution_m": 60.25675389719939,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=32.90004 +lon_0=-118.50091 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -10001.62856188469,
+    -11113.590825639982,
+    14274.68617488306,
+    15110.14847042119
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 15.064188474299847,
+  "artwork_print_scale_denominator": 177923.48591692734,
+  "color_mood": "Dark brass",
+  "background": "#c1a57d",
+  "background_name": "Bold Mineral 000495-S",
+  "color_family": "Dark brass",
+  "palette": [
+    "#45331b",
+    "#8d6935",
+    "#c6a14e"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 35,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -8,
+      -8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "4f5aa687650dbfbb09c67e6599d3c504770797b50572528bfa5843eb44ffbfa9",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#45331b",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 11349,
+    "matching_darkest_colour_pixels": 11349,
+    "match_fraction": 1.0
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "000504",
+  "letter": "S",
+  "name": "Salt Spring Island",
+  "slug": "saltspringisland",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "British Columbia",
+  "reference": [
+    -123.49061,
+    48.81852
+  ],
+  "source_id": "geonames:12042098",
+  "source_name": "Salt Spring Island",
+  "source_reference": [
+    -123.49061,
+    48.81852
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [
+    "geonames:6139826"
+  ],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Salish Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Ganges",
+  "largest_settlement_evidence": {
+    "name": "Ganges",
+    "country": "CA",
+    "lon": -123.50032,
+    "lat": 48.85342,
+    "population": 6000,
+    "source": "https://www.geonames.org/5959360"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 926,
+  "area_km2": 192.38934295034844,
+  "gshhg_area_km2": 192.38934295034844,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#124235",
+        "#3b8061",
+        "#b7cf9f"
+      ],
+      "#47291e",
+      "Malachite / cream"
+    ],
+    "S": [
+      [
+        "#11251a",
+        "#2b5239",
+        "#678b58"
+      ],
+      "#254639",
+      "Malachite / cream"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000504-N",
+    "S": "Bold Mineral 000504-S"
+  },
+  "color_families": {
+    "N": "Malachite / cream",
+    "S": "Malachite / cream"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 13,
+      "relief_mix": 0.28
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 96,
+      "relief_mix": 0.28
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 11
+    }
+  }
+}

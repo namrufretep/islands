@@ -1,0 +1,184 @@
+{
+  "id": "000476",
+  "letter": "P",
+  "name": "Pag",
+  "slug": "pag",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "HR",
+  "country": "Croatia",
+  "region": "Dalmatia",
+  "reference": [
+    14.97139,
+    44.48583
+  ],
+  "source_id": "geonames:3193725",
+  "source_name": "Otok Pag",
+  "source_reference": [
+    14.97139,
+    44.48583
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Adriatic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Novalja",
+  "largest_settlement_evidence": {
+    "name": "Novalja",
+    "country": "HR",
+    "lon": 14.88667,
+    "lat": 44.55778,
+    "population": 2415,
+    "source": "https://www.geonames.org/3194422"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2027,
+  "area_km2": 294.90622594933876,
+  "gshhg_area_km2": 294.90622594933876,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#07123b",
+        "#142b78",
+        "#3156b2"
+      ],
+      "#e9bc42",
+      "Saturated lapis"
+    ],
+    "S": [
+      [
+        "#101d48",
+        "#263c83",
+        "#5278d4"
+      ],
+      "#090d21",
+      "Saturated lapis"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000476-N",
+    "S": "Bold Mineral 000476-S"
+  },
+  "color_families": {
+    "N": "Saturated lapis",
+    "S": "Saturated lapis"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 220,
+    "relief_mix": 0.28
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 10
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -81.29804229736328,
+  "max_land_elevation_m": 321.5139465332031,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/553/369.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/553/370.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/553/371.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/554/369.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/554/370.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/554/371.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/555/369.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/555/370.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/555/371.tif"
+  ],
+  "resolution_m": 106.20207054987168,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=44.48583 +lon_0=14.97139 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -19038.60070637433,
+    -21789.89028352047,
+    22915.110566143256,
+    24429.25081978368
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 26.55051763746792,
+  "artwork_print_scale_denominator": 313588.7909937156,
+  "color_mood": "Saturated lapis",
+  "background": "#090d21",
+  "background_name": "Bold Mineral 000476-S",
+  "color_family": "Saturated lapis",
+  "palette": [
+    "#101d48",
+    "#263c83",
+    "#5278d4"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 52,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -10,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "685aa438875556f1ead025f37187e12099226c84e292062d9895c6629e1f2930",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#101d48",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 20188,
+    "matching_darkest_colour_pixels": 20188,
+    "match_fraction": 1.0
+  }
+}

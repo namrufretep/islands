@@ -1,0 +1,172 @@
+{
+  "id": "000499",
+  "letter": "A",
+  "name": "Aitutaki",
+  "slug": "aitutaki",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "CK",
+  "country": "Cook Islands",
+  "region": "Southern Cook Islands",
+  "reference": [
+    -159.78713,
+    -18.86142
+  ],
+  "source_id": "geonames:4036508",
+  "source_name": "Aitutaki",
+  "source_reference": [
+    -159.78713,
+    -18.86142
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 143,
+  "area_km2": 17.24299887435057,
+  "gshhg_area_km2": 17.24299887435057,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#476e77",
+        "#a6c5c5",
+        "#f4e8d0"
+      ],
+      "#14262c",
+      "Pearl / sea black"
+    ],
+    "S": [
+      [
+        "#122329",
+        "#36535a",
+        "#739494"
+      ],
+      "#e9c4cb",
+      "Pearl / sea black"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000499-N",
+    "S": "Bold Mineral 000499-S"
+  },
+  "color_families": {
+    "N": "Pearl / sea black",
+    "S": "Pearl / sea black"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "tonal",
+    "angle_degrees": 131,
+    "relief_mix": 0.2
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 15
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -53.63156509399414,
+  "max_land_elevation_m": 145.77764892578125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/229/2266.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/229/2267.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/230/2266.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/230/2267.tif"
+  ],
+  "resolution_m": 17.811105628157218,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-18.86142 +lon_0=-159.78713 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -1932.7700882951788,
+    -3397.2057004860385,
+    3163.6446851421088,
+    4354.1874688879825
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 4.4527764070393046,
+  "artwork_print_scale_denominator": 52591.84732723588,
+  "color_mood": "Pearl / sea black",
+  "background": "#e9c4cb",
+  "background_name": "Bold Mineral 000499-S",
+  "color_family": "Pearl / sea black",
+  "palette": [
+    "#122329",
+    "#36535a",
+    "#739494"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 38,
+    "shadow_distance_px": 15,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      11,
+      11
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "b4156d1ac8c0791316c6981f5c257bfa0066edacb8a5938696f9ca538320ad34",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#122329",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 11616,
+    "matching_darkest_colour_pixels": 11616,
+    "match_fraction": 1.0
+  }
+}

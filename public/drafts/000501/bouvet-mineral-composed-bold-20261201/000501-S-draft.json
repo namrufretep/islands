@@ -1,0 +1,185 @@
+{
+  "id": "000501",
+  "letter": "T",
+  "name": "Tubuai",
+  "slug": "tubuai",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "PF",
+  "country": "French Polynesia",
+  "region": "Austral Islands",
+  "reference": [
+    -149.48032,
+    -23.36653
+  ],
+  "source_id": "geonames:4033252",
+  "source_name": "Tubuaï",
+  "source_reference": [
+    -149.48032,
+    -23.36653
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Mataura",
+  "largest_settlement_evidence": {
+    "name": "Mataura",
+    "country": "PF",
+    "lon": -149.48487,
+    "lat": -23.34722,
+    "population": 913,
+    "source": "https://www.geonames.org/4034228"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 142,
+  "area_km2": 46.188304102459306,
+  "gshhg_area_km2": 46.188304102459306,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#31416a",
+        "#2c716a",
+        "#849e48",
+        "#c09a40",
+        "#a75250"
+      ],
+      "#111a1e",
+      "Muted spectrum on coal"
+    ],
+    "S": [
+      [
+        "#572e3b",
+        "#93614d",
+        "#bcb084",
+        "#d6d4bc"
+      ],
+      "#d4b8aa",
+      "Muted spectrum on coal"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000501-N",
+    "S": "Bold Mineral 000501-S"
+  },
+  "color_families": {
+    "N": "Muted spectrum on coal",
+    "S": "Muted spectrum on coal"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 45,
+    "relief_mix": 0.36
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 8
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -26.05217933654785,
+  "max_land_elevation_m": 410.192138671875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/346/2320.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/346/2321.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/346/2322.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/347/2320.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/347/2321.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/347/2322.tif"
+  ],
+  "resolution_m": 22.129388218220726,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-23.36653 +lon_0=-149.48032 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -5215.650165159506,
+    -4036.1469802136025,
+    4415.059587410154,
+    2799.702671665771
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 5.532347054555181,
+  "artwork_print_scale_denominator": 65342.68174671474,
+  "color_mood": "Muted spectrum on coal",
+  "background": "#d4b8aa",
+  "background_name": "Bold Mineral 000501-S",
+  "color_family": "Muted spectrum on coal",
+  "palette": [
+    "#572e3b",
+    "#93614d",
+    "#bcb084",
+    "#d6d4bc"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 52,
+    "shadow_distance_px": 8,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      6,
+      -6
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "e3cbff5ca879995880e80698e43a3bffc9a14e6d8935122b3f64ac2e3028a297",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#572e3b",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 9466,
+    "matching_darkest_colour_pixels": 9466,
+    "match_fraction": 1.0
+  }
+}

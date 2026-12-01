@@ -1,0 +1,96 @@
+{
+  "id": "000498",
+  "letter": "K",
+  "name": "Kahoʻolawe",
+  "slug": "kahoolawe",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Hawaii",
+  "reference": [
+    -156.6,
+    20.55
+  ],
+  "source_id": "geonames:5847357",
+  "source_name": "Kaho‘olawe",
+  "source_reference": [
+    -156.6,
+    20.55
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 402,
+  "area_km2": 122.73857902299785,
+  "gshhg_area_km2": 122.73857902299785,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#6d4117",
+        "#c28c23",
+        "#e9c343"
+      ],
+      "#26382a",
+      "Saffron / ink green"
+    ],
+    "S": [
+      [
+        "#152820",
+        "#38574a",
+        "#9c9b54"
+      ],
+      "#d8d1b4",
+      "Saffron / ink green"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000498-N",
+    "S": "Bold Mineral 000498-S"
+  },
+  "color_families": {
+    "N": "Saffron / ink green",
+    "S": "Saffron / ink green"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 271,
+      "relief_mix": 0.44
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 354,
+      "relief_mix": 0.44
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 14
+    }
+  }
+}

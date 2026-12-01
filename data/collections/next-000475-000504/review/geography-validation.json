@@ -1,0 +1,3008 @@
+[
+  {
+    "id": "000475",
+    "letter": "K",
+    "name": "Krk",
+    "slug": "krk",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "HR",
+    "country": "Croatia",
+    "region": "Kvarner",
+    "reference": [
+      14.61694,
+      45.07528
+    ],
+    "source_id": "geonames:3197206",
+    "source_name": "Otok Krk",
+    "source_reference": [
+      14.61694,
+      45.07528
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Adriatic Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Krk",
+    "largest_settlement_evidence": {
+      "name": "Krk",
+      "country": "HR",
+      "lon": 14.57542,
+      "lat": 45.02744,
+      "population": 3935,
+      "source": "https://www.geonames.org/3197208"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1202,
+    "area_km2": 413.70904853449076,
+    "gshhg_area_km2": 413.70904853449076,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#120f12",
+          "#38252c",
+          "#78432a"
+        ],
+        "#d6baa1",
+        "Obsidian / ember"
+      ],
+      "S": [
+        [
+          "#100c0c",
+          "#331b18",
+          "#71352a",
+          "#a55a32"
+        ],
+        "#211917",
+        "Obsidian / ember"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000475-N",
+      "S": "Bold Mineral 000475-S"
+    },
+    "color_families": {
+      "N": "Obsidian / ember",
+      "S": "Obsidian / ember"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 0,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 83,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 34,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 9
+      }
+    }
+  },
+  {
+    "id": "000476",
+    "letter": "P",
+    "name": "Pag",
+    "slug": "pag",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "HR",
+    "country": "Croatia",
+    "region": "Dalmatia",
+    "reference": [
+      14.97139,
+      44.48583
+    ],
+    "source_id": "geonames:3193725",
+    "source_name": "Otok Pag",
+    "source_reference": [
+      14.97139,
+      44.48583
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Adriatic Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Novalja",
+    "largest_settlement_evidence": {
+      "name": "Novalja",
+      "country": "HR",
+      "lon": 14.88667,
+      "lat": 44.55778,
+      "population": 2415,
+      "source": "https://www.geonames.org/3194422"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 2027,
+    "area_km2": 294.90622594933876,
+    "gshhg_area_km2": 294.90622594933876,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#07123b",
+          "#142b78",
+          "#3156b2"
+        ],
+        "#e9bc42",
+        "Saturated lapis"
+      ],
+      "S": [
+        [
+          "#101d48",
+          "#263c83",
+          "#5278d4"
+        ],
+        "#090d21",
+        "Saturated lapis"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000476-N",
+      "S": "Bold Mineral 000476-S"
+    },
+    "color_families": {
+      "N": "Saturated lapis",
+      "S": "Saturated lapis"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 137,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 220,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 52,
+        "shadow_distance_px": 10
+      }
+    }
+  },
+  {
+    "id": "000477",
+    "letter": "L",
+    "name": "Lošinj",
+    "slug": "losinj",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "HR",
+    "country": "Croatia",
+    "region": "Kvarner",
+    "reference": [
+      14.39694,
+      44.58611
+    ],
+    "source_id": "geonames:3196194",
+    "source_name": "Otok Lošinj",
+    "source_reference": [
+      14.39694,
+      44.58611
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Adriatic Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Mali Lošinj",
+    "largest_settlement_evidence": {
+      "name": "Mali Lošinj",
+      "country": "HR",
+      "lon": 14.46861,
+      "lat": 44.53056,
+      "population": 5561,
+      "source": "https://www.geonames.org/3195674"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 775,
+    "area_km2": 80.80208632363427,
+    "gshhg_area_km2": 80.80208632363427,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#07170e",
+          "#143a26",
+          "#326348"
+        ],
+        "#152e27",
+        "Black jade"
+      ],
+      "S": [
+        [
+          "#112419",
+          "#305139",
+          "#5c8060"
+        ],
+        "#e3d8be",
+        "Black jade"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000477-N",
+      "S": "Bold Mineral 000477-S"
+    },
+    "color_families": {
+      "N": "Black jade",
+      "S": "Black jade"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 274,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 357,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 34,
+        "shadow_distance_px": 11
+      }
+    }
+  },
+  {
+    "id": "000478",
+    "letter": "S",
+    "name": "Symi",
+    "slug": "symi",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Dodecanese",
+    "reference": [
+      27.8331,
+      36.59547
+    ],
+    "source_id": "geonames:253857",
+    "source_name": "Nisí Sými",
+    "source_reference": [
+      27.8331,
+      36.59547
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Sými",
+    "largest_settlement_evidence": {
+      "name": "Sými",
+      "country": "GR",
+      "lon": 27.83619,
+      "lat": 36.61547,
+      "population": 2354,
+      "source": "https://www.geonames.org/253858"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 457,
+    "area_km2": 61.66142209145704,
+    "gshhg_area_km2": 61.66142209145704,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#350b1b",
+          "#72122c",
+          "#ab2943"
+        ],
+        "#d0ccd5",
+        "Crimson lacquer"
+      ],
+      "S": [
+        [
+          "#210e19",
+          "#4e1532",
+          "#81384e"
+        ],
+        "#332020",
+        "Crimson lacquer"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000478-N",
+      "S": "Bold Mineral 000478-S"
+    },
+    "color_families": {
+      "N": "Crimson lacquer",
+      "S": "Crimson lacquer"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 51,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 134,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 55,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 12
+      }
+    }
+  },
+  {
+    "id": "000479",
+    "letter": "L",
+    "name": "Lamu Island",
+    "slug": "lamuisland",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "KE",
+    "country": "Kenya",
+    "region": "Lamu Archipelago",
+    "reference": [
+      40.85816,
+      -2.28037
+    ],
+    "source_id": "geonames:189736",
+    "source_name": "Lamu Island",
+    "source_reference": [
+      40.85816,
+      -2.28037
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": "Lamu",
+    "largest_settlement_evidence": {
+      "name": "Lamu",
+      "country": "KE",
+      "lon": 40.90201,
+      "lat": -2.27169,
+      "population": 25385,
+      "source": "https://www.geonames.org/189741"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 183,
+    "area_km2": 61.273303904437256,
+    "gshhg_area_km2": 61.273303904437256,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#9b2518",
+          "#e66b38",
+          "#f7dfb0"
+        ],
+        "#4f231c",
+        "Ivory / vermilion"
+      ],
+      "S": [
+        [
+          "#3e2a1e",
+          "#95613a",
+          "#f2ead5"
+        ],
+        "#b6b2a1",
+        "Ivory / vermilion"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000479-N",
+      "S": "Bold Mineral 000479-S"
+    },
+    "color_families": {
+      "N": "Ivory / vermilion",
+      "S": "Ivory / vermilion"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 188,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 271,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 37,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 13
+      }
+    }
+  },
+  {
+    "id": "000480",
+    "letter": "M",
+    "name": "Mafia Island",
+    "slug": "mafiaisland",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "TZ",
+    "country": "Tanzania",
+    "region": "Pwani",
+    "reference": [
+      39.78041,
+      -7.85378
+    ],
+    "source_id": "geonames:155410",
+    "source_name": "Mafia Island",
+    "source_reference": [
+      39.78041,
+      -7.85378
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": "Kilindoni",
+    "largest_settlement_evidence": {
+      "name": "Kilindoni",
+      "country": "TZ",
+      "lon": 39.66204,
+      "lat": -7.91446,
+      "population": 23426,
+      "source": "https://www.geonames.org/157429"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 829,
+    "area_km2": 447.42818051031907,
+    "gshhg_area_km2": 447.42818051031907,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#100e21",
+          "#302044",
+          "#60427d"
+        ],
+        "#261a38",
+        "Deep violet basalt"
+      ],
+      "S": [
+        [
+          "#261440",
+          "#52346e",
+          "#8b669f"
+        ],
+        "#a7bbd9",
+        "Deep violet basalt"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000480-N",
+      "S": "Bold Mineral 000480-S"
+    },
+    "color_families": {
+      "N": "Deep violet basalt",
+      "S": "Deep violet basalt"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 325,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 48,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 44,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 55,
+        "shadow_distance_px": 14
+      }
+    }
+  },
+  {
+    "id": "000481",
+    "letter": "N",
+    "name": "Nosy Boraha",
+    "slug": "nosyboraha",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "MG",
+    "country": "Madagascar",
+    "region": "Analanjirofo",
+    "reference": [
+      49.89574,
+      -16.91952
+    ],
+    "source_id": "geonames:1057213",
+    "source_name": "Nosy Sainte Marie",
+    "source_reference": [
+      49.89574,
+      -16.91952
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 731,
+    "area_km2": 175.6062580438701,
+    "gshhg_area_km2": 175.6062580438701,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#1b100d",
+          "#3e2318",
+          "#674331"
+        ],
+        "#e0ce9b",
+        "Bitter chocolate"
+      ],
+      "S": [
+        [
+          "#190f0c",
+          "#422a21",
+          "#885a3b"
+        ],
+        "#30241c",
+        "Bitter chocolate"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000481-N",
+      "S": "Bold Mineral 000481-S"
+    },
+    "color_families": {
+      "N": "Bitter chocolate",
+      "S": "Bitter chocolate"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 102,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 185,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 51,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 37,
+        "shadow_distance_px": 15
+      }
+    }
+  },
+  {
+    "id": "000482",
+    "letter": "N",
+    "name": "Nosy Komba",
+    "slug": "nosykomba",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "MG",
+    "country": "Madagascar",
+    "region": "Diana",
+    "reference": [
+      48.35,
+      -13.46667
+    ],
+    "source_id": "geonames:1083418",
+    "source_name": "Nosy Ambariovato",
+    "source_reference": [
+      48.35,
+      -13.46667
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 110,
+    "area_km2": 25.961286333515076,
+    "gshhg_area_km2": 25.961286333515076,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#073745",
+          "#145f68",
+          "#39a09a"
+        ],
+        "#071f29",
+        "Turquoise / ink"
+      ],
+      "S": [
+        [
+          "#183744",
+          "#426871",
+          "#9fc8bb"
+        ],
+        "#dcc5a9",
+        "Turquoise / ink"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000482-N",
+      "S": "Bold Mineral 000482-S"
+    },
+    "color_families": {
+      "N": "Turquoise / ink",
+      "S": "Turquoise / ink"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 239,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 322,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 58,
+        "shadow_distance_px": 15
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 44,
+        "shadow_distance_px": 16
+      }
+    }
+  },
+  {
+    "id": "000483",
+    "letter": "S",
+    "name": "Siberut",
+    "slug": "siberut",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "Mentawai Islands",
+    "reference": [
+      98.92242,
+      -1.36535
+    ],
+    "source_id": "geonames:1213862",
+    "source_name": "Pulau Siberut",
+    "source_reference": [
+      98.92242,
+      -1.36535
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": "Sikabaluan",
+    "largest_settlement_evidence": {
+      "name": "Sikabaluan",
+      "country": "ID",
+      "lon": 98.99217,
+      "lat": -1.11961,
+      "population": 0,
+      "source": "https://www.geonames.org/1214449"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 2643,
+    "area_km2": 3831.817633837618,
+    "gshhg_area_km2": 3831.817633837618,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#210a17",
+          "#501a2e",
+          "#a06b26"
+        ],
+        "#b9a593",
+        "Black cherry / gold"
+      ],
+      "S": [
+        [
+          "#240b1e",
+          "#602040",
+          "#ba7b37"
+        ],
+        "#171316",
+        "Black cherry / gold"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000483-N",
+      "S": "Bold Mineral 000483-S"
+    },
+    "color_families": {
+      "N": "Black cherry / gold",
+      "S": "Black cherry / gold"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 16,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 99,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 40,
+        "shadow_distance_px": 16
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 51,
+        "shadow_distance_px": 8
+      }
+    }
+  },
+  {
+    "id": "000484",
+    "letter": "S",
+    "name": "Sipora",
+    "slug": "sipora",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "Mentawai Islands",
+    "reference": [
+      99.66667,
+      -2.2
+    ],
+    "source_id": "geonames:1213692",
+    "source_name": "Sipura Island",
+    "source_reference": [
+      99.66667,
+      -2.2
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1185,
+    "area_km2": 622.3862320905986,
+    "gshhg_area_km2": 622.3862320905986,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#28483e",
+          "#597d66",
+          "#b16a3e",
+          "#d6b17c"
+        ],
+        "#3b4e38",
+        "Copper patina"
+      ],
+      "S": [
+        [
+          "#402519",
+          "#975334",
+          "#bb8e58"
+        ],
+        "#c9b5b1",
+        "Copper patina"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000484-N",
+      "S": "Bold Mineral 000484-S"
+    },
+    "color_families": {
+      "N": "Copper patina",
+      "S": "Copper patina"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 153,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 236,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 47,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 58,
+        "shadow_distance_px": 9
+      }
+    }
+  },
+  {
+    "id": "000485",
+    "letter": "K",
+    "name": "Komodo",
+    "slug": "komodo",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "East Nusa Tenggara",
+    "reference": [
+      119.45,
+      -8.575
+    ],
+    "source_id": "geonames:1639691",
+    "source_name": "Pulau Komodo",
+    "source_reference": [
+      119.45,
+      -8.575
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Flores Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Komodo",
+    "largest_settlement_evidence": {
+      "name": "Komodo",
+      "country": "ID",
+      "lon": 119.4913,
+      "lat": -8.5895,
+      "population": 2000,
+      "source": "https://www.geonames.org/1639693"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1179,
+    "area_km2": 332.57312605923494,
+    "gshhg_area_km2": 332.57312605923494,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#0c1937",
+          "#18346a",
+          "#5369a4"
+        ],
+        "#c65e39",
+        "Deep ultramarine / rust"
+      ],
+      "S": [
+        [
+          "#172435",
+          "#4a3435",
+          "#9c4a2d"
+        ],
+        "#101b2c",
+        "Deep ultramarine / rust"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000485-N",
+      "S": "Bold Mineral 000485-S"
+    },
+    "color_families": {
+      "N": "Deep ultramarine / rust",
+      "S": "Deep ultramarine / rust"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 290,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 13,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 54,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 40,
+        "shadow_distance_px": 10
+      }
+    }
+  },
+  {
+    "id": "000486",
+    "letter": "R",
+    "name": "Rinca",
+    "slug": "rinca",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "East Nusa Tenggara",
+    "reference": [
+      119.6858,
+      -8.69385
+    ],
+    "source_id": "geonames:1629622",
+    "source_name": "Pulau Rinca",
+    "source_reference": [
+      119.6858,
+      -8.69385
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Flores Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1132,
+    "area_km2": 214.92177864570445,
+    "gshhg_area_km2": 214.92177864570445,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#171d0c",
+          "#394619",
+          "#6e7428"
+        ],
+        "#322e1a",
+        "Dark moss and mustard"
+      ],
+      "S": [
+        [
+          "#544018",
+          "#b28a27",
+          "#e4c15c"
+        ],
+        "#b3ccd1",
+        "Dark moss and mustard"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000486-N",
+      "S": "Bold Mineral 000486-S"
+    },
+    "color_families": {
+      "N": "Dark moss and mustard",
+      "S": "Dark moss and mustard"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 67,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 150,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 36,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 47,
+        "shadow_distance_px": 11
+      }
+    }
+  },
+  {
+    "id": "000487",
+    "letter": "A",
+    "name": "Alor",
+    "slug": "alor",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "East Nusa Tenggara",
+    "reference": [
+      124.74532,
+      -8.27898
+    ],
+    "source_id": "geonames:1651606",
+    "source_name": "Alor Island",
+    "source_reference": [
+      124.74532,
+      -8.27898
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Banda Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Kalabahi",
+    "largest_settlement_evidence": {
+      "name": "Kalabahi",
+      "country": "ID",
+      "lon": 124.5458,
+      "lat": -8.2151,
+      "population": 19210,
+      "source": "https://www.geonames.org/1642069"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1517,
+    "area_km2": 2119.815049995201,
+    "gshhg_area_km2": 2119.815049995201,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#14191e",
+          "#333d44",
+          "#79828a"
+        ],
+        "#a0a8a2",
+        "Charcoal and silver"
+      ],
+      "S": [
+        [
+          "#0e1114",
+          "#2f373f",
+          "#586472"
+        ],
+        "#202429",
+        "Charcoal and silver"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000487-N",
+      "S": "Bold Mineral 000487-S"
+    },
+    "color_families": {
+      "N": "Charcoal and silver",
+      "S": "Charcoal and silver"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 204,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 287,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 54,
+        "shadow_distance_px": 12
+      }
+    }
+  },
+  {
+    "id": "000488",
+    "letter": "P",
+    "name": "Pantar",
+    "slug": "pantar",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "East Nusa Tenggara",
+    "reference": [
+      124.11667,
+      -8.41667
+    ],
+    "source_id": "geonames:1632538",
+    "source_name": "Pulau Pantar",
+    "source_reference": [
+      124.11667,
+      -8.41667
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Banda Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Tamalabang",
+    "largest_settlement_evidence": {
+      "name": "Tamalabang",
+      "country": "ID",
+      "lon": 124.2572,
+      "lat": -8.3527,
+      "population": 0,
+      "source": "https://www.geonames.org/1625244"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 995,
+    "area_km2": 742.4740542029735,
+    "gshhg_area_km2": 742.4740542029735,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#4e1b34",
+          "#9e492d",
+          "#e18e39"
+        ],
+        "#312239",
+        "Burnt orange / plum"
+      ],
+      "S": [
+        [
+          "#653024",
+          "#b04c27",
+          "#d9773e"
+        ],
+        "#d4c3a2",
+        "Burnt orange / plum"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000488-N",
+      "S": "Bold Mineral 000488-S"
+    },
+    "color_families": {
+      "N": "Burnt orange / plum",
+      "S": "Burnt orange / plum"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 341,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 64,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 50,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 36,
+        "shadow_distance_px": 13
+      }
+    }
+  },
+  {
+    "id": "000489",
+    "letter": "M",
+    "name": "Margarita Island",
+    "slug": "margaritaisland",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "VE",
+    "country": "Venezuela",
+    "region": "Nueva Esparta",
+    "reference": [
+      -64.09228,
+      10.94968
+    ],
+    "source_id": "geonames:3632949",
+    "source_name": "Isla de Margarita",
+    "source_reference": [
+      -64.09228,
+      10.94968
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Caribbean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Porlamar",
+    "largest_settlement_evidence": {
+      "name": "Porlamar",
+      "country": "VE",
+      "lon": -63.86971,
+      "lat": 10.95771,
+      "population": 216234,
+      "source": "https://www.geonames.org/3629965"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1270,
+    "area_km2": 972.0560459169719,
+    "gshhg_area_km2": 972.0560459169719,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#101a23",
+          "#385164",
+          "#cbdedb"
+        ],
+        "#242b2d",
+        "Ink / pale porcelain"
+      ],
+      "S": [
+        [
+          "#3b454d",
+          "#9babad",
+          "#eef1e6"
+        ],
+        "#738b95",
+        "Ink / pale porcelain"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000489-N",
+      "S": "Bold Mineral 000489-S"
+    },
+    "color_families": {
+      "N": "Ink / pale porcelain",
+      "S": "Ink / pale porcelain"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 118,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 201,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 57,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 14
+      }
+    }
+  },
+  {
+    "id": "000490",
+    "letter": "C",
+    "name": "Coche Island",
+    "slug": "cocheisland",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "VE",
+    "country": "Venezuela",
+    "region": "Nueva Esparta",
+    "reference": [
+      -63.9312,
+      10.77723
+    ],
+    "source_id": "geonames:3645488",
+    "source_name": "Coche Island",
+    "source_reference": [
+      -63.9312,
+      10.77723
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Caribbean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "San Pedro de Coche",
+    "largest_settlement_evidence": {
+      "name": "San Pedro de Coche",
+      "country": "VE",
+      "lon": -63.99636,
+      "lat": 10.78153,
+      "population": 6704,
+      "source": "https://www.geonames.org/3627798"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 224,
+    "area_km2": 58.15178698711144,
+    "gshhg_area_km2": 58.15178698711144,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#3c1030",
+          "#8e2858",
+          "#ce6888"
+        ],
+        "#173c36",
+        "Raspberry mineral"
+      ],
+      "S": [
+        [
+          "#280c1d",
+          "#67243e",
+          "#a24a64"
+        ],
+        "#e9c5b8",
+        "Raspberry mineral"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000490-N",
+      "S": "Bold Mineral 000490-S"
+    },
+    "color_families": {
+      "N": "Raspberry mineral",
+      "S": "Raspberry mineral"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 255,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 338,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 39,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 50,
+        "shadow_distance_px": 15
+      }
+    }
+  },
+  {
+    "id": "000491",
+    "letter": "S",
+    "name": "Santa Catalina Island",
+    "slug": "santacatalinaisland",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "reference": [
+      -118.41758,
+      33.38336
+    ],
+    "source_id": "geonames:5393012",
+    "source_name": "Santa Catalina Island",
+    "source_reference": [
+      -118.41758,
+      33.38336
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Avalon",
+    "largest_settlement_evidence": {
+      "name": "Avalon",
+      "country": "US",
+      "lon": -118.32785,
+      "lat": 33.34281,
+      "population": 3799,
+      "source": "https://www.geonames.org/5325305"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 555,
+    "area_km2": 201.35670303543222,
+    "gshhg_area_km2": 201.35670303543222,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#0a142a",
+          "#253651",
+          "#52657c"
+        ],
+        "#b9a18f",
+        "Blackened indigo / steel"
+      ],
+      "S": [
+        [
+          "#0d1523",
+          "#283a58",
+          "#637a9f"
+        ],
+        "#101322",
+        "Blackened indigo / steel"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000491-N",
+      "S": "Bold Mineral 000491-S"
+    },
+    "color_families": {
+      "N": "Blackened indigo / steel",
+      "S": "Blackened indigo / steel"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 32,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 115,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 46,
+        "shadow_distance_px": 15
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 57,
+        "shadow_distance_px": 16
+      }
+    }
+  },
+  {
+    "id": "000492",
+    "letter": "S",
+    "name": "Santa Cruz Island (California)",
+    "slug": "santacruzislandcalifornia",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "reference": [
+      -119.76505,
+      34.0262
+    ],
+    "source_id": "geonames:5393083",
+    "source_name": "Santa Cruz Island",
+    "source_reference": [
+      -119.76505,
+      34.0262
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 789,
+    "area_km2": 257.44064281348744,
+    "gshhg_area_km2": 257.44064281348744,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#102d61",
+          "#345b9b",
+          "#c89630"
+        ],
+        "#272e42",
+        "Cobalt / amber"
+      ],
+      "S": [
+        [
+          "#1e2d54",
+          "#706241",
+          "#d6a64c"
+        ],
+        "#e1a765",
+        "Cobalt / amber"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000492-N",
+      "S": "Bold Mineral 000492-S"
+    },
+    "color_families": {
+      "N": "Cobalt / amber",
+      "S": "Cobalt / amber"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 169,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 252,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 16
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 39,
+        "shadow_distance_px": 8
+      }
+    }
+  },
+  {
+    "id": "000493",
+    "letter": "S",
+    "name": "Santa Rosa Island (California)",
+    "slug": "santarosaislandcalifornia",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "reference": [
+      -120.10096,
+      33.95
+    ],
+    "source_id": "geonames:5393320",
+    "source_name": "Santa Rosa Island",
+    "source_reference": [
+      -120.10096,
+      33.95
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 500,
+    "area_km2": 221.90226497537736,
+    "gshhg_area_km2": 221.90226497537736,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#152d21",
+          "#3e5541",
+          "#7b3041"
+        ],
+        "#c5c6a9",
+        "Forest / Burgundy"
+      ],
+      "S": [
+        [
+          "#210d22",
+          "#482741",
+          "#715063"
+        ],
+        "#271b25",
+        "Forest / Burgundy"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000493-N",
+      "S": "Bold Mineral 000493-S"
+    },
+    "color_families": {
+      "N": "Forest / Burgundy",
+      "S": "Forest / Burgundy"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 306,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 29,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 35,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 46,
+        "shadow_distance_px": 9
+      }
+    }
+  },
+  {
+    "id": "000494",
+    "letter": "S",
+    "name": "San Miguel Island",
+    "slug": "sanmiguelisland",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "reference": [
+      -120.37543,
+      34.03972
+    ],
+    "source_id": "geonames:5392467",
+    "source_name": "San Miguel Island",
+    "source_reference": [
+      -120.37543,
+      34.03972
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 316,
+    "area_km2": 42.66958700681997,
+    "gshhg_area_km2": 42.66958700681997,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#7b8078",
+          "#bfc4b7",
+          "#f3eddb"
+        ],
+        "#303639",
+        "Chalk / asphalt"
+      ],
+      "S": [
+        [
+          "#111518",
+          "#353e43",
+          "#6b7374"
+        ],
+        "#e4e6d9",
+        "Chalk / asphalt"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000494-N",
+      "S": "Bold Mineral 000494-S"
+    },
+    "color_families": {
+      "N": "Chalk / asphalt",
+      "S": "Chalk / asphalt"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 83,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 166,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 42,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 10
+      }
+    }
+  },
+  {
+    "id": "000495",
+    "letter": "S",
+    "name": "San Clemente Island",
+    "slug": "sanclementeisland",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "US",
+    "country": "United States",
+    "region": "California",
+    "reference": [
+      -118.50091,
+      32.90004
+    ],
+    "source_id": "geonames:5391801",
+    "source_name": "San Clemente Island",
+    "source_reference": [
+      -118.50091,
+      32.90004
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 444,
+    "area_km2": 153.7710214682077,
+    "gshhg_area_km2": 153.7710214682077,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#201b0d",
+          "#4b3b19",
+          "#8b7135"
+        ],
+        "#1b2520",
+        "Dark brass"
+      ],
+      "S": [
+        [
+          "#45331b",
+          "#8d6935",
+          "#c6a14e"
+        ],
+        "#c1a57d",
+        "Dark brass"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000495-N",
+      "S": "Bold Mineral 000495-S"
+    },
+    "color_families": {
+      "N": "Dark brass",
+      "S": "Dark brass"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 220,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 303,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 49,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 35,
+        "shadow_distance_px": 11
+      }
+    }
+  },
+  {
+    "id": "000496",
+    "letter": "N",
+    "name": "Niʻihau",
+    "slug": "niihau",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "US",
+    "country": "United States",
+    "region": "Hawaii",
+    "reference": [
+      -160.14917,
+      21.90667
+    ],
+    "source_id": "geonames:5851462",
+    "source_name": "Ni‘ihau",
+    "source_reference": [
+      -160.14917,
+      21.90667
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 479,
+    "area_km2": 195.54207220325577,
+    "gshhg_area_km2": 195.54207220325577,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#103b32",
+          "#187457",
+          "#54ad77"
+        ],
+        "#3d214a",
+        "Electric jade restrained"
+      ],
+      "S": [
+        [
+          "#10291d",
+          "#24563d",
+          "#4f8451"
+        ],
+        "#162d32",
+        "Electric jade restrained"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000496-N",
+      "S": "Bold Mineral 000496-S"
+    },
+    "color_families": {
+      "N": "Electric jade restrained",
+      "S": "Electric jade restrained"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 357,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 80,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 56,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 42,
+        "shadow_distance_px": 12
+      }
+    }
+  },
+  {
+    "id": "000497",
+    "letter": "L",
+    "name": "Lānaʻi",
+    "slug": "lanai",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "US",
+    "country": "United States",
+    "region": "Hawaii",
+    "reference": [
+      -156.92253,
+      20.84341
+    ],
+    "source_id": "geonames:5850056",
+    "source_name": "Lāna‘i",
+    "source_reference": [
+      -156.92253,
+      20.84341
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Lanai City",
+    "largest_settlement_evidence": {
+      "name": "Lanai City",
+      "country": "US",
+      "lon": -156.92399,
+      "lat": 20.82757,
+      "population": 3102,
+      "source": "https://www.geonames.org/5850059"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 560,
+    "area_km2": 374.3978194290938,
+    "gshhg_area_km2": 374.3978194290938,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#38152b",
+          "#672c4c",
+          "#77839e"
+        ],
+        "#bac6cf",
+        "Wine / smoke blue"
+      ],
+      "S": [
+        [
+          "#2b1624",
+          "#62334a",
+          "#975e6b"
+        ],
+        "#37202b",
+        "Wine / smoke blue"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000497-N",
+      "S": "Bold Mineral 000497-S"
+    },
+    "color_families": {
+      "N": "Wine / smoke blue",
+      "S": "Wine / smoke blue"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 134,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 217,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 49,
+        "shadow_distance_px": 13
+      }
+    }
+  },
+  {
+    "id": "000498",
+    "letter": "K",
+    "name": "Kahoʻolawe",
+    "slug": "kahoolawe",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "US",
+    "country": "United States",
+    "region": "Hawaii",
+    "reference": [
+      -156.6,
+      20.55
+    ],
+    "source_id": "geonames:5847357",
+    "source_name": "Kaho‘olawe",
+    "source_reference": [
+      -156.6,
+      20.55
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 402,
+    "area_km2": 122.73857902299785,
+    "gshhg_area_km2": 122.73857902299785,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#6d4117",
+          "#c28c23",
+          "#e9c343"
+        ],
+        "#26382a",
+        "Saffron / ink green"
+      ],
+      "S": [
+        [
+          "#152820",
+          "#38574a",
+          "#9c9b54"
+        ],
+        "#d8d1b4",
+        "Saffron / ink green"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000498-N",
+      "S": "Bold Mineral 000498-S"
+    },
+    "color_families": {
+      "N": "Saffron / ink green",
+      "S": "Saffron / ink green"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 271,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 354,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 56,
+        "shadow_distance_px": 14
+      }
+    }
+  },
+  {
+    "id": "000499",
+    "letter": "A",
+    "name": "Aitutaki",
+    "slug": "aitutaki",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "CK",
+    "country": "Cook Islands",
+    "region": "Southern Cook Islands",
+    "reference": [
+      -159.78713,
+      -18.86142
+    ],
+    "source_id": "geonames:4036508",
+    "source_name": "Aitutaki",
+    "source_reference": [
+      -159.78713,
+      -18.86142
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 143,
+    "area_km2": 17.24299887435057,
+    "gshhg_area_km2": 17.24299887435057,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#476e77",
+          "#a6c5c5",
+          "#f4e8d0"
+        ],
+        "#14262c",
+        "Pearl / sea black"
+      ],
+      "S": [
+        [
+          "#122329",
+          "#36535a",
+          "#739494"
+        ],
+        "#e9c4cb",
+        "Pearl / sea black"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000499-N",
+      "S": "Bold Mineral 000499-S"
+    },
+    "color_families": {
+      "N": "Pearl / sea black",
+      "S": "Pearl / sea black"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 48,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 131,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 52,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 15
+      }
+    }
+  },
+  {
+    "id": "000500",
+    "letter": "M",
+    "name": "Mangaia",
+    "slug": "mangaia",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "CK",
+    "country": "Cook Islands",
+    "region": "Southern Cook Islands",
+    "reference": [
+      -157.91867,
+      -21.92715
+    ],
+    "source_id": "geonames:4035667",
+    "source_name": "Mangaia",
+    "source_reference": [
+      -157.91867,
+      -21.92715
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 155,
+    "area_km2": 51.55930972463952,
+    "gshhg_area_km2": 51.55930972463952,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#241020",
+          "#58233e",
+          "#a63139"
+        ],
+        "#aeb6a1",
+        "Aubergine / scarlet"
+      ],
+      "S": [
+        [
+          "#180f22",
+          "#402545",
+          "#743c61"
+        ],
+        "#261323",
+        "Aubergine / scarlet"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000500-N",
+      "S": "Bold Mineral 000500-S"
+    },
+    "color_families": {
+      "N": "Aubergine / scarlet",
+      "S": "Aubergine / scarlet"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 185,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 268,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 34,
+        "shadow_distance_px": 15
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 16
+      }
+    }
+  },
+  {
+    "id": "000501",
+    "letter": "T",
+    "name": "Tubuai",
+    "slug": "tubuai",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "PF",
+    "country": "French Polynesia",
+    "region": "Austral Islands",
+    "reference": [
+      -149.48032,
+      -23.36653
+    ],
+    "source_id": "geonames:4033252",
+    "source_name": "Tubuaï",
+    "source_reference": [
+      -149.48032,
+      -23.36653
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Mataura",
+    "largest_settlement_evidence": {
+      "name": "Mataura",
+      "country": "PF",
+      "lon": -149.48487,
+      "lat": -23.34722,
+      "population": 913,
+      "source": "https://www.geonames.org/4034228"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 142,
+    "area_km2": 46.188304102459306,
+    "gshhg_area_km2": 46.188304102459306,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#31416a",
+          "#2c716a",
+          "#849e48",
+          "#c09a40",
+          "#a75250"
+        ],
+        "#111a1e",
+        "Muted spectrum on coal"
+      ],
+      "S": [
+        [
+          "#572e3b",
+          "#93614d",
+          "#bcb084",
+          "#d6d4bc"
+        ],
+        "#d4b8aa",
+        "Muted spectrum on coal"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000501-N",
+      "S": "Bold Mineral 000501-S"
+    },
+    "color_families": {
+      "N": "Muted spectrum on coal",
+      "S": "Muted spectrum on coal"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 322,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 45,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 16
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 52,
+        "shadow_distance_px": 8
+      }
+    }
+  },
+  {
+    "id": "000502",
+    "letter": "R",
+    "name": "Rurutu",
+    "slug": "rurutu",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "PF",
+    "country": "French Polynesia",
+    "region": "Austral Islands",
+    "reference": [
+      -151.35542,
+      -22.45704
+    ],
+    "source_id": "geonames:4033685",
+    "source_name": "Rurutu",
+    "source_reference": [
+      -151.35542,
+      -22.45704
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Moerai",
+    "largest_settlement_evidence": {
+      "name": "Moerai",
+      "country": "PF",
+      "lon": -151.34191,
+      "lat": -22.45133,
+      "population": 1044,
+      "source": "https://www.geonames.org/4034188"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 165,
+    "area_km2": 34.56977828705727,
+    "gshhg_area_km2": 34.56977828705727,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#331710",
+          "#6f3320",
+          "#ac6035"
+        ],
+        "#29252b",
+        "Burnt sienna"
+      ],
+      "S": [
+        [
+          "#472019",
+          "#873b2f",
+          "#c06b4d"
+        ],
+        "#b4d2cb",
+        "Burnt sienna"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000502-N",
+      "S": "Bold Mineral 000502-S"
+    },
+    "color_families": {
+      "N": "Burnt sienna",
+      "S": "Burnt sienna"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 99,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 182,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 34,
+        "shadow_distance_px": 9
+      }
+    }
+  },
+  {
+    "id": "000503",
+    "letter": "R",
+    "name": "Raivavae",
+    "slug": "raivavae",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "PF",
+    "country": "French Polynesia",
+    "region": "Austral Islands",
+    "reference": [
+      -147.66667,
+      -23.86667
+    ],
+    "source_id": "geonames:4033738",
+    "source_name": "Raivavae Island",
+    "source_reference": [
+      -147.66667,
+      -23.86667
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 121,
+    "area_km2": 15.671353254568999,
+    "gshhg_area_km2": 15.671353254568999,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#131e3d",
+          "#32456f",
+          "#977ba3"
+        ],
+        "#ddc2a8",
+        "Night ocean / lilac"
+      ],
+      "S": [
+        [
+          "#13152b",
+          "#322e56",
+          "#5c5280"
+        ],
+        "#121b37",
+        "Night ocean / lilac"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000503-N",
+      "S": "Bold Mineral 000503-S"
+    },
+    "color_families": {
+      "N": "Night ocean / lilac",
+      "S": "Night ocean / lilac"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 236,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 319,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 55,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 10
+      }
+    }
+  },
+  {
+    "id": "000504",
+    "letter": "S",
+    "name": "Salt Spring Island",
+    "slug": "saltspringisland",
+    "collection": "Bouvet Mineral · Bold Minerals",
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "British Columbia",
+    "reference": [
+      -123.49061,
+      48.81852
+    ],
+    "source_id": "geonames:12042098",
+    "source_name": "Salt Spring Island",
+    "source_reference": [
+      -123.49061,
+      48.81852
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [
+      "geonames:6139826"
+    ],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Salish Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Ganges",
+    "largest_settlement_evidence": {
+      "name": "Ganges",
+      "country": "CA",
+      "lon": -123.50032,
+      "lat": 48.85342,
+      "population": 6000,
+      "source": "https://www.geonames.org/5959360"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 926,
+    "area_km2": 192.38934295034844,
+    "gshhg_area_km2": 192.38934295034844,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#124235",
+          "#3b8061",
+          "#b7cf9f"
+        ],
+        "#47291e",
+        "Malachite / cream"
+      ],
+      "S": [
+        [
+          "#11251a",
+          "#2b5239",
+          "#678b58"
+        ],
+        "#254639",
+        "Malachite / cream"
+      ]
+    },
+    "background_names": {
+      "N": "Bold Mineral 000504-N",
+      "S": "Bold Mineral 000504-S"
+    },
+    "color_families": {
+      "N": "Malachite / cream",
+      "S": "Malachite / cream"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 13,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 96,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 37,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 11
+      }
+    }
+  }
+]

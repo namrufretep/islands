@@ -1,0 +1,103 @@
+{
+  "id": "000502",
+  "letter": "R",
+  "name": "Rurutu",
+  "slug": "rurutu",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "PF",
+  "country": "French Polynesia",
+  "region": "Austral Islands",
+  "reference": [
+    -151.35542,
+    -22.45704
+  ],
+  "source_id": "geonames:4033685",
+  "source_name": "Rurutu",
+  "source_reference": [
+    -151.35542,
+    -22.45704
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Moerai",
+  "largest_settlement_evidence": {
+    "name": "Moerai",
+    "country": "PF",
+    "lon": -151.34191,
+    "lat": -22.45133,
+    "population": 1044,
+    "source": "https://www.geonames.org/4034188"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 165,
+  "area_km2": 34.56977828705727,
+  "gshhg_area_km2": 34.56977828705727,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#331710",
+        "#6f3320",
+        "#ac6035"
+      ],
+      "#29252b",
+      "Burnt sienna"
+    ],
+    "S": [
+      [
+        "#472019",
+        "#873b2f",
+        "#c06b4d"
+      ],
+      "#b4d2cb",
+      "Burnt sienna"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000502-N",
+    "S": "Bold Mineral 000502-S"
+  },
+  "color_families": {
+    "N": "Burnt sienna",
+    "S": "Burnt sienna"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 99,
+      "relief_mix": 0.44
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 182,
+      "relief_mix": 0.44
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 34,
+      "shadow_distance_px": 9
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "000490",
+  "letter": "C",
+  "name": "Coche Island",
+  "slug": "cocheisland",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "VE",
+  "country": "Venezuela",
+  "region": "Nueva Esparta",
+  "reference": [
+    -63.9312,
+    10.77723
+  ],
+  "source_id": "geonames:3645488",
+  "source_name": "Coche Island",
+  "source_reference": [
+    -63.9312,
+    10.77723
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "San Pedro de Coche",
+  "largest_settlement_evidence": {
+    "name": "San Pedro de Coche",
+    "country": "VE",
+    "lon": -63.99636,
+    "lat": 10.78153,
+    "population": 6704,
+    "source": "https://www.geonames.org/3627798"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 224,
+  "area_km2": 58.15178698711144,
+  "gshhg_area_km2": 58.15178698711144,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#3c1030",
+        "#8e2858",
+        "#ce6888"
+      ],
+      "#173c36",
+      "Raspberry mineral"
+    ],
+    "S": [
+      [
+        "#280c1d",
+        "#67243e",
+        "#a24a64"
+      ],
+      "#e9c5b8",
+      "Raspberry mineral"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000490-N",
+    "S": "Bold Mineral 000490-S"
+  },
+  "color_families": {
+    "N": "Raspberry mineral",
+    "S": "Raspberry mineral"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 255,
+      "relief_mix": 0.44
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 338,
+      "relief_mix": 0.44
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 15
+    }
+  }
+}

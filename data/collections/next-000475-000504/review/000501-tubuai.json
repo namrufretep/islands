@@ -1,0 +1,106 @@
+{
+  "id": "000501",
+  "letter": "T",
+  "name": "Tubuai",
+  "slug": "tubuai",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "PF",
+  "country": "French Polynesia",
+  "region": "Austral Islands",
+  "reference": [
+    -149.48032,
+    -23.36653
+  ],
+  "source_id": "geonames:4033252",
+  "source_name": "Tubuaï",
+  "source_reference": [
+    -149.48032,
+    -23.36653
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Mataura",
+  "largest_settlement_evidence": {
+    "name": "Mataura",
+    "country": "PF",
+    "lon": -149.48487,
+    "lat": -23.34722,
+    "population": 913,
+    "source": "https://www.geonames.org/4034228"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 142,
+  "area_km2": 46.188304102459306,
+  "gshhg_area_km2": 46.188304102459306,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#31416a",
+        "#2c716a",
+        "#849e48",
+        "#c09a40",
+        "#a75250"
+      ],
+      "#111a1e",
+      "Muted spectrum on coal"
+    ],
+    "S": [
+      [
+        "#572e3b",
+        "#93614d",
+        "#bcb084",
+        "#d6d4bc"
+      ],
+      "#d4b8aa",
+      "Muted spectrum on coal"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000501-N",
+    "S": "Bold Mineral 000501-S"
+  },
+  "color_families": {
+    "N": "Muted spectrum on coal",
+    "S": "Muted spectrum on coal"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 322,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 45,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 8
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "000475",
+  "letter": "K",
+  "name": "Krk",
+  "slug": "krk",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "HR",
+  "country": "Croatia",
+  "region": "Kvarner",
+  "reference": [
+    14.61694,
+    45.07528
+  ],
+  "source_id": "geonames:3197206",
+  "source_name": "Otok Krk",
+  "source_reference": [
+    14.61694,
+    45.07528
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Adriatic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Krk",
+  "largest_settlement_evidence": {
+    "name": "Krk",
+    "country": "HR",
+    "lon": 14.57542,
+    "lat": 45.02744,
+    "population": 3935,
+    "source": "https://www.geonames.org/3197208"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1202,
+  "area_km2": 413.70904853449076,
+  "gshhg_area_km2": 413.70904853449076,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#120f12",
+        "#38252c",
+        "#78432a"
+      ],
+      "#d6baa1",
+      "Obsidian / ember"
+    ],
+    "S": [
+      [
+        "#100c0c",
+        "#331b18",
+        "#71352a",
+        "#a55a32"
+      ],
+      "#211917",
+      "Obsidian / ember"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000475-N",
+    "S": "Bold Mineral 000475-S"
+  },
+  "color_families": {
+    "N": "Obsidian / ember",
+    "S": "Obsidian / ember"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 0,
+      "relief_mix": 0.2
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 83,
+      "relief_mix": 0.2
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 34,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 9
+    }
+  }
+}

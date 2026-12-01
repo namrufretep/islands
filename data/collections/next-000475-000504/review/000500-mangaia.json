@@ -1,0 +1,96 @@
+{
+  "id": "000500",
+  "letter": "M",
+  "name": "Mangaia",
+  "slug": "mangaia",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "CK",
+  "country": "Cook Islands",
+  "region": "Southern Cook Islands",
+  "reference": [
+    -157.91867,
+    -21.92715
+  ],
+  "source_id": "geonames:4035667",
+  "source_name": "Mangaia",
+  "source_reference": [
+    -157.91867,
+    -21.92715
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 155,
+  "area_km2": 51.55930972463952,
+  "gshhg_area_km2": 51.55930972463952,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#241020",
+        "#58233e",
+        "#a63139"
+      ],
+      "#aeb6a1",
+      "Aubergine / scarlet"
+    ],
+    "S": [
+      [
+        "#180f22",
+        "#402545",
+        "#743c61"
+      ],
+      "#261323",
+      "Aubergine / scarlet"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000500-N",
+    "S": "Bold Mineral 000500-S"
+  },
+  "color_families": {
+    "N": "Aubergine / scarlet",
+    "S": "Aubergine / scarlet"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 185,
+      "relief_mix": 0.28
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 268,
+      "relief_mix": 0.28
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 34,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 16
+    }
+  }
+}

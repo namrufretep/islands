@@ -1,0 +1,96 @@
+{
+  "id": "000496",
+  "letter": "N",
+  "name": "Niʻihau",
+  "slug": "niihau",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Hawaii",
+  "reference": [
+    -160.14917,
+    21.90667
+  ],
+  "source_id": "geonames:5851462",
+  "source_name": "Ni‘ihau",
+  "source_reference": [
+    -160.14917,
+    21.90667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 479,
+  "area_km2": 195.54207220325577,
+  "gshhg_area_km2": 195.54207220325577,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#103b32",
+        "#187457",
+        "#54ad77"
+      ],
+      "#3d214a",
+      "Electric jade restrained"
+    ],
+    "S": [
+      [
+        "#10291d",
+        "#24563d",
+        "#4f8451"
+      ],
+      "#162d32",
+      "Electric jade restrained"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000496-N",
+    "S": "Bold Mineral 000496-S"
+  },
+  "color_families": {
+    "N": "Electric jade restrained",
+    "S": "Electric jade restrained"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 357,
+      "relief_mix": 0.28
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 80,
+      "relief_mix": 0.28
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 12
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "000478",
+  "letter": "S",
+  "name": "Symi",
+  "slug": "symi",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Dodecanese",
+  "reference": [
+    27.8331,
+    36.59547
+  ],
+  "source_id": "geonames:253857",
+  "source_name": "Nisí Sými",
+  "source_reference": [
+    27.8331,
+    36.59547
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Sými",
+  "largest_settlement_evidence": {
+    "name": "Sými",
+    "country": "GR",
+    "lon": 27.83619,
+    "lat": 36.61547,
+    "population": 2354,
+    "source": "https://www.geonames.org/253858"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 457,
+  "area_km2": 61.66142209145704,
+  "gshhg_area_km2": 61.66142209145704,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#350b1b",
+        "#72122c",
+        "#ab2943"
+      ],
+      "#d0ccd5",
+      "Crimson lacquer"
+    ],
+    "S": [
+      [
+        "#210e19",
+        "#4e1532",
+        "#81384e"
+      ],
+      "#332020",
+      "Crimson lacquer"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000478-N",
+    "S": "Bold Mineral 000478-S"
+  },
+  "color_families": {
+    "N": "Crimson lacquer",
+    "S": "Crimson lacquer"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 51,
+      "relief_mix": 0.44
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 134,
+      "relief_mix": 0.44
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 12
+    }
+  }
+}

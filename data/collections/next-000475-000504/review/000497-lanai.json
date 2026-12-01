@@ -1,0 +1,103 @@
+{
+  "id": "000497",
+  "letter": "L",
+  "name": "Lānaʻi",
+  "slug": "lanai",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Hawaii",
+  "reference": [
+    -156.92253,
+    20.84341
+  ],
+  "source_id": "geonames:5850056",
+  "source_name": "Lāna‘i",
+  "source_reference": [
+    -156.92253,
+    20.84341
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Lanai City",
+  "largest_settlement_evidence": {
+    "name": "Lanai City",
+    "country": "US",
+    "lon": -156.92399,
+    "lat": 20.82757,
+    "population": 3102,
+    "source": "https://www.geonames.org/5850059"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 560,
+  "area_km2": 374.3978194290938,
+  "gshhg_area_km2": 374.3978194290938,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#38152b",
+        "#672c4c",
+        "#77839e"
+      ],
+      "#bac6cf",
+      "Wine / smoke blue"
+    ],
+    "S": [
+      [
+        "#2b1624",
+        "#62334a",
+        "#975e6b"
+      ],
+      "#37202b",
+      "Wine / smoke blue"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000497-N",
+    "S": "Bold Mineral 000497-S"
+  },
+  "color_families": {
+    "N": "Wine / smoke blue",
+    "S": "Wine / smoke blue"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 134,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 217,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 13
+    }
+  }
+}

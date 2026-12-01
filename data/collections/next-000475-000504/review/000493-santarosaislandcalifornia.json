@@ -1,0 +1,96 @@
+{
+  "id": "000493",
+  "letter": "S",
+  "name": "Santa Rosa Island (California)",
+  "slug": "santarosaislandcalifornia",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "US",
+  "country": "United States",
+  "region": "California",
+  "reference": [
+    -120.10096,
+    33.95
+  ],
+  "source_id": "geonames:5393320",
+  "source_name": "Santa Rosa Island",
+  "source_reference": [
+    -120.10096,
+    33.95
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 500,
+  "area_km2": 221.90226497537736,
+  "gshhg_area_km2": 221.90226497537736,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#152d21",
+        "#3e5541",
+        "#7b3041"
+      ],
+      "#c5c6a9",
+      "Forest / Burgundy"
+    ],
+    "S": [
+      [
+        "#210d22",
+        "#482741",
+        "#715063"
+      ],
+      "#271b25",
+      "Forest / Burgundy"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000493-N",
+    "S": "Bold Mineral 000493-S"
+  },
+  "color_families": {
+    "N": "Forest / Burgundy",
+    "S": "Forest / Burgundy"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 306,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 29,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 9
+    }
+  }
+}
