@@ -9,7 +9,7 @@ const amount=n=>formatUnits(BigInt(n),18)+' $KEY';
 export function mountRewardApproval(root,{config,getWallet,policyDigest,enabled}){
  if(!root)return;
  root.hidden=true;
- root.innerHTML='<h3>Creator · Reward approval</h3><p>Review the independently checked round evidence. One wallet confirmation enables all winners to claim.</p><p id="rewardApproveStatus" role="status" aria-live="polite"></p><div id="rewardApproveInput" hidden><label>Reviewed reward bundle (JSON)<input id="rewardApproveFile" type="file" accept=".json,application/json"></label><button id="rewardApproveReview" type="button" class="outline">Review distribution</button></div><div id="rewardApprovePreview" hidden><p id="rewardApproveSummary"></p><ol id="rewardApproveWinners"></ol><p id="rewardApproveCarry"></p><p id="rewardApproveHash"></p><label><input id="rewardApproveConfirm" type="checkbox"> I reviewed the published evidence, ranking and amounts.</label><button id="rewardApproveSend" type="button" disabled>Approve Reward Distribution</button></div>';
+ root.innerHTML='<h3>Creator · Reward approval</h3><p>Review the independently checked round evidence. One wallet confirmation enables all winners to claim.</p><p id="rewardApproveStatus" role="status" aria-live="polite"></p><div id="rewardApproveInput" hidden><button id="rewardApproveReview" type="button" class="outline">Refresh ready round</button><details><summary>Advanced: manual evidence fallback</summary><label>Reviewed reward bundle (JSON)<input id="rewardApproveFile" type="file" accept=".json,application/json"></label></details></div><div id="rewardApprovePreview" hidden><p id="rewardApproveSummary"></p><ol id="rewardApproveWinners"></ol><p id="rewardApproveCarry"></p><p id="rewardApproveHash"></p><label><input id="rewardApproveConfirm" type="checkbox"> I reviewed the published evidence, ranking and amounts.</label><button id="rewardApproveSend" type="button" disabled>Approve Reward Distribution</button></div>';
  const el=id=>root.querySelector('#'+id),status=el('rewardApproveStatus'),input=el('rewardApproveInput'),file=el('rewardApproveFile'),review=el('rewardApproveReview'),preview=el('rewardApprovePreview'),confirm=el('rewardApproveConfirm'),send=el('rewardApproveSend');
  const ready=!!config&&enabled===true&&/^[0-9a-f]{64}$/.test(policyDigest||'');
  const client=ready?createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})}):null;
@@ -17,7 +17,7 @@ export function mountRewardApproval(root,{config,getWallet,policyDigest,enabled}
  const lockKey=config?'islands:reward-finalize:8453:'+config.pool.toLowerCase()+':'+CREATOR_ADDRESS.toLowerCase():'';
  function reset(){snapshot=null;preview.hidden=true;confirm.checked=false;send.disabled=true;}
  function sync(){root.hidden=!same(getWallet().address,CREATOR_ADDRESS);if(root.hidden){reset();file.value='';}else if(!ready)status.textContent='Reward approval not enabled yet.';input.hidden=!ready;}
- document.addEventListener('islands-wallet-changed',()=>{reset();file.value='';sync();});
+ document.addEventListener('islands-wallet-changed',()=>{reset();file.value='';sync();if(ready&&!root.hidden&&!busy)void review.onclick?.();});
  sync();
  if(!ready)return;
  function lock(v){busy=v;review.disabled=v;file.disabled=v;confirm.disabled=v;send.disabled=v||!confirm.checked||!snapshot;}
@@ -36,13 +36,28 @@ export function mountRewardApproval(root,{config,getWallet,policyDigest,enabled}
   if(busy)return;reset();lock(true);
   try{
    const w=getWallet();await assertWallet(w);await pending();
-   const selected=file.files?.[0];if(!selected||selected.size>20_000_000)throw Error('Choose a reviewed JSON bundle (max 20 MB).');
-   const bundle=JSON.parse(await selected.text()),s=validateApprovalBundle(bundle,config,policyDigest);await assertLive(s);await assertWallet(w);
+   const selected=file.files?.[0];let bundle;
+   if(selected){if(selected.size>3_000_000)throw Error('Evidence file too large.');bundle=JSON.parse(await selected.text());}
+   else{
+    status.textContent='Checking completed reward rounds…';
+    const tip=await client.getBlock({blockTag:'finalized'});if(typeof tip.number!=='bigint')throw Error('Finalized block unavailable.');
+    const read=(functionName,args=[])=>client.readContract({address:config.pool,abi,functionName,args,blockNumber:tip.number});
+    const last=(await read('paidPurchases'))/100n;if(last>10000n)throw Error('Round scan limit exceeded.');
+    let round=null;
+    for(let i=1n;i<=last;i++){const [,close,done]=await read('rounds',[i]);if(!done){if(close>0n&&tip.number>=close+256n)round=i;break;}}
+    if(round===null){status.textContent='No reward round ready for approval yet.';return;}
+    status.textContent='Loading verified ranking for round '+round+'…';
+    const response=await fetch('/api/reward-round?round='+round,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+    if(response.status===404){status.textContent='Round '+round+' is awaiting verified evidence. Refresh later.';return;}
+    if(!response.ok)throw Error('Verified ranking unavailable.');
+    bundle=await response.json();if(bundle?.evidence?.round!==String(round))throw Error('Wrong round returned.');
+   }
+   const s=validateApprovalBundle(bundle,config,policyDigest);await assertLive(s);await assertWallet(w);
    snapshot={...s,w};el('rewardApproveSummary').textContent='Round '+s.round+' · '+amount(s.funds)+' · Snapshot block '+s.close;
    const list=el('rewardApproveWinners');list.replaceChildren();for(const r of s.allocation){const li=root.ownerDocument.createElement('li');li.textContent=(r.winner===zeroAddress?'Unfilled place':r.winner)+' — '+amount(r.amountAtoms);list.append(li);}
    el('rewardApproveCarry').textContent='Carry forward: '+amount(s.carry);
    el('rewardApproveHash').textContent='Evidence hash: '+s.evidenceHash;preview.hidden=false;
-   status.textContent='Reviewed bundle matches local ranking and live round. Verify published evidence independently before confirming.';
+   status.textContent='Reviewed bundle matches local ranking and live round. Check the published evidence before confirming.';
   }catch(e){status.textContent=e.shortMessage||e.message||'Review unavailable.';}finally{lock(false);}
  };
  send.onclick=async()=>{
@@ -65,4 +80,5 @@ export function mountRewardApproval(root,{config,getWallet,policyDigest,enabled}
    status.textContent='Round '+s.round+' approved. Winners can now claim their rewards. Transaction: '+hash;
   }catch(e){status.textContent=(e.shortMessage||e.message||'Approval not confirmed.')+' Check wallet before retrying.';}finally{lock(false);}
  };
+ if(!root.hidden)void review.onclick();
 }
