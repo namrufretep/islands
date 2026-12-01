@@ -180,7 +180,15 @@ for c in configs:
   shadow=Image.new('RGBA',(2048,2048),tuple(np.maximum(hexrgb(background)*.36,8).astype('uint8'))+(0,));shadow.putalpha(blurred)
   offset=shadow_offset(design['azimuth_degrees'],design['shadow_distance_px']) if a.variable_lighting else (4,7) if a.style=='bouvet-original' else (11,19)
   canvas.alpha_composite(shadow,dest=offset)
-  if a.smooth_coast:art=Image.composite(Image.new('RGB',art.size,darkest(palette)),art,inner_rim(current_alpha,width=3.4,opacity=1.0) if a.edition_dir.startswith('bouvet-mineral') else inner_rim(current_alpha))
+  if a.smooth_coast:
+   if a.edition_dir.startswith('bouvet-mineral-composed'):
+    # Full-opacity inner rim with fractional edge, equivalent to the approved
+    # 3.4-pixel corrected contour. Do not change any historical rendering mode.
+    ca=np.asarray(current_alpha,dtype=np.float32)/255
+    dist=distance_transform_edt(ca>=.5)
+    rim=Image.fromarray(np.rint(np.clip(3.4+.5-dist,0,1)*ca*255).astype('uint8'))
+   else:rim=inner_rim(current_alpha,width=3.4,opacity=1.0) if a.edition_dir.startswith('bouvet-mineral') else inner_rim(current_alpha)
+   art=Image.composite(Image.new('RGB',art.size,darkest(palette)),art,rim)
   art=art.convert('RGBA');art.putalpha(current_alpha);canvas.alpha_composite(art)
   if current_water:
    surface=Image.new('RGBA',(2048,2048),tuple(np.clip(hexrgb(background)*.96,0,255).astype('uint8'))+(255,));surface.putalpha(current_water);canvas.alpha_composite(surface)
