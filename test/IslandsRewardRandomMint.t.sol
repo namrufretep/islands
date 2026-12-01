@@ -44,7 +44,7 @@ contract IslandsRewardRandomMintTest is Test {
     function setUp() public {
         vm.chainId(8453);vm.warp(1000);vm.roll(1000);
         MintTestKey template=new MintTestKey();vm.etch(KEY,address(template).code);key=MintTestKey(KEY);
-        nft=new IslandsRewardLaunch(address(0xC1));entropy=new MockRewardEntropy();key.mint(alice,2000000 ether);vm.deal(alice,1 ether);
+        nft=new IslandsRewardLaunch(CREATOR);entropy=new MockRewardEntropy();key.mint(alice,2000000 ether);vm.deal(alice,1 ether);
         vm.prank(alice);key.approve(address(nft),type(uint256).max);
         key.mint(carol,2000000 ether);vm.deal(carol,1 ether);
         vm.prank(carol);key.approve(address(nft),type(uint256).max);
