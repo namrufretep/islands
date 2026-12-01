@@ -37,7 +37,7 @@ export function checkoutConfig(env){
  if(env.VITE_ISLANDS_KEY_CHECKOUT_ENABLED!=='true')return null;
  const collection=env.VITE_ISLANDS_COLLECTION_ADDRESS,codeHash=env.VITE_ISLANDS_COLLECTION_CODE_HASH;
  const pool=env.VITE_ISLANDS_REWARD_POOL_ADDRESS,poolCodeHash=env.VITE_ISLANDS_REWARD_POOL_CODE_HASH,rankingVerifier=env.VITE_ISLANDS_RANKING_VERIFIER;
- if(!validAddress(collection)||!hash32(codeHash)||!validAddress(pool)||same(pool,collection)||!hash32(poolCodeHash)||!validAddress(rankingVerifier)||same(rankingVerifier,CREATOR_ADDRESS)||same(rankingVerifier,collection)||same(rankingVerifier,pool))return null;
+ if(!validAddress(collection)||!hash32(codeHash)||!validAddress(pool)||same(pool,collection)||!hash32(poolCodeHash)||!validAddress(rankingVerifier)||!same(rankingVerifier,CREATOR_ADDRESS)||same(rankingVerifier,collection)||same(rankingVerifier,pool))return null;
  return {collection,codeHash,pool,poolCodeHash,rankingVerifier};
 }
 export function normalizeSelection({mode,editionId,regionLabel}){
