@@ -1,0 +1,226 @@
+{
+  "id": "000336",
+  "letter": "L",
+  "name": "Lismore",
+  "slug": "lismore",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Inner Hebrides",
+  "reference": [
+    -5.55,
+    56.48333
+  ],
+  "source_id": "geonames:2644406",
+  "source_name": "Lismore Island",
+  "source_reference": [
+    -5.55,
+    56.48333
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Loch Linnhe",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 186,
+  "area_km2": 24.67960497865887,
+  "gshhg_area_km2": 24.67960497865887,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2f4550",
+        "#722774",
+        "#7d7e38",
+        "#46798c",
+        "#955884",
+        "#a79661",
+        "#779aad",
+        "#ce71cc",
+        "#d4d487"
+      ],
+      "#b05e67",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#b72935",
+        "#aecc2f",
+        "#53a1c1",
+        "#d55a80",
+        "#b3d178",
+        "#8cb7d7",
+        "#e19ca0",
+        "#d0e6b1",
+        "#c3daee",
+        "#f3d8e4"
+      ],
+      "#deede0",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 039",
+    "S": "World Chromatic 040"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Smoky pigment",
+    "field_mode": "halo",
+    "field_angle_degrees": 225.13488075078575,
+    "phase": 5.366514096872303,
+    "centre_x": 0.5634645717245562,
+    "centre_y": 0.0018677010658502136,
+    "hue_families": [
+      "Hue 206°",
+      "Hue 311°",
+      "Hue 49°"
+    ],
+    "palette_stop_count": 9,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 16
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -5.28387975692749,
+  "max_land_elevation_m": 118.81745147705078,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1984/1263.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1984/1264.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1984/1265.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1984/1266.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1985/1263.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1985/1264.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1985/1265.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1985/1266.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1986/1263.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1986/1264.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1986/1265.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/1986/1266.tif"
+  ],
+  "resolution_m": 25.812189834235895,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=56.48333 +lon_0=-5.55 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -3135.425827857858,
+    -2550.5290266591164,
+    7429.5693359721545,
+    8682.935989200345
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 6.453047458558974,
+  "artwork_print_scale_denominator": 76217.09596723197,
+  "color_mood": "Smoky pigment",
+  "background": "#b05e67",
+  "background_name": "World Chromatic 039",
+  "color_family": "Multicolor",
+  "palette": [
+    "#2f4550",
+    "#722774",
+    "#7d7e38",
+    "#46798c",
+    "#955884",
+    "#a79661",
+    "#779aad",
+    "#ce71cc",
+    "#d4d487"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 48,
+    "shadow_distance_px": 15,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -11,
+      -11
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "6e4624c3511c59a9202aca389da9b1d00f687a049803a37103caa7fa0e8e8d56",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 9,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "1f5e2418b67b5be548d42c3bbb9b222405125862ae7b513318f53c704bb7dfa5",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#2f4550",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "1f5e2418b67b5be548d42c3bbb9b222405125862ae7b513318f53c704bb7dfa5",
+  "contour": {
+    "id": "000336",
+    "name": "Lismore",
+    "original_image": "/drafts/000336/alphabet-organic-coast-20261130/000336-N-draft.png",
+    "edition": "N",
+    "contour_color": "#2f4550",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 19586,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "1f5e2418b67b5be548d42c3bbb9b222405125862ae7b513318f53c704bb7dfa5",
+    "contour_base_sha256": "1f5e2418b67b5be548d42c3bbb9b222405125862ae7b513318f53c704bb7dfa5",
+    "organic_base_used": true,
+    "new_sha256": "6e4624c3511c59a9202aca389da9b1d00f687a049803a37103caa7fa0e8e8d56",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

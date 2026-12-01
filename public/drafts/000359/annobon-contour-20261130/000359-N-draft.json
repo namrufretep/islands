@@ -1,0 +1,224 @@
+{
+  "id": "000359",
+  "letter": "L",
+  "name": "Leyte",
+  "slug": "leyte",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PH",
+  "country": "Philippines",
+  "region": "Eastern Visayas",
+  "reference": [
+    124.87607,
+    10.85957
+  ],
+  "source_id": "geonames:1706802",
+  "source_name": "Leyte Island",
+  "source_reference": [
+    124.87607,
+    10.85957
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Camotes Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Tacloban",
+  "largest_settlement_evidence": {
+    "name": "Tacloban",
+    "country": "PH",
+    "lon": 125.00472,
+    "lat": 11.24333,
+    "population": 259353,
+    "source": "https://www.geonames.org/1684712"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 4175,
+  "area_km2": 7058.655217038127,
+  "gshhg_area_km2": 7058.655217038127,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#271f07",
+        "#056935",
+        "#5708a5",
+        "#c2cd20",
+        "#48e56f",
+        "#cb7af2",
+        "#f3f3b9"
+      ],
+      "#0d1521",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#145857",
+        "#33167d",
+        "#946c27",
+        "#25a4bf",
+        "#713dce",
+        "#db9459",
+        "#77bde5",
+        "#b290f3"
+      ],
+      "#351d29",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 085",
+    "S": "World Chromatic 086"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Ink and acid",
+    "field_mode": "confluence",
+    "field_angle_degrees": 29.830062931798032,
+    "phase": 5.3769931647139595,
+    "centre_x": 0.6065455823864071,
+    "centre_y": -0.36150393081991405,
+    "hue_families": [
+      "Hue 52°",
+      "Hue 139°",
+      "Hue 280°"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -104.9649658203125,
+  "max_land_elevation_m": 1226.1800537109375,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/432/239.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/432/240.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/432/241.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/433/239.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/433/240.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/433/241.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/434/239.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/434/240.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/434/241.tif"
+  ],
+  "resolution_m": 396.8424243946935,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=10.85957 +lon_0=124.87607 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -64439.11016523896,
+    -94569.8100166245,
+    42737.54728830298,
+    78136.01307994613
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 99.21060609867338,
+  "artwork_print_scale_denominator": 1171778.8121890556,
+  "color_mood": "Ink and acid",
+  "background": "#0d1521",
+  "background_name": "World Chromatic 085",
+  "color_family": "Multicolor",
+  "palette": [
+    "#271f07",
+    "#056935",
+    "#5708a5",
+    "#c2cd20",
+    "#48e56f",
+    "#cb7af2",
+    "#f3f3b9"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 48,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -13,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "79c7c51661528253c22931d67e8020b1b13a2859fd3bdd541f5f5ca83ddd2d46",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "0579d84892af96b4af44e7ad3589287dceaf55dc047164ed22cfc74c97a89221",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#271f07",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "0579d84892af96b4af44e7ad3589287dceaf55dc047164ed22cfc74c97a89221",
+  "contour": {
+    "id": "000359",
+    "name": "Leyte",
+    "original_image": "/drafts/000359/alphabet-organic-coast-20261130/000359-N-draft.png",
+    "edition": "N",
+    "contour_color": "#271f07",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 25510,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "0579d84892af96b4af44e7ad3589287dceaf55dc047164ed22cfc74c97a89221",
+    "contour_base_sha256": "0579d84892af96b4af44e7ad3589287dceaf55dc047164ed22cfc74c97a89221",
+    "organic_base_used": true,
+    "new_sha256": "79c7c51661528253c22931d67e8020b1b13a2859fd3bdd541f5f5ca83ddd2d46",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

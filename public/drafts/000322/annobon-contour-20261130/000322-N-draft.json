@@ -1,0 +1,233 @@
+{
+  "id": "000322",
+  "letter": "A",
+  "name": "Averøya",
+  "slug": "averoya",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "NO",
+  "country": "Norway",
+  "region": "Møre og Romsdal",
+  "reference": [
+    7.55631,
+    62.98723
+  ],
+  "source_id": "geonames:3162232",
+  "source_name": "Averøya",
+  "source_reference": [
+    7.55631,
+    62.98723
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Norwegian Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Bruhagen",
+  "largest_settlement_evidence": {
+    "name": "Bruhagen",
+    "country": "NO",
+    "lon": 7.63416,
+    "lat": 63.05259,
+    "population": 0,
+    "source": "https://www.geonames.org/7626372"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 857,
+  "area_km2": 171.51663984884524,
+  "gshhg_area_km2": 171.51663984884524,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#320b2a",
+        "#402915",
+        "#104b5b",
+        "#6f135c",
+        "#846015",
+        "#207a90",
+        "#ae196d",
+        "#b4662a",
+        "#29accc"
+      ],
+      "#13190f",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#326421",
+        "#2a786b",
+        "#992582",
+        "#78ab30",
+        "#3dbb9c",
+        "#c35294",
+        "#a5d161",
+        "#6ce0e3",
+        "#df8dbd",
+        "#c5e6a3"
+      ],
+      "#3e1c59",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 011",
+    "S": "World Chromatic 012"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Dark iridescence",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 151.67215146762882,
+    "phase": 1.9865610497317316,
+    "centre_x": 0.5567226831877335,
+    "centre_y": -0.5739088800598214,
+    "hue_families": [
+      "Hue 316°",
+      "Hue 31°",
+      "Hue 180°"
+    ],
+    "palette_stop_count": 9,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 12
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -0.33548036217689514,
+  "max_land_elevation_m": 737.7868041992188,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1065/557.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1065/558.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1065/559.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1066/557.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1066/558.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1066/559.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1067/557.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1067/558.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1067/559.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1068/557.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1068/558.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1068/559.tif"
+  ],
+  "resolution_m": 46.96466389753911,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=62.98723 +lon_0=7.55631 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -10507.054601608455,
+    -5777.145174382368,
+    8671.026656441934,
+    14661.876553826653
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 11.741165974384778,
+  "artwork_print_scale_denominator": 138675.18867383595,
+  "color_mood": "Dark iridescence",
+  "background": "#13190f",
+  "background_name": "World Chromatic 011",
+  "color_family": "Multicolor",
+  "palette": [
+    "#320b2a",
+    "#402915",
+    "#104b5b",
+    "#6f135c",
+    "#846015",
+    "#207a90",
+    "#ae196d",
+    "#b4662a",
+    "#29accc"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 36,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      8,
+      -8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "9cb1f15d34554c1ad968481830025b5f905199919d8eb747da36bc73f4115e84",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 9,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "da09f3b5add894aa1dc2059deba04dbcf80c0d402a4d796215e41b44e77ad9ce",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#320b2a",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "da09f3b5add894aa1dc2059deba04dbcf80c0d402a4d796215e41b44e77ad9ce",
+  "contour": {
+    "id": "000322",
+    "name": "Averøya",
+    "original_image": "/drafts/000322/alphabet-organic-coast-20261130/000322-N-draft.png",
+    "edition": "N",
+    "contour_color": "#320b2a",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 37137,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "da09f3b5add894aa1dc2059deba04dbcf80c0d402a4d796215e41b44e77ad9ce",
+    "contour_base_sha256": "da09f3b5add894aa1dc2059deba04dbcf80c0d402a4d796215e41b44e77ad9ce",
+    "organic_base_used": true,
+    "new_sha256": "9cb1f15d34554c1ad968481830025b5f905199919d8eb747da36bc73f4115e84",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

@@ -1,0 +1,244 @@
+{
+  "id": "000364",
+  "letter": "S",
+  "name": "Sakhalin",
+  "slug": "sakhalin",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "RU",
+  "country": "Russia",
+  "region": "Sakhalin Oblast",
+  "reference": [
+    143.0,
+    51.0
+  ],
+  "source_id": "geonames:2121530",
+  "source_name": "Sakhalin",
+  "source_reference": [
+    143.0,
+    51.0
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Sea of Okhotsk",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Yuzhno-Sakhalinsk",
+  "largest_settlement_evidence": {
+    "name": "Yuzhno-Sakhalinsk",
+    "country": "RU",
+    "lon": 142.73559,
+    "lat": 46.9543,
+    "population": 198973,
+    "source": "https://www.geonames.org/2119441"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 20806,
+  "area_km2": 74612.82585373193,
+  "gshhg_area_km2": 74612.82585373193,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 3,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#5e212f",
+        "#5d6b2f",
+        "#326484",
+        "#973a5e",
+        "#79af3f",
+        "#5c70ad",
+        "#b86c8a",
+        "#abbf80",
+        "#889cd3"
+      ],
+      "#64aa72",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#2eb235",
+        "#37a0c4",
+        "#d83cca",
+        "#59d560",
+        "#68c6e0",
+        "#e083d8",
+        "#a1dda0",
+        "#b0d4e7",
+        "#f2bfe6",
+        "#d9f2de"
+      ],
+      "#ebdeed",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 095",
+    "S": "World Chromatic 096"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Mist and fluorescence",
+    "field_mode": "sweeping",
+    "field_angle_degrees": 287.07635609452024,
+    "phase": 0.26798195303717004,
+    "centre_x": 0.16938415311086485,
+    "centre_y": -0.31818341413906254,
+    "hue_families": [
+      "Hue 124°",
+      "Hue 202°",
+      "Hue 315°"
+    ],
+    "palette_stop_count": 10,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 16
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -58.767417907714844,
+  "max_land_elevation_m": 1126.7132568359375,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/55/20.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/55/21.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/55/22.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/55/23.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/56/20.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/56/21.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/56/22.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/56/23.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/57/20.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/57/21.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/57/22.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/57/23.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/58/20.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/58/21.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/58/22.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/58/23.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/59/20.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/59/21.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/59/22.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/59/23.tif"
+  ],
+  "resolution_m": 2180.7517850888576,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=51.0 +lon_0=143.0 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -94848.04112530824,
+    -567467.5025469717,
+    128708.65661177656,
+    381595.67432369926
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 545.1879462722144,
+  "artwork_print_scale_denominator": 6439227.711876548,
+  "color_mood": "Mist and fluorescence",
+  "background": "#ebdeed",
+  "background_name": "World Chromatic 096",
+  "color_family": "Multicolor",
+  "palette": [
+    "#2eb235",
+    "#37a0c4",
+    "#d83cca",
+    "#59d560",
+    "#68c6e0",
+    "#e083d8",
+    "#a1dda0",
+    "#b0d4e7",
+    "#f2bfe6",
+    "#d9f2de"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 56,
+    "shadow_distance_px": 16,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -16,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "fcf44099c8524a0fb00420edff3493a60c4e6cfa1018413d1c5800902269b621",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 10,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "c7a7ee7ab1454bbbda9e712cc311ca4d5ce8cbf4c2f603adcd6e7c4623a4cf58",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#d83cca",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "c7a7ee7ab1454bbbda9e712cc311ca4d5ce8cbf4c2f603adcd6e7c4623a4cf58",
+  "contour": {
+    "id": "000364",
+    "name": "Sakhalin",
+    "original_image": "/drafts/000364/alphabet-organic-coast-20261130/000364-S-draft.png",
+    "edition": "S",
+    "contour_color": "#2eb235",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 17405,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "c7a7ee7ab1454bbbda9e712cc311ca4d5ce8cbf4c2f603adcd6e7c4623a4cf58",
+    "contour_base_sha256": "c7a7ee7ab1454bbbda9e712cc311ca4d5ce8cbf4c2f603adcd6e7c4623a4cf58",
+    "organic_base_used": true,
+    "new_sha256": "fcf44099c8524a0fb00420edff3493a60c4e6cfa1018413d1c5800902269b621",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

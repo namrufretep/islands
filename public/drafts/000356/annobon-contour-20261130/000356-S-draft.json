@@ -1,0 +1,224 @@
+{
+  "id": "000356",
+  "letter": "K",
+  "name": "Karkar",
+  "slug": "karkar",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PG",
+  "country": "Papua New Guinea",
+  "region": "Madang",
+  "reference": [
+    145.97483,
+    -4.64093
+  ],
+  "source_id": "geonames:2094547",
+  "source_name": "Karkar Island",
+  "source_reference": [
+    145.97483,
+    -4.64093
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bismarck Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 438,
+  "area_km2": 405.4265622924126,
+  "gshhg_area_km2": 405.4265622924126,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#542b4f",
+        "#634838",
+        "#3d7a50",
+        "#8b438f",
+        "#b1613c",
+        "#48c18a",
+        "#c95bc1",
+        "#c28c7d",
+        "#8ad1a8"
+      ],
+      "#64ae60",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#7cad33",
+        "#39bbc1",
+        "#8253c2",
+        "#98d15d",
+        "#73c6d5",
+        "#a87de6",
+        "#b6e29b",
+        "#b0dfe7",
+        "#dac2ef",
+        "#e8f3d8"
+      ],
+      "#e0e3eb",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 079",
+    "S": "World Chromatic 080"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Mist and fluorescence",
+    "field_mode": "sweeping",
+    "field_angle_degrees": 213.77635103323132,
+    "phase": 0.1362902561508085,
+    "centre_x": -0.40494368845695905,
+    "centre_y": -0.5070817058624243,
+    "hue_families": [
+      "Hue 84°",
+      "Hue 179°",
+      "Hue 274°"
+    ],
+    "palette_stop_count": 10,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 16
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -178.01580810546875,
+  "max_land_elevation_m": 1816.8861083984375,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1853/1049.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1853/1050.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1853/1051.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1854/1049.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1854/1050.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1854/1051.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1855/1049.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1855/1050.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1855/1051.tif"
+  ],
+  "resolution_m": 59.93823192679163,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-4.64093 +lon_0=145.97483 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -10842.271353354527,
+    -12942.871497327604,
+    10236.015703326215,
+    13142.247037212115
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 14.984557981697908,
+  "artwork_print_scale_denominator": 176982.96828777058,
+  "color_mood": "Mist and fluorescence",
+  "background": "#e0e3eb",
+  "background_name": "World Chromatic 080",
+  "color_family": "Multicolor",
+  "palette": [
+    "#7cad33",
+    "#39bbc1",
+    "#8253c2",
+    "#98d15d",
+    "#73c6d5",
+    "#a87de6",
+    "#b6e29b",
+    "#b0dfe7",
+    "#dac2ef",
+    "#e8f3d8"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 36,
+    "shadow_distance_px": 16,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -16,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "3a315ef24fef190c95db8e22cff193d92a55a4ae07afa782988a00ff7c49f3b5",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 10,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "04ba2efd04a82623a7901b2bd6e4a1048b68e4a8ede67a261057c6338b50f21b",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#8253c2",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "04ba2efd04a82623a7901b2bd6e4a1048b68e4a8ede67a261057c6338b50f21b",
+  "contour": {
+    "id": "000356",
+    "name": "Karkar",
+    "original_image": "/drafts/000356/alphabet-organic-coast-20261130/000356-S-draft.png",
+    "edition": "S",
+    "contour_color": "#7cad33",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 18872,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "04ba2efd04a82623a7901b2bd6e4a1048b68e4a8ede67a261057c6338b50f21b",
+    "contour_base_sha256": "04ba2efd04a82623a7901b2bd6e4a1048b68e4a8ede67a261057c6338b50f21b",
+    "organic_base_used": true,
+    "new_sha256": "3a315ef24fef190c95db8e22cff193d92a55a4ae07afa782988a00ff7c49f3b5",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

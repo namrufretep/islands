@@ -1,0 +1,231 @@
+{
+  "id": "000339",
+  "letter": "O",
+  "name": "Orkney Mainland",
+  "slug": "orkneymainland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Orkney",
+  "reference": [
+    -3.25,
+    59.0
+  ],
+  "source_id": "geonames:2643176",
+  "source_name": "Mainland",
+  "source_reference": [
+    -3.25,
+    59.0
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Kirkwall",
+  "largest_settlement_evidence": {
+    "name": "Kirkwall",
+    "country": "GB",
+    "lon": -2.95873,
+    "lat": 58.98479,
+    "population": 7150,
+    "source": "https://www.geonames.org/2645198"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1652,
+  "area_km2": 596.3531695169162,
+  "gshhg_area_km2": 596.3531695169162,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#2c0222",
+        "#683806",
+        "#1c9245",
+        "#d6189f",
+        "#f0813c",
+        "#78f4bf",
+        "#f2bae9"
+      ],
+      "#101e10",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#435615",
+        "#1a795c",
+        "#a11b6b",
+        "#63c71c",
+        "#26e5a4",
+        "#e54edc",
+        "#b1ed6e",
+        "#93f0db"
+      ],
+      "#1e163c",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 045",
+    "S": "World Chromatic 046"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Ink and acid",
+    "field_mode": "confluence",
+    "field_angle_degrees": 358.0761503620819,
+    "phase": 2.5904123751510224,
+    "centre_x": 0.2753212968474674,
+    "centre_y": -0.1535664821918553,
+    "hue_families": [
+      "Hue 311°",
+      "Hue 23°",
+      "Hue 152°"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -43.15446090698242,
+  "max_land_elevation_m": 255.28932189941406,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/501/301.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/501/302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/501/303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/501/304.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/502/301.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/502/302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/502/303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/502/304.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/503/301.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/503/302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/503/303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/503/304.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/504/301.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/504/302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/504/303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/504/304.tif"
+  ],
+  "resolution_m": 108.28141907506256,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=59.0 +lon_0=-3.25 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -6756.562824522375,
+    -29903.549370248733,
+    31503.956290972455,
+    17220.524211218493
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 27.07035476876564,
+  "artwork_print_scale_denominator": 319728.59963109024,
+  "color_mood": "Ink and acid",
+  "background": "#101e10",
+  "background_name": "World Chromatic 045",
+  "color_family": "Multicolor",
+  "palette": [
+    "#2c0222",
+    "#683806",
+    "#1c9245",
+    "#d6189f",
+    "#f0813c",
+    "#78f4bf",
+    "#f2bae9"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "left",
+    "azimuth_degrees": 270,
+    "elevation_degrees": 44,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -1.0,
+      1.8369701987210297e-16
+    ],
+    "shadow_offset_px": [
+      13,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "88019aba0a0719b20bdea4f92d2a8c07d8dc35dbbbd4c11129a88fabee2bf12a",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "52adc30b2d5febf50c1332b7f24b4d0bd9a1cc5f0e862c785b8c96ba72dd3962",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#2c0222",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "52adc30b2d5febf50c1332b7f24b4d0bd9a1cc5f0e862c785b8c96ba72dd3962",
+  "contour": {
+    "id": "000339",
+    "name": "Orkney Mainland",
+    "original_image": "/drafts/000339/alphabet-organic-coast-20261130/000339-N-draft.png",
+    "edition": "N",
+    "contour_color": "#2c0222",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 34698,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "52adc30b2d5febf50c1332b7f24b4d0bd9a1cc5f0e862c785b8c96ba72dd3962",
+    "contour_base_sha256": "52adc30b2d5febf50c1332b7f24b4d0bd9a1cc5f0e862c785b8c96ba72dd3962",
+    "organic_base_used": true,
+    "new_sha256": "88019aba0a0719b20bdea4f92d2a8c07d8dc35dbbbd4c11129a88fabee2bf12a",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

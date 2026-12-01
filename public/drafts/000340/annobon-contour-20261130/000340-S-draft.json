@@ -1,0 +1,228 @@
+{
+  "id": "000340",
+  "letter": "S",
+  "name": "Samothrace",
+  "slug": "samothrace",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "North Aegean",
+  "reference": [
+    25.58309,
+    40.45818
+  ],
+  "source_id": "geonames:734358",
+  "source_name": "Samothrace",
+  "source_reference": [
+    25.58309,
+    40.45818
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Kamariótissa",
+  "largest_settlement_evidence": {
+    "name": "Kamariótissa",
+    "country": "GR",
+    "lon": 25.47456,
+    "lat": 40.47501,
+    "population": 1022,
+    "source": "https://www.geonames.org/736017"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 373,
+  "area_km2": 184.61843886842607,
+  "gshhg_area_km2": 184.61843886842607,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#292d56",
+        "#6d2d6e",
+        "#79733d",
+        "#3f4993",
+        "#ac41a0",
+        "#b9a150",
+        "#627cc2",
+        "#c476c9",
+        "#cbbd90"
+      ],
+      "#a96566",
+      "Smoky pigment"
+    ],
+    "S": [
+      [
+        "#a1503f",
+        "#86cd2d",
+        "#53abc2",
+        "#d95855",
+        "#8edd6c",
+        "#8cc2d7",
+        "#ea9c93",
+        "#bce8af",
+        "#c6e1ea",
+        "#f1dfda"
+      ],
+      "#daf1de",
+      "Mist and fluorescence"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 047",
+    "S": "World Chromatic 048"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Mist and fluorescence",
+    "field_mode": "sweeping",
+    "field_angle_degrees": 348.3912828951116,
+    "phase": 2.456295468499506,
+    "centre_x": 0.05197082632650574,
+    "centre_y": 0.3896155734265848,
+    "hue_families": [
+      "Hue 4°",
+      "Hue 95°",
+      "Hue 201°"
+    ],
+    "palette_stop_count": 10,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 16
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -134.47894287109375,
+  "max_land_elevation_m": 1587.88134765625,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1168/771.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1168/772.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1169/771.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1169/772.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1170/771.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1170/772.tif"
+  ],
+  "resolution_m": 50.166849886846826,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=40.45818 +lon_0=25.58309 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -11815.631660151696,
+    -7435.2006691837605,
+    10016.981410604045,
+    5893.322828320732
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 12.541712471711707,
+  "artwork_print_scale_denominator": 148130.4622643115,
+  "color_mood": "Mist and fluorescence",
+  "background": "#daf1de",
+  "background_name": "World Chromatic 048",
+  "color_family": "Multicolor",
+  "palette": [
+    "#a1503f",
+    "#86cd2d",
+    "#53abc2",
+    "#d95855",
+    "#8edd6c",
+    "#8cc2d7",
+    "#ea9c93",
+    "#bce8af",
+    "#c6e1ea",
+    "#f1dfda"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 42,
+    "shadow_distance_px": 16,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -16,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "2e383aaef98ff2d5bc59e0d09f8ce47a57757a4e8f204464caf366a7a7f467d9",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 10,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "f9ca156c9baeb61e355a60cb008e7cc651764e7fd75c26578a5c12374ba3e2e8",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#a1503f",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "f9ca156c9baeb61e355a60cb008e7cc651764e7fd75c26578a5c12374ba3e2e8",
+  "contour": {
+    "id": "000340",
+    "name": "Samothrace",
+    "original_image": "/drafts/000340/alphabet-organic-coast-20261130/000340-S-draft.png",
+    "edition": "S",
+    "contour_color": "#a1503f",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 15808,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "f9ca156c9baeb61e355a60cb008e7cc651764e7fd75c26578a5c12374ba3e2e8",
+    "contour_base_sha256": "f9ca156c9baeb61e355a60cb008e7cc651764e7fd75c26578a5c12374ba3e2e8",
+    "organic_base_used": true,
+    "new_sha256": "2e383aaef98ff2d5bc59e0d09f8ce47a57757a4e8f204464caf366a7a7f467d9",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

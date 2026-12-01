@@ -1,0 +1,220 @@
+{
+  "id": "000329",
+  "letter": "G",
+  "name": "Gavdos",
+  "slug": "gavdos",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Crete region",
+  "reference": [
+    24.08434,
+    34.84184
+  ],
+  "source_id": "geonames:262089",
+  "source_name": "Nisí Gávdos",
+  "source_reference": [
+    24.08434,
+    34.84184
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Libyan Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Kastrí",
+  "largest_settlement_evidence": {
+    "name": "Kastrí",
+    "country": "GR",
+    "lon": 24.08572,
+    "lat": 34.8346,
+    "population": 37,
+    "source": "https://www.geonames.org/260764"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 208,
+  "area_km2": 34.52829916289898,
+  "gshhg_area_km2": 34.52829916289898,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#314a07",
+        "#18736d",
+        "#a51ea3",
+        "#9aea12",
+        "#46f0c0",
+        "#ee81e0",
+        "#e0f4b3"
+      ],
+      "#190f29",
+      "Electric contrast"
+    ],
+    "S": [
+      [
+        "#7a96ae",
+        "#b889b1",
+        "#b1c398",
+        "#a4b3d1",
+        "#e1add8",
+        "#dbdfc9",
+        "#d2e1ee",
+        "#f4e6f2"
+      ],
+      "#edc5c5",
+      "Pale mineral"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 025",
+    "S": "World Chromatic 026"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Pale mineral",
+    "field_mode": "crossflow",
+    "field_angle_degrees": 342.24127264114617,
+    "phase": 4.395405419362898,
+    "centre_x": 0.3424795152516519,
+    "centre_y": 0.20719277458042185,
+    "hue_families": [
+      "Hue 219°",
+      "Hue 302°",
+      "Hue 79°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 49,
+      "shadow_distance_px": 10
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -66.79916381835938,
+  "max_land_elevation_m": 365.6709899902344,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2321/1624.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2321/1625.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2322/1624.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2322/1625.tif"
+  ],
+  "resolution_m": 20.674744349828007,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=34.84184 +lon_0=24.08434 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -4476.560769574802,
+    -4416.001999018443,
+    4521.087971470347,
+    3447.789692743865
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 5.168686087457002,
+  "artwork_print_scale_denominator": 61047.4734739016,
+  "color_mood": "Pale mineral",
+  "background": "#edc5c5",
+  "background_name": "World Chromatic 026",
+  "color_family": "Multicolor",
+  "palette": [
+    "#7a96ae",
+    "#b889b1",
+    "#b1c398",
+    "#a4b3d1",
+    "#e1add8",
+    "#dbdfc9",
+    "#d2e1ee",
+    "#f4e6f2"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 49,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      7,
+      7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "62af6d0f6957e91e34be6d920c96e8b8c8981874289f7ea88efc8f37737140f4",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "e3702e9186f0f8716aa7faadd19bb8520f56dc7393e4438eea63e7c40c7b764c",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#7a96ae",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "e3702e9186f0f8716aa7faadd19bb8520f56dc7393e4438eea63e7c40c7b764c",
+  "contour": {
+    "id": "000329",
+    "name": "Gavdos",
+    "original_image": "/drafts/000329/alphabet-organic-coast-20261130/000329-S-draft.png",
+    "edition": "S",
+    "contour_color": "#7a96ae",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 21007,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "e3702e9186f0f8716aa7faadd19bb8520f56dc7393e4438eea63e7c40c7b764c",
+    "contour_base_sha256": "e3702e9186f0f8716aa7faadd19bb8520f56dc7393e4438eea63e7c40c7b764c",
+    "organic_base_used": true,
+    "new_sha256": "62af6d0f6957e91e34be6d920c96e8b8c8981874289f7ea88efc8f37737140f4",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

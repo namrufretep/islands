@@ -1,0 +1,231 @@
+{
+  "id": "000362",
+  "letter": "N",
+  "name": "New Ireland",
+  "slug": "newireland",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PG",
+  "country": "Papua New Guinea",
+  "region": "Bismarck Archipelago",
+  "reference": [
+    151.6935,
+    -3.16598
+  ],
+  "source_id": "geonames:2089694",
+  "source_name": "New Ireland",
+  "source_reference": [
+    151.6935,
+    -3.16598
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Kavieng",
+  "largest_settlement_evidence": {
+    "name": "Kavieng",
+    "country": "PG",
+    "lon": 150.79516,
+    "lat": -2.57337,
+    "population": 14490,
+    "source": "https://www.geonames.org/2094342"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 5302,
+  "area_km2": 7070.850179539002,
+  "gshhg_area_km2": 7070.850179539002,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0b331c",
+        "#2b1143",
+        "#532418",
+        "#146e46",
+        "#421b7e",
+        "#9a2d16",
+        "#299d61",
+        "#6b2bb3",
+        "#d3222f"
+      ],
+      "#1f0a1d",
+      "Dark iridescence"
+    ],
+    "S": [
+      [
+        "#552361",
+        "#893e18",
+        "#2f8f70",
+        "#9b2bb0",
+        "#bb7e3d",
+        "#54c1a8",
+        "#d061d1",
+        "#d2b37d",
+        "#91dbb4",
+        "#e99dec"
+      ],
+      "#40571e",
+      "Oxidised accents"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 091",
+    "S": "World Chromatic 092"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Oxidised accents",
+    "field_mode": "confluence",
+    "field_angle_degrees": 340.57754349240025,
+    "phase": 0.45716634681421287,
+    "centre_x": 0.451333017124358,
+    "centre_y": 0.38621940874719274,
+    "hue_families": [
+      "Hue 294°",
+      "Hue 29°",
+      "Hue 161°"
+    ],
+    "palette_stop_count": 10,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 12
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -234.4747314453125,
+  "max_land_elevation_m": 2196.281005859375,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/235/129.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/235/130.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/235/131.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/236/129.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/236/130.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/236/131.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/237/129.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/237/130.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/237/131.tif"
+  ],
+  "resolution_m": 617.0708826824167,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-3.16598 +lon_0=151.6935 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -110336.15843484655,
+    -186727.82584755472,
+    158213.0897085412,
+    67470.930316666
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 154.26772067060418,
+  "artwork_print_scale_denominator": 1822059.6929598919,
+  "color_mood": "Oxidised accents",
+  "background": "#40571e",
+  "background_name": "World Chromatic 092",
+  "color_family": "Multicolor",
+  "palette": [
+    "#552361",
+    "#893e18",
+    "#2f8f70",
+    "#9b2bb0",
+    "#bb7e3d",
+    "#54c1a8",
+    "#d061d1",
+    "#d2b37d",
+    "#91dbb4",
+    "#e99dec"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "top",
+    "azimuth_degrees": 0,
+    "elevation_degrees": 51,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.0,
+      -1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      12
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "0763e5baae33d96ea1d8bad83ba757d9959c032ababb9774cd427250a5838edd",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 10,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "201a942369b28a4c8086ed99eb8d90e583b3e4defb5561afa5f8cc4877ae35c5",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#552361",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "201a942369b28a4c8086ed99eb8d90e583b3e4defb5561afa5f8cc4877ae35c5",
+  "contour": {
+    "id": "000362",
+    "name": "New Ireland",
+    "original_image": "/drafts/000362/alphabet-organic-coast-20261130/000362-S-draft.png",
+    "edition": "S",
+    "contour_color": "#552361",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 22211,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "201a942369b28a4c8086ed99eb8d90e583b3e4defb5561afa5f8cc4877ae35c5",
+    "contour_base_sha256": "201a942369b28a4c8086ed99eb8d90e583b3e4defb5561afa5f8cc4877ae35c5",
+    "organic_base_used": true,
+    "new_sha256": "0763e5baae33d96ea1d8bad83ba757d9959c032ababb9774cd427250a5838edd",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

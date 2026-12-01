@@ -1,0 +1,218 @@
+{
+  "id": "000351",
+  "letter": "C",
+  "name": "Camiguin de Babuyanes",
+  "slug": "camiguindebabuyanes",
+  "collection": "Chromatic Islands · World Expedition",
+  "country_code": "PH",
+  "country": "Philippines",
+  "region": "Babuyan Islands",
+  "reference": [
+    121.91,
+    18.92667
+  ],
+  "source_id": "geonames:1719691",
+  "source_name": "Camiguin Island",
+  "source_reference": [
+    121.91,
+    18.92667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Luzon Strait",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 342,
+  "area_km2": 170.79809542225468,
+  "gshhg_area_km2": 170.79809542225468,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#260e07",
+        "#2f5f0f",
+        "#0a27a3",
+        "#d0331d",
+        "#74dd50",
+        "#849de8",
+        "#f6b8b7"
+      ],
+      "#0e2020",
+      "Ink and acid"
+    ],
+    "S": [
+      [
+        "#0e5d42",
+        "#1d2d76",
+        "#a02b1b",
+        "#31b354",
+        "#2f33dc",
+        "#e15353",
+        "#77e5a4",
+        "#94a6f0"
+      ],
+      "#341e28",
+      "Jewel stone"
+    ]
+  },
+  "background_names": {
+    "N": "World Chromatic 069",
+    "S": "World Chromatic 070"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "chromatic_design": {
+    "colour_profile": "Jewel stone",
+    "field_mode": "halo",
+    "field_angle_degrees": 248.06531605569452,
+    "phase": 2.2115550967749535,
+    "centre_x": -0.06040139152535007,
+    "centre_y": -0.5193649605467662,
+    "hue_families": [
+      "Hue 149°",
+      "Hue 229°",
+      "Hue 1°"
+    ],
+    "palette_stop_count": 8,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -41.77743911743164,
+  "max_land_elevation_m": 808.1090087890625,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1716/913.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1716/914.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1716/915.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1717/913.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1717/914.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1717/915.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1718/913.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1718/914.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1718/915.tif"
+  ],
+  "resolution_m": 48.54939810028626,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=18.92667 +lon_0=121.91 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -9004.023266594504,
+    -12412.044857075487,
+    8469.164115337313,
+    8716.653196169094
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 12.137349525071565,
+  "artwork_print_scale_denominator": 143354.52194966417,
+  "color_mood": "Jewel stone",
+  "background": "#341e28",
+  "background_name": "World Chromatic 070",
+  "color_family": "Multicolor",
+  "palette": [
+    "#0e5d42",
+    "#1d2d76",
+    "#a02b1b",
+    "#31b354",
+    "#2f33dc",
+    "#e15353",
+    "#77e5a4",
+    "#94a6f0"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 35,
+    "shadow_distance_px": 14,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      10,
+      -10
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "c7d91d3aeb91615fb7035118a7f3a00949f880bbc6840229b74bf4324ecd8001",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 8,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "original_artwork_sha256": "1788880a833cdac202581f76fd3cef73c7b70fa192a090eb13283cba03601d13",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#1d2d76",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "1788880a833cdac202581f76fd3cef73c7b70fa192a090eb13283cba03601d13",
+  "contour": {
+    "id": "000351",
+    "name": "Camiguin de Babuyanes",
+    "original_image": "/drafts/000351/alphabet-organic-coast-20261130/000351-S-draft.png",
+    "edition": "S",
+    "contour_color": "#0e5d42",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 19307,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "1788880a833cdac202581f76fd3cef73c7b70fa192a090eb13283cba03601d13",
+    "contour_base_sha256": "1788880a833cdac202581f76fd3cef73c7b70fa192a090eb13283cba03601d13",
+    "organic_base_used": true,
+    "new_sha256": "c7d91d3aeb91615fb7035118a7f3a00949f880bbc6840229b74bf4324ecd8001",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}
