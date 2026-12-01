@@ -69,7 +69,8 @@ jobs:
           mkdir -p security-reports
           forge --version | tee security-reports/forge-version.txt
           git rev-parse HEAD > security-reports/source-commit.txt
-          forge test --match-contract 'Islands(Launch|RandomMint)Test' --match-test 'testFuzz' --fuzz-runs 4096 -vvv 2>&1 | tee security-reports/fuzz.log
+          forge test --match-contract 'Islands(Launch|RandomMint|RewardDirect|RewardRandomMint|RewardPool)Test' --match-test 'testFuzz' --fuzz-runs 4096 -vvv 2>&1 | tee security-reports/fuzz.log
+          grep -q 'testFuzzContribution' security-reports/fuzz.log
           grep -q 'testFuzzCanonicalSlotsDoNotCollide' security-reports/fuzz.log
           grep -q 'testFuzzMaximumDiscount' security-reports/fuzz.log
           grep -q 'testFuzzTwoDrawsPreserveUniqueSlotsAndEscrow' security-reports/fuzz.log
