@@ -1,0 +1,349 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import {IslandsRewardCore} from "./IslandsRewardCore.sol";
+import {IslandsFees} from "./IslandsFees.sol";
+import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
+import {SignatureChecker} from "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol";
+import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
+
+// ABI-compatible subset of Pyth Entropy v2. The caller pays the live native fee.
+interface IIslandsEntropy {
+    // Exact static tuple layout of EntropyStructsV2.Request.
+    struct Request { address provider; uint64 sequenceNumber; uint32 numHashes; bytes32 commitment; uint64 blockNumber; address requester; bool useBlockhash; uint8 callbackStatus; uint16 gasLimit10k; }
+    function getRequestV2(address provider,uint64 sequenceNumber) external view returns(Request memory);
+    function revealWithCallback(address provider,uint64 sequenceNumber,bytes32 userContribution,bytes32 providerContribution) external;
+    function getFeeV2(address provider,uint32 gasLimit) external view returns(uint128);
+    function requestV2(address provider,uint32 gasLimit) external payable returns(uint64);
+}
+/// @notice Base launch candidate: direct and asynchronous random mints with authenticated staking discounts.
+/// @dev Pyth Entropy and staking verifier must be configured and tested before production use.
+contract IslandsRewardLaunchBase is IslandsRewardCore, EIP712 {
+    uint256 public constant CHAIN_ID = 8453;
+    uint256 public constant DIRECT_PRICE = 750000 ether;
+    uint256 public constant BLIND_PRICE = 250000 ether;
+    uint256 public constant REGIONAL_PRICE = 500000 ether;
+    bytes32 public constant RANDOM_QUOTE_TYPEHASH = keccak256("RandomMintQuote(address payer,address recipient,bytes32 region,uint256 basePrice,uint256 stakedKeys,uint256 stakeBlock,uint256 issuedAt,uint256 deadline,uint256 nonce,uint256 verifierVersion)");
+    struct RandomMintQuote { address payer; address recipient; bytes32 region; uint256 basePrice; uint256 stakedKeys; uint256 stakeBlock; uint256 issuedAt; uint256 deadline; uint256 nonce; uint256 verifierVersion; }
+    struct Draw { uint256 id; uint64 sequence; uint64 expiresAt; address payer; address recipient; bytes32 region; uint256 price; uint256 word; bool ready; }
+    struct Claim { uint256 tokenId; address payer; address recipient; uint256 price; }
+    mapping(uint256=>bytes32) public editionRegion;
+    mapping(uint256=>bool) public randomEligible;
+    mapping(bytes32=>uint256[]) private pools;
+    mapping(bytes32=>mapping(uint256=>uint256)) private poolIndex;
+    mapping(uint256=>bool) public reservedEdition;
+    mapping(uint256=>Claim) public randomClaims;
+    uint256 public constant RANDOM_TIMEOUT = 1 hours;
+    uint256 public constant REQUEST_WINDOW = 60 seconds;
+    uint256 public constant MAX_PENDING_DRAWS = 16;
+    mapping(uint256=>Draw) private draws;
+    mapping(bytes32=>uint256) private sequenceDraw;
+    mapping(address=>uint256) public pendingDrawForPayer;
+    mapping(bytes32=>uint256) public pendingInRegion;
+    mapping(address=>uint256) public randomRefunds;
+    uint256 public drawCount;
+    uint256 public nextDraw = 1;
+    uint256 public pendingDraws;
+    uint256 public admissionClosesAt;
+    uint256 public escrowedKey;
+    address public entropy;
+    address public entropyProvider;
+    uint32 public entropyCallbackGas;
+    error IncorrectEntropyFee();
+    error RandomDrawNotExpired();
+    error RandomRecoveryRequired();
+    event RandomEligibilitySet(uint256 indexed tokenId,bool eligible);
+    event RandomMintExpired(uint256 indexed drawId,address indexed payer,uint256 refund);
+    event RandomRefundWithdrawn(address indexed payer,uint256 amount);
+    bool public randomMintEnabled;
+    error RandomUnavailable();
+    error InventoryLocked();
+    error InvalidRandomConfig();
+    error InvalidRandomQuote();
+    error InvalidRandomClaim();
+    event RandomMintRequested(uint256 indexed drawId,uint64 indexed sequence,address indexed payer,bytes32 region,uint256 price);
+    event RandomnessReceived(uint256 indexed drawId);
+    event RandomMintAllocated(uint256 indexed drawId,uint256 indexed tokenId);
+    event RandomMintClaimed(uint256 indexed drawId,uint256 indexed tokenId);
+    event EditionRegionSet(uint256 indexed tokenId,bytes32 indexed region);
+    event RandomMintEnabled(bool enabled);
+    event RandomnessConfigured(address indexed entropyContract,address indexed provider,uint32 callbackGas);
+    uint256 public constant MAX_QUOTE_AGE = 600;
+    bytes32 public constant QUOTE_TYPEHASH = keccak256("MintQuote(address payer,address recipient,uint256 tokenId,uint256 basePrice,uint256 stakedKeys,uint256 stakeBlock,uint256 issuedAt,uint256 deadline,uint256 nonce,uint256 verifierVersion,bytes32 metadataHash)");
+
+    struct Edition { bytes32 metadataHash; bytes32 imageSha256; }
+    struct MintQuote {
+        address payer;
+        address recipient;
+        uint256 tokenId;
+        uint256 basePrice;
+        uint256 stakedKeys;
+        uint256 stakeBlock;
+        uint256 issuedAt;
+        uint256 deadline;
+        uint256 nonce;
+        uint256 verifierVersion;
+        bytes32 metadataHash;
+    }
+    mapping(uint256 => Edition) public editions;
+    mapping(address => uint256) public quoteNonces;
+    address public discountVerifier;
+    uint256 public verifierVersion;
+    event EditionRegistered(uint256 indexed tokenId,uint256 indexed islandId,bool southUp,string metadataURI,bytes32 imageSha256);
+    event DiscountVerifierChanged(address indexed verifier,uint256 version);
+    event StakingDiscountApplied(address indexed payer,uint256 indexed tokenId,uint256 stakedKeys,uint256 stakeBlock,uint256 price);
+
+    constructor() IslandsRewardCore(IslandsFees.KEY,IslandsFees.CREATOR,IslandsFees.MINT_PROCEEDS_RECIPIENT,IslandsFees.ROYALTY_RECIPIENT,"ISLANDS","ISLANDS") EIP712("ISLANDS Mint","1") {
+        require(block.chainid == CHAIN_ID,"Base mainnet only");
+    }
+
+    /// @notice North-Up = 2*islandId-1; South-Up = 2*islandId. No launch supply cap.
+    function editionTokenId(uint256 islandId,bool southUp) public pure returns(uint256) {
+        require(islandId != 0 && islandId <= type(uint256).max / 2,"Invalid geographic ID");
+        return islandId * 2 - (southUp ? 0 : 1);
+    }
+    function editionMetadataURI(uint256 islandId,bool southUp) public pure returns(string memory) {
+        require(islandId != 0,"Invalid geographic ID");
+        string memory id=Strings.toString(islandId);
+        while(bytes(id).length<6) id=string.concat("0",id);
+        return string.concat("https://islands-kappa.vercel.app/nft/",id,southUp ? "-S.json" : "-N.json");
+    }
+    /// @notice Permanently binds a canonical slot; registering does not release or mint it.
+    function registerEdition(uint256 islandId,bool southUp,string calldata uri,bytes32 imageSha256) external onlyOwner {
+        uint256 tokenId=editionTokenId(islandId,southUp);
+        require(bytes(uri).length != 0 && imageSha256 != bytes32(0),"Invalid edition metadata");
+        require(keccak256(bytes(uri)) == keccak256(bytes(editionMetadataURI(islandId,southUp))),"Wrong canonical metadata URI");
+        require(editions[tokenId].metadataHash == bytes32(0),"Edition already registered");
+        editions[tokenId]=Edition(keccak256(bytes(uri)),imageSha256);
+        emit EditionRegistered(tokenId,islandId,southUp,uri,imageSha256);
+    }
+    function _validateEdition(uint256 tokenId,string memory uri) internal view override {
+        bytes32 registered=editions[tokenId].metadataHash;
+        require(registered != bytes32(0) && registered == keccak256(bytes(uri)),"Unregistered or changed edition");
+    }
+    function _validateMintPrice(uint256 price) internal pure override {
+        require(price == DIRECT_PRICE,"Direct price must be 750000 KEY");
+    }
+    /// @notice Zero disables discounts; changing verifier also invalidates all outstanding quotes.
+    function setDiscountVerifier(address verifier) external onlyOwner {
+        discountVerifier=verifier;
+        verifierVersion++;
+        emit DiscountVerifierChanged(verifier,verifierVersion);
+    }
+    function directPriceForStake(uint256 verifiedStakedKeys) public pure returns(uint256) {
+        return DIRECT_PRICE * (10000 - IslandsFees.discountBps(verifiedStakedKeys)) / 10000;
+    }
+    function quoteDigest(MintQuote calldata quote) public view returns(bytes32) {
+        // The struct contains only static ABI types, in QUOTE_TYPEHASH field order.
+        return _hashTypedDataV4(keccak256(abi.encode(QUOTE_TYPEHASH,quote)));
+    }
+    function invalidateMyQuotes() external { quoteNonces[msg.sender]++; }
+
+    /// @notice A short-lived, buyer-bound verifier signature is required for a discount.
+    /// @dev The signing service must independently verify the payer's staked Creator and Club Keys across all BaseFriend markets.
+    /// Holding liquid keys, a UI slider or self-reported counts are not eligibility proofs.
+    function mintWithStakingQuote(MintQuote calldata quote,bytes calldata signature,uint256 expectedPrice) external nonReentrant {
+        require(keyMintEnabled,"KEY mint disabled");
+        require(quote.payer == msg.sender && quote.recipient != address(0) && msg.sender != MINT_PROCEEDS_RECIPIENT,"Invalid recipient or payer");
+        require(discountVerifier != address(0) && quote.verifierVersion == verifierVersion,"Discount verifier unavailable");
+        require(quote.issuedAt <= block.timestamp && quote.deadline >= block.timestamp && quote.deadline > quote.issuedAt && quote.deadline - quote.issuedAt <= MAX_QUOTE_AGE,"Expired or invalid quote");
+        require(quote.stakeBlock != 0 && quote.stakeBlock <= block.number && block.number - quote.stakeBlock <= 300,"Invalid stake snapshot");
+        require(quote.nonce == quoteNonces[msg.sender],"Quote nonce changed");
+        require(SignatureChecker.isValidSignatureNow(discountVerifier,quoteDigest(quote),signature),"Invalid staking proof");
+        MintOffer memory offer=mintOffers[quote.tokenId];
+        require(offer.price != 0 && _ownerOf(quote.tokenId) == address(0),"Edition unavailable");
+        require(offer.price == DIRECT_PRICE && quote.basePrice == offer.price && quote.metadataHash == keccak256(bytes(offer.metadataURI)),"Mint offer changed");
+        uint256 price=directPriceForStake(quote.stakedKeys);
+        require(price == expectedPrice,"Discount price changed");
+        quoteNonces[msg.sender]++;
+        _settleMint(quote.tokenId,quote.recipient,offer.metadataURI,price);
+        emit StakingDiscountApplied(msg.sender,quote.tokenId,quote.stakedKeys,quote.stakeBlock,price);
+    }
+
+    // Region zero denotes the global pool (Discovery). Other keys denote Expedition pools.
+    function setEditionRegion(uint256 tokenId,bytes32 region) external onlyOwner {
+        if(reservedEdition[tokenId]) revert InventoryLocked();
+        if(region==bytes32(0) || editionRegion[tokenId]!=bytes32(0) || editions[tokenId].metadataHash==bytes32(0) || mintOffers[tokenId].price!=0 || _ownerOf(tokenId)!=address(0)) revert InvalidRandomConfig();
+        editionRegion[tokenId]=region;
+        emit EditionRegionSet(tokenId,region);
+    }
+    // Explicit, pre-release designation: direct-only slots never enter a random pool.
+    // Listed slots may change designation only when no random draws are outstanding.
+    function setRandomEligibility(uint256 tokenId,bool eligible) external onlyOwner nonReentrant {
+        if(pendingDraws!=0 || reservedEdition[tokenId]) revert InventoryLocked();
+        if(editions[tokenId].metadataHash==bytes32(0) || _ownerOf(tokenId)!=address(0) || (eligible && editionRegion[tokenId]==bytes32(0))) revert InvalidRandomConfig();
+        randomEligible[tokenId]=eligible;
+        if(mintOffers[tokenId].price!=0) {
+            if(eligible){_addPool(bytes32(0),tokenId);_addPool(editionRegion[tokenId],tokenId);}
+            else _removeEdition(tokenId);
+        }
+        emit RandomEligibilitySet(tokenId,eligible);
+    }
+    function availableInPool(bytes32 region) external view returns(uint256) {return pools[region].length;}
+    function poolTokenAt(bytes32 region,uint256 index) external view returns(uint256) {return pools[region][index];}
+    function _addPool(bytes32 region,uint256 tokenId) private {
+        if(poolIndex[region][tokenId]!=0) return;
+        pools[region].push(tokenId);
+        poolIndex[region][tokenId]=pools[region].length;
+    }
+    function _removePool(bytes32 region,uint256 tokenId) private {
+        uint256 pos=poolIndex[region][tokenId];
+        if(pos==0) return;
+        uint256 last=pools[region][pools[region].length-1];
+        pools[region][pos-1]=last;
+        poolIndex[region][last]=pos;
+        pools[region].pop();
+        delete poolIndex[region][tokenId];
+    }
+    function _removeEdition(uint256 tokenId) private {
+        _removePool(bytes32(0),tokenId);
+        bytes32 region=editionRegion[tokenId];
+        if(region!=bytes32(0)) _removePool(region,tokenId);
+    }
+    function _onOfferChange(uint256 tokenId,bool listed) internal override {
+        if(reservedEdition[tokenId]) revert InventoryLocked();
+        if(!randomEligible[tokenId]) return;
+        // Direct-only purchases and new listings can continue during any pending draw.
+        // A pending global draw necessarily protects the whole shared inventory.
+        if(pendingInRegion[bytes32(0)]!=0 || pendingInRegion[editionRegion[tokenId]]!=0) revert InventoryLocked();
+        if(!listed){_removeEdition(tokenId);return;}
+        _addPool(bytes32(0),tokenId);
+        bytes32 region=editionRegion[tokenId];
+        if(region!=bytes32(0)) _addPool(region,tokenId);
+    }
+    function configureRandomness(address entropyContract,address provider,uint32 callbackGas) external onlyOwner {
+        if(pendingDraws!=0 || randomMintEnabled) revert InventoryLocked();
+        if(entropyContract.code.length==0 || provider==address(0) || callbackGas<100000) revert InvalidRandomConfig();
+        entropy=entropyContract;entropyProvider=provider;entropyCallbackGas=callbackGas;
+        emit RandomnessConfigured(entropyContract,provider,callbackGas);
+    }
+    function entropyFee() public view returns(uint256) {
+        if(entropy==address(0)) revert InvalidRandomConfig();
+        return IIslandsEntropy(entropy).getFeeV2(entropyProvider,entropyCallbackGas);
+    }
+    function setRandomMintEnabled(bool enabled) external onlyOwner {
+        if(enabled && entropy==address(0)) revert InvalidRandomConfig();
+        randomMintEnabled=enabled;
+        emit RandomMintEnabled(enabled);
+    }
+    function randomPriceForStake(bytes32 region,uint256 verifiedStakedKeys) public pure returns(uint256) {
+        return (region==bytes32(0)?BLIND_PRICE:REGIONAL_PRICE)*(10000-IslandsFees.discountBps(verifiedStakedKeys))/10000;
+    }
+    function randomQuoteDigest(RandomMintQuote calldata q) public view returns(bytes32) {
+        return _hashTypedDataV4(keccak256(abi.encode(RANDOM_QUOTE_TYPEHASH,q)));
+    }
+    function requestRandomMint(bytes32 region,address recipient,uint256 expectedPrice) external payable nonReentrant returns(uint256) {
+        if(expectedPrice!=randomPriceForStake(region,0)) revert InvalidRandomQuote();
+        return _requestDraw(region,recipient,expectedPrice);
+    }
+    function requestRandomMintWithQuote(RandomMintQuote calldata q,bytes calldata signature,uint256 expectedPrice) external payable nonReentrant returns(uint256) {
+        if(q.payer!=msg.sender || discountVerifier==address(0) || q.verifierVersion!=verifierVersion || q.nonce!=quoteNonces[msg.sender]) revert InvalidRandomQuote();
+        if(q.issuedAt>block.timestamp || q.deadline<block.timestamp || q.deadline<=q.issuedAt || q.deadline-q.issuedAt>MAX_QUOTE_AGE || q.stakeBlock==0 || q.stakeBlock>block.number || block.number-q.stakeBlock>300) revert InvalidRandomQuote();
+        if(q.basePrice!=randomPriceForStake(q.region,0) || expectedPrice!=randomPriceForStake(q.region,q.stakedKeys) || !SignatureChecker.isValidSignatureNow(discountVerifier,randomQuoteDigest(q),signature)) revert InvalidRandomQuote();
+        quoteNonces[msg.sender]++;
+        return _requestDraw(q.region,q.recipient,expectedPrice);
+    }
+
+    function getDraw(uint256 id) external view returns(Draw memory) {return draws[id];}
+    function activeDraw() external view returns(Draw memory) {return draws[nextDraw];}
+    function _sequenceKey(address source,address provider,uint64 sequence) private pure returns(bytes32) {
+        return keccak256(abi.encode(source,provider,sequence));
+    }
+    function _requestDraw(bytes32 region,address recipient,uint256 price) private returns(uint256 id) {
+        // Conservative capacity check: every earlier draw could consume one slot in this pool.
+        // FIFO settlement and inventory protection ensure capacity even with overlapping pools.
+        if(!keyMintEnabled || !randomMintEnabled || pendingDraws>=MAX_PENDING_DRAWS || pendingDraws>=pools[region].length || pendingDrawForPayer[msg.sender]!=0 || recipient==address(0) || recipient==address(this) || msg.sender==MINT_PROCEEDS_RECIPIENT) revert RandomUnavailable();
+        if(pendingDraws==0) admissionClosesAt=block.timestamp+REQUEST_WINDOW;
+        else if(block.timestamp>=admissionClosesAt) revert RandomUnavailable();
+        uint256 fee=entropyFee();
+        if(msg.value!=fee) revert IncorrectEntropyFee();
+        id=++drawCount;
+        draws[id]=Draw(id,0,uint64(block.timestamp+RANDOM_TIMEOUT),msg.sender,recipient,region,price,0,false);
+        pendingDraws++;
+        pendingInRegion[region]++;
+        pendingDrawForPayer[msg.sender]=id;
+        escrowedKey+=price;
+        _payExact(msg.sender,address(this),price);
+        uint64 sequence=IIslandsEntropy(entropy).requestV2{value:fee}(entropyProvider,entropyCallbackGas);
+        bytes32 sk=_sequenceKey(entropy,entropyProvider,sequence);
+        if(sequence==0 || sequenceDraw[sk]!=0) revert InvalidRandomConfig();
+        draws[id].sequence=sequence;
+        sequenceDraw[sk]=id;
+        emit RandomMintRequested(id,sequence,msg.sender,region,price);
+    }
+    // Pyth may retry the same callback, including after the timeout until expiry is executed.
+    function _entropyCallback(uint64 sequence,address provider,bytes32 randomNumber) external {
+        if(msg.sender!=entropy) revert InvalidRandomConfig();
+        if(provider!=entropyProvider) return;
+        uint256 id=sequenceDraw[_sequenceKey(msg.sender,provider,sequence)];
+        Draw storage d=draws[id];
+        if(id==0 || d.id==0 || d.ready) return;
+        d.word=uint256(randomNumber);d.ready=true;
+        emit RandomnessReceived(id);
+    }
+    function _finishDraw(Draw memory d) private {
+        delete sequenceDraw[_sequenceKey(entropy,entropyProvider,d.sequence)];
+        delete draws[d.id];
+        delete pendingDrawForPayer[d.payer];
+        pendingInRegion[d.region]--;
+        pendingDraws--;
+        nextDraw++;
+        if(pendingDraws==0) admissionClosesAt=0;
+    }
+    // Anyone can advance the FIFO head. A recorded result cannot be cancelled even after the deadline.
+    function allocateRandomMint() external nonReentrant returns(uint256 tokenId) {
+        Draw memory d=draws[nextDraw];
+        if(!d.ready) revert RandomUnavailable();
+        tokenId=pools[d.region][d.word%pools[d.region].length];
+        _removeEdition(tokenId);
+        delete mintOffers[tokenId];
+        reservedEdition[tokenId]=true;
+        randomClaims[d.id]=Claim(tokenId,d.payer,d.recipient,d.price);
+        _finishDraw(d);
+        emit RandomMintAllocated(d.id,tokenId);
+    }
+    // A public callback failure is recoverable and must never be treated as an unrevealed draw.
+    // Queue advancement has no external calls; refund delivery cannot block other buyers.
+    function expireRandomMint() external nonReentrant {
+        Draw memory d=draws[nextDraw];
+        if(d.id==0 || d.ready || block.timestamp<d.expiresAt) revert RandomDrawNotExpired();
+        if(entropyRequestStatus(d.id)!=1) revert RandomRecoveryRequired();
+        randomRefunds[d.payer]+=d.price;
+        _finishDraw(d);
+        emit RandomMintExpired(d.id,d.payer,d.price);
+    }
+    function entropyRequestStatus(uint256 drawId) public view returns(uint8) {
+        Draw memory d=draws[drawId];
+        if(d.id==0) revert RandomUnavailable();
+        IIslandsEntropy.Request memory req=IIslandsEntropy(entropy).getRequestV2(entropyProvider,d.sequence);
+        if(req.requester!=address(this) || req.provider!=entropyProvider || req.sequenceNumber!=d.sequence) revert RandomRecoveryRequired();
+        return req.callbackStatus;
+    }
+    // Same sequence and original contributions only: Pyth validates the commitments.
+    function recoverRandomMint(uint256 drawId,bytes32 userContribution,bytes32 providerContribution) external nonReentrant {
+        Draw memory d=draws[drawId];
+        if(d.id==0 || d.ready) revert RandomUnavailable();
+        IIslandsEntropy(entropy).revealWithCallback(entropyProvider,d.sequence,userContribution,providerContribution);
+    }
+    function withdrawRandomRefund() external nonReentrant {
+        uint256 price=randomRefunds[msg.sender];
+        if(price==0) revert InvalidRandomClaim();
+        delete randomRefunds[msg.sender];
+        escrowedKey-=price;
+        _payExact(address(this),msg.sender,price);
+        emit RandomRefundWithdrawn(msg.sender,price);
+    }
+    // Anyone can deliver to the bound recipient. Only the payer can redirect an incompatible recipient.
+    // Neither a ready draw nor an allocated edition can be cancelled or rerolled.
+    function claimRandomMint(uint256 drawId,address recipientOverride) external nonReentrant {
+        Claim memory c=randomClaims[drawId];
+        if(c.tokenId==0 || recipientOverride==address(this) || (recipientOverride!=address(0) && msg.sender!=c.payer)) revert InvalidRandomClaim();
+        address recipient=recipientOverride==address(0)?c.recipient:recipientOverride;
+        delete randomClaims[drawId];
+        escrowedKey-=c.price;
+        _settleProceeds(address(this),c.tokenId,c.price);
+        _deliverMint(c.tokenId,c.payer,recipient,editionMetadataURI((c.tokenId+1)/2,c.tokenId%2==0),c.price);
+        reservedEdition[c.tokenId]=false;
+        emit RandomMintClaimed(drawId,c.tokenId);
+    }
+}
