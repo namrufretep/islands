@@ -208,6 +208,49 @@ contract IslandsRandomMintTest is Test {
         nft.allocateRandomMint();nft.claimRandomMint(id,address(0));
         assertEq(nft.ownerOf(1),bob);
     }
+    function testPausePreservesEscrowAndReadyClaims() public {
+        uint256 id=request(bytes32(0),250000 ether);
+        vm.startPrank(CREATOR);
+        nft.setKeyMintEnabled(false);nft.setRandomMintEnabled(false);
+        vm.expectRevert(IslandsLaunch.InventoryLocked.selector);
+        nft.configureRandomness(address(entropy),PROVIDER,500000);
+        vm.stopPrank();
+        vm.prank(carol);vm.expectRevert();nft.requestRandomMint{value:FEE}(EUROPE,bob,500000 ether);
+        entropy.fulfill(nft,1,1);
+        assertEq(nft.allocateRandomMint(),3);
+        assertEq(key.balanceOf(address(nft)),nft.escrowedKey());
+        nft.claimRandomMint(id,address(0));
+        assertEq(nft.ownerOf(3),bob);
+        assertEq(nft.escrowedKey(),0);
+    }
+    function testPausePreservesTimeoutRefundAndPreventsOwnerWithdrawal() public {
+        request(bytes32(0),250000 ether);
+        vm.startPrank(CREATOR);
+        nft.setKeyMintEnabled(false);nft.setRandomMintEnabled(false);
+        vm.expectRevert(IslandsLaunch.InvalidRandomClaim.selector);nft.withdrawRandomRefund();
+        vm.stopPrank();
+        vm.warp(4600);nft.expireRandomMint();
+        vm.prank(CREATOR);vm.expectRevert(IslandsLaunch.InvalidRandomClaim.selector);nft.withdrawRandomRefund();
+        assertEq(key.balanceOf(address(nft)),250000 ether);
+        vm.prank(alice);nft.withdrawRandomRefund();
+        assertEq(key.balanceOf(alice),2000000 ether);
+        assertEq(nft.escrowedKey(),0);
+    }
+    function testFuzzTwoDrawsPreserveUniqueSlotsAndEscrow(uint256 wordA,uint256 wordB,bool reverseClaim) public {
+        uint256 first=request(bytes32(0),250000 ether);
+        vm.prank(carol);uint256 second=nft.requestRandomMint{value:FEE}(bytes32(0),carol,250000 ether);
+        entropy.fulfill(nft,2,wordB);entropy.fulfill(nft,1,wordA);
+        uint256 a=nft.allocateRandomMint();uint256 b=nft.allocateRandomMint();
+        assertNotEq(a,b);assertEq(nft.availableInPool(bytes32(0)),1);
+        assertTrue(nft.reservedEdition(a));assertTrue(nft.reservedEdition(b));
+        assertEq(nft.escrowedKey(),500000 ether);assertEq(key.balanceOf(address(nft)),500000 ether);
+        if(reverseClaim){nft.claimRandomMint(second,address(0));nft.claimRandomMint(first,address(0));}
+        else {nft.claimRandomMint(first,address(0));nft.claimRandomMint(second,address(0));}
+        assertEq(nft.ownerOf(a),bob);assertEq(nft.ownerOf(b),carol);
+        assertFalse(nft.reservedEdition(a));assertFalse(nft.reservedEdition(b));
+        assertEq(nft.escrowedKey(),0);assertEq(key.balanceOf(address(nft)),0);
+        assertEq(key.balanceOf(CREATOR),500000 ether);
+    }
     function testAllTiers() public view {
         uint256[6] memory count=[uint256(0),1,5,15,30,50];
         uint256[6] memory blind=[uint256(250000),237500,225000,212500,200000,187500];

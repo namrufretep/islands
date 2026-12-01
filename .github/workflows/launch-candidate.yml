@@ -8,6 +8,11 @@ on:
       - 'scripts/*launch*'
       - 'scripts/*mainnet*'
       - 'src/launch-*'
+      - 'src/key-checkout*'
+      - 'src/deployment-verification*'
+      - 'src/random-mint-recovery*'
+      - 'server/**'
+      - 'api/**'
       - '.github/workflows/launch-candidate.yml'
   workflow_dispatch:
 permissions:
