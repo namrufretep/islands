@@ -32,3 +32,5 @@ body{background:#080d13}main{max-width:620px;padding:12px 16px 110px}header{padd
 .artwork-viewer-header a{color:inherit}
 .artwork-viewer-stage{display:grid;place-items:center;min-height:160px}
 .artwork-viewer-stage img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 180px);object-fit:contain}
+
+.wishlist-row{display:flex;gap:.5rem;align-items:center;margin:.55rem 0}.wishlist-row button:first-child{flex:1;min-width:0;white-space:normal;text-align:left}.wishlist-row button:last-child{flex:0 0 auto}.creator-unranked{opacity:.75}

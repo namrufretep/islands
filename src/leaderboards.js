@@ -1,3 +1,4 @@
+import {CREATOR_ADDRESS} from './launch-config.js';
 import {hasVerifiedMint} from './gallery-inventory.js';
 const addressPattern=/^0x[0-9a-fA-F]{40}$/;
 const editionPattern=/^\d{6}-[NS]$/;
@@ -5,6 +6,7 @@ const SCALE=10n**36n;
 function inventory(editions){return [...new Map(editions.filter(e=>hasVerifiedMint(e)&&editionPattern.test(e.id)).map(e=>[e.id,e])).values()];}
 function islandId(edition){return edition.id.slice(0,6);}
 function ranked(rows,score){let previous=null,rank=0;return rows.map((row,index)=>{const value=score(row);if(value!==previous)rank=index+1;previous=value;return {...row,rank};});}
+export const UNRANKED_COLLECTOR_ADDRESSES=Object.freeze([CREATOR_ADDRESS.toLowerCase()]);
 export function collectorLeaderboard(editions){
  const wallets=new Map();
  for(const edition of inventory(editions)){
@@ -15,7 +17,8 @@ export function collectorLeaderboard(editions){
  }
  const rows=[...wallets.values()].map(({islandIds,...row})=>({...row,islands:islandIds.size}));
  rows.sort((a,b)=>b.islands-a.islands||b.editions-a.editions||a.address.localeCompare(b.address));
- return ranked(rows,row=>row.islands);
+ const excluded=new Set(UNRANKED_COLLECTOR_ADDRESSES);
+ return [...ranked(rows.filter(row=>!excluded.has(row.address)),row=>row.islands),...rows.filter(row=>excluded.has(row.address)).map(row=>({...row,rank:null,unranked:true}))];
 }
 // Input must come from a receipt-verified CHEERS index. Never count clicks,
 // pending transfers, or generic token transfers as confirmed island tips.

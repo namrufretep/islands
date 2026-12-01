@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createWishlist,wishKey} from './wishlist.js';
+const island=['Bouvetøya','Norway','Southern Ocean',-54.42,3.36],world=['Example','Canada','Unknown',45,-76,'geonames:123'];
+test('wishlist supports existing and not-yet-created islands without confusing same names',()=>{let content;const storage={getItem:()=>content,setItem:(_,s)=>{content=s}};const w=createWishlist(storage);assert.equal(w.toggle(island,'000001'),true);assert.equal(w.toggle(world),true);assert.equal(wishKey(world,'000001'),'geonames:123');assert.equal(w.list().length,2);const reloaded=createWishlist(storage);assert.equal(reloaded.has('island:000001'),true);assert.equal(reloaded.toggle(island,'000001'),false);assert.equal(reloaded.list().length,1);reloaded.remove('geonames:123');assert.equal(reloaded.list().length,0);});
+test('blocked storage keeps honest session-only state and invalid records are refused',()=>{const w=createWishlist({getItem(){throw Error()},setItem(){throw Error()}});assert.equal(w.toggle(world),true);assert.equal(w.persistent,false);assert.equal(w.toggle(['Bad','X','X',100,0,'geonames:321']),false);assert.equal(w.list().length,1);});
