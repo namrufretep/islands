@@ -1,0 +1,35 @@
+name: Reward Base fork checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'contracts/IslandsReward*.sol'
+      - 'test/IslandsRewardLaunchFork.t.sol'
+      - '.github/workflows/reward-fork.yml'
+permissions:
+  contents: read
+jobs:
+  fork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ISLANDS_BASE_FORK_URL: https://mainnet.base.org
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - name: Local fork only, no transactions broadcast
+        shell: bash
+        run: |
+          set -o pipefail
+          forge test --match-contract '^IslandsRewardLaunchForkTest$' -vvv | tee reward-fork.log
+          grep -q '2 tests passed, 0 failed, 0 skipped' reward-fork.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reward-fork-log
+          path: reward-fork.log
