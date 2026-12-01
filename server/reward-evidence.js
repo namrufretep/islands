@@ -46,17 +46,18 @@ export function rankTransfers(logs,excluded=[],paidIds){
 }
 const same=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Independent RPC disagreement');return a;};
 const pair=async (clients,fn)=>same(...await Promise.all(clients.map(fn)));
-export async function buildRewardEvidence({clients,collection,pool,collectionCodeHash,poolCodeHash,deploymentBlock,round,excluded=[],chunk=2000n,maxBlocks=2000000n}){
+export async function buildRewardEvidence({clients,collection,pool,collectionCodeHash,poolCodeHash,deploymentBlock,round,excluded=[],allowFinalized=false,chunk=2000n,maxBlocks=2000000n}){
  if(!Array.isArray(clients)||clients.length!==2||clients[0]===clients[1])throw Error('Two RPC clients required');
  collection=addr(collection);pool=addr(pool);
  collectionCodeHash=hash(collectionCodeHash);poolCodeHash=hash(poolCodeHash);
  deploymentBlock=BigInt(deploymentBlock);round=BigInt(round);chunk=BigInt(chunk);maxBlocks=BigInt(maxBlocks);
  if(round<1n||deploymentBlock<1n||chunk<1n||chunk>5000n||maxBlocks<1n)throw Error('Invalid scan parameters');
  if(await pair(clients,c=>c.getChainId())!==8453)throw Error('Wrong chain');
+ const tips=await Promise.all(clients.map(async c=>{const b=await c.getBlock({blockTag:'finalized'});if(typeof b.number!=='bigint')throw Error('No finalized block');return b.number;}));
+ const commonTip=tips[0]<tips[1]?tips[0]:tips[1];
  const state=await pair(clients,async c=>{
-  const finalized=await c.getBlock({blockTag:'finalized'});if(typeof finalized.number!=='bigint')throw Error('No finalized block');
-  const r=await c.readContract({address:pool,abi:poolAbi,functionName:'rounds',args:[round],blockNumber:finalized.number});
-  if(r[1]===0n||r[2]||finalized.number<r[1]+256n)throw Error('Round not finalized enough or already allocated');
+  const r=await c.readContract({address:pool,abi:poolAbi,functionName:'rounds',args:[round],blockNumber:commonTip});
+  if(r[1]===0n||(!allowFinalized&&r[2])||commonTip<r[1]+256n)throw Error('Round not finalized enough or already allocated');
   const close=r[1],b=await c.getBlock({blockNumber:close});
   const [col,creator,verifier,actualPool,cc,pc,prior,issued,paid]=await Promise.all([
    c.readContract({address:pool,abi:poolAbi,functionName:'collection',blockNumber:close}),
@@ -101,7 +102,12 @@ export async function buildRewardEvidence({clients,collection,pool,collectionCod
  }
  if(await pair(clients,async c=>hash((await c.getBlock({blockNumber:close})).hash))!==state.blockHash)throw Error('Snapshot changed');
  const evidence={version:2,chainId:8453,collection,pool,collectionCodeHash,poolCodeHash,deploymentBlock:deploymentBlock.toString(),round:round.toString(),...state,exclusions,logs,paidTokenIds:[...paidIds],rewardBalances:result.rewardBalances,ranked:result.ranked.concat(Array(5-result.ranked.length).fill(ZERO)),balances:result.balances};
- return {evidence,evidenceHash:keccak256(toHex(JSON.stringify(evidence)))};
+ const evidenceHash=keccak256(toHex(JSON.stringify(evidence)));
+ if(allowFinalized){
+  const finalState=await pair(clients,async c=>{const r=await c.readContract({address:pool,abi:poolAbi,functionName:'rounds',args:[round],blockNumber:commonTip});return {finalized:r[2],hash:hash(r[3])};});
+  if(finalState.finalized&&finalState.hash!==evidenceHash)throw Error('Published evidence differs from on-chain finalized hash');
+ }
+ return {evidence,evidenceHash};
 }
 export function rewardClients(a,b){
  if(!a||!b)throw Error('Configure two independent archival Base RPC endpoints');
