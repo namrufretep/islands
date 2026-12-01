@@ -7,6 +7,7 @@ import {IslandsRewardPool} from "./IslandsRewardPool.sol";
 contract IslandsRewardLaunch is IslandsRewardLaunchBase {
     IslandsRewardPool public immutable rewardPool;
     constructor(address rankingVerifier) {
+        require(rankingVerifier==CREATOR,"Creator approval only");
         rewardPool=new IslandsRewardPool(KEY,address(this),CREATOR,rankingVerifier);
     }
     function _settleProceeds(address from,uint256 tokenId,uint256 price) internal override {
