@@ -51,10 +51,12 @@ abstract contract IslandsCore is ERC721, ERC2981, Ownable, ReentrancyGuard {
         _validateMintPrice(price);
         require(tokenId != 0 && bytes(uri).length != 0 && price != 0,"Invalid mint offer");
         require(_ownerOf(tokenId) == address(0),"Already minted");
+        _onOfferChange(tokenId,true);
         mintOffers[tokenId] = MintOffer(price,uri);
         emit MintOfferUpdated(tokenId,price,keccak256(bytes(uri)));
     }
     function cancelMintOffer(uint256 tokenId) external onlyOwner {
+        _onOfferChange(tokenId,false);
         delete mintOffers[tokenId];
         emit MintOfferUpdated(tokenId,0,bytes32(0));
     }
@@ -71,25 +73,34 @@ abstract contract IslandsCore is ERC721, ERC2981, Ownable, ReentrancyGuard {
     }
     /// @dev Additional mint routes share the exact same atomic settlement.
     function _settleMint(uint256 tokenId,address recipient,string memory uri,uint256 price) internal {
+        _onOfferChange(tokenId,false);
         delete mintOffers[tokenId];
+        _payExact(msg.sender,MINT_PROCEEDS_RECIPIENT,price);
+        _deliverMint(tokenId,msg.sender,recipient,uri,price);
+    }
+    function _payExact(address from,address to,uint256 price) internal {
         IERC20 key = IERC20(KEY);
-        uint256 payoutBefore = key.balanceOf(MINT_PROCEEDS_RECIPIENT);
-        uint256 payerBefore = key.balanceOf(msg.sender);
-        key.safeTransferFrom(msg.sender,MINT_PROCEEDS_RECIPIENT,price);
-        // Reject transfer fees or unexpected debits; the creator receives the full price.
-        require(key.balanceOf(MINT_PROCEEDS_RECIPIENT) == payoutBefore + price,"Incomplete mint payout");
-        require(key.balanceOf(msg.sender) + price == payerBefore,"Unexpected mint debit");
+        uint256 payoutBefore = key.balanceOf(to);
+        uint256 payerBefore = key.balanceOf(from);
+        if(from==address(this)) key.safeTransfer(to,price);
+        else key.safeTransferFrom(from,to,price);
+        require(key.balanceOf(to) == payoutBefore + price,"Incomplete mint payout");
+        require(key.balanceOf(from) + price == payerBefore,"Unexpected mint debit");
+    }
+    function _deliverMint(uint256 tokenId,address payer,address recipient,string memory uri,uint256 price) internal {
         metadata[tokenId] = uri;
         _safeMint(recipient,tokenId);
-        emit MintedWithKey(tokenId,msg.sender,recipient,price,MINT_PROCEEDS_RECIPIENT);
+        emit MintedWithKey(tokenId,payer,recipient,price,MINT_PROCEEDS_RECIPIENT);
     }
     function issue(address recipient, uint256 islandId, string calldata uri) external onlyOwner nonReentrant {
         require(islandId != 0 && bytes(uri).length != 0, "Invalid island");
         _validateEdition(islandId,uri);
+        _onOfferChange(islandId,false);
         delete mintOffers[islandId];
         metadata[islandId] = uri;
         _safeMint(recipient, islandId);
     }
+    function _onOfferChange(uint256,bool) internal virtual {}
     function _validateEdition(uint256,string memory) internal view virtual {}
     function _validateMintPrice(uint256) internal pure virtual {}
     function tokenURI(uint256 islandId) public view override returns (string memory) {

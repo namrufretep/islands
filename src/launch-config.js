@@ -9,6 +9,7 @@ export const MODE_KEY_PRICES=Object.freeze({blind:250000n*10n**18n,regional:5000
 export const DIRECT_KEY_PRICE=MODE_KEY_PRICES.direct;
 export const LAUNCH_ISLAND_TARGET=500;
 export const STAKE_TIERS=[0,1,5,15,30,50];
+export const randomMintQuoteFields=[['payer','address'],['recipient','address'],['region','bytes32'],['basePrice','uint256'],['stakedKeys','uint256'],['stakeBlock','uint256'],['issuedAt','uint256'],['deadline','uint256'],['nonce','uint256'],['verifierVersion','uint256']].map(([name,type])=>({name,type}));
 export const mintQuoteFields=[
  ['payer','address'],['recipient','address'],['tokenId','uint256'],['basePrice','uint256'],
  ['stakedKeys','uint256'],['stakeBlock','uint256'],['issuedAt','uint256'],['deadline','uint256'],
@@ -26,4 +27,9 @@ export function directPriceForStake(verifiedCount){return modePriceForStake('dir
 export function stakingQuoteTypedData(collection,message){
  if(!/^0x[0-9a-fA-F]{40}$/.test(collection))throw Error('Invalid collection address');
  return {domain:{name:'ISLANDS Mint',version:'1',chainId:MAINNET_CHAIN_ID,verifyingContract:collection},types:{MintQuote:mintQuoteFields},primaryType:'MintQuote',message};
+}
+
+export function randomStakingQuoteTypedData(collection,message){
+ if(!/^0x[0-9a-fA-F]{40}$/.test(collection))throw Error('Invalid collection address');
+ return {domain:{name:'ISLANDS Mint',version:'1',chainId:MAINNET_CHAIN_ID,verifyingContract:collection},types:{RandomMintQuote:randomMintQuoteFields},primaryType:'RandomMintQuote',message};
 }
