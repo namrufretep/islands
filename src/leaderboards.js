@@ -1,4 +1,5 @@
 import {hasVerifiedMint} from './gallery-inventory.js';
+import {CREATOR_ADDRESS} from './launch-config.js';
 const addressPattern=/^0x[0-9a-fA-F]{40}$/;
 const editionPattern=/^\d{6}-[NS]$/;
 const SCALE=10n**36n;
@@ -15,7 +16,10 @@ export function collectorLeaderboard(editions){
  }
  const rows=[...wallets.values()].map(({islandIds,...row})=>({...row,islands:islandIds.size}));
  rows.sort((a,b)=>b.islands-a.islands||b.editions-a.editions||a.address.localeCompare(b.address));
- return ranked(rows,row=>row.islands);
+ const creator=CREATOR_ADDRESS.toLowerCase();
+ const eligible=ranked(rows.filter(row=>row.address!==creator),row=>row.islands);
+ const owner=rows.find(row=>row.address===creator);
+ return owner?[...eligible,{...owner,rank:null,isCreator:true}]:eligible;
 }
 // Input must come from a receipt-verified CHEERS index. Never count clicks,
 // pending transfers, or generic token transfers as confirmed island tips.
