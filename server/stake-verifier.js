@@ -10,6 +10,7 @@ const uint=v=>{if(typeof v!=='string'||!/^\d{1,78}$/.test(v)||BigInt(v)>=2n**256
 const SLOT='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
 const ZERO32='0x'+'00'.repeat(32);
 export const BASEFRIEND_CREATOR_TOKEN_ID=163n;
+export const BASEFRIEND_MARKET='0x2df05c3238f5d1edf8c03ff78698ff41b84f3997';
 export const STAKE_POSITION_ABI=parseAbi(['function stakePosition(uint256 tokenId,address wallet) view returns (uint256 amount,uint256 unlocked,uint256 nextUnlockAt,uint256 localClaimable,uint256 globalClaimable)'])[0];
 const collectionAbi=parseAbi([
  'function CREATOR() view returns (address)','function KEY() view returns (address)',
@@ -24,6 +25,7 @@ export function readConfig(env){
  const raw=JSON.parse(env.ISLANDS_STAKE_SOURCE_JSON||'null');
  if(!raw||raw.chainId!==8453||raw.creator!=='namrufretep'||raw.reviewed!==true||!hash32(raw.codeHash))throw Error('Stake source not configured');
  const contract=address(raw.contract);
+ if(!same(contract,BASEFRIEND_MARKET))throw Error('Wrong BaseFriend contract');
  // The official BaseFriend configuration declares this exact function and the market search
  // returns token ID 163 for the Creator market @namrufretep (FID 649360).
  if(raw.tokenId!=='163')throw Error('Wrong creator market');

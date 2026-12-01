@@ -1,0 +1,20 @@
+name: Verify BaseFriend onchain staking
+on:
+  push:
+    paths:
+      - 'scripts/verify-basefriend-source.mjs'
+      - '.github/workflows/basefriend-source-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/verify-basefriend-source.mjs

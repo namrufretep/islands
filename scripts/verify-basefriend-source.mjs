@@ -1,0 +1,31 @@
+import {createPublicClient,http,keccak256,parseAbi,zeroAddress} from 'viem';
+import {base} from 'viem/chains';
+import {verifiedStake,readConfig,BASEFRIEND_CREATOR_TOKEN_ID} from '../server/stake-verifier.js';
+const contract='0x2df05c3238f5d1edf8c03ff78698ff41b84f3997';
+const payer='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1';
+const urls=['https://mainnet.base.org','https://base-rpc.publicnode.com'];
+const clients=urls.map(url=>createPublicClient({chain:base,transport:http(url,{timeout:15000,retryCount:1})}));
+const slots=['0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc','0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50'];
+const zero='0x'+'00'.repeat(32);
+const heights=await Promise.all(clients.map(c=>c.getBlockNumber()));
+const blockNumber=(heights[0]<heights[1]?heights[0]:heights[1])-10n;
+const codes=await Promise.all(clients.map(c=>c.getBytecode({address:contract,blockNumber})));
+if(!codes[0]||codes[0]==='0x'||codes[0]!==codes[1])throw Error('Market runtime mismatch');
+const storage=await Promise.all(clients.map(c=>Promise.all(slots.map(slot=>c.getStorageAt({address:contract,slot,blockNumber})))));
+if(JSON.stringify(storage[0])!==JSON.stringify(storage[1]))throw Error('Market proxy storage mismatch');
+if((storage[0][1]||zero)!==zero)throw Error('Beacon proxy requires separate review');
+const implementationSlot=storage[0][0]||zero;
+const raw={chainId:8453,creator:'namrufretep',tokenId:'163',unit:'whole-staked-creator-keys',reviewed:true,contract,codeHash:keccak256(codes[0])};
+if(implementationSlot!==zero){
+ raw.implementation='0x'+implementationSlot.slice(-40);
+ const implementations=await Promise.all(clients.map(c=>c.getBytecode({address:raw.implementation,blockNumber})));
+ if(!implementations[0]||implementations[0]!==implementations[1])throw Error('Implementation runtime mismatch');
+ raw.implementationCodeHash=keccak256(implementations[0]);
+}
+const cfg=readConfig({ISLANDS_STAKE_SOURCE_JSON:JSON.stringify(raw),ISLANDS_BASE_RPC_A:urls[0],ISLANDS_BASE_RPC_B:urls[1]});
+const stake=await verifiedStake(clients,cfg,payer);
+const abi=parseAbi(['function paymentToken() view returns (address)','function balanceOf(address wallet,uint256 tokenId) view returns(uint256)']);
+const [payment,liquid,empty]=await Promise.all([Promise.all(clients.map(c=>c.readContract({address:contract,abi,functionName:'paymentToken',blockNumber:stake.stakeBlock}))),Promise.all(clients.map(c=>c.readContract({address:contract,abi,functionName:'balanceOf',args:[payer,BASEFRIEND_CREATOR_TOKEN_ID],blockNumber:stake.stakeBlock}))),verifiedStake(clients,cfg,'0x0000000000000000000000000000000000000001')]);
+if(payment.some(x=>x.toLowerCase()!=='0xb0ca1e094a1779018b194ac6151ece8d6f05db07')||liquid[0]!==liquid[1]||empty.stakedKeys!==0n)throw Error('Market sanity check failed');
+const report={status:'dual_rpc_read_success',source:{...raw,reviewed:false},snapshot:{block:String(stake.stakeBlock),hash:stake.stakeBlockHash,creatorStaked:String(stake.stakedKeys),creatorLiquid:String(liquid[0]),emptyWalletStaked:String(empty.stakedKeys)},notes:'Source code and upgrade authority review still required before signing. No transactions.'};
+console.log('BASEFRIEND_SOURCE_REPORT '+JSON.stringify(report));

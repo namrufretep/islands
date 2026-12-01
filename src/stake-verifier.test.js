@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {keccak256,parseAbi,verifyTypedData} from 'viem';
 import {privateKeyToAccount} from 'viem/accounts';
-import {readConfig,normalizeRequest,verifiedStake,buildQuote} from '../server/stake-verifier.js';
+import {readConfig,normalizeRequest,verifiedStake,buildQuote,BASEFRIEND_MARKET} from '../server/stake-verifier.js';
 import {CREATOR_ADDRESS,KEY_ADDRESS,stakingQuoteTypedData,randomStakingQuoteTypedData} from './launch-config.js';
-const payer='0x0000000000000000000000000000000000000001',collection='0x0000000000000000000000000000000000000002',contract='0x0000000000000000000000000000000000000003',code='0x6000',blockHash='0x'+'ab'.repeat(32),zero='0x'+'00'.repeat(32);
+const payer='0x0000000000000000000000000000000000000001',collection='0x0000000000000000000000000000000000000002',contract=BASEFRIEND_MARKET,code='0x6000',blockHash='0x'+'ab'.repeat(32),zero='0x'+'00'.repeat(32);
 const signer=privateKeyToAccount('0x'+'11'.repeat(32)); // test fixture only, never funded
 const raw={chainId:8453,creator:'namrufretep',reviewed:true,contract,codeHash:keccak256(code),tokenId:'163',unit:'whole-staked-creator-keys'};
 const env={ISLANDS_STAKE_SOURCE_JSON:JSON.stringify(raw),ISLANDS_BASE_RPC_A:'https://rpc-a.example',ISLANDS_BASE_RPC_B:'https://rpc-b.example'};
