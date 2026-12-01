@@ -2,6 +2,7 @@ name: Check launch candidate
 on:
   push:
     paths:
+      - 'foundry.toml'
       - 'contracts/**'
       - 'test/**'
       - 'scripts/*launch*'
@@ -16,7 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       FOUNDRY_OPTIMIZER: 'true'
-      FOUNDRY_OPTIMIZER_RUNS: '200'
+      FOUNDRY_OPTIMIZER_RUNS: '1'
+      FOUNDRY_VIA_IR: 'true'
     steps:
       - uses: actions/checkout@v4
         with:

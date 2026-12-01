@@ -2,7 +2,7 @@ import json,os
 from pathlib import Path
 from hashlib import sha256
 root=Path(__file__).resolve().parents[1]
-out={'chainId':84532,'compilerVersion':'0.8.24','sourceCommit':os.environ.get('GITHUB_SHA','unknown')}
+out={'chainId':84532,'compilerVersion':'0.8.24','optimizerRuns':1,'viaIR':True,'sourceCommit':os.environ.get('GITHUB_SHA','unknown')}
 for name,kind in [('IslandsTestSuite','suite'),('IslandsTestKey','key'),('IslandsTestCollection','collection')]:
     data=json.loads((root/'out'/'IslandsTestnet.sol'/(name+'.json')).read_text())
     bytecode=data['bytecode']['object']
