@@ -1,0 +1,20 @@
+name: Discover BaseFriend staking source
+on:
+  push:
+    paths:
+      - 'scripts/discover-basefriend.mjs'
+      - '.github/workflows/basefriend-discovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/discover-basefriend.mjs
+        env:
+          BASEFRIEND_APP_API_KEY: ${{ secrets.BASEFRIEND_APP_API_KEY }}

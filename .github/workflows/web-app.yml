@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'src/**'
+      - 'api/**'
+      - 'server/**'
       - 'scripts/build-*.mjs'
       - 'package*.json'
       - '.github/workflows/web-app.yml'

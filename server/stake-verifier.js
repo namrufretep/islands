@@ -1,0 +1,122 @@
+import {createPublicClient,http,isAddress,getAddress,isHex,size,keccak256,parseAbi,zeroAddress} from 'viem';
+import {base} from 'viem/chains';
+import {privateKeyToAccount} from 'viem/accounts';
+import {CREATOR_ADDRESS,KEY_ADDRESS,MODE_KEY_PRICES,modePriceForStake,stakingQuoteTypedData,randomStakingQuoteTypedData} from '../src/launch-config.js';
+
+const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
+const hash32=v=>typeof v==='string'&&isHex(v)&&size(v)===32;
+const address=v=>{if(typeof v!=='string'||!isAddress(v)||same(v,zeroAddress))throw Error('Invalid address');return getAddress(v);};
+const uint=v=>{if(typeof v!=='string'||!/^\d{1,78}$/.test(v)||BigInt(v)>=2n**256n)throw Error('Invalid integer');return BigInt(v);};
+const SLOT='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
+const ZERO32='0x'+'00'.repeat(32);
+const collectionAbi=parseAbi([
+ 'function CREATOR() view returns (address)','function KEY() view returns (address)',
+ 'function discountVerifier() view returns (address)','function verifierVersion() view returns (uint256)',
+ 'function quoteNonces(address) view returns (uint256)','function keyMintEnabled() view returns (bool)',
+ 'function randomMintEnabled() view returns (bool)','function availableInPool(bytes32) view returns (uint256)',
+ 'function mintOffers(uint256) view returns (uint256 price,string metadataURI)'
+]);
+// Deployment operator pins an independently reviewed onchain getter for this exact creator market.
+// No arbitrary calldata, selector, market, count, block, or price is supplied by the browser.
+export function readConfig(env){
+ const raw=JSON.parse(env.ISLANDS_STAKE_SOURCE_JSON||'null');
+ if(!raw||raw.chainId!==8453||raw.creator!=='namrufretep'||raw.reviewed!==true||!hash32(raw.codeHash))throw Error('Stake source not configured');
+ const contract=address(raw.contract);
+ const abi=raw.abi;
+ if(!abi||abi.type!=='function'||!['view','pure'].includes(abi.stateMutability)||!Array.isArray(abi.inputs)||!Array.isArray(abi.outputs)||abi.outputs.length!==1||abi.outputs[0].type!=='uint256'||!Array.isArray(raw.args)||raw.args.length!==abi.inputs.length)throw Error('Invalid reviewed stake ABI');
+ if(raw.args.filter(x=>x==='$wallet').length!==1)throw Error('Wallet binding required');
+ if(raw.args.filter(x=>x!=='$wallet').length<1)throw Error('Creator market binding required');
+ const args=raw.args.map((x,i)=>{
+  const t=abi.inputs[i].type;
+  if(x==='$wallet'){if(t!=='address')throw Error('Wallet ABI mismatch');return x;}
+  if(t==='address')return address(x);
+  if(t==='uint256')return uint(x);
+  if(t==='bytes32'&&hash32(x))return x;
+  throw Error('Unsupported reviewed stake argument');
+ });
+ // Count must be an unscaled whole-key uint256, not liquid balance or aggregate staking.
+ if(raw.unit!=='whole-staked-creator-keys')throw Error('Unverified stake units');
+ const implementation=raw.implementation?address(raw.implementation):null;
+ if(implementation&&!hash32(raw.implementationCodeHash))throw Error('Implementation hash required');
+ const rpcUrls=[env.ISLANDS_BASE_RPC_A,env.ISLANDS_BASE_RPC_B].map(x=>new URL(x||''));
+ if(rpcUrls.some(x=>x.protocol!=='https:')||rpcUrls[0].origin===rpcUrls[1].origin)throw Error('Two independent Base RPC origins required');
+ return {contract,abi,args,codeHash:raw.codeHash,implementation,implementationCodeHash:raw.implementationCodeHash,rpcUrls:rpcUrls.map(x=>x.href)};
+}
+export function normalizeRequest(body){
+ const payer=address(body?.payer);
+ if(body.action==='preview')return {action:'preview',payer};
+ if(body.action!=='quote'||!Object.hasOwn(MODE_KEY_PRICES,body.mode))throw Error('Invalid quote mode');
+ const recipient=address(body.recipient??payer);
+ if(same(payer,CREATOR_ADDRESS))throw Error('Creator cannot pay self');
+ if(body.mode==='direct'){const tokenId=uint(body.tokenId);if(tokenId===0n)throw Error('Invalid token');return {action:'quote',payer,recipient,mode:body.mode,tokenId};}
+ const region=body.mode==='blind'?ZERO32:body.region;
+ if(!hash32(region)||(body.mode==='regional'&&same(region,ZERO32)))throw Error('Invalid region');
+ return {action:'quote',payer,recipient,mode:body.mode,region};
+}
+const allEqual=values=>values.every(x=>typeof x==='bigint'?x===values[0]:same(x,values[0]));
+async function pair(clients,fn){return Promise.all(clients.map(fn));}
+export async function verifiedStake(clients,cfg,payer,{now=BigInt(Math.floor(Date.now()/1000))}={}){
+ if(clients.length!==2)throw Error('Two RPCs required');
+ const chains=await pair(clients,c=>c.getChainId());if(chains.some(x=>x!==8453))throw Error('Wrong chain');
+ const heads=await pair(clients,c=>c.getBlockNumber({cacheTime:0}));
+ const low=heads[0]<heads[1]?heads[0]:heads[1], high=heads[0]>heads[1]?heads[0]:heads[1];
+ if(low<10n||high-low>20n)throw Error('RPC heads disagree');
+ const blockNumber=low-10n;
+ const blocks=await pair(clients,c=>c.getBlock({blockNumber}));
+ if(!blocks[0].hash||!allEqual(blocks.map(x=>x.hash))||blocks.some(x=>x.timestamp!==blocks[0].timestamp||x.timestamp>now+5n||now-x.timestamp>120n))throw Error('Stale or inconsistent stake snapshot');
+ const code=await pair(clients,c=>c.getBytecode({address:cfg.contract,blockNumber}));
+ if(code.some(x=>!x||x==='0x'||!same(keccak256(x),cfg.codeHash)))throw Error('Stake source code changed');
+ const slots=await pair(clients,c=>c.getStorageAt({address:cfg.contract,slot:SLOT,blockNumber}));
+ const expected=cfg.implementation?'0x'+'0'.repeat(24)+cfg.implementation.slice(2):ZERO32;
+ if(slots.some(x=>!same(x||ZERO32,expected)))throw Error('Stake implementation changed');
+ if(cfg.implementation){
+  const implementationCode=await pair(clients,c=>c.getBytecode({address:cfg.implementation,blockNumber}));
+  if(implementationCode.some(x=>!x||!same(keccak256(x),cfg.implementationCodeHash)))throw Error('Stake implementation code changed');
+ }
+ const args=cfg.args.map(x=>x==='$wallet'?payer:x);
+ const counts=await pair(clients,c=>c.readContract({address:cfg.contract,abi:[cfg.abi],functionName:cfg.abi.name,args,blockNumber}));
+ if(counts.some(x=>typeof x!=='bigint'||x<0n)||!allEqual(counts))throw Error('RPC stake results disagree');
+ // Recheck block hashes after reads, to fail on a detected reorg.
+ const after=await pair(clients,c=>c.getBlock({blockNumber}));
+ if(after.some(x=>!same(x.hash,blocks[0].hash)))throw Error('Stake snapshot reorganized');
+ return {stakedKeys:counts[0],stakeBlock:blockNumber,stakeBlockHash:blocks[0].hash};
+}
+const serialize=x=>JSON.parse(JSON.stringify(x,(_,v)=>typeof v==='bigint'?v.toString():v));
+export async function buildQuote({clients,collection,signer,request,stake,now=BigInt(Math.floor(Date.now()/1000))}){
+ collection=address(collection);
+ if(same(request.recipient,collection))throw Error('Invalid recipient');
+ const read=(c,functionName,args=[])=>c.readContract({address:collection,abi:collectionAbi,functionName,args,blockNumber:stake.stakeBlock});
+ async function consensus(name,args=[]){
+  const values=await pair(clients,c=>read(c,name,args));
+  const canonical=v=>JSON.stringify(serialize(v)).toLowerCase();
+  if(canonical(values[0])!==canonical(values[1]))throw Error('Collection RPC state differs');
+  return values[0];
+ }
+ const [creator,key,verifier,version,nonce,enabled]=await Promise.all([consensus('CREATOR'),consensus('KEY'),consensus('discountVerifier'),consensus('verifierVersion'),consensus('quoteNonces',[request.payer]),consensus('keyMintEnabled')]);
+ if(!same(creator,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||!same(verifier,signer.address)||enabled!==true)throw Error('Collection or verifier not active');
+ const common={payer:request.payer,recipient:request.recipient,basePrice:MODE_KEY_PRICES[request.mode],stakedKeys:stake.stakedKeys,stakeBlock:stake.stakeBlock,issuedAt:now,deadline:now+90n,nonce,verifierVersion:version};
+ let typed;
+ if(request.mode==='direct'){
+  const [price,uri]=await consensus('mintOffers',[request.tokenId]);
+  if(price!==common.basePrice||typeof uri!=='string'||!uri.startsWith('https://islands-kappa.vercel.app/nft/'))throw Error('Edition unavailable');
+  const {stringToHex}=await import('viem');
+  typed=stakingQuoteTypedData(collection,{...common,tokenId:request.tokenId,metadataHash:keccak256(stringToHex(uri))});
+ }else{
+  const [active,available]=await Promise.all([consensus('randomMintEnabled'),consensus('availableInPool',[request.region])]);
+  if(active!==true||available===0n)throw Error('Random mint unavailable');
+  typed=randomStakingQuoteTypedData(collection,{...common,region:request.region});
+ }
+ const signature=await signer.signTypedData(typed);
+ return serialize({mode:request.mode,quote:typed.message,signature,price:modePriceForStake(request.mode,stake.stakedKeys),verifyingContract:collection,chainId:8453});
+}
+export async function evaluateRequest(body,env=process.env){
+ const request=normalizeRequest(body),cfg=readConfig(env);
+ const clients=cfg.rpcUrls.map(url=>createPublicClient({chain:base,transport:http(url,{timeout:8000,retryCount:0})}));
+ const stake=await verifiedStake(clients,cfg,request.payer);
+ if(request.action==='preview')return serialize({verified:true,...stake,prices:Object.fromEntries(Object.keys(MODE_KEY_PRICES).map(mode=>[mode,modePriceForStake(mode,stake.stakedKeys)]))});
+ // The signer is a separate, restricted service key, not the owner's wallet; never expose it.
+ if(env.ISLANDS_STAKE_SIGNING_ENABLED!=='true'||!hash32(env.ISLANDS_STAKE_SIGNER_PRIVATE_KEY)||!env.ISLANDS_COLLECTION_ADDRESS)throw Error('Quote signing not enabled');
+ const signer=privateKeyToAccount(env.ISLANDS_STAKE_SIGNER_PRIVATE_KEY);
+ if(same(signer.address,CREATOR_ADDRESS))throw Error('Use a separate signer');
+ return buildQuote({clients,collection:env.ISLANDS_COLLECTION_ADDRESS,signer,request,stake});
+}
