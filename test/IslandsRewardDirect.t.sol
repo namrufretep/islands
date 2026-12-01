@@ -66,7 +66,16 @@ contract IslandsRewardDirectTest is Test {
     }
     function testDirectFullPriceAndCanonicalMetadata() public {
         enable();vm.prank(alice);nft.mintWithKey(1,750000 ether,keccak256(bytes(URI)),alice);
-        assertEq(key.balanceOf(CREATOR),750000 ether*85/100);assertEq(key.balanceOf(address(nft.rewardPool())),750000 ether*15/100);assertEq(nft.rewardPool().paidPurchases(),1);assertEq(nft.ownerOf(1),alice);assertEq(nft.tokenURI(1),URI);
+        assertEq(key.balanceOf(CREATOR),750000 ether*85/100);assertEq(key.balanceOf(address(nft.rewardPool())),750000 ether*15/100);assertEq(nft.rewardPool().paidPurchases(),1);assertEq(nft.issuedCount(),1);assertEq(nft.ownerOf(1),alice);assertEq(nft.tokenURI(1),URI);
+    }
+    function testGiftCountsAsIssuanceButNotPurchase() public {
+        vm.prank(CREATOR);nft.issue(bob,1,URI);
+        assertEq(nft.issuedCount(),1);assertEq(nft.rewardPool().paidPurchases(),0);
+    }
+    function testRewardCodeSizeWithinEvmLimits() public view {
+        assertLe(address(nft).code.length,24576);
+        assertLe(address(nft.rewardPool()).code.length,24576);
+        assertLe(type(IslandsRewardLaunch).creationCode.length+32,49152);
     }
     function testDiscountTiers() public view {
         uint256[12] memory counts=[uint256(0),1,4,5,14,15,29,30,49,50,51,100];
@@ -134,7 +143,7 @@ contract IslandsRewardDirectTest is Test {
     function testReceiverFailureRollsBackPaymentNonceAndOffer() public {
         enable();IslandsRewardLaunchBase.MintQuote memory q=quote();q.recipient=address(new MintRejectingReceiver());
         bytes memory sig=sign(q);vm.expectRevert();mint(q,sig,562500 ether);
-        assertEq(key.balanceOf(CREATOR),0);assertEq(nft.rewardPool().paidPurchases(),0);assertEq(nft.quoteNonces(alice),0);
+        assertEq(key.balanceOf(CREATOR),0);assertEq(nft.rewardPool().paidPurchases(),0);assertEq(nft.issuedCount(),0);assertEq(nft.quoteNonces(alice),0);
         (uint256 price,)=nft.mintOffers(1);assertEq(price,750000 ether);
     }
     function testPauseStopsDiscountPayment() public {
