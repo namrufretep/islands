@@ -13,7 +13,7 @@ from pyproj import Geod
 from PIL import Image
 from prepare_europe_000317_000341 import normal, distance
 from gap13_colour_design import design
-from gap13_final_capture import capture
+from wolfe_ohn_capture import capture
 
 BASE=Path("data/collections/missing-13-20261201")
 PIPE=Path("data/collections/alphabet-000257-000308/rendering")
@@ -196,7 +196,8 @@ def main():
                     raise ValueError("Possible physical duplicate: "+label)
             original_point=[r["longitude"],r["latitude"]]
             interior=g.representative_point() if not g.covers(Point(*original_point)) else Point(*original_point)
-            point=[interior.x,interior.y]
+            point=item["independent_reference"] if ident=="000416" else [interior.x,interior.y]
+            assert g.covers(Point(*point))
             settlements=[s for s in cities if s["country"]==cc and g.covers(Point(s["lon"],s["lat"]))]
             settlement=max(settlements,key=lambda s:s["population"]) if settlements else None
             # Include only source aliases physically inside the chosen island.

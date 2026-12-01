@@ -1,0 +1,111 @@
+{
+  "id": "000416",
+  "letter": "W",
+  "name": "Wolfe Island",
+  "slug": "wolfeisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Ontario",
+  "reference": [
+    -76.4080556,
+    44.1702778
+  ],
+  "source_id": "geonames:6183689",
+  "source_name": "Wolfe Island",
+  "source_reference": [
+    -76.33269,
+    44.20012
+  ],
+  "source_reference_adjusted": true,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Ontario",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/25",
+  "coastline_feature_type": "Ontario Hydro Network land complement of physical waterbody polygons",
+  "coastline_points": 17220,
+  "area_km2": 132.07237620968613,
+  "area_source": "Ontario Hydro Network geodesic physical shoreline area; approximate",
+  "water_count": 140,
+  "water_sources": [
+    "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/25"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#313e63",
+        "#8894b0",
+        "#c1a577"
+      ],
+      "#bbc6d7",
+      "Indigo and ochre"
+    ],
+    "S": [
+      [
+        "#40354d",
+        "#a180a4",
+        "#ded0bb"
+      ],
+      "#302a42",
+      "Indigo and ochre"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000416-N",
+    "S": "Gap Mineral 000416-S"
+  },
+  "color_families": {
+    "N": "Indigo and ochre",
+    "S": "Indigo and ochre"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 276,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 347,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 12
+    }
+  },
+  "official_reference_source": "https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDEQW",
+  "official_reference": [
+    -76.4080556,
+    44.1702778
+  ],
+  "legacy_reference_discrepancy": "Legacy GeoNames named record is outside authoritative physical island polygon; official CGNDB FDEQW reference used instead",
+  "coastline_capture": "000416-ohn-25.json.gz",
+  "coastline_capture_sha256": "9e52573d72984377863221f2e5027916428850c780c4e6db5f56f8b0bab65d1e",
+  "attribution": "Contains information licensed under the Open Government Licence – Ontario; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "area_validation_sources": [
+    "https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDEQW",
+    "https://en.wikipedia.org/wiki/Wolfe_Island",
+    "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/14",
+    "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/25"
+  ]
+}

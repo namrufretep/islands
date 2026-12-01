@@ -206,6 +206,9 @@ for c in configs:
   if c['coastline_feature_type'].startswith('Natural Resources Canada'):
    metadata['attribution']=c['attribution']
    metadata['geography_note']='Named natural island polygon from the Canadian Geographical Names Database; source scale 1:2,000,000, not a high-resolution shoreline. Relief is artistic.'
+  if c['coastline_feature_type'].startswith('Ontario Hydro Network'):
+   metadata['attribution']=c['attribution']
+   metadata['geography_note']='Ontario Hydro Network physical shoreline or waterbody polygons; areas approximate; relief is artistic.'
   stem.with_suffix('.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
   print(c['id'],c['name'],edition,'rendered',png.stat().st_size,'bytes',flush=True)
  del canvas,art,alpha,terrain,mosaic
