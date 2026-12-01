@@ -24,6 +24,7 @@ contract IslandsRandomMintTest is Test {
     address constant KEY=address(bytes20(hex"b0ca1e094a1779018b194ac6151ece8d6f05db07"));
     address alice=address(0xA11CE);
     address bob=address(0xB0B);
+    address carol=address(0xCA901);
     string constant URI="https://islands-kappa.vercel.app/nft/000001-N.json";
     bytes32 constant EUROPE=keccak256("Europe");
     bytes32 constant ASIA=keccak256("Asia");
@@ -36,6 +37,8 @@ contract IslandsRandomMintTest is Test {
         MintTestKey template=new MintTestKey();vm.etch(KEY,address(template).code);key=MintTestKey(KEY);
         nft=new IslandsLaunch();entropy=new MockIslandsEntropy();key.mint(alice,2000000 ether);vm.deal(alice,1 ether);
         vm.prank(alice);key.approve(address(nft),type(uint256).max);
+        key.mint(carol,2000000 ether);vm.deal(carol,1 ether);
+        vm.prank(carol);key.approve(address(nft),type(uint256).max);
         vm.startPrank(CREATOR);
         for(uint256 id=1;id<=3;id++){
             string memory uri=nft.editionMetadataURI(id,false);
@@ -116,6 +119,54 @@ contract IslandsRandomMintTest is Test {
         vm.prank(alice);vm.expectRevert(IslandsLaunch.IncorrectEntropyFee.selector);
         nft.requestRandomMint{value:FEE-1}(bytes32(0),bob,250000 ether);
         assertEq(nft.drawCount(),0);assertEq(key.balanceOf(address(nft)),0);
+    }
+    function testConcurrentCallbacksAreAllocatedInRequestOrder() public {
+        uint256 first=request(bytes32(0),250000 ether);
+        vm.prank(carol);uint256 second=nft.requestRandomMint{value:FEE}(EUROPE,bob,500000 ether);
+        assertEq(nft.pendingDraws(),2);assertEq(nft.escrowedKey(),750000 ether);
+        entropy.fulfill(nft,2,1);
+        vm.expectRevert();nft.allocateRandomMint();
+        entropy.fulfill(nft,1,2);
+        assertEq(nft.allocateRandomMint(),5);assertEq(nft.allocateRandomMint(),3);
+        nft.claimRandomMint(second,address(0));nft.claimRandomMint(first,address(0));
+        assertEq(nft.ownerOf(5),bob);assertEq(nft.ownerOf(3),bob);
+        assertEq(nft.pendingDraws(),0);assertEq(nft.escrowedKey(),0);
+        assertEq(key.balanceOf(CREATOR),750000 ether);
+    }
+    function testTimeoutRefundUnblocksReadyNextDrawAndCannotDoubleRefund() public {
+        request(bytes32(0),250000 ether);
+        vm.prank(carol);uint256 second=nft.requestRandomMint{value:FEE}(EUROPE,bob,500000 ether);
+        entropy.fulfill(nft,2,1);
+        vm.expectRevert();nft.expireRandomMint();
+        vm.warp(4600);
+        // Late callback is ignored; the ready second draw remains valid after its deadline.
+        entropy.fulfill(nft,1,2);
+        nft.expireRandomMint();
+        assertEq(nft.randomRefunds(alice),250000 ether);assertEq(nft.escrowedKey(),750000 ether);
+        vm.expectRevert();nft.expireRandomMint();
+        assertEq(nft.allocateRandomMint(),3);
+        nft.claimRandomMint(second,address(0));
+        vm.prank(alice);nft.withdrawRandomRefund();
+        assertEq(key.balanceOf(alice),2000000 ether);assertEq(key.balanceOf(CREATOR),500000 ether);
+        assertEq(nft.escrowedKey(),0);assertEq(key.balanceOf(address(nft)),0);
+        vm.prank(alice);vm.expectRevert();nft.withdrawRandomRefund();
+    }
+    function testRegionalOutageDoesNotLockUnrelatedDirectMint() public {
+        request(EUROPE,500000 ether);
+        string memory uri=nft.editionMetadataURI(3,false);
+        bytes32 hash=keccak256(bytes(uri));
+        vm.prank(carol);nft.mintWithKey(5,750000 ether,hash,carol);
+        assertEq(nft.ownerOf(5),carol);
+        entropy.fulfill(nft,1,1);
+        assertEq(nft.allocateRandomMint(),3);
+    }
+    function testAdmissionWindowAndConservativeCapacity() public {
+        request(EUROPE,500000 ether);
+        vm.prank(carol);vm.expectRevert();nft.requestRandomMint{value:FEE}(ASIA,bob,500000 ether);
+        vm.warp(1060);
+        vm.prank(carol);vm.expectRevert();nft.requestRandomMint{value:FEE}(bytes32(0),bob,250000 ether);
+        entropy.fulfill(nft,1,0);nft.allocateRandomMint();
+        vm.prank(carol);nft.requestRandomMint{value:FEE}(ASIA,bob,500000 ether);
     }
     function testAllTiers() public view {
         uint256[6] memory count=[uint256(0),1,5,15,30,50];

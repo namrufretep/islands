@@ -21,19 +21,33 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     uint256 public constant REGIONAL_PRICE = 500000 ether;
     bytes32 public constant RANDOM_QUOTE_TYPEHASH = keccak256("RandomMintQuote(address payer,address recipient,bytes32 region,uint256 basePrice,uint256 stakedKeys,uint256 stakeBlock,uint256 issuedAt,uint256 deadline,uint256 nonce,uint256 verifierVersion)");
     struct RandomMintQuote { address payer; address recipient; bytes32 region; uint256 basePrice; uint256 stakedKeys; uint256 stakeBlock; uint256 issuedAt; uint256 deadline; uint256 nonce; uint256 verifierVersion; }
-    struct Draw { uint256 id; uint64 sequence; address payer; address recipient; bytes32 region; uint256 price; uint256 word; bool ready; }
+    struct Draw { uint256 id; uint64 sequence; uint64 expiresAt; address payer; address recipient; bytes32 region; uint256 price; uint256 word; bool ready; }
     struct Claim { uint256 tokenId; address payer; address recipient; uint256 price; }
     mapping(uint256=>bytes32) public editionRegion;
     mapping(bytes32=>uint256[]) private pools;
     mapping(bytes32=>mapping(uint256=>uint256)) private poolIndex;
     mapping(uint256=>bool) public reservedEdition;
     mapping(uint256=>Claim) public randomClaims;
-    Draw public activeDraw;
+    uint256 public constant RANDOM_TIMEOUT = 1 hours;
+    uint256 public constant REQUEST_WINDOW = 60 seconds;
+    uint256 public constant MAX_PENDING_DRAWS = 16;
+    mapping(uint256=>Draw) private draws;
+    mapping(bytes32=>uint256) private sequenceDraw;
+    mapping(address=>uint256) public pendingDrawForPayer;
+    mapping(bytes32=>uint256) public pendingInRegion;
+    mapping(address=>uint256) public randomRefunds;
     uint256 public drawCount;
+    uint256 public nextDraw = 1;
+    uint256 public pendingDraws;
+    uint256 public admissionClosesAt;
+    uint256 public escrowedKey;
     address public entropy;
     address public entropyProvider;
     uint32 public entropyCallbackGas;
     error IncorrectEntropyFee();
+    error RandomDrawNotExpired();
+    event RandomMintExpired(uint256 indexed drawId,address indexed payer,uint256 refund);
+    event RandomRefundWithdrawn(address indexed payer,uint256 amount);
     bool public randomMintEnabled;
     error RandomUnavailable();
     error InventoryLocked();
@@ -141,7 +155,7 @@ contract IslandsLaunch is IslandsCore, EIP712 {
 
     // Region zero denotes the global pool (Discovery). Other keys denote Expedition pools.
     function setEditionRegion(uint256 tokenId,bytes32 region) external onlyOwner {
-        if(activeDraw.id!=0 || reservedEdition[tokenId]) revert InventoryLocked();
+        if(reservedEdition[tokenId]) revert InventoryLocked();
         if(region==bytes32(0) || editionRegion[tokenId]!=bytes32(0) || editions[tokenId].metadataHash==bytes32(0) || mintOffers[tokenId].price!=0 || _ownerOf(tokenId)!=address(0)) revert InvalidRandomConfig();
         editionRegion[tokenId]=region;
         emit EditionRegionSet(tokenId,region);
@@ -168,14 +182,17 @@ contract IslandsLaunch is IslandsCore, EIP712 {
         if(region!=bytes32(0)) _removePool(region,tokenId);
     }
     function _onOfferChange(uint256 tokenId,bool listed) internal override {
-        if(activeDraw.id!=0 || reservedEdition[tokenId]) revert InventoryLocked();
+        if(reservedEdition[tokenId]) revert InventoryLocked();
+        // Direct purchases and new listings outside a pending regional pool can continue.
+        // A pending global draw necessarily protects the whole shared inventory.
+        if(pendingInRegion[bytes32(0)]!=0 || pendingInRegion[editionRegion[tokenId]]!=0) revert InventoryLocked();
         if(!listed){_removeEdition(tokenId);return;}
         _addPool(bytes32(0),tokenId);
         bytes32 region=editionRegion[tokenId];
         if(region!=bytes32(0)) _addPool(region,tokenId);
     }
     function configureRandomness(address entropyContract,address provider,uint32 callbackGas) external onlyOwner {
-        if(activeDraw.id!=0 || randomMintEnabled) revert InventoryLocked();
+        if(pendingDraws!=0 || randomMintEnabled) revert InventoryLocked();
         if(entropyContract.code.length==0 || provider==address(0) || callbackGas<100000) revert InvalidRandomConfig();
         entropy=entropyContract;entropyProvider=provider;entropyCallbackGas=callbackGas;
         emit RandomnessConfigured(entropyContract,provider,callbackGas);
@@ -206,44 +223,90 @@ contract IslandsLaunch is IslandsCore, EIP712 {
         quoteNonces[msg.sender]++;
         return _requestDraw(q.region,q.recipient,expectedPrice);
     }
+
+    function getDraw(uint256 id) external view returns(Draw memory) {return draws[id];}
+    function activeDraw() external view returns(Draw memory) {return draws[nextDraw];}
+    function _sequenceKey(address source,address provider,uint64 sequence) private pure returns(bytes32) {
+        return keccak256(abi.encode(source,provider,sequence));
+    }
     function _requestDraw(bytes32 region,address recipient,uint256 price) private returns(uint256 id) {
-        if(!keyMintEnabled || !randomMintEnabled || activeDraw.id!=0 || pools[region].length==0 || recipient==address(0) || msg.sender==MINT_PROCEEDS_RECIPIENT) revert RandomUnavailable();
+        // Conservative capacity check: every earlier draw could consume one slot in this pool.
+        // FIFO settlement and inventory protection ensure capacity even with overlapping pools.
+        if(!keyMintEnabled || !randomMintEnabled || pendingDraws>=MAX_PENDING_DRAWS || pendingDraws>=pools[region].length || pendingDrawForPayer[msg.sender]!=0 || recipient==address(0) || recipient==address(this) || msg.sender==MINT_PROCEEDS_RECIPIENT) revert RandomUnavailable();
+        if(pendingDraws==0) admissionClosesAt=block.timestamp+REQUEST_WINDOW;
+        else if(block.timestamp>=admissionClosesAt) revert RandomUnavailable();
         uint256 fee=entropyFee();
         if(msg.value!=fee) revert IncorrectEntropyFee();
         id=++drawCount;
-        activeDraw=Draw(id,0,msg.sender,recipient,region,price,0,false);
+        draws[id]=Draw(id,0,uint64(block.timestamp+RANDOM_TIMEOUT),msg.sender,recipient,region,price,0,false);
+        pendingDraws++;
+        pendingInRegion[region]++;
+        pendingDrawForPayer[msg.sender]=id;
+        escrowedKey+=price;
         _payExact(msg.sender,address(this),price);
         uint64 sequence=IIslandsEntropy(entropy).requestV2{value:fee}(entropyProvider,entropyCallbackGas);
-        if(sequence==0) revert InvalidRandomConfig();
-        activeDraw.sequence=sequence;
+        bytes32 sk=_sequenceKey(entropy,entropyProvider,sequence);
+        if(sequence==0 || sequenceDraw[sk]!=0) revert InvalidRandomConfig();
+        draws[id].sequence=sequence;
+        sequenceDraw[sk]=id;
         emit RandomMintRequested(id,sequence,msg.sender,region,price);
     }
-    // Callback only stores randomness. No token transfers, mint callbacks or loops here.
+    // Pyth may retry the same callback. Store exactly one timely result, without transfers or loops.
     function _entropyCallback(uint64 sequence,address provider,bytes32 randomNumber) external {
         if(msg.sender!=entropy) revert InvalidRandomConfig();
-        if(activeDraw.id==0 || activeDraw.sequence==0 || activeDraw.sequence!=sequence || provider!=entropyProvider || activeDraw.ready) return;
-        activeDraw.word=uint256(randomNumber);activeDraw.ready=true;
-        emit RandomnessReceived(activeDraw.id);
+        if(provider!=entropyProvider) return;
+        uint256 id=sequenceDraw[_sequenceKey(msg.sender,provider,sequence)];
+        Draw storage d=draws[id];
+        if(id==0 || d.id==0 || d.ready || block.timestamp>=d.expiresAt) return;
+        d.word=uint256(randomNumber);d.ready=true;
+        emit RandomnessReceived(id);
     }
-    // Anyone can allocate the committed draw; inventory cannot change until this step.
+    function _finishDraw(Draw memory d) private {
+        delete sequenceDraw[_sequenceKey(entropy,entropyProvider,d.sequence)];
+        delete draws[d.id];
+        delete pendingDrawForPayer[d.payer];
+        pendingInRegion[d.region]--;
+        pendingDraws--;
+        nextDraw++;
+        if(pendingDraws==0) admissionClosesAt=0;
+    }
+    // Anyone can advance the FIFO head. A ready result cannot be cancelled even after the deadline.
     function allocateRandomMint() external nonReentrant returns(uint256 tokenId) {
-        Draw memory d=activeDraw;
+        Draw memory d=draws[nextDraw];
         if(!d.ready) revert RandomUnavailable();
         tokenId=pools[d.region][d.word%pools[d.region].length];
         _removeEdition(tokenId);
         delete mintOffers[tokenId];
         reservedEdition[tokenId]=true;
         randomClaims[d.id]=Claim(tokenId,d.payer,d.recipient,d.price);
-        delete activeDraw;
+        _finishDraw(d);
         emit RandomMintAllocated(d.id,tokenId);
     }
+    // Expiration is objective and permissionless, never a buyer-controlled reroll.
+    // Queue advancement has no external calls; refund delivery cannot block other buyers.
+    function expireRandomMint() external nonReentrant {
+        Draw memory d=draws[nextDraw];
+        if(d.id==0 || d.ready || block.timestamp<d.expiresAt) revert RandomDrawNotExpired();
+        randomRefunds[d.payer]+=d.price;
+        _finishDraw(d);
+        emit RandomMintExpired(d.id,d.payer,d.price);
+    }
+    function withdrawRandomRefund() external nonReentrant {
+        uint256 price=randomRefunds[msg.sender];
+        if(price==0) revert InvalidRandomClaim();
+        delete randomRefunds[msg.sender];
+        escrowedKey-=price;
+        _payExact(address(this),msg.sender,price);
+        emit RandomRefundWithdrawn(msg.sender,price);
+    }
     // Anyone can deliver to the bound recipient. Only the payer can redirect an incompatible recipient.
-    // No reroll or cancellation is allowed; a delayed oracle requires an operational recovery policy before launch.
+    // Neither a ready draw nor an allocated edition can be cancelled or rerolled.
     function claimRandomMint(uint256 drawId,address recipientOverride) external nonReentrant {
         Claim memory c=randomClaims[drawId];
-        if(c.tokenId==0 || (recipientOverride!=address(0) && msg.sender!=c.payer)) revert InvalidRandomClaim();
+        if(c.tokenId==0 || recipientOverride==address(this) || (recipientOverride!=address(0) && msg.sender!=c.payer)) revert InvalidRandomClaim();
         address recipient=recipientOverride==address(0)?c.recipient:recipientOverride;
         delete randomClaims[drawId];
+        escrowedKey-=c.price;
         _payExact(address(this),MINT_PROCEEDS_RECIPIENT,c.price);
         _deliverMint(c.tokenId,c.payer,recipient,editionMetadataURI((c.tokenId+1)/2,c.tokenId%2==0),c.price);
         reservedEdition[c.tokenId]=false;
