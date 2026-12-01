@@ -1,0 +1,27 @@
+{
+  "status": "awaiting_independent_review",
+  "sourceCommit": "d3f14ca471553aeb29facad807a073b58b3cce29",
+  "creationCodeSha256": "6b585c041f7812695a738fa28f7d4eae5a1db29e034852b7a99446e3b11a3e68",
+  "creationCodeKeccak256": "0x818ef0022f35bbbd10b570f98b0c1e6139a1b1894fd88e612ee3122c4d76d65a",
+  "ciRun": 46588551363,
+  "chainId": 8453,
+  "compiler": "0.8.24",
+  "optimizerRuns": 1,
+  "viaIR": true,
+  "dependencies": {
+    "openzeppelin": "v5.2.0",
+    "forgeStd": "v1.9.6"
+  },
+  "sourceGitBlobs": {
+    "contracts/Islands.sol": "4f514cca43b6550bd024bbf0685e60ff6d85895f",
+    "contracts/IslandsCore.sol": "7a2605c05ad082bccd76962e38c39fec486ac668",
+    "contracts/IslandsFees.sol": "7bb3b4b507eac18e28604c3e14adb1fed7ea2917",
+    "contracts/IslandsLaunch.sol": "c6966253e6826b4a8c29c8c9dc7db0336dc06a00",
+    "contracts/IslandsMarket.sol": "0b58d49b40b988f4b8ea5e61e7ac20bcdf42f97a",
+    "contracts/IslandsTestnet.sol": "dfdc0db5008188476fc0f9b4840505f559aec1ba",
+    "foundry.toml": "dd7f82f2e29363429d312cd559363a351172d371",
+    "scripts/export-launch-artifacts.py": "87d0d047151c9341dfc561d4e3b003e4b8e6c774"
+  },
+  "ownerApproval": false,
+  "publicMintApproved": false
+}

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {keccak256} from 'viem';
+import {candidate as serverCandidate} from '../server/deployment-candidate.js';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url));
+const m=JSON.parse(read('docs/audit-candidate.json'));
+const a=JSON.parse(read('public/deploy-review/checked-candidate.json'));
+test('all pinned contract/build source Git blobs remain identical to audited-candidate target',()=>{for(const [path,expected] of Object.entries(m.sourceGitBlobs)){const b=read(path);const actual=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');assert.equal(actual,expected,path+' changed; a new candidate and review are required');}});
+test('every public and server candidate matches the immutable creation bytes',()=>{assert.equal(a.sourceCommit,m.sourceCommit);assert.equal(createHash('sha256').update(Buffer.from(a.data.slice(2),'hex')).digest('hex'),m.creationCodeSha256);assert.equal(keccak256(a.data),m.creationCodeKeccak256);assert.deepEqual(serverCandidate,a);for(const path of ['index.html','mobile.html','check.html','deploy.html']){const html=read('public/deploy-review/'+path).toString();const embedded=JSON.parse(html.match(/<script type="application\/json" id="candidateData">([\s\S]*?)<\/script>/)[1]);assert.deepEqual(embedded,a,path);}});
+test('independent audit and owner release remain explicitly pending',()=>{assert.equal(m.status,'awaiting_independent_review');assert.equal(m.ownerApproval,false);assert.equal(m.publicMintApproved,false);const html=read('public/deploy-review/deploy.html').toString();const gate=JSON.parse(html.match(/<script type="application\/json" id="releaseData">([\s\S]*?)<\/script>/)[1]);assert.equal(gate.status,'blocked');assert.equal(gate.independentReview,'pending');assert.equal(gate.ownerApproval,'pending');assert.equal(gate.creationCodeSha256,m.creationCodeSha256);});
