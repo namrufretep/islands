@@ -241,9 +241,9 @@ contract IslandsLaunch is IslandsCore, EIP712 {
         if(c.tokenId==0 || (recipientOverride!=address(0) && msg.sender!=c.payer)) revert InvalidRandomClaim();
         address recipient=recipientOverride==address(0)?c.recipient:recipientOverride;
         delete randomClaims[drawId];
-        reservedEdition[c.tokenId]=false;
         _payExact(address(this),MINT_PROCEEDS_RECIPIENT,c.price);
         _deliverMint(c.tokenId,c.payer,recipient,editionMetadataURI((c.tokenId+1)/2,c.tokenId%2==0),c.price);
+        reservedEdition[c.tokenId]=false;
         emit RandomMintClaimed(drawId,c.tokenId);
     }
 }

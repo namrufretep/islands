@@ -46,7 +46,7 @@ abstract contract IslandsCore is ERC721, ERC2981, Ownable, ReentrancyGuard {
         keyMintEnabled = enabled;
         emit KeyMintEnabled(enabled);
     }
-    function setMintOffer(uint256 tokenId,string calldata uri,uint256 price) external onlyOwner {
+    function setMintOffer(uint256 tokenId,string calldata uri,uint256 price) external onlyOwner nonReentrant {
         _validateEdition(tokenId,uri);
         _validateMintPrice(price);
         require(tokenId != 0 && bytes(uri).length != 0 && price != 0,"Invalid mint offer");
@@ -55,7 +55,7 @@ abstract contract IslandsCore is ERC721, ERC2981, Ownable, ReentrancyGuard {
         mintOffers[tokenId] = MintOffer(price,uri);
         emit MintOfferUpdated(tokenId,price,keccak256(bytes(uri)));
     }
-    function cancelMintOffer(uint256 tokenId) external onlyOwner {
+    function cancelMintOffer(uint256 tokenId) external onlyOwner nonReentrant {
         _onOfferChange(tokenId,false);
         delete mintOffers[tokenId];
         emit MintOfferUpdated(tokenId,0,bytes32(0));
