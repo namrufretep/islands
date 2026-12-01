@@ -180,7 +180,15 @@ for c in configs:
   shadow=Image.new('RGBA',(2048,2048),tuple(np.maximum(hexrgb(background)*.36,8).astype('uint8'))+(0,));shadow.putalpha(blurred)
   offset=shadow_offset(design['azimuth_degrees'],design['shadow_distance_px']) if a.variable_lighting else (4,7) if a.style=='bouvet-original' else (11,19)
   canvas.alpha_composite(shadow,dest=offset)
-  if a.smooth_coast:art=Image.composite(Image.new('RGB',art.size,darkest(palette)),art,inner_rim(current_alpha,width=3.4,opacity=1.0) if a.edition_dir.startswith('bouvet-mineral') else inner_rim(current_alpha))
+  if a.smooth_coast:
+   if a.edition_dir.startswith('bouvet-mineral-deception'):
+    ca=np.asarray(current_alpha,dtype=np.float32)/255
+    dist=distance_transform_edt(ca>=.5)
+    rim=Image.fromarray(np.rint(np.clip(3.4+.5-dist,0,1)*ca*255).astype('uint8'))
+   else:rim=inner_rim(current_alpha,width=3.4,opacity=1.0) if a.edition_dir.startswith('bouvet-mineral') else inner_rim(current_alpha)
+   revised_art=Image.composite(Image.new('RGB',art.size,darkest(palette)),art,rim)
+   if a.edition_dir.startswith('bouvet-mineral-deception'): rim_changed_pixels=int(np.count_nonzero(np.any(np.asarray(revised_art)!=np.asarray(art),axis=2)))
+   art=revised_art
   art=art.convert('RGBA');art.putalpha(current_alpha);canvas.alpha_composite(art)
   if current_water:
    surface=Image.new('RGBA',(2048,2048),tuple(np.clip(hexrgb(background)*.96,0,255).astype('uint8'))+(255,));surface.putalpha(current_water);canvas.alpha_composite(surface)
@@ -209,6 +217,10 @@ for c in configs:
   if c['coastline_feature_type'].startswith('Ontario Hydro Network'):
    metadata['attribution']=c['attribution']
    metadata['geography_note']='Ontario Hydro Network physical shoreline or waterbody polygons; areas approximate; relief is artistic.'
+  if a.edition_dir.startswith('bouvet-mineral-deception'):
+   metadata.update(art_version='4.11-deception-high-resolution',coastal_rim_opacity=1.0,coastal_rim_changed_pixels=rim_changed_pixels,attribution=c['attribution'],geography_note='High resolution SCAR Antarctic Digital Database land polygon, with floating ice shelves excluded. Relief is artistic; area approximate.')
+  if a.edition_dir.startswith('bouvet-mineral-deception-east'):
+   metadata.update(art_version='4.12-deception-east-repair',geography_note='High resolution SCAR ADD physical coastline with a measured eastern arc from '+c['east_coast_revision']['east_source']+'; joined at true source intersections; no artificial coastal segments. Relief artistic, area approximate.')
   stem.with_suffix('.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
   print(c['id'],c['name'],edition,'rendered',png.stat().st_size,'bytes',flush=True)
  del canvas,art,alpha,terrain,mosaic

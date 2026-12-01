@@ -1,0 +1,21 @@
+[
+  {
+    "id": "000400",
+    "name": "Deception Island",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": -195.9869384765625,
+    "max_land_elevation_m": 119.0,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/678/1487.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/678/1488.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/678/1489.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/679/1487.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/679/1488.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/679/1489.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/680/1487.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/680/1488.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/680/1489.tif"
+    ],
+    "resolution_m": 33.14698899211453
+  }
+]

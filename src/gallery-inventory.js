@@ -2,5 +2,5 @@
 export const hasVerifiedMint=edition=>edition?.chain?.verified===true&&edition.chain.minted===true;
 export function galleryInventory(published,previews,{administrator=false}={}){
  const editions=administrator?[...previews,...published]:published.filter(hasVerifiedMint);
- return [...new Map(editions.map(edition=>[edition.id,edition])).values()];
+ return [...new Map(editions.map(edition=>[edition.id,edition])).values()].sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));
 }
