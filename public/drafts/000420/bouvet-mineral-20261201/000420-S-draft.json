@@ -150,13 +150,13 @@
     "consistent_relief_and_cast_shadow": true
   },
   "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
-  "artwork_sha256": "d12174e56d4d8d87db995990565216f2b8c6bccf832026c62965ffb37c08a9fc",
+  "artwork_sha256": "a9608485b5a4d8a281aaad4a364da34cab72c7e1453e2d7570553a159e0d5f28",
   "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
   "render_style": "bouvet-original",
   "smooth_coast": true,
   "coastal_mask_supersample": 4,
   "coastal_rounding_max_px": 6,
-  "coastal_rim_width_px": 1.8,
+  "coastal_rim_width_px": 3.4,
   "coastal_rim_color": "#25191a",
   "style_reference": {
     "island_id": "000001",
@@ -167,5 +167,9 @@
   "variable_lighting": true,
   "palette_stop_count": 4,
   "palette_with_background_count": 5,
-  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference"
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_revision": "bouvet-reference-3.4px",
+  "previous_artwork_sha256": "d12174e56d4d8d87db995990565216f2b8c6bccf832026c62965ffb37c08a9fc",
+  "coastal_rim_changed_pixels": 37234
 }
