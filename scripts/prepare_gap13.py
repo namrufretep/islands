@@ -13,7 +13,7 @@ from pyproj import Geod
 from PIL import Image
 from prepare_europe_000317_000341 import normal, distance
 from gap13_colour_design import design
-from gap13_osm_capture import capture
+from gap13_final_capture import capture
 
 BASE=Path("data/collections/missing-13-20261201")
 PIPE=Path("data/collections/alphabet-000257-000308/rendering")
@@ -49,7 +49,7 @@ def main():
                 cities.append(dict(name=r[1],country=r[8],lon=float(r[5]),lat=float(r[4]),population=int(r[14] or 0),source="https://www.geonames.org/"+r[0]))
     prior=[]
     for f in Path("data/collections").rglob("*-coastline.geojson"):
-        if BASE not in f.parents:
+        if not any(part.startswith("batch-") for part in f.parts):
             prior.append((str(f),shape(json.loads(f.read_text()))))
     root=BASE/f"batch-{args.start:06d}-{args.end:06d}"
     root.mkdir(parents=True,exist_ok=True)
@@ -182,6 +182,12 @@ def main():
                 parts=[g]
             else:
                 raise ValueError("No verified grounded Antarctic island polygon within expected area")
+            if item.get("independent_bounds"):
+                b=item["independent_bounds"];x0,y0,x1,y1=g.bounds
+                assert b[0]<=x0<=x1<=b[2] and b[1]<=y0<=y1<=b[3], "Independent Bering Island extent mismatch"
+                assert x1-x0>=.75 and y1-y0>=.60,"Incomplete Bering Island physical extent"
+            if item.get("independent_reference"):
+                assert g.covers(Point(*item["independent_reference"])),"Official Canadian island reference outside polygon"
             for oldname,_,_,y,x,*_ in registry:
                 if isinstance(x,(int,float)) and isinstance(y,(int,float)) and g.covers(Point(x,y)):
                     raise ValueError("Existing registry point lies on island: "+oldname)
@@ -200,8 +206,10 @@ def main():
                 raise ValueError("Ocean classification needs independent review")
             c=dict(id=ident,letter=name[0].upper(),name=name,slug=normal(name),collection="Bouvet Mineral · Missing Islands",country_code=cc,country=item["country"],region=item["region"],reference=point,source_id=r["sourceId"],source_name=r["name"],source_reference=original_point,source_reference_adjusted=point!=original_point,source_aliases=source_aliases,island_type="River Island" if ident=="000414" else "Lake Island" if ident=="000416" else "Sea Island",water_type="Freshwater" if ident in {"000414","000416"} else "Saltwater",water_body=item["water"],ocean=ocean,largest_settlement=settlement["name"] if settlement else None,largest_settlement_evidence=settlement,settlement_note="Highest population among contained GeoNames cities500 points; not independently exhaustive.",coastline_source="https://www.soest.hawaii.edu/wessel/gshhg/",coastline_feature_type=f"GSHHG 2.3.7 full-resolution L{level}",coastline_points=sum(len(q.exterior.coords) for q in parts),area_km2=area(g),gshhg_area_km2=area(g),gshhg_overlap_fraction=1.0,area_source="GSHHG physical shoreline geodesic area; approximate",water_count=len(waters),water_sources=[f"GSHHG 2.3.7 full-resolution L{level+1}"] if waters else [],reference_checked=True,political_boundaries=False,antimeridian_split_parts=len(parts),palettes={},background_names={},color_families={},chromatic_design={},mineral_design={},lighting_design={})
             c.update(provenance)
-            if provenance.get("coastline_feature_type","").startswith("OpenStreetMap"):
+            if provenance and not provenance.get("coastline_feature_type","").startswith("GSHHG"):
                 c.pop("gshhg_area_km2",None);c.pop("gshhg_overlap_fraction",None)
+            if item.get("area_validation_sources"):c["area_validation_sources"]=item["area_validation_sources"]
+            if item.get("area_validation_note"):c["area_validation_note"]=item["area_validation_note"]
             if cc=="AQ":c["water_sources"]=[]
             for e,edition in enumerate(("N","S")):
                 palette,field,light=design(ident,e)

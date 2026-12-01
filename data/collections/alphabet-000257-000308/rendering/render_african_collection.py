@@ -203,6 +203,9 @@ for c in configs:
    if c['coastline_feature_type'].startswith('OpenStreetMap'):
     metadata['attribution']='© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles'
     metadata['geography_note']='Physical shoreline captured from OpenStreetMap water edges; mapped waters are not exhaustive.'
+  if c['coastline_feature_type'].startswith('Natural Resources Canada'):
+   metadata['attribution']=c['attribution']
+   metadata['geography_note']='Named natural island polygon from the Canadian Geographical Names Database; source scale 1:2,000,000, not a high-resolution shoreline. Relief is artistic.'
   stem.with_suffix('.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
   print(c['id'],c['name'],edition,'rendered',png.stat().st_size,'bytes',flush=True)
  del canvas,art,alpha,terrain,mosaic
