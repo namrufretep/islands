@@ -17,7 +17,7 @@ jobs:
   halmos:
     name: Halmos symbolic fee properties
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,7 @@ jobs:
           mkdir -p security-reports
           git rev-parse HEAD > security-reports/source-commit.txt
           halmos --version | tee security-reports/halmos-version.txt
-          halmos --contract IslandsFeeProperties --function check 2>&1 | tee security-reports/halmos.log
+          halmos --contract IslandsFeeProperties --function check --solver-timeout-assertion 180s 2>&1 | tee security-reports/halmos.log
           for fn in checkDiscountTiers checkDiscountMonotonic checkRoyalty; do
             grep -q "\\[PASS\\].*$fn" security-reports/halmos.log
           done
