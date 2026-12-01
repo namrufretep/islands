@@ -15,7 +15,7 @@ contract IslandsRewardLaunchForkTest is Test {
         address creator=address(bytes20(hex"fc5708cb64604dcf6f62de5d63a051ed577e10c1"));
         IERC20 key=IERC20(address(bytes20(hex"b0ca1e094a1779018b194ac6151ece8d6f05db07")));
         address buyer=address(0xABCD1234);
-        IslandsRewardLaunch nft=new IslandsRewardLaunch(address(0xC1));
+        IslandsRewardLaunch nft=new IslandsRewardLaunch(creator);
         string memory uri="https://islands-kappa.vercel.app/nft/000001-N.json";
         vm.startPrank(creator);
         nft.registerEdition(1,false,uri,bytes32(uint256(123)));
@@ -45,7 +45,7 @@ contract IslandsRewardLaunchForkTest is Test {
         address buyer=address(0xABCD1234);
         IERC20 key=IERC20(address(bytes20(hex"b0ca1e094a1779018b194ac6151ece8d6f05db07")));
         assertGt(source.code.length,0);
-        IslandsRewardLaunch nft=new IslandsRewardLaunch(address(0xC1));
+        IslandsRewardLaunch nft=new IslandsRewardLaunch(creator);
         string memory uri="https://islands-kappa.vercel.app/nft/000001-N.json";
         vm.startPrank(creator);
         nft.registerEdition(1,false,uri,bytes32(uint256(123)));
