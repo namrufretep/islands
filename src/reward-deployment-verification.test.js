@@ -16,7 +16,7 @@ test('runtime template checks every nonimmutable byte and repeated immutable val
  assert.throws(()=>verifyRuntimeTemplate(runtime,{...artifact,immutableReferences:{a:[{start:1,length:32},{start:1,length:32}]}}));
  assert.throws(()=>verifyRuntimeTemplate(runtime,{...artifact,runtimeTemplateSha256:'0'.repeat(64)}));
 });
-const collection=a(100),pool=a(101),verifier=a(102),zero=a(0),txHash=h(99);
+const collection=a(100),pool=a(101),verifier=CREATOR_ADDRESS.toLowerCase(),zero=a(0),txHash=h(99);
 const creation='0x6000';
 const manifest={status:'review_only_not_deployed',chainId:8453,compiler:'0.8.24',optimizerRuns:1,viaIR:true,collection:{...artifact,creationTemplate:creation,creationTemplateSha256:sha(creation),constructorArgumentBytes:32},pool:artifact};
 const manifestBytes=Buffer.from(JSON.stringify(manifest)),manifestSha256=createHash('sha256').update(manifestBytes).digest('hex');
