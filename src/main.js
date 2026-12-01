@@ -12,6 +12,7 @@ import {editionUrl,xShareUrl,farcasterShareUrl,farcasterShareOptions} from './sh
 import {createArtworkViewer} from './image-viewer.js';
 import {editionStatus} from './edition-status.js';
 import {mountRandomMintRecovery} from './random-mint-recovery.js';
+import {checkoutConfig,mountKeyCheckout} from './key-checkout.js';
 import {islandActions,mintEntryUrl} from './island-acquisition.js';
 import {indexLetters,selectIndexRows,revealIndexArtwork} from './index-navigation.js';
 
@@ -23,6 +24,7 @@ import {sdk} from '@farcaster/miniapp-sdk';
 let miniApp=false;
 // No collection has been deployed/released. Replace with verified chain state before release.
 const collectionReleased=false;
+const keyCheckoutConfig=checkoutConfig(import.meta.env);
 const root=document.querySelector('#app');
 root.innerHTML=`<main><header><div class="header-identity"><div class="brand">◈ ISLANDS<small>COLLECT THE WORLD · V0.18</small></div><div id="atlasThemePicker" class="atlas-theme-picker" role="group" aria-label="App background color"></div></div><div class="header-actions"><button id="adminPreview" class="outline">Administrator</button><button id="connect" class="outline">Connect wallet</button><div class="creator-actions"><details id="tipOwnerHeader" class="creator-apps tip-menu"><summary class="outline">Tip the owner</summary><ul aria-label="Choose a tipping method"><li><a class="tip-owner" href="https://cheers.up.railway.app/web/tip?to=namrufretep" target="_blank" rel="noopener noreferrer">CHEERS tipping</a></li><li><button type="button" data-owner-tip="KEY">Send $KEY</button></li><li><button type="button" data-owner-tip="ETH">Send ETH</button></li></ul></details><details id="creatorAppsHeader" class="creator-apps"><summary class="outline">More apps</summary><ul aria-label="More apps by @namrufretep"><li><a href="https://farcaster.xyz/miniapps/eXbFHHd5HjQC/binary-pixels" target="_blank" rel="noopener noreferrer" data-creator-app><strong>Binary Pixels</strong><span>9 × 9 generative pixel art</span></a></li><li><a href="https://farcaster.xyz/miniapps/HHINhvnbb5QQ/all-the-flags-alone" target="_blank" rel="noopener noreferrer" data-creator-app><strong>All The Flags Alone</strong><span>Hand-drawn flags from around the world</span></a></li></ul></details></div></div></header>
 <div id="status" role="status"></div>
@@ -180,7 +182,8 @@ function updateMintSelection(){
  $('mintDescription').textContent=edition?edition.name+' · '+edition.orientation+' · #'+edition.id+' — Direct mint: 750,000 $KEY.':mintModes[mode][1];
  $('mintAvailability').textContent='Minting has not opened yet. No payment will be requested.';
  if(typeof updateWalletPricing==='function')updateWalletPricing();
- $('mintCheckout').disabled=true;
+ $('mintCheckout').disabled=!keyCheckoutConfig||(mode==='direct'&&!edition);
+ $('mintCheckout').textContent=keyCheckoutConfig?'Review KEY mint':'Mint not open yet';
  const url=edition?mintEntryUrl('direct',edition.id,location.origin):mode==='direct'?null:mintEntryUrl(mode,null,location.origin);
  if(!$('discover').hidden)history.replaceState(null,'',url||location.origin+'/?mint=direct');
 }
@@ -365,7 +368,7 @@ function updateWalletPricing(){
  $('walletDiscount').textContent=!valid?'Complete wallet holdings required for a discount preview.':p.eligibleDiscount===null?'Staking balance unavailable.':keyCount(p.eligibleStake)+' staked BaseFriend Keys (Creator + Club) · '+p.eligibleDiscount+'% indicative discount · '+allModePrices(p.eligibleStake)+'. '+(linked?'Connected wallet.':'Lookup only.')+' Indexed estimate; not a verified payment quote.';
  $('allStakeDiscount').textContent=valid?'Creator and Club stakes count equally. Liquid keys do not qualify.':'';
  if($('paykey').classList.contains('selected'))$('paymentnote').textContent=linked&&p.eligibleDiscount!==null?p.eligibleDiscount+'% indicative staking discount · '+modeKeyAmount(mode,p.eligibleStake).toLocaleString('en-US')+' $KEY '+mintModeLabels[mode]+' mint. Payment verifier not live.':'Connect your wallet to see an indicative staking discount. Verified payments are not live.';
- if($('mintAvailability'))$('mintAvailability').textContent='Minting has not opened yet. No payment will be requested.'+(linked&&p.eligibleDiscount!==null?' Indexed discount preview: '+p.eligibleDiscount+'% · '+modeKeyAmount(mode,p.eligibleStake).toLocaleString('en-US')+' $KEY if eligible.':'');
+ if($('mintAvailability'))$('mintAvailability').textContent=(keyCheckoutConfig?'Review your exact onchain price before paying.':'Minting has not opened yet. No payment will be requested.')+(linked&&p.eligibleDiscount!==null?' Indexed discount preview: '+p.eligibleDiscount+'% · '+modeKeyAmount(mode,p.eligibleStake).toLocaleString('en-US')+' $KEY if eligible.':'');
 }
 $('paykey').onclick=()=>{$('paykey').classList.add('selected');$('paycheers').classList.remove('selected');updateWalletPricing();};
 $('paycheers').onclick=()=>{$('paycheers').classList.add('selected');$('paykey').classList.remove('selected');$('paymentnote').textContent='CHEERS quote unavailable. The displayed 500,000 KEY is the reference price, not a CHEERS quote.'};
@@ -421,6 +424,8 @@ async function initFarcaster(){
  }catch{/* Explicit connection remains available even if initial detection failed. */}
 }
 mountRandomMintRecovery($('randomMintRecovery'),()=>({provider:connectedProvider,address:connectedAddress}),import.meta.env.VITE_ISLANDS_COLLECTION_ADDRESS);
+mountKeyCheckout({button:$('mintCheckout'),config:keyCheckoutConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog(),onDraw:id=>{const input=$('recoveryDraw');if(input)input.value=String(id);}});
+if(keyCheckoutConfig){$('mintCheckout').disabled=false;$('mintCheckout').textContent='Review KEY mint';}
 initFarcaster();
 // Keep the recipient selected in both the web and Farcaster tipping flows.
 document.querySelectorAll('.tip-owner').forEach(link=>{link.onclick=async event=>{
