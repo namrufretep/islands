@@ -13,7 +13,7 @@ from pyproj import Geod
 from PIL import Image
 from prepare_europe_000317_000341 import normal, distance
 from gap13_colour_design import design
-from gap13_final_capture import capture
+from wolfe_ohn_capture import capture
 
 BASE=Path("data/collections/missing-13-20261201")
 PIPE=Path("data/collections/alphabet-000257-000308/rendering")

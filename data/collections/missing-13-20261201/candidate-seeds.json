@@ -341,7 +341,9 @@
     ],
     "area_validation_sources": [
       "https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDEQW",
-      "https://en.wikipedia.org/wiki/Wolfe_Island"
+      "https://en.wikipedia.org/wiki/Wolfe_Island",
+      "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/14",
+      "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/25"
     ]
   }
 ]
