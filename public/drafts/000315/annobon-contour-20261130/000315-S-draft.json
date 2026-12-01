@@ -1,0 +1,235 @@
+{
+  "id": "000315",
+  "letter": "R",
+  "name": "Reichenau",
+  "slug": "reichenau",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "DE",
+  "country": "Germany",
+  "region": "Lake Constance",
+  "reference": [
+    9.0675,
+    47.69336
+  ],
+  "source_id": "geonames:2849191",
+  "source_name": "Reichenau",
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Constance",
+  "ocean": "Atlantic Ocean",
+  "expected_area_range_km2": [
+    4,
+    4.6
+  ],
+  "largest_settlement": "Reichenau",
+  "palettes": {
+    "N": [
+      [
+        "#384e51",
+        "#77a38e",
+        "#c5d29d",
+        "#e1c16d",
+        "#bd7965",
+        "#8b6e93",
+        "#becddd"
+      ],
+      "#e4e6cb",
+      "Reichenau Orchards"
+    ],
+    "S": [
+      [
+        "#ede0bd",
+        "#b3c194",
+        "#5a9e92",
+        "#335c83",
+        "#674a88",
+        "#b75c86",
+        "#e3a18a"
+      ],
+      "#262137",
+      "Lake Plum Glass"
+    ]
+  },
+  "background_names": {
+    "N": "Reichenau Orchards Background",
+    "S": "Lake Plum Glass Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 7
+    }
+  },
+  "chromatic_design": {
+    "colour_profile": "Lake Plum Glass",
+    "field_mode": "halo",
+    "field_angle_degrees": 59,
+    "phase": 5.36,
+    "centre_x": -0.4,
+    "centre_y": 0.12,
+    "hue_families": [
+      "Lake",
+      "Plum",
+      "Glass"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "coastline_source": "https://api.openstreetmap.org/api/0.6/map",
+  "coastline_feature_type": "OpenStreetMap physical water edges and island polygons",
+  "coastline_capture_sha256": "7064c3c7a0a6828daf004f21ab86abdbfe4ac4af44063b3cf99c05aff4739c21",
+  "coastline_capture": "data/collections/gaps-000309-000316/captured-osm/000315.osm.gz",
+  "coastline_way_ids": [
+    "41191992",
+    "42423969",
+    "42423970",
+    "43162748",
+    "48662018",
+    "163719497",
+    "163719506",
+    "358258506",
+    "358258508",
+    "398976609",
+    "502836879",
+    "507755736",
+    "981564577",
+    "1190000569",
+    "1455276036"
+  ],
+  "area_source": "OpenStreetMap captured physical shoreline; geodesic polygon area; approximate",
+  "area_km2": 4.3056772183462355,
+  "shoreline_polygon_area_km2": 4.3056772183462355,
+  "coastline_points": 445,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 0,
+  "water_sources": [],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": {
+    "name": "Reichenau",
+    "country": "DE",
+    "lon": 9.06355,
+    "lat": 47.68885,
+    "population": 5144,
+    "source": "https://www.geonames.org/3209418"
+  },
+  "settlement_note": "Highest-population GeoNames cities500 point inside the physical shoreline; not independently exhaustive.",
+  "attribution": "© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "geography_note": "Physical shoreline captured from OpenStreetMap physical water edges and island polygons. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations.",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": 387.0067443847656,
+  "max_land_elevation_m": 430.0,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2150/1428.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2150/1429.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2151/1428.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2151/1429.tif"
+  ],
+  "resolution_m": 8.808864362985716,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://api.openstreetmap.org/api/0.6/map",
+  "projection": "+proj=aeqd +lat_0=47.69336 +lon_0=9.0675 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -2003.6180153182715,
+    -1129.5805505088788,
+    1829.9997554531117,
+    1645.1826980998014
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 2.202216090746429,
+  "artwork_print_scale_denominator": 26010.42626865861,
+  "color_mood": "Lake Plum Glass",
+  "background": "#262137",
+  "background_name": "Lake Plum Glass Background",
+  "color_family": "Multicolor",
+  "palette": [
+    "#ede0bd",
+    "#b3c194",
+    "#5a9e92",
+    "#335c83",
+    "#674a88",
+    "#b75c86",
+    "#e3a18a"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 38,
+    "shadow_distance_px": 7,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -7,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "artwork_sha256": "3b261f3023b22c0934412f210b02b0cdf35325ae25380120225b1542180835f1",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "source_alias_evidence": [],
+  "original_artwork_sha256": "007a46391078d9972fc622235bf6b09dc49486183391ca527bb7dece8cb0b1cc",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#674a88",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "8e96021c448addd19c9b13de219c87d0dbb0b87ab1ddbba8de522936ecd35c87",
+  "contour": {
+    "id": "000315",
+    "name": "Reichenau",
+    "original_image": "/drafts/000315/chromatic-gaps-20261128/000315-S-draft.png",
+    "edition": "S",
+    "contour_color": "#ede0bd",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 18169,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "007a46391078d9972fc622235bf6b09dc49486183391ca527bb7dece8cb0b1cc",
+    "contour_base_sha256": "8e96021c448addd19c9b13de219c87d0dbb0b87ab1ddbba8de522936ecd35c87",
+    "organic_base_used": true,
+    "new_sha256": "3b261f3023b22c0934412f210b02b0cdf35325ae25380120225b1542180835f1",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

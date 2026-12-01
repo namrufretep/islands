@@ -1,0 +1,224 @@
+{
+  "id": "000313",
+  "letter": "M",
+  "name": "Marajó",
+  "slug": "marajo",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "BR",
+  "country": "Brazil",
+  "region": "Amazon estuary",
+  "reference": [
+    -49.51523,
+    -0.84867
+  ],
+  "source_id": "geonames:3395453",
+  "source_name": "Marajó",
+  "island_type": "River / Coastal Island",
+  "water_type": "Brackish / Freshwater",
+  "water_body": "Amazon estuary / Pará River",
+  "ocean": "Atlantic Ocean",
+  "expected_area_range_km2": [
+    35000,
+    51000
+  ],
+  "largest_settlement": "Breves",
+  "palettes": {
+    "N": [
+      [
+        "#2d4944",
+        "#4b9e91",
+        "#b1c58b",
+        "#dfc778",
+        "#c17550",
+        "#894b67",
+        "#b9a9c0"
+      ],
+      "#32252d",
+      "Estuary Verdigris"
+    ],
+    "S": [
+      [
+        "#e6cf9a",
+        "#ba964c",
+        "#777546",
+        "#438c81",
+        "#265a8a",
+        "#624d9d",
+        "#ce7990"
+      ],
+      "#c8d3dd",
+      "Amazon Cobalt"
+    ]
+  },
+  "background_names": {
+    "N": "Estuary Verdigris Background",
+    "S": "Amazon Cobalt Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 13
+    }
+  },
+  "chromatic_design": {
+    "colour_profile": "Estuary Verdigris",
+    "field_mode": "sweeping",
+    "field_angle_degrees": 188,
+    "phase": 2.44,
+    "centre_x": 0.0,
+    "centre_y": -0.38,
+    "hue_families": [
+      "Estuary",
+      "Verdigris"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "gshhg_area_km2": 38265.16400802022,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG 2.3.7 physical shoreline; geodesic polygon area; approximate",
+  "area_km2": 38265.16400802022,
+  "shoreline_polygon_area_km2": 38265.16400802022,
+  "coastline_points": 6138,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 4,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": {
+    "name": "Breves",
+    "country": "BR",
+    "lon": -50.48028,
+    "lat": -1.68222,
+    "population": 116058,
+    "source": "https://www.geonames.org/3404817"
+  },
+  "settlement_note": "Highest-population GeoNames cities500 point inside the physical shoreline; not independently exhaustive.",
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "geography_note": "Physical shoreline captured from GSHHG 2.3.7 full-resolution L1. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations.",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -34.191349029541016,
+  "max_land_elevation_m": 134.05877685546875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/91/127.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/91/128.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/91/129.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/92/127.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/92/128.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/92/129.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/93/127.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/93/128.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/8/93/129.tif"
+  ],
+  "resolution_m": 621.337004185302,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-0.84867 +lon_0=-49.51523 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -144635.61540337227,
+    -109200.47895059931,
+    125770.24881807117,
+    83191.53924767465
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 155.3342510463255,
+  "artwork_print_scale_denominator": 1834656.5084211675,
+  "color_mood": "Estuary Verdigris",
+  "background": "#32252d",
+  "background_name": "Estuary Verdigris Background",
+  "color_family": "Multicolor",
+  "palette": [
+    "#2d4944",
+    "#4b9e91",
+    "#b1c58b",
+    "#dfc778",
+    "#c17550",
+    "#894b67",
+    "#b9a9c0"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 47,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      7,
+      -7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "artwork_sha256": "173d23484b52c209d06147e81d9c8b4a9712d587a823d9884731fa82aee9c0a5",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "source_alias_evidence": [],
+  "original_artwork_sha256": "dc85cd01abf4c4871dfa8d432255499eca9de00417192c7c1862221502c32f31",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#2d4944",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "614df424c4e555ed568b174f7628d65b8896b8a4246829649744a6f73df6aa14",
+  "contour": {
+    "id": "000313",
+    "name": "Marajó",
+    "original_image": "/drafts/000313/chromatic-gaps-20261128/000313-N-draft.png",
+    "edition": "N",
+    "contour_color": "#2d4944",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 31628,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "dc85cd01abf4c4871dfa8d432255499eca9de00417192c7c1862221502c32f31",
+    "contour_base_sha256": "614df424c4e555ed568b174f7628d65b8896b8a4246829649744a6f73df6aa14",
+    "organic_base_used": true,
+    "new_sha256": "173d23484b52c209d06147e81d9c8b4a9712d587a823d9884731fa82aee9c0a5",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}

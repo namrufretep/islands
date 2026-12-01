@@ -1,0 +1,224 @@
+{
+  "id": "000312",
+  "letter": "B",
+  "name": "Baffin Island",
+  "slug": "baffin-island",
+  "collection": "Eight Missing Islands · Soft Stone",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Canadian Arctic Archipelago",
+  "reference": [
+    -74.64725,
+    69.43864
+  ],
+  "source_id": "geonames:5889292",
+  "source_name": "Baffin Island",
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Baffin Bay / Davis Strait",
+  "ocean": "Arctic Ocean",
+  "expected_area_range_km2": [
+    450000,
+    530000
+  ],
+  "largest_settlement": "Iqaluit",
+  "palettes": {
+    "N": [
+      [
+        "#232330",
+        "#475b71",
+        "#399d9e",
+        "#93ba77",
+        "#debe6d",
+        "#b67275",
+        "#887fba"
+      ],
+      "#b1a1be",
+      "Baffin Nocturne"
+    ],
+    "S": [
+      [
+        "#e8d7e4",
+        "#95c6d1",
+        "#477b94",
+        "#8a3b59",
+        "#c75c4d",
+        "#d7b073",
+        "#f0edd3"
+      ],
+      "#262f35",
+      "Garnet Ice"
+    ]
+  },
+  "background_names": {
+    "N": "Baffin Nocturne Background",
+    "S": "Garnet Ice Background"
+  },
+  "color_families": {
+    "N": "Multicolor",
+    "S": "Multicolor"
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 12
+    }
+  },
+  "chromatic_design": {
+    "colour_profile": "Garnet Ice",
+    "field_mode": "sweeping",
+    "field_angle_degrees": 278,
+    "phase": 3.53,
+    "centre_x": -0.4,
+    "centre_y": 0.38,
+    "hue_families": [
+      "Garnet",
+      "Ice"
+    ],
+    "palette_stop_count": 7,
+    "colour_placement": "artistic; not geological or land-cover classification"
+  },
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "gshhg_area_km2": 480654.9539841005,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG 2.3.7 physical shoreline; geodesic polygon area; approximate",
+  "area_km2": 480654.9539841005,
+  "shoreline_polygon_area_km2": 480654.9539841005,
+  "coastline_points": 162827,
+  "reference_checked": true,
+  "political_boundaries": false,
+  "water_count": 50,
+  "water_sources": [
+    "GSHHG 2.3.7 full-resolution L2"
+  ],
+  "water_note": "Mapped inland waters are not exhaustive; zero means no mapped water in this source.",
+  "largest_settlement_evidence": {
+    "name": "Iqaluit",
+    "country": "CA",
+    "lon": -68.51727,
+    "lat": 63.74697,
+    "population": 7429,
+    "source": "https://www.geonames.org/5983720"
+  },
+  "settlement_note": "Highest-population GeoNames cities500 point inside the physical shoreline; not independently exhaustive.",
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "geography_note": "Physical shoreline captured from GSHHG 2.3.7 full-resolution L1. Area and scale are approximate; mapped inland waters are not exhaustive; the relief and colour fields are artistic interpretations.",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -199.20567321777344,
+  "max_land_elevation_m": 1904.079345703125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/3/2.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/3/3.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/3/4.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/4/2.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/4/3.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/4/4.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/5/2.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/5/3.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/4/5/4.tif"
+  ],
+  "resolution_m": 3014.4078079062756,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=69.43864 +lon_0=-74.64725 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -534285.4258427358,
+    -815029.8181451119,
+    588965.4986806174,
+    496840.45985569916
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 753.6019519765689,
+  "artwork_print_scale_denominator": 8900810.456416167,
+  "color_mood": "Garnet Ice",
+  "background": "#262f35",
+  "background_name": "Garnet Ice Background",
+  "color_family": "Multicolor",
+  "palette": [
+    "#e8d7e4",
+    "#95c6d1",
+    "#477b94",
+    "#8a3b59",
+    "#c75c4d",
+    "#d7b073",
+    "#f0edd3"
+  ],
+  "art_version": "4.8-bouvet-chromatic",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 51,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      8,
+      8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "artwork_sha256": "efe98dee672fb8921d4121374691e3824d6a6d906a21d8da4d3b70372df3d74f",
+  "render_style": "bouvet-original",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "chromatic_model_revision": 3,
+  "palette_stop_count": 7,
+  "colour_model": "Continuous spatial/terrain colour field; directional sculptural light applied independently",
+  "chromatic_artistic_field": true,
+  "source_alias_evidence": [],
+  "original_artwork_sha256": "7d76b308678697db14deb0725c8676e44892ba65263f47899ec8da56ccb34e5b",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#8a3b59",
+  "visual_review": "pending_individual_visual_review",
+  "contour_base_sha256": "06a1fda455ff18e09e9c191ca4021e92d1ba396e3f83a58f0eb491ab7a90f4bd",
+  "contour": {
+    "id": "000312",
+    "name": "Baffin Island",
+    "original_image": "/drafts/000312/chromatic-gaps-20261128/000312-S-draft.png",
+    "edition": "S",
+    "contour_color": "#e8d7e4",
+    "width_px": 3.4,
+    "opacity": 1,
+    "supersample": 4,
+    "changed_pixels": 82100,
+    "clipped_subpixel_interior_pixels": 0,
+    "outside_land_changes": 0,
+    "water_changes": 0,
+    "original_sha256": "7d76b308678697db14deb0725c8676e44892ba65263f47899ec8da56ccb34e5b",
+    "contour_base_sha256": "06a1fda455ff18e09e9c191ca4021e92d1ba396e3f83a58f0eb491ab7a90f4bd",
+    "organic_base_used": true,
+    "new_sha256": "efe98dee672fb8921d4121374691e3824d6a6d906a21d8da4d3b70372df3d74f",
+    "visual_review": "pending"
+  },
+  "integration_status": "approved_for_preview"
+}
