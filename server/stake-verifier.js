@@ -9,6 +9,8 @@ const address=v=>{if(typeof v!=='string'||!isAddress(v)||same(v,zeroAddress))thr
 const uint=v=>{if(typeof v!=='string'||!/^\d{1,78}$/.test(v)||BigInt(v)>=2n**256n)throw Error('Invalid integer');return BigInt(v);};
 const SLOT='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
 const ZERO32='0x'+'00'.repeat(32);
+export const BASEFRIEND_CREATOR_TOKEN_ID=163n;
+export const STAKE_POSITION_ABI=parseAbi(['function stakePosition(uint256 tokenId,address wallet) view returns (uint256 amount,uint256 unlocked,uint256 nextUnlockAt,uint256 localClaimable,uint256 globalClaimable)'])[0];
 const collectionAbi=parseAbi([
  'function CREATOR() view returns (address)','function KEY() view returns (address)',
  'function discountVerifier() view returns (address)','function verifierVersion() view returns (uint256)',
@@ -22,18 +24,10 @@ export function readConfig(env){
  const raw=JSON.parse(env.ISLANDS_STAKE_SOURCE_JSON||'null');
  if(!raw||raw.chainId!==8453||raw.creator!=='namrufretep'||raw.reviewed!==true||!hash32(raw.codeHash))throw Error('Stake source not configured');
  const contract=address(raw.contract);
- const abi=raw.abi;
- if(!abi||abi.type!=='function'||!['view','pure'].includes(abi.stateMutability)||!Array.isArray(abi.inputs)||!Array.isArray(abi.outputs)||abi.outputs.length!==1||abi.outputs[0].type!=='uint256'||!Array.isArray(raw.args)||raw.args.length!==abi.inputs.length)throw Error('Invalid reviewed stake ABI');
- if(raw.args.filter(x=>x==='$wallet').length!==1)throw Error('Wallet binding required');
- if(raw.args.filter(x=>x!=='$wallet').length<1)throw Error('Creator market binding required');
- const args=raw.args.map((x,i)=>{
-  const t=abi.inputs[i].type;
-  if(x==='$wallet'){if(t!=='address')throw Error('Wallet ABI mismatch');return x;}
-  if(t==='address')return address(x);
-  if(t==='uint256')return uint(x);
-  if(t==='bytes32'&&hash32(x))return x;
-  throw Error('Unsupported reviewed stake argument');
- });
+ // The official BaseFriend configuration declares this exact function and the market search
+ // returns token ID 163 for the Creator market @namrufretep (FID 649360).
+ if(raw.tokenId!=='163')throw Error('Wrong creator market');
+ const abi=STAKE_POSITION_ABI,args=[BASEFRIEND_CREATOR_TOKEN_ID,'$wallet'];
  // Count must be an unscaled whole-key uint256, not liquid balance or aggregate staking.
  if(raw.unit!=='whole-staked-creator-keys')throw Error('Unverified stake units');
  const implementation=raw.implementation?address(raw.implementation):null;
@@ -74,8 +68,10 @@ export async function verifiedStake(clients,cfg,payer,{now=BigInt(Math.floor(Dat
   if(implementationCode.some(x=>!x||!same(keccak256(x),cfg.implementationCodeHash)))throw Error('Stake implementation code changed');
  }
  const args=cfg.args.map(x=>x==='$wallet'?payer:x);
- const counts=await pair(clients,c=>c.readContract({address:cfg.contract,abi:[cfg.abi],functionName:cfg.abi.name,args,blockNumber}));
- if(counts.some(x=>typeof x!=='bigint'||x<0n)||!allEqual(counts))throw Error('RPC stake results disagree');
+ const positions=await pair(clients,c=>c.readContract({address:cfg.contract,abi:[cfg.abi],functionName:cfg.abi.name,args,blockNumber}));
+ if(positions.some(x=>!Array.isArray(x)||x.length!==5||x.some(v=>typeof v!=='bigint'||v<0n)||x[1]>x[0]))throw Error('Invalid stake position');
+ const counts=positions.map(x=>x[0]);
+ if(!allEqual(counts))throw Error('RPC stake results disagree');
  // Recheck block hashes after reads, to fail on a detected reorg.
  const after=await pair(clients,c=>c.getBlock({blockNumber}));
  if(after.some(x=>!same(x.hash,blocks[0].hash)))throw Error('Stake snapshot reorganized');
