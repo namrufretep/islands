@@ -219,6 +219,8 @@ for c in configs:
    metadata['geography_note']='Ontario Hydro Network physical shoreline or waterbody polygons; areas approximate; relief is artistic.'
   if a.edition_dir.startswith('bouvet-mineral-deception'):
    metadata.update(art_version='4.11-deception-high-resolution',coastal_rim_opacity=1.0,coastal_rim_changed_pixels=rim_changed_pixels,attribution=c['attribution'],geography_note='High resolution SCAR Antarctic Digital Database land polygon, with floating ice shelves excluded. Relief is artistic; area approximate.')
+  if a.edition_dir.startswith('bouvet-mineral-deception-east'):
+   metadata.update(art_version='4.12-deception-east-repair',geography_note='High resolution SCAR ADD physical coastline with a measured eastern arc from '+c['east_coast_revision']['east_source']+'; joined at true source intersections; no artificial coastal segments. Relief artistic, area approximate.')
   stem.with_suffix('.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
   print(c['id'],c['name'],edition,'rendered',png.stat().st_size,'bytes',flush=True)
  del canvas,art,alpha,terrain,mosaic

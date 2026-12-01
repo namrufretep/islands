@@ -115,3 +115,5 @@ test('new geographically staged originals retain exact IDs, complete pairs and t
 });
 
 test('canonical gallery source order remains ascending across recovered IDs',()=>{assert.deepEqual(editions.map(e=>e.id),editions.map(e=>e.id).sort());for(let n=1;n<=444;n++){const id=String(n).padStart(6,'0');assert.ok(editions.some(e=>e.id===id+'-N'));assert.ok(editions.some(e=>e.id===id+'-S'));}});
+
+test('Deception east repair removes the abnormal straight run without changing edition IDs',()=>{const p=new URL('../data/collections/deception-000400-revision/east-revision-report.json',import.meta.url);if(!existsSync(p))return;const r=JSON.parse(readFileSync(p));assert.ok(r.longest_east_segment_40m_after_m<2000);assert.ok(r.longest_east_segment_40m_after_m<.65*r.longest_east_segment_40m_before_m);assert.ok(r.add_overlap>=.85&&r.legacy_overlap>=.8);assert.ok(editions.filter(e=>e.islandId==='000400').every(e=>e.image.includes('bouvet-mineral-deception-east')));});
