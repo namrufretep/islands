@@ -6,10 +6,10 @@ import {CREATOR_ADDRESS} from './launch-config.js';
 const addr=n=>'0x'+n.toString(16).padStart(40,'0'),h=n=>'0x'+n.toString(16).padStart(64,'0');
 const collection=addr(1000),pool=addr(1001),creator=CREATOR_ADDRESS.toLowerCase(),a=addr(1),b=addr(2);
 const config={collection,pool,codeHash:h(1),poolCodeHash:h(2)};
-const policyText=JSON.stringify({version:1,chainId:8453,status:'approved_independently_reviewed',collection,pool,verifier:creator,collectionCodeHash:config.codeHash,poolCodeHash:config.poolCodeHash,deploymentBlock:'10',excluded:[]});
+const policyText=JSON.stringify({version:1,rankingRule:'paid_artworks_v1',chainId:8453,status:'approved_independently_reviewed',collection,pool,verifier:creator,collectionCodeHash:config.codeHash,poolCodeHash:config.poolCodeHash,deploymentBlock:'10',excluded:[]});
 const policy=sha256(toHex(policyText)).slice(2);
 const logs=Array.from({length:101},(_,i)=>({block:'100',index:i,id:String(i+1),from:zeroAddress,to:i<60?a:i<100?b:creator}));
-const evidence={version:2,chainId:8453,collection,pool,collectionCodeHash:config.codeHash,poolCodeHash:config.poolCodeHash,creator,verifier:creator,deploymentBlock:'10',round:'1',close:'100',blockHash:h(3),funds:'1000000',paid:'100',issued:'101',logs,paidTokenIds:logs.slice(0,100).map(l=>l.id),exclusions:[creator,collection,pool].sort(),ranked:[a,b,zeroAddress,zeroAddress,zeroAddress]};
+const evidence={version:3,chainId:8453,collection,pool,collectionCodeHash:config.codeHash,poolCodeHash:config.poolCodeHash,creator,verifier:creator,deploymentBlock:'10',round:'1',close:'100',blockHash:h(3),funds:'1000000',paid:'100',issued:'101',logs,paidTokenIds:logs.slice(0,100).map(l=>l.id),exclusions:[creator,collection,pool].sort(),ranked:[a,b,zeroAddress,zeroAddress,zeroAddress]};
 function wrap(e=evidence){
  const evidenceHash=keccak256(toHex(JSON.stringify(e)));
  return {evidence:e,evidenceHash,policyText,review:{status:'unsigned_review_only',chainId:8453,policySha256:policy,evidenceHash,verifier:creator,round:e.round,snapshotBlock:e.close,allocation:e.ranked.map((winner,i)=>({rank:i+1,winner,amountAtoms:['600000','250000','0','0','0'][i]})),carryAtoms:'150000'}};
