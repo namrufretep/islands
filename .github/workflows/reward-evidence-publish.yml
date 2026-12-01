@@ -1,0 +1,33 @@
+name: Publish reward round evidence
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: islands-reward-evidence
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.ISLANDS_REWARD_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ISLANDS_REWARD_PUBLISH_ENABLED: 'true'
+      ISLANDS_REWARD_POLICY_JSON: ${{ vars.ISLANDS_REWARD_POLICY_JSON }}
+      ISLANDS_REWARD_POLICY_SHA256: ${{ vars.ISLANDS_REWARD_POLICY_SHA256 }}
+      ISLANDS_BASE_RPC_A: ${{ secrets.ISLANDS_BASE_RPC_A }}
+      ISLANDS_BASE_RPC_B: ${{ secrets.ISLANDS_BASE_RPC_B }}
+      ISLANDS_REWARD_STORAGE_URL: ${{ vars.ISLANDS_REWARD_STORAGE_URL }}
+      ISLANDS_REWARD_STORAGE_WRITE_KEY: ${{ secrets.ISLANDS_REWARD_STORAGE_WRITE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/publish-reward-round.mjs
