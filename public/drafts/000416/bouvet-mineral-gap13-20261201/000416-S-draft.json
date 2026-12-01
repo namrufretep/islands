@@ -1,0 +1,186 @@
+{
+  "id": "000416",
+  "letter": "W",
+  "name": "Wolfe Island",
+  "slug": "wolfeisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Ontario",
+  "reference": [
+    -76.4080556,
+    44.1702778
+  ],
+  "source_id": "geonames:6183689",
+  "source_name": "Wolfe Island",
+  "source_reference": [
+    -76.33269,
+    44.20012
+  ],
+  "source_reference_adjusted": true,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Ontario",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/25",
+  "coastline_feature_type": "Ontario Hydro Network land complement of physical waterbody polygons",
+  "coastline_points": 17220,
+  "area_km2": 132.07237620968613,
+  "area_source": "Ontario Hydro Network geodesic physical shoreline area; approximate",
+  "water_count": 140,
+  "water_sources": [
+    "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/25"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#313e63",
+        "#8894b0",
+        "#c1a577"
+      ],
+      "#bbc6d7",
+      "Indigo and ochre"
+    ],
+    "S": [
+      [
+        "#40354d",
+        "#a180a4",
+        "#ded0bb"
+      ],
+      "#302a42",
+      "Indigo and ochre"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000416-N",
+    "S": "Gap Mineral 000416-S"
+  },
+  "color_families": {
+    "N": "Indigo and ochre",
+    "S": "Indigo and ochre"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 347,
+    "relief_mix": 0.24
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 12
+    }
+  },
+  "official_reference_source": "https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDEQW",
+  "official_reference": [
+    -76.4080556,
+    44.1702778
+  ],
+  "legacy_reference_discrepancy": "Legacy GeoNames named record is outside authoritative physical island polygon; official CGNDB FDEQW reference used instead",
+  "coastline_capture": "000416-ohn-25.json.gz",
+  "coastline_capture_sha256": "9e52573d72984377863221f2e5027916428850c780c4e6db5f56f8b0bab65d1e",
+  "attribution": "Contains information licensed under the Open Government Licence – Ontario; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "area_validation_sources": [
+    "https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDEQW",
+    "https://en.wikipedia.org/wiki/Wolfe_Island",
+    "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/14",
+    "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/25"
+  ],
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": 73.19416046142578,
+  "max_land_elevation_m": 99.04243469238281,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/588/742.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/588/743.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/588/744.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/589/742.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/589/743.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/589/744.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/590/742.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/590/743.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/590/744.tif"
+  ],
+  "resolution_m": 61.389922115910736,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer/25",
+  "projection": "+proj=aeqd +lat_0=44.1702778 +lon_0=-76.4080556 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -8463.866037995866,
+    -8345.271136199142,
+    18253.028066848485,
+    7651.1223799317595
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 15.347480528977684,
+  "artwork_print_scale_denominator": 181269.45506666557,
+  "color_mood": "Indigo and ochre",
+  "background": "#302a42",
+  "background_name": "Gap Mineral 000416-S",
+  "color_family": "Indigo and ochre",
+  "palette": [
+    "#40354d",
+    "#a180a4",
+    "#ded0bb"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 42,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -8,
+      8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "artwork_sha256": "082042cbcc642b4fe430a9a0ece4b1b6aa05f94db8aef0929bd7343e987fe583",
+  "geography_note": "Ontario Hydro Network physical shoreline or waterbody polygons; areas approximate; relief is artistic.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#40354d",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0
+}
