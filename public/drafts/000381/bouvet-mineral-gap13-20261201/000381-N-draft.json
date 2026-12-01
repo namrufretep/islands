@@ -1,0 +1,184 @@
+{
+  "id": "000381",
+  "letter": "G",
+  "name": "Guadeloupe (Grande-Terre)",
+  "slug": "guadeloupegrandeterre",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "GP",
+  "country": "Guadeloupe",
+  "region": "Lesser Antilles",
+  "reference": [
+    -61.42873,
+    16.31754
+  ],
+  "source_id": "geonames:3579202",
+  "source_name": "Grande-Terre",
+  "source_reference": [
+    -61.42873,
+    16.31754
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Les Abymes",
+  "largest_settlement_evidence": {
+    "name": "Les Abymes",
+    "country": "GP",
+    "lon": -61.50507,
+    "lat": 16.273,
+    "population": 53514,
+    "source": "https://www.geonames.org/3578959"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 23650,
+  "area_km2": 591.7672547979719,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 1723,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#7b4557",
+        "#c88591",
+        "#f3e5d7"
+      ],
+      "#b7cfdb",
+      "Porcelain rose"
+    ],
+    "S": [
+      [
+        "#43272e",
+        "#a25969",
+        "#d4b0a3"
+      ],
+      "#511e31",
+      "Porcelain rose"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000381-N",
+    "S": "Gap Mineral 000381-S"
+  },
+  "color_families": {
+    "N": "Porcelain rose",
+    "S": "Porcelain rose"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "tonal",
+    "angle_degrees": 339,
+    "relief_mix": 0.24
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 12
+    }
+  },
+  "coastline_capture_sha256": "007a44ac214f1daef5839d4b0d895f2ceb9b0e04c0ec0b9767678cbe4d7135cc",
+  "coastline_capture": "000381-osm.json.gz",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -10.537445068359375,
+  "max_land_elevation_m": 128.88690185546875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/673/928.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/673/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/673/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/674/928.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/674/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/674/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/675/928.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/675/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/675/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/676/928.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/676/929.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/676/930.tif"
+  ],
+  "resolution_m": 93.38165442941516,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=16.31754 +lon_0=-61.42873 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -13147.279422495978,
+    -13394.282036993462,
+    27492.416585185503,
+    21794.324824986164
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 23.34541360735379,
+  "artwork_print_scale_denominator": 275733.2315829188,
+  "color_mood": "Porcelain rose",
+  "background": "#b7cfdb",
+  "background_name": "Gap Mineral 000381-N",
+  "color_family": "Porcelain rose",
+  "palette": [
+    "#7b4557",
+    "#c88591",
+    "#f3e5d7"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 53,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -8,
+      8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "f4627cf48e739c5bae2b6e99cb984cf2d2c78e60ceb8046f58a9a5cdd08441a3",
+  "geography_note": "Physical shoreline captured from OpenStreetMap water edges; mapped waters are not exhaustive.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#7b4557",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0
+}

@@ -1,0 +1,99 @@
+{
+  "id": "000411",
+  "letter": "R",
+  "name": "Ross Island",
+  "slug": "rossisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "AQ",
+  "country": "Antarctica",
+  "region": "Ross Sea",
+  "reference": [
+    167.78339,
+    -77.50844
+  ],
+  "source_id": "geonames:6620714",
+  "source_name": "Ross Island",
+  "source_reference": [
+    167.78339,
+    -77.50844
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Southern Ocean",
+  "ocean": "Southern Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L6 Antarctic grounding line (excludes floating ice shelves)",
+  "coastline_points": 1942,
+  "area_km2": 2453.6060837790956,
+  "gshhg_area_km2": 2453.6060837790956,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#3a526a",
+        "#609c9e",
+        "#a6b583",
+        "#d5b578",
+        "#e8d7c6"
+      ],
+      "#493e50",
+      "Quiet mineral spectrum"
+    ],
+    "S": [
+      [
+        "#57435e",
+        "#ac7985",
+        "#d8ab8a",
+        "#9db9af"
+      ],
+      "#e7c8ad",
+      "Quiet mineral spectrum"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000411-N",
+    "S": "Gap Mineral 000411-S"
+  },
+  "color_families": {
+    "N": "Quiet mineral spectrum",
+    "S": "Quiet mineral spectrum"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 297,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 8,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 9
+    }
+  }
+}

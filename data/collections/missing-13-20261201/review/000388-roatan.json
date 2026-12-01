@@ -1,0 +1,106 @@
+{
+  "id": "000388",
+  "letter": "R",
+  "name": "Roatán",
+  "slug": "roatan",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "HN",
+  "country": "Honduras",
+  "region": "Bay Islands",
+  "reference": [
+    -86.42807,
+    16.37219
+  ],
+  "source_id": "geonames:3602735",
+  "source_name": "Roatan Island",
+  "source_reference": [
+    -86.42807,
+    16.37219
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Coxen Hole",
+  "largest_settlement_evidence": {
+    "name": "Coxen Hole",
+    "country": "HN",
+    "lon": -86.53966,
+    "lat": 16.31553,
+    "population": 7514,
+    "source": "https://www.geonames.org/3602736"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 5621,
+  "area_km2": 116.28564753027256,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 11,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#17565c",
+        "#7eaca1",
+        "#c98c5e"
+      ],
+      "#dfca8f",
+      "Teal and copper"
+    ],
+    "S": [
+      [
+        "#20374e",
+        "#426c87",
+        "#a1b5b6",
+        "#e7c39b"
+      ],
+      "#122b36",
+      "Teal and copper"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000388-N",
+    "S": "Gap Mineral 000388-S"
+  },
+  "color_families": {
+    "N": "Teal and copper",
+    "S": "Teal and copper"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 92,
+      "relief_mix": 0.3
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 163,
+      "relief_mix": 0.3
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 13
+    }
+  },
+  "coastline_capture_sha256": "26815358a13bf59bc462f802cf5c32a2121b2aabc176abc9813e8ecb01a6abbc",
+  "coastline_capture": "000388-osm.json.gz"
+}

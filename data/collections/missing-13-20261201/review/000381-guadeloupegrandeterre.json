@@ -1,0 +1,105 @@
+{
+  "id": "000381",
+  "letter": "G",
+  "name": "Guadeloupe (Grande-Terre)",
+  "slug": "guadeloupegrandeterre",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "GP",
+  "country": "Guadeloupe",
+  "region": "Lesser Antilles",
+  "reference": [
+    -61.42873,
+    16.31754
+  ],
+  "source_id": "geonames:3579202",
+  "source_name": "Grande-Terre",
+  "source_reference": [
+    -61.42873,
+    16.31754
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Les Abymes",
+  "largest_settlement_evidence": {
+    "name": "Les Abymes",
+    "country": "GP",
+    "lon": -61.50507,
+    "lat": 16.273,
+    "population": 53514,
+    "source": "https://www.geonames.org/3578959"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 23650,
+  "area_km2": 591.7672547979719,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 1723,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#7b4557",
+        "#c88591",
+        "#f3e5d7"
+      ],
+      "#b7cfdb",
+      "Porcelain rose"
+    ],
+    "S": [
+      [
+        "#43272e",
+        "#a25969",
+        "#d4b0a3"
+      ],
+      "#511e31",
+      "Porcelain rose"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000381-N",
+    "S": "Gap Mineral 000381-S"
+  },
+  "color_families": {
+    "N": "Porcelain rose",
+    "S": "Porcelain rose"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 339,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 50,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 12
+    }
+  },
+  "coastline_capture_sha256": "007a44ac214f1daef5839d4b0d895f2ceb9b0e04c0ec0b9767678cbe4d7135cc",
+  "coastline_capture": "000381-osm.json.gz"
+}

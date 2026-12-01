@@ -1,0 +1,178 @@
+{
+  "id": "000368",
+  "letter": "A",
+  "name": "Amelia Island",
+  "slug": "ameliaisland",
+  "collection": "Bouvet Mineral · Missing Islands",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Florida",
+  "reference": [
+    -81.46009,
+    30.60774
+  ],
+  "source_id": "geonames:4145972",
+  "source_name": "Amelia Island",
+  "source_reference": [
+    -81.46009,
+    30.60774
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Fernandina Beach",
+  "largest_settlement_evidence": {
+    "name": "Fernandina Beach",
+    "country": "US",
+    "lon": -81.46259,
+    "lat": 30.66968,
+    "population": 12339,
+    "source": "https://www.geonames.org/4155006"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 2250,
+  "area_km2": 61.94978144279247,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 194,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#703627",
+        "#ca783c",
+        "#f3d37e"
+      ],
+      "#314451",
+      "Saffron and terracotta"
+    ],
+    "S": [
+      [
+        "#80552d",
+        "#bb8251",
+        "#edd6a0"
+      ],
+      "#eed9ba",
+      "Saffron and terracotta"
+    ]
+  },
+  "background_names": {
+    "N": "Gap Mineral 000368-N",
+    "S": "Gap Mineral 000368-S"
+  },
+  "color_families": {
+    "N": "Saffron and terracotta",
+    "S": "Saffron and terracotta"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 113,
+    "relief_mix": 0.3
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 10
+    }
+  },
+  "coastline_capture_sha256": "e0f56ee244938272b53f89215d9c3f77b05c437edaa4d1313f6b7bf5de88f5de",
+  "coastline_capture": "000368-osm.json.gz",
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -4.74524450302124,
+  "max_land_elevation_m": 20.291898727416992,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/559/840.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/559/841.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/560/840.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/560/841.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/561/840.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/561/841.tif"
+  ],
+  "resolution_m": 48.80435763150622,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=30.60774 +lon_0=-81.46009 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -2637.512703223862,
+    -10372.600265817468,
+    3276.377903299843,
+    10867.05617541404
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 12.201089407876555,
+  "artwork_print_scale_denominator": 144107.3552111404,
+  "color_mood": "Saffron and terracotta",
+  "background": "#314451",
+  "background_name": "Gap Mineral 000368-N",
+  "color_family": "Saffron and terracotta",
+  "palette": [
+    "#703627",
+    "#ca783c",
+    "#f3d37e"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 43,
+    "shadow_distance_px": 9,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -6,
+      -6
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "ba444b35a578f88d20699089964af85ab9feaada8babebe545dbe4092d8e407a",
+  "geography_note": "Physical shoreline captured from OpenStreetMap water edges; mapped waters are not exhaustive.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#703627",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0
+}

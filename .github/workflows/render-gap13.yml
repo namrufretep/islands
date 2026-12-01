@@ -1,0 +1,54 @@
+name: Repair 13 missing island IDs with physical shorelines
+on:
+  push:
+    branches: [artworks/close-13-island-gaps]
+    paths: ['.github/workflows/render-gap13.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - start: 317
+            end: 395
+          - start: 400
+            end: 416
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pillow shapely pyproj rasterio geopandas pyogrio
+      - run: |
+          python -m py_compile scripts/prepare_gap13.py scripts/gap13_colour_design.py scripts/gap13_osm_capture.py data/collections/alphabet-000257-000308/rendering/render_african_collection.py
+          python scripts/gap13_colour_design.py
+      - name: Fetch physical shoreline and settlement data
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/island-data/gshhg"
+          curl --fail --location --retry 3 --max-time 300 https://github.com/GenericMappingTools/gshhg-gmt/releases/download/2.3.7/gshhg-shp-2.3.7.zip -o "$RUNNER_TEMP/island-data/gshhg.zip" || curl --fail --location --retry 3 --max-time 300 https://ftp.soest.hawaii.edu/gshhg/gshhg-shp-2.3.7.zip -o "$RUNNER_TEMP/island-data/gshhg.zip"
+          unzip -q "$RUNNER_TEMP/island-data/gshhg.zip" -d "$RUNNER_TEMP/island-data/gshhg"
+          test -f "$RUNNER_TEMP/island-data/gshhg/GSHHS_shp/f/GSHHS_f_L6.shp"
+          curl --fail --location --retry 3 --max-time 300 https://download.geonames.org/export/dump/cities500.zip -o "$RUNNER_TEMP/island-data/cities500.zip"
+      - name: Render independently verified missing identities
+        run: python scripts/prepare_gap13.py --source-dir "$RUNNER_TEMP/island-data/gshhg" --cities "$RUNNER_TEMP/island-data/cities500.zip" --cache "$RUNNER_TEMP/terrain-cache" --start ${{ matrix.start }} --end ${{ matrix.end }} --render
+      - name: Create contact sheets
+        if: always()
+        run: python scripts/gap13_sheet.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gap13-${{ matrix.start }}-${{ matrix.end }}
+          path: |
+            data/collections/missing-13-20261201/batch-*
+            public/drafts/*/bouvet-mineral-gap13-20261201/
+          retention-days: 30
+          if-no-files-found: warn

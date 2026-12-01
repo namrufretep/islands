@@ -1,0 +1,325 @@
+[
+  {
+    "id": "000317",
+    "name": "Åland (Fasta Åland)",
+    "aliases": [
+      "Åland",
+      "Fasta Åland",
+      "Ahvenanmaa",
+      "Alands huvudö"
+    ],
+    "country_code": "AX",
+    "country": "Åland (Finland)",
+    "region": "Åland",
+    "water": "Baltic Sea",
+    "reference_seed": [
+      19.9024,
+      60.1786
+    ],
+    "area_range": [
+      500,
+      800
+    ],
+    "ocean": "Atlantic Ocean",
+    "osm_bbox": [
+      59.95,
+      19.4,
+      60.49,
+      20.45
+    ]
+  },
+  {
+    "id": "000368",
+    "name": "Amelia Island",
+    "aliases": [
+      "Amelia Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "Florida",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -81.45,
+      30.6
+    ],
+    "area_range": [
+      40,
+      100
+    ],
+    "ocean": "Atlantic Ocean",
+    "osm_bbox": [
+      30.4,
+      -81.58,
+      30.77,
+      -81.32
+    ]
+  },
+  {
+    "id": "000380",
+    "name": "Guadeloupe (Basse-Terre)",
+    "aliases": [
+      "Basse-Terre Island"
+    ],
+    "country_code": "GP",
+    "country": "Guadeloupe",
+    "region": "Lesser Antilles",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -61.7,
+      16.15
+    ],
+    "area_range": [
+      700,
+      1000
+    ],
+    "ocean": "Atlantic Ocean",
+    "osm_bbox": [
+      15.88,
+      -61.94,
+      16.4,
+      -61.5
+    ]
+  },
+  {
+    "id": "000381",
+    "name": "Guadeloupe (Grande-Terre)",
+    "aliases": [
+      "Grande-Terre"
+    ],
+    "country_code": "GP",
+    "country": "Guadeloupe",
+    "region": "Lesser Antilles",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -61.45,
+      16.32
+    ],
+    "area_range": [
+      450,
+      750
+    ],
+    "ocean": "Atlantic Ocean",
+    "osm_bbox": [
+      16.07,
+      -61.65,
+      16.57,
+      -60.98
+    ]
+  },
+  {
+    "id": "000388",
+    "name": "Roatán",
+    "aliases": [
+      "Roatan"
+    ],
+    "country_code": "HN",
+    "country": "Honduras",
+    "region": "Bay Islands",
+    "water": "Caribbean Sea",
+    "reference_seed": [
+      -86.55,
+      16.35
+    ],
+    "area_range": [
+      60,
+      140
+    ],
+    "ocean": "Atlantic Ocean",
+    "osm_bbox": [
+      16.14,
+      -86.8,
+      16.6,
+      -86.1
+    ]
+  },
+  {
+    "id": "000395",
+    "name": "Bering Island",
+    "aliases": [
+      "Bering Island"
+    ],
+    "country_code": "RU",
+    "country": "Russia",
+    "region": "Commander Islands",
+    "water": "Bering Sea",
+    "reference_seed": [
+      166.25,
+      55
+    ],
+    "area_range": [
+      1400,
+      2000
+    ],
+    "ocean": "Pacific Ocean",
+    "osm_bbox": [
+      54.55,
+      165.7,
+      55.45,
+      167.12
+    ]
+  },
+  {
+    "id": "000400",
+    "name": "Deception Island",
+    "aliases": [
+      "Deception Island"
+    ],
+    "country_code": "AQ",
+    "country": "Antarctica",
+    "region": "South Shetland Islands",
+    "water": "Southern Ocean",
+    "reference_seed": [
+      -60.65,
+      -62.97
+    ],
+    "area_range": [
+      60,
+      150
+    ],
+    "ocean": "Southern Ocean"
+  },
+  {
+    "id": "000406",
+    "name": "Île Saint-Paul",
+    "aliases": [
+      "Ile Saint-Paul"
+    ],
+    "country_code": "TF",
+    "country": "French Southern Territories",
+    "region": "Amsterdam and Saint Paul",
+    "water": "Indian Ocean",
+    "reference_seed": [
+      77.53,
+      -38.72
+    ],
+    "area_range": [
+      3,
+      10
+    ],
+    "ocean": "Indian Ocean",
+    "osm_bbox": [
+      -38.78,
+      77.43,
+      -38.65,
+      77.61
+    ]
+  },
+  {
+    "id": "000408",
+    "name": "King George Island",
+    "aliases": [
+      "King George Island"
+    ],
+    "country_code": "AQ",
+    "country": "Antarctica",
+    "region": "South Shetland Islands",
+    "water": "Southern Ocean",
+    "reference_seed": [
+      -58.4,
+      -62
+    ],
+    "area_range": [
+      900,
+      1500
+    ],
+    "ocean": "Southern Ocean"
+  },
+  {
+    "id": "000411",
+    "name": "Ross Island",
+    "aliases": [
+      "Ross Island"
+    ],
+    "country_code": "AQ",
+    "country": "Antarctica",
+    "region": "Ross Sea",
+    "water": "Southern Ocean",
+    "reference_seed": [
+      167,
+      -77.5
+    ],
+    "area_range": [
+      1700,
+      3200
+    ],
+    "ocean": "Southern Ocean"
+  },
+  {
+    "id": "000414",
+    "name": "Vasilievsky Island",
+    "aliases": [
+      "Vasilyevsky Island"
+    ],
+    "country_code": "RU",
+    "country": "Russia",
+    "region": "Saint Petersburg",
+    "water": "Neva River",
+    "reference_seed": [
+      30.24,
+      59.94
+    ],
+    "area_range": [
+      6,
+      20
+    ],
+    "ocean": null,
+    "osm_bbox": [
+      59.9,
+      30.17,
+      59.98,
+      30.32
+    ]
+  },
+  {
+    "id": "000415",
+    "name": "Wadmalaw Island",
+    "aliases": [
+      "Wadmalaw Island"
+    ],
+    "country_code": "US",
+    "country": "United States",
+    "region": "South Carolina",
+    "water": "North Atlantic Ocean",
+    "reference_seed": [
+      -80.19,
+      32.65
+    ],
+    "area_range": [
+      60,
+      130
+    ],
+    "ocean": "Atlantic Ocean",
+    "osm_bbox": [
+      32.49,
+      -80.35,
+      32.79,
+      -80.04
+    ]
+  },
+  {
+    "id": "000416",
+    "name": "Wolfe Island",
+    "aliases": [
+      "Wolfe Island"
+    ],
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Ontario",
+    "water": "Lake Ontario",
+    "reference_seed": [
+      -76.4,
+      44.15
+    ],
+    "area_range": [
+      90,
+      160
+    ],
+    "ocean": null,
+    "osm_bbox": [
+      44.04,
+      -76.55,
+      44.3,
+      -76.15
+    ]
+  }
+]
