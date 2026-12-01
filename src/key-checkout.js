@@ -23,9 +23,9 @@ export const mintAbi=parseAbi([
  'event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)'
 ]);
 const rewardAbi=parseAbi(['function collection() view returns (address)','function creator() view returns (address)','function key() view returns (address)','function rankingVerifier() view returns (address)','function ROUND_SIZE() view returns (uint256)','function contribution(uint256) pure returns (uint256)']);
-export async function assertRewardBinding(client,config){
- const read=(address,abi,functionName,args=[])=>client.readContract({address,abi,functionName,args});
- const [pool,code]=await Promise.all([read(config.collection,mintAbi,'rewardPool'),client.getBytecode({address:config.pool})]);
+export async function assertRewardBinding(client,config,{blockNumber}={}){
+ const read=(address,abi,functionName,args=[])=>client.readContract({address,abi,functionName,args,...(blockNumber===undefined?{}:{blockNumber})});
+ const [pool,code]=await Promise.all([read(config.collection,mintAbi,'rewardPool'),client.getBytecode({address:config.pool,...(blockNumber===undefined?{}:{blockNumber})})]);
  if(!same(pool,config.pool)||!code||!same(keccak256(code),config.poolCodeHash))throw Error('Reward pool identity mismatch.');
  const [collection,creator,key,verifier,size,contribution]=await Promise.all([
   read(pool,rewardAbi,'collection'),read(pool,rewardAbi,'creator'),read(pool,rewardAbi,'key'),
