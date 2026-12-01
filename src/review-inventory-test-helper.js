@@ -6,7 +6,8 @@ const gaps=new URL("../data/collections/missing-13-20261201/review/geography-val
 const gaps2=new URL("../data/collections/missing-13-20261201/review-second/geography-validation.json",import.meta.url);
 const gaps3=new URL("../data/collections/missing-13-20261201/review-third/geography-validation.json",import.meta.url);
 const gaps4=new URL("../data/collections/missing-13-20261201/review-final/geography-validation.json",import.meta.url);
-const originalAdditions=[path,next,gaps,gaps2,gaps3,gaps4].flatMap(p=>existsSync(p)?JSON.parse(readFileSync(p,'utf8')):[]);
+const composed=new URL('../data/collections/next-000445-000474/review/geography-validation.json',import.meta.url);
+const originalAdditions=[path,next,gaps,gaps2,gaps3,gaps4,composed].flatMap(p=>existsSync(p)?JSON.parse(readFileSync(p,'utf8')):[]);
 const revision=new URL('../data/collections/deception-000400-revision/geography-validation.json',import.meta.url);
 const revisions=existsSync(revision)?JSON.parse(readFileSync(revision,'utf8')):[];
 for(const c of revisions){

@@ -100,20 +100,20 @@ test('new geographically staged originals retain exact IDs, complete pairs and t
  assert.equal(newEditions.length,2*expected.size);
  assert.equal(new Set(newEditions.map(e=>e.islandId)).size,expected.size);
  for(const c of additions){
-  assert.equal(ids[c.name],c.id);assert.ok(Number(c.id)>=317&&Number(c.id)<=444);
+  assert.equal(ids[c.name],c.id);assert.ok(Number(c.id)>=317&&Number(c.id)<=expectedIslands);
   const pair=newEditions.filter(e=>e.islandId===c.id);assert.equal(pair.length,2);
   assert.equal(new Set(pair.map(e=>e.orientation)).size,2);
   const hashes=[];
   for(const e of pair){
    assert.equal(e.status,'Preview');
    const file=new URL('../public'+e.image,import.meta.url),png=readFileSync(file),m=JSON.parse(readFileSync(new URL(file.href.replace(/\.png$/,'.json'))));
-   assert.equal(m.id,c.id);assert.equal(m.name,c.name);assert.equal(m.canvas_px,2048);assert.equal(m.dpi_target,300);if(Number(c.id)<=418&&!e.image.includes("bouvet-mineral-gap13")&&!e.image.includes("bouvet-mineral-deception")){assert.ok(m.palette_stop_count>=7);}else{assert.ok(m.palette_stop_count>=3&&m.palette_stop_count<=6);assert.equal(m.palette_with_background_count,m.palette_stop_count+1);assert.equal(m.smooth_coast,true);assert.equal(m.coastal_rim_width_px,3.4);assert.equal(m.coastal_rim_opacity,1);if(!e.image.includes("bouvet-mineral-gap13"))assert.ok(m.coastal_rim_changed_pixels>0);assert.ok(m.palette.includes(m.coastal_rim_color));assert.match(m.style_reference.reference,/Bouvetøya/);}assert.ok(m.land_coverage_fraction>=.995);assert.equal(m.political_boundaries,false);assert.equal(m.orientation_degrees,e.id.endsWith('-N')?0:180);
+   assert.equal(m.id,c.id);assert.equal(m.name,c.name);assert.equal(m.canvas_px,2048);assert.equal(m.dpi_target,300);if(Number(c.id)<=418&&!e.image.includes("bouvet-mineral-gap13")&&!e.image.includes("bouvet-mineral-deception")){assert.ok(m.palette_stop_count>=7);}else{assert.ok(m.palette_stop_count>=3&&m.palette_stop_count<=6);assert.equal(m.palette_with_background_count,m.palette_stop_count+1);assert.equal(m.smooth_coast,true);assert.equal(m.coastal_rim_width_px,3.4);assert.equal(m.coastal_rim_opacity,1);if(e.image.includes("bouvet-mineral-composed")){assert.ok(m.coastal_rim_pixel_verification.core_pixels>100);assert.ok(m.coastal_rim_pixel_verification.match_fraction>.99);}else if(!e.image.includes("bouvet-mineral-gap13"))assert.ok(m.coastal_rim_changed_pixels>0);assert.ok(m.palette.includes(m.coastal_rim_color));assert.match(m.style_reference.reference,/Bouvetøya/);}assert.ok(m.land_coverage_fraction>=.995);assert.equal(m.political_boundaries,false);assert.equal(m.orientation_degrees,e.id.endsWith('-N')?0:180);
    const hash=createHash('sha256').update(png).digest('hex');assert.equal(hash,m.artwork_sha256);hashes.push(hash);
   }
   assert.notEqual(hashes[0],hashes[1]);
  }
 });
 
-test('canonical gallery source order remains ascending across recovered IDs',()=>{assert.deepEqual(editions.map(e=>e.id),editions.map(e=>e.id).sort());for(let n=1;n<=444;n++){const id=String(n).padStart(6,'0');assert.ok(editions.some(e=>e.id===id+'-N'));assert.ok(editions.some(e=>e.id===id+'-S'));}});
+test('canonical gallery source order remains ascending across recovered IDs',()=>{assert.deepEqual(editions.map(e=>e.id),editions.map(e=>e.id).sort());for(let n=1;n<=expectedIslands;n++){const id=String(n).padStart(6,'0');assert.ok(editions.some(e=>e.id===id+'-N'));assert.ok(editions.some(e=>e.id===id+'-S'));}});
 
 test('Deception east repair removes the abnormal straight run without changing edition IDs',()=>{const p=new URL('../data/collections/deception-000400-revision/east-revision-report.json',import.meta.url);if(!existsSync(p))return;const r=JSON.parse(readFileSync(p));assert.ok(r.longest_east_segment_40m_after_m<2000);assert.ok(r.longest_east_segment_40m_after_m<.65*r.longest_east_segment_40m_before_m);assert.ok(r.add_overlap>=.85&&r.legacy_overlap>=.8);assert.ok(editions.filter(e=>e.islandId==='000400').every(e=>e.image.includes('bouvet-mineral-deception-east')));});
