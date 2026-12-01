@@ -23,7 +23,7 @@ for(const edition of editions){
  write(edition.id,{name:`ISLANDS #${edition.id} · ${edition.name}`,description:`${edition.name} · ${edition.orientation}. A Soft Stone island artwork based on physical shoreline and elevation data. Artistic relief; approximate geographic scale. ${art.attribution||''}`,image:new URL(edition.image,origin).href,external_url:editionUrl(edition.id,origin),attributes,properties:{artwork_sha256:imageHash,canvas_px:2048,dpi:300}});
  manifest.push({artwork_id:edition.id,metadata_uri:`${origin}/nft/${edition.id}.json`,image_sha256:imageHash});
 }
-write('collection',{name:'ISLANDS',description:'Collect the world, one island at a time. Geographic Soft Stone artworks in individually designed North-Up and South-Up orientations.',image:new URL(editions[0].image,origin).href,external_link:origin,seller_fee_basis_points:1000,fee_recipient:ROYALTY_RECIPIENT});
+write('collection',{name:'ISLANDS',description:'Collect the world, one island at a time. Geographic Soft Stone artworks in individually designed North-Up and South-Up orientations.',image:new URL('/launch/branding/opensea-logo.png',origin).href,banner_image:new URL('/launch/branding/opensea-desktop.png',origin).href,featured_image:new URL('/launch/branding/opensea-desktop.png',origin).href,external_link:origin,seller_fee_basis_points:1000,fee_recipient:ROYALTY_RECIPIENT});
 // This catalog prepares URIs; it is not released mint inventory or token-ID allocation.
 write('manifest',{release_status:'not_released',preferred_creator_fee_bps:1000,preferred_creator_fee_recipient:ROYALTY_RECIPIENT,creator_fee_enforcement:'not_configured',editions:manifest});
 console.log(`Prepared ${manifest.length} NFT metadata documents and collection metadata.`);

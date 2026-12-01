@@ -26,3 +26,15 @@ test('collection metadata declares the preferred 10% recipient without claiming 
  assert.equal(manifest.preferred_creator_fee_recipient,'0x69d77152842eff2642af99cde5b8513e7c77b1b3');
  assert.equal(manifest.creator_fee_enforcement,'not_configured');
 });
+
+test('contract metadata exposes approved OpenSea collection logo and banner',()=>{
+ const collection=read('collection');
+ const assets={image:'opensea-logo.png',banner_image:'opensea-desktop.png',featured_image:'opensea-desktop.png'};
+ for(const [field,name] of Object.entries(assets)){
+  const url=new URL(collection[field]);
+  assert.equal(url.origin,'https://islands-kappa.vercel.app');
+  assert.equal(url.pathname,'/launch/branding/'+name);
+  assert.ok(existsSync(new URL('../public'+url.pathname,import.meta.url)));
+ }
+ assert.ok(existsSync(new URL('../public/launch/branding/opensea-mobile.png',import.meta.url)));
+});
