@@ -5,7 +5,7 @@ import {IslandsFees} from "../contracts/IslandsFees.sol";
 /// Independent symbolic/fuzz harness; uses the actual fee library, not copied logic.
 /// Does not model transfers, oracle callbacks, or the staking verification service.
 contract IslandsFeeProperties {
-    function checkDiscountTiers(uint256 count) public pure {
+    function checkDiscountTiers(uint256 count) public {
         uint256 expected;
         if(count>=1) expected+=500;
         if(count>=5) expected+=500;
@@ -15,10 +15,10 @@ contract IslandsFeeProperties {
         assert(IslandsFees.discountBps(count)==expected);
         assert(expected<=2500);
     }
-    function checkDiscountMonotonic(uint256 a,uint256 b) public pure {
+    function checkDiscountMonotonic(uint256 a,uint256 b) public {
         if(a<=b) assert(IslandsFees.discountBps(a)<=IslandsFees.discountBps(b));
     }
-    function checkRoyalty(uint256 sale) public pure {
+    function checkRoyalty(uint256 sale) public {
         uint256 fee=IslandsFees.royalty(sale);
         assert(fee<=sale);
         assert(fee*10<=sale);
