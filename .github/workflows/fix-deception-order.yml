@@ -1,4 +1,4 @@
-name: Correct Deception Island physical coastline and gallery order
+name: Correct Deception Island coastline and gallery order — revised area evidence
 on:
   push:
     branches: [fix/gallery-order-deception-000400]
