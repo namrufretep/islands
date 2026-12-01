@@ -1,12 +1,17 @@
-import {keccak256,toHex,zeroAddress} from 'viem';
+import {keccak256,sha256,toHex,zeroAddress} from 'viem';
 import {rankTransfers} from '../server/reward-evidence.js';
 import {CREATOR_ADDRESS} from './launch-config.js';
 const addr=x=>typeof x==='string'&&/^0x[0-9a-f]{40}$/i.test(x);
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const uint=x=>{if(typeof x!=='string'||!/^\d{1,78}$/.test(x)||BigInt(x)>=2n**256n)throw Error('Invalid integer');return BigInt(x);};
 export function validateApprovalBundle(bundle,config,policyDigest){
- const {evidence:e,evidenceHash,review}=bundle??{};
+ const {evidence:e,evidenceHash,review,policyText}=bundle??{};
  if(!e||!review||!/^([0-9a-f]{64})$/.test(policyDigest||'')||review.policySha256!==policyDigest||review.status!=='unsigned_review_only'||review.chainId!==8453)throw Error('Reviewed policy is missing or differs.');
+ if(typeof policyText!=='string'||sha256(toHex(policyText)).slice(2)!==policyDigest)throw Error('Pinned policy bytes mismatch.');
+ const policy=JSON.parse(policyText);
+ if(policy.version!==1||policy.status!=='approved_independently_reviewed'||policy.chainId!==8453||!same(policy.collection,config.collection)||!same(policy.pool,config.pool)||!same(policy.verifier,CREATOR_ADDRESS)||!same(policy.collectionCodeHash,config.codeHash)||!same(policy.poolCodeHash,config.poolCodeHash)||policy.deploymentBlock!==e.deploymentBlock||!Array.isArray(policy.excluded)||!policy.excluded.every(addr))throw Error('Policy identity mismatch.');
+ const expectedExclusions=[...new Set([CREATOR_ADDRESS,config.collection,config.pool,...policy.excluded].map(x=>x.toLowerCase()))].sort();
+ if(JSON.stringify(expectedExclusions)!==JSON.stringify(e.exclusions))throw Error('Exclusion policy mismatch.');
  if(e.version!==2||e.chainId!==8453||!same(e.collection,config.collection)||!same(e.pool,config.pool)||!same(e.collectionCodeHash,config.codeHash)||!same(e.poolCodeHash,config.poolCodeHash)||!same(e.creator,CREATOR_ADDRESS)||!same(e.verifier,CREATOR_ADDRESS)||!same(review.verifier,CREATOR_ADDRESS)||review.round!==e.round||review.snapshotBlock!==e.close)throw Error('Evidence identity mismatch.');
  if(keccak256(toHex(JSON.stringify(e)))!==evidenceHash||review.evidenceHash!==evidenceHash)throw Error('Evidence hash mismatch.');
  const round=uint(e.round),close=uint(e.close),funds=uint(e.funds);
