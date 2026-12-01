@@ -1,0 +1,221 @@
+[
+  {
+    "id": "000380",
+    "letter": "G",
+    "name": "Guadeloupe (Basse-Terre)",
+    "slug": "guadeloupebasseterre",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "GP",
+    "country": "Guadeloupe",
+    "region": "Lesser Antilles",
+    "reference": [
+      -61.67806,
+      16.14943
+    ],
+    "source_id": "geonames:3579733",
+    "source_name": "Basse-Terre",
+    "source_reference": [
+      -61.67806,
+      16.14943
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Caribbean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Baie-Mahault",
+    "largest_settlement_evidence": {
+      "name": "Baie-Mahault",
+      "country": "GP",
+      "lon": -61.58543,
+      "lat": 16.26738,
+      "population": 30837,
+      "source": "https://www.geonames.org/3579767"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://download.geofabrik.de/europe/france/guadeloupe-latest.osm.pbf",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges via Geofabrik regional extract",
+    "coastline_points": 17218,
+    "area_km2": 847.4528935829662,
+    "area_source": "OpenStreetMap physical shoreline; approximate geodesic area",
+    "water_count": 345,
+    "water_sources": [
+      "OpenStreetMap enclosed water ways"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#244f43",
+          "#7f9d79",
+          "#d5d0bc",
+          "#9090ac"
+        ],
+        "#e3d3ca",
+        "Jade and smoke"
+      ],
+      "S": [
+        [
+          "#26392e",
+          "#777a4d",
+          "#b8c2a0"
+        ],
+        "#352842",
+        "Jade and smoke"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000380-N",
+      "S": "Gap Mineral 000380-S"
+    },
+    "color_families": {
+      "N": "Jade and smoke",
+      "S": "Jade and smoke"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 226,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 297,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 55,
+        "shadow_distance_px": 11
+      }
+    },
+    "coastline_capture": "000380-source.json.gz",
+    "coastline_capture_sha256": "f7942f2d3c77613e70722f9b7f67d081bc28ea58732206c02b8bde9be0a44951",
+    "area_validation_sources": [
+      "https://www.comite-eau-biodiversite-guadeloupe.fr/contexte-geographique"
+    ]
+  },
+  {
+    "id": "000395",
+    "letter": "B",
+    "name": "Bering Island",
+    "slug": "beringisland",
+    "collection": "Bouvet Mineral · Missing Islands",
+    "country_code": "RU",
+    "country": "Russia",
+    "region": "Commander Islands",
+    "reference": [
+      166.27306,
+      55.00083
+    ],
+    "source_id": "geonames:2126712",
+    "source_name": "Ostrov Beringa",
+    "source_reference": [
+      166.27306,
+      55.00083
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Bering Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Nikol’skoye",
+    "largest_settlement_evidence": {
+      "name": "Nikol’skoye",
+      "country": "RU",
+      "lon": 165.99779,
+      "lat": 55.19683,
+      "population": 613,
+      "source": "https://www.geonames.org/2122843"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1237,
+    "area_km2": 1228.5825042698543,
+    "gshhg_area_km2": 1228.5825042698543,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 1,
+    "water_sources": [
+      "GSHHG 2.3.7 full-resolution L2"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#151e40",
+          "#38538a",
+          "#7f9ed0"
+        ],
+        "#22232b",
+        "Midnight cobalt"
+      ],
+      "S": [
+        [
+          "#434d65",
+          "#969db2",
+          "#ded3c7"
+        ],
+        "#c1c5d1",
+        "Midnight cobalt"
+      ]
+    },
+    "background_names": {
+      "N": "Gap Mineral 000395-N",
+      "S": "Gap Mineral 000395-S"
+    },
+    "color_families": {
+      "N": "Midnight cobalt",
+      "S": "Midnight cobalt"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 205,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 276,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 42,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 49,
+        "shadow_distance_px": 14
+      }
+    },
+    "area_validation_sources": [
+      "https://geodoi.ac.cn/weben/doi.aspx?Id=1593",
+      "https://geodoi.ac.cn/DOIPaper/ENHTML/2018139401/201801139418.htm"
+    ],
+    "area_validation_note": "Published remote-sensing area 1174.71–1187.41 km²; GSHHG approximate 1228.58 km². Validate physical extent as well."
+  }
+]
