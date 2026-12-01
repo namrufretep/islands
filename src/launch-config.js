@@ -21,7 +21,7 @@ export function canonicalTokenId(artworkId){
  if(!match||Number(match[1])<1)throw Error('Invalid canonical artwork ID');
  return Number(match[1])*2-(match[2]==='N'?1:0);
 }
-export function modePriceForStake(mode,verifiedCount){if(!Object.hasOwn(MODE_KEY_PRICES,mode))throw Error('Invalid mint mode');return mintPrice(MODE_KEY_PRICES[mode],verifiedCount);}
+export function modePriceForStake(mode,verifiedCount){if(!Object.hasOwn(MODE_KEY_PRICES,mode))throw Error('Invalid mint mode');const count=typeof verifiedCount==='bigint'?(verifiedCount<0n? -1 : Number(verifiedCount>50n?50n:verifiedCount)):verifiedCount;return mintPrice(MODE_KEY_PRICES[mode],count);}
 export function directPriceForStake(verifiedCount){return modePriceForStake('direct',verifiedCount);}
 // Constructing this data does not prove eligibility. Only the configured verifier may sign it.
 export function stakingQuoteTypedData(collection,message){
