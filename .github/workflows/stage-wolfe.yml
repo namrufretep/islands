@@ -1,21 +1,16 @@
 name: Stage final Wolfe Island pair
 on:
-  workflow_dispatch:
-    inputs:
-      render_run_id:
-        description: Successful Wolfe render run ID
-        required: true
-  workflow_run:
-    workflows: ["Render Wolfe Island using verified CGNDB FDEQW identity"]
-    types: [completed]
+  push:
     branches: [artworks/recover-wolfe-000416]
+    paths: ['.github/workflows/stage-wolfe.yml']
+  workflow_dispatch:
 permissions:
   contents: write
   actions: read
 jobs:
   stage:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,9 +19,25 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install pillow shapely
+      - name: Require successful pinned Wolfe render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            result=$(gh api repos/namrufretep/islands/actions/runs/46666949789 --jq '[.head_sha,.status,.conclusion] | @tsv')
+            read -r sha status conclusion <<< "$result"
+            test "$sha" = "10e52abc467597c19e080685b81f59142aa0f41f"
+            if [ "$status" = completed ]; then
+              test "$conclusion" = success
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
       - uses: actions/download-artifact@v4
         with:
-          run-id: ${{ inputs.render_run_id || github.event.workflow_run.id }}
+          run-id: 46666949789
           github-token: ${{ github.token }}
           pattern: wolfe-ohn-*
           path: ${{ runner.temp }}/bouvet-artifacts
