@@ -1,0 +1,187 @@
+{
+  "id": "000477",
+  "letter": "L",
+  "name": "Lošinj",
+  "slug": "losinj",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "HR",
+  "country": "Croatia",
+  "region": "Kvarner",
+  "reference": [
+    14.39694,
+    44.58611
+  ],
+  "source_id": "geonames:3196194",
+  "source_name": "Otok Lošinj",
+  "source_reference": [
+    14.39694,
+    44.58611
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Adriatic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Mali Lošinj",
+  "largest_settlement_evidence": {
+    "name": "Mali Lošinj",
+    "country": "HR",
+    "lon": 14.46861,
+    "lat": 44.53056,
+    "population": 5561,
+    "source": "https://www.geonames.org/3195674"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 775,
+  "area_km2": 80.80208632363427,
+  "gshhg_area_km2": 80.80208632363427,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#07170e",
+        "#143a26",
+        "#326348"
+      ],
+      "#152e27",
+      "Black jade"
+    ],
+    "S": [
+      [
+        "#112419",
+        "#305139",
+        "#5c8060"
+      ],
+      "#e3d8be",
+      "Black jade"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000477-N",
+    "S": "Bold Mineral 000477-S"
+  },
+  "color_families": {
+    "N": "Black jade",
+    "S": "Black jade"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "tonal",
+    "angle_degrees": 357,
+    "relief_mix": 0.36
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 34,
+      "shadow_distance_px": 11
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -9.98153305053711,
+  "max_land_elevation_m": 561.039794921875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1105/738.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1105/739.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1105/740.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1105/741.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1106/738.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1106/739.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1106/740.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1106/741.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1107/738.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1107/739.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1107/740.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1107/741.tif"
+  ],
+  "resolution_m": 61.708368864656435,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=44.58611 +lon_0=14.39694 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -4878.849831929537,
+    -12484.580912908734,
+    11345.794181355504,
+    14370.901216989745
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 15.427092216164109,
+  "artwork_print_scale_denominator": 182209.75058461548,
+  "color_mood": "Black jade",
+  "background": "#e3d8be",
+  "background_name": "Bold Mineral 000477-S",
+  "color_family": "Black jade",
+  "palette": [
+    "#112419",
+    "#305139",
+    "#5c8060"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 34,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      8,
+      -8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "dd91f5c57621e86ce1e2045150a91cf3562e143a55b33b4009cabf9ca6ad428b",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#112419",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 12790,
+    "matching_darkest_colour_pixels": 12790,
+    "match_fraction": 1.0
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "000479",
+  "letter": "L",
+  "name": "Lamu Island",
+  "slug": "lamuisland",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "KE",
+  "country": "Kenya",
+  "region": "Lamu Archipelago",
+  "reference": [
+    40.85816,
+    -2.28037
+  ],
+  "source_id": "geonames:189736",
+  "source_name": "Lamu Island",
+  "source_reference": [
+    40.85816,
+    -2.28037
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Lamu",
+  "largest_settlement_evidence": {
+    "name": "Lamu",
+    "country": "KE",
+    "lon": 40.90201,
+    "lat": -2.27169,
+    "population": 25385,
+    "source": "https://www.geonames.org/189741"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 183,
+  "area_km2": 61.273303904437256,
+  "gshhg_area_km2": 61.273303904437256,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#9b2518",
+        "#e66b38",
+        "#f7dfb0"
+      ],
+      "#4f231c",
+      "Ivory / vermilion"
+    ],
+    "S": [
+      [
+        "#3e2a1e",
+        "#95613a",
+        "#f2ead5"
+      ],
+      "#b6b2a1",
+      "Ivory / vermilion"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000479-N",
+    "S": "Bold Mineral 000479-S"
+  },
+  "color_families": {
+    "N": "Ivory / vermilion",
+    "S": "Ivory / vermilion"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 188,
+      "relief_mix": 0.2
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 271,
+      "relief_mix": 0.2
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 13
+    }
+  }
+}

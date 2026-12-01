@@ -1,0 +1,96 @@
+{
+  "id": "000481",
+  "letter": "N",
+  "name": "Nosy Boraha",
+  "slug": "nosyboraha",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "MG",
+  "country": "Madagascar",
+  "region": "Analanjirofo",
+  "reference": [
+    49.89574,
+    -16.91952
+  ],
+  "source_id": "geonames:1057213",
+  "source_name": "Nosy Sainte Marie",
+  "source_reference": [
+    49.89574,
+    -16.91952
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 731,
+  "area_km2": 175.6062580438701,
+  "gshhg_area_km2": 175.6062580438701,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#1b100d",
+        "#3e2318",
+        "#674331"
+      ],
+      "#e0ce9b",
+      "Bitter chocolate"
+    ],
+    "S": [
+      [
+        "#190f0c",
+        "#422a21",
+        "#885a3b"
+      ],
+      "#30241c",
+      "Bitter chocolate"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000481-N",
+    "S": "Bold Mineral 000481-S"
+  },
+  "color_families": {
+    "N": "Bitter chocolate",
+    "S": "Bitter chocolate"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 102,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 185,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 15
+    }
+  }
+}

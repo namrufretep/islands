@@ -1,0 +1,103 @@
+{
+  "id": "000489",
+  "letter": "M",
+  "name": "Margarita Island",
+  "slug": "margaritaisland",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "VE",
+  "country": "Venezuela",
+  "region": "Nueva Esparta",
+  "reference": [
+    -64.09228,
+    10.94968
+  ],
+  "source_id": "geonames:3632949",
+  "source_name": "Isla de Margarita",
+  "source_reference": [
+    -64.09228,
+    10.94968
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Caribbean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Porlamar",
+  "largest_settlement_evidence": {
+    "name": "Porlamar",
+    "country": "VE",
+    "lon": -63.86971,
+    "lat": 10.95771,
+    "population": 216234,
+    "source": "https://www.geonames.org/3629965"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1270,
+  "area_km2": 972.0560459169719,
+  "gshhg_area_km2": 972.0560459169719,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#101a23",
+        "#385164",
+        "#cbdedb"
+      ],
+      "#242b2d",
+      "Ink / pale porcelain"
+    ],
+    "S": [
+      [
+        "#3b454d",
+        "#9babad",
+        "#eef1e6"
+      ],
+      "#738b95",
+      "Ink / pale porcelain"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000489-N",
+    "S": "Bold Mineral 000489-S"
+  },
+  "color_families": {
+    "N": "Ink / pale porcelain",
+    "S": "Ink / pale porcelain"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 118,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 201,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 14
+    }
+  }
+}

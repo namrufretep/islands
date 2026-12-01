@@ -1,0 +1,103 @@
+{
+  "id": "000487",
+  "letter": "A",
+  "name": "Alor",
+  "slug": "alor",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "East Nusa Tenggara",
+  "reference": [
+    124.74532,
+    -8.27898
+  ],
+  "source_id": "geonames:1651606",
+  "source_name": "Alor Island",
+  "source_reference": [
+    124.74532,
+    -8.27898
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Banda Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Kalabahi",
+  "largest_settlement_evidence": {
+    "name": "Kalabahi",
+    "country": "ID",
+    "lon": 124.5458,
+    "lat": -8.2151,
+    "population": 19210,
+    "source": "https://www.geonames.org/1642069"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1517,
+  "area_km2": 2119.815049995201,
+  "gshhg_area_km2": 2119.815049995201,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#14191e",
+        "#333d44",
+        "#79828a"
+      ],
+      "#a0a8a2",
+      "Charcoal and silver"
+    ],
+    "S": [
+      [
+        "#0e1114",
+        "#2f373f",
+        "#586472"
+      ],
+      "#202429",
+      "Charcoal and silver"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000487-N",
+    "S": "Bold Mineral 000487-S"
+  },
+  "color_families": {
+    "N": "Charcoal and silver",
+    "S": "Charcoal and silver"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 204,
+      "relief_mix": 0.2
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 287,
+      "relief_mix": 0.2
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 12
+    }
+  }
+}

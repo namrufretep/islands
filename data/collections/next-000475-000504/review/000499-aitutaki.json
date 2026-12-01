@@ -1,0 +1,96 @@
+{
+  "id": "000499",
+  "letter": "A",
+  "name": "Aitutaki",
+  "slug": "aitutaki",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "CK",
+  "country": "Cook Islands",
+  "region": "Southern Cook Islands",
+  "reference": [
+    -159.78713,
+    -18.86142
+  ],
+  "source_id": "geonames:4036508",
+  "source_name": "Aitutaki",
+  "source_reference": [
+    -159.78713,
+    -18.86142
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 143,
+  "area_km2": 17.24299887435057,
+  "gshhg_area_km2": 17.24299887435057,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#476e77",
+        "#a6c5c5",
+        "#f4e8d0"
+      ],
+      "#14262c",
+      "Pearl / sea black"
+    ],
+    "S": [
+      [
+        "#122329",
+        "#36535a",
+        "#739494"
+      ],
+      "#e9c4cb",
+      "Pearl / sea black"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000499-N",
+    "S": "Bold Mineral 000499-S"
+  },
+  "color_families": {
+    "N": "Pearl / sea black",
+    "S": "Pearl / sea black"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 48,
+      "relief_mix": 0.2
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 131,
+      "relief_mix": 0.2
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 15
+    }
+  }
+}

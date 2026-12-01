@@ -1,0 +1,103 @@
+{
+  "id": "000488",
+  "letter": "P",
+  "name": "Pantar",
+  "slug": "pantar",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "East Nusa Tenggara",
+  "reference": [
+    124.11667,
+    -8.41667
+  ],
+  "source_id": "geonames:1632538",
+  "source_name": "Pulau Pantar",
+  "source_reference": [
+    124.11667,
+    -8.41667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Banda Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Tamalabang",
+  "largest_settlement_evidence": {
+    "name": "Tamalabang",
+    "country": "ID",
+    "lon": 124.2572,
+    "lat": -8.3527,
+    "population": 0,
+    "source": "https://www.geonames.org/1625244"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 995,
+  "area_km2": 742.4740542029735,
+  "gshhg_area_km2": 742.4740542029735,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4e1b34",
+        "#9e492d",
+        "#e18e39"
+      ],
+      "#312239",
+      "Burnt orange / plum"
+    ],
+    "S": [
+      [
+        "#653024",
+        "#b04c27",
+        "#d9773e"
+      ],
+      "#d4c3a2",
+      "Burnt orange / plum"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000488-N",
+    "S": "Bold Mineral 000488-S"
+  },
+  "color_families": {
+    "N": "Burnt orange / plum",
+    "S": "Burnt orange / plum"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 341,
+      "relief_mix": 0.28
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 64,
+      "relief_mix": 0.28
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 13
+    }
+  }
+}

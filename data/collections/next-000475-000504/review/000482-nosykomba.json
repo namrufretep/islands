@@ -1,0 +1,96 @@
+{
+  "id": "000482",
+  "letter": "N",
+  "name": "Nosy Komba",
+  "slug": "nosykomba",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "MG",
+  "country": "Madagascar",
+  "region": "Diana",
+  "reference": [
+    48.35,
+    -13.46667
+  ],
+  "source_id": "geonames:1083418",
+  "source_name": "Nosy Ambariovato",
+  "source_reference": [
+    48.35,
+    -13.46667
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 110,
+  "area_km2": 25.961286333515076,
+  "gshhg_area_km2": 25.961286333515076,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#073745",
+        "#145f68",
+        "#39a09a"
+      ],
+      "#071f29",
+      "Turquoise / ink"
+    ],
+    "S": [
+      [
+        "#183744",
+        "#426871",
+        "#9fc8bb"
+      ],
+      "#dcc5a9",
+      "Turquoise / ink"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000482-N",
+    "S": "Bold Mineral 000482-S"
+  },
+  "color_families": {
+    "N": "Turquoise / ink",
+    "S": "Turquoise / ink"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 239,
+      "relief_mix": 0.44
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 322,
+      "relief_mix": 0.44
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 16
+    }
+  }
+}

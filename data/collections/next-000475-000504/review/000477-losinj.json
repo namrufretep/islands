@@ -1,0 +1,103 @@
+{
+  "id": "000477",
+  "letter": "L",
+  "name": "Lošinj",
+  "slug": "losinj",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "HR",
+  "country": "Croatia",
+  "region": "Kvarner",
+  "reference": [
+    14.39694,
+    44.58611
+  ],
+  "source_id": "geonames:3196194",
+  "source_name": "Otok Lošinj",
+  "source_reference": [
+    14.39694,
+    44.58611
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Adriatic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Mali Lošinj",
+  "largest_settlement_evidence": {
+    "name": "Mali Lošinj",
+    "country": "HR",
+    "lon": 14.46861,
+    "lat": 44.53056,
+    "population": 5561,
+    "source": "https://www.geonames.org/3195674"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 775,
+  "area_km2": 80.80208632363427,
+  "gshhg_area_km2": 80.80208632363427,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#07170e",
+        "#143a26",
+        "#326348"
+      ],
+      "#152e27",
+      "Black jade"
+    ],
+    "S": [
+      [
+        "#112419",
+        "#305139",
+        "#5c8060"
+      ],
+      "#e3d8be",
+      "Black jade"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000477-N",
+    "S": "Bold Mineral 000477-S"
+  },
+  "color_families": {
+    "N": "Black jade",
+    "S": "Black jade"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 274,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 357,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 34,
+      "shadow_distance_px": 11
+    }
+  }
+}

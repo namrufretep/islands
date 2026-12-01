@@ -1,0 +1,96 @@
+{
+  "id": "000492",
+  "letter": "S",
+  "name": "Santa Cruz Island (California)",
+  "slug": "santacruzislandcalifornia",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "US",
+  "country": "United States",
+  "region": "California",
+  "reference": [
+    -119.76505,
+    34.0262
+  ],
+  "source_id": "geonames:5393083",
+  "source_name": "Santa Cruz Island",
+  "source_reference": [
+    -119.76505,
+    34.0262
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 789,
+  "area_km2": 257.44064281348744,
+  "gshhg_area_km2": 257.44064281348744,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#102d61",
+        "#345b9b",
+        "#c89630"
+      ],
+      "#272e42",
+      "Cobalt / amber"
+    ],
+    "S": [
+      [
+        "#1e2d54",
+        "#706241",
+        "#d6a64c"
+      ],
+      "#e1a765",
+      "Cobalt / amber"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000492-N",
+    "S": "Bold Mineral 000492-S"
+  },
+  "color_families": {
+    "N": "Cobalt / amber",
+    "S": "Cobalt / amber"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 169,
+      "relief_mix": 0.28
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 252,
+      "relief_mix": 0.28
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 8
+    }
+  }
+}

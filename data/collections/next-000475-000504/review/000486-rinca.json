@@ -1,0 +1,96 @@
+{
+  "id": "000486",
+  "letter": "R",
+  "name": "Rinca",
+  "slug": "rinca",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "East Nusa Tenggara",
+  "reference": [
+    119.6858,
+    -8.69385
+  ],
+  "source_id": "geonames:1629622",
+  "source_name": "Pulau Rinca",
+  "source_reference": [
+    119.6858,
+    -8.69385
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Flores Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1132,
+  "area_km2": 214.92177864570445,
+  "gshhg_area_km2": 214.92177864570445,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#171d0c",
+        "#394619",
+        "#6e7428"
+      ],
+      "#322e1a",
+      "Dark moss and mustard"
+    ],
+    "S": [
+      [
+        "#544018",
+        "#b28a27",
+        "#e4c15c"
+      ],
+      "#b3ccd1",
+      "Dark moss and mustard"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000486-N",
+    "S": "Bold Mineral 000486-S"
+  },
+  "color_families": {
+    "N": "Dark moss and mustard",
+    "S": "Dark moss and mustard"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 67,
+      "relief_mix": 0.44
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 150,
+      "relief_mix": 0.44
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 11
+    }
+  }
+}

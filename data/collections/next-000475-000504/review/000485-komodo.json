@@ -1,0 +1,103 @@
+{
+  "id": "000485",
+  "letter": "K",
+  "name": "Komodo",
+  "slug": "komodo",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "ID",
+  "country": "Indonesia",
+  "region": "East Nusa Tenggara",
+  "reference": [
+    119.45,
+    -8.575
+  ],
+  "source_id": "geonames:1639691",
+  "source_name": "Pulau Komodo",
+  "source_reference": [
+    119.45,
+    -8.575
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Flores Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Komodo",
+  "largest_settlement_evidence": {
+    "name": "Komodo",
+    "country": "ID",
+    "lon": 119.4913,
+    "lat": -8.5895,
+    "population": 2000,
+    "source": "https://www.geonames.org/1639693"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1179,
+  "area_km2": 332.57312605923494,
+  "gshhg_area_km2": 332.57312605923494,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0c1937",
+        "#18346a",
+        "#5369a4"
+      ],
+      "#c65e39",
+      "Deep ultramarine / rust"
+    ],
+    "S": [
+      [
+        "#172435",
+        "#4a3435",
+        "#9c4a2d"
+      ],
+      "#101b2c",
+      "Deep ultramarine / rust"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000485-N",
+    "S": "Bold Mineral 000485-S"
+  },
+  "color_families": {
+    "N": "Deep ultramarine / rust",
+    "S": "Deep ultramarine / rust"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 290,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 13,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 10
+    }
+  }
+}

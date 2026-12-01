@@ -1,0 +1,174 @@
+{
+  "id": "000500",
+  "letter": "M",
+  "name": "Mangaia",
+  "slug": "mangaia",
+  "collection": "Bouvet Mineral · Bold Minerals",
+  "country_code": "CK",
+  "country": "Cook Islands",
+  "region": "Southern Cook Islands",
+  "reference": [
+    -157.91867,
+    -21.92715
+  ],
+  "source_id": "geonames:4035667",
+  "source_name": "Mangaia",
+  "source_reference": [
+    -157.91867,
+    -21.92715
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 155,
+  "area_km2": 51.55930972463952,
+  "gshhg_area_km2": 51.55930972463952,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#241020",
+        "#58233e",
+        "#a63139"
+      ],
+      "#aeb6a1",
+      "Aubergine / scarlet"
+    ],
+    "S": [
+      [
+        "#180f22",
+        "#402545",
+        "#743c61"
+      ],
+      "#261323",
+      "Aubergine / scarlet"
+    ]
+  },
+  "background_names": {
+    "N": "Bold Mineral 000500-N",
+    "S": "Bold Mineral 000500-S"
+  },
+  "color_families": {
+    "N": "Aubergine / scarlet",
+    "S": "Aubergine / scarlet"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 185,
+    "relief_mix": 0.28
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 34,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 16
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -276.14520263671875,
+  "max_land_elevation_m": 176.53024291992188,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/250/2302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/250/2303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/250/2304.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/251/2302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/251/2303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/251/2304.tif"
+  ],
+  "resolution_m": 21.959184632780218,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-21.92715 +lon_0=-157.91867 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -5180.048744351605,
+    -2028.9047820408337,
+    4376.588407834345,
+    5725.346294645041
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 5.4897961581950545,
+  "artwork_print_scale_denominator": 64840.112104666005,
+  "color_mood": "Aubergine / scarlet",
+  "background": "#aeb6a1",
+  "background_name": "Bold Mineral 000500-N",
+  "color_family": "Aubergine / scarlet",
+  "palette": [
+    "#241020",
+    "#58233e",
+    "#a63139"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 34,
+    "shadow_distance_px": 15,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      11,
+      -11
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "55258db311a3907449f7810cd1eb3d72511dc1f3349ab51f25f02214405e8a2d",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#241020",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 10436,
+    "matching_darkest_colour_pixels": 10436,
+    "match_fraction": 1.0
+  }
+}
