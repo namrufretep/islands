@@ -1,3 +1,4 @@
+import {ensureBase} from './base-network.js';
 import {createPublicClient,createWalletClient,http,custom,parseAbi,isAddress,isHex,size,keccak256,stringToHex,formatUnits,verifyTypedData,decodeEventLog,zeroAddress} from 'viem';
 import {base} from 'viem/chains';
 import {CREATOR_ADDRESS,KEY_ADDRESS,MAINNET_RPC,MODE_KEY_PRICES,canonicalTokenId,modePriceForStake,stakingQuoteTypedData,randomStakingQuoteTypedData} from './launch-config.js';
@@ -99,7 +100,7 @@ export function mountKeyCheckout({button,getWallet,getSelection,config,onConnect
  async function prepare(){
   if(busy)return;clear();lock(true);msg.textContent='Checking Base and your wallet…';
   try{
-   const w=getWallet();await assertWallet(w);await assertCollection();
+   const w=getWallet();if(!validAddress(w.address)||!w.provider)throw Error('Connect your wallet first.');await ensureBase(args=>w.provider.request(args),message=>{msg.textContent=message;});await assertWallet(w);await assertCollection();
    await resolvePending(w);
    const block=await client.getBlock();
    let metadataHash,fee=0n;

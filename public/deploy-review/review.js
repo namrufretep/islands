@@ -17,15 +17,31 @@ async function load(){
  }catch(e){$('artifact').textContent='Review blocked: '+e.message;}
 }
 function details(rows){const out=$('details');out.replaceChildren();for(const [k,v] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;out.append(dt,dd);}}
+// Only called from a user-initiated connection or checkout review; never while sending a transaction.
+async function ensureBase(request,onStatus=()=>{}){
+ if(BigInt(await request({method:'eth_chainId'}))===8453n)return;
+ onStatus('Switching to Base… Confirm the network change in your wallet if prompted.');
+ const params=[{chainId:'0x2105'}];
+ try{await request({method:'wallet_switchEthereumChain',params});}
+ catch(e){
+  const code=e?.code??e?.data?.originalError?.code;
+  if(Number(code)!==4902&&Number(e?.data?.originalError?.code)!==4902)throw e;
+  await request({method:'wallet_addEthereumChain',params:[{chainId:'0x2105',chainName:'Base',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:['https://mainnet.base.org'],blockExplorerUrls:['https://basescan.org']}]});
+  if(BigInt(await request({method:'eth_chainId'}))!==8453n)await request({method:'wallet_switchEthereumChain',params});
+ }
+ if(BigInt(await request({method:'eth_chainId'}))!==8453n)throw Error('Base network was not selected. Confirm the network change and try again.');
+}
 async function inspect(connect){
  if(busy)return;
  busy=true;$('connect').disabled=$('recheck').disabled=true;details([]);$('status').textContent='Checking wallet connection…';
  try{
   const provider=window.ethereum?.providers?.find(p=>p.isMetaMask)||window.ethereum;if(!provider?.request)throw Error('Open this page in the MetaMask mobile browser.');
-  const request=(args)=>Promise.race([provider.request(args),new Promise((_,reject)=>setTimeout(()=>reject(Error('Wallet request timed out. Check MetaMask for a connection prompt, then retry.')),25000))]);
+  const request=(args)=>Promise.race([provider.request(args),new Promise((_,reject)=>setTimeout(()=>reject(Error('Wallet request timed out. Check MetaMask for a connection or network prompt, then retry.')),60000))]);
   const accounts=await request({method:connect?'eth_requestAccounts':'eth_accounts'});
   if(!same(accounts?.[0],OWNER))throw Error('Select the administrator wallet '+OWNER+'.');
-  if(BigInt(await request({method:'eth_chainId'}))!==8453n)throw Error('Switch to Base mainnet in MetaMask, then refresh.');
+  await ensureBase(request,message=>{$('status').textContent=message;});
+  const selected=await request({method:'eth_accounts'});
+  if(!same(selected?.[0],OWNER))throw Error('Wallet changed during network switch. Select the administrator wallet.');
   const balance=BigInt(await request({method:'eth_getBalance',params:[OWNER,'latest']}));
   details([['Wallet',OWNER],['Balance on Base',eth(balance)]]);
   if(!candidate){$('status').textContent='Wallet and Base network confirmed. Gas estimate blocked until creation code is verified.';return;}
