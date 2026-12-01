@@ -1,0 +1,60 @@
+name: Stage six more recovered island pairs
+on:
+  push:
+    branches: [artworks/close-six-more-gaps]
+    paths: ['.github/workflows/stage-gap13-second.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: artworks/close-six-more-gaps
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow shapely
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46649038776
+          github-token: ${{ github.token }}
+          pattern: gap13-retry-*
+          path: ${{ runner.temp }}/bouvet-artifacts
+      - name: Validate across both batches and register only draft previews
+        run: python scripts/stage_gap13_second.py --archive "$RUNNER_TEMP/bouvet-artifacts"
+      - name: Preserve actual visual review sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouvet-26-visual-review
+          path: data/collections/missing-13-20261201/review-second/
+          retention-days: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Verify draft inventory stays closed
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          s=Path('src/main.js').read_text()
+          assert len(json.loads(re.search(r'const draftIds=(.*?);',s).group(1)))==441
+          assert len(json.loads(re.search(r'const previewEditions=(.*?);',s).group(1)))==882
+          m=json.loads(Path('public/nft/manifest.json').read_text())
+          assert m['release_status']=='not_released'
+          assert len(m['editions'])==882
+          PY
+      - name: Commit verified previews to review branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/data/island-index-review.json docs/index-data-review.json data/collections/missing-13-20261201/review-second public/drafts
+          git commit -m "Stage six more recovered island pairs for visual review only"
+          git push origin HEAD:artworks/close-six-more-gaps
