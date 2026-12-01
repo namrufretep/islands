@@ -24,7 +24,7 @@ for c in configs:
         p=Path("public/drafts")/ident/"bouvet-mineral-20261201"/(ident+"-"+e+"-draft.png")
         mp=p.with_suffix(".json");m=json.loads(mp.read_text())
         old=hashlib.sha256(p.read_bytes()).hexdigest()
-        assert old==m["artwork_sha256"] and m["coastal_rim_width_px"]==1.8
+        assert old==m["artwork_sha256"] and m["coastal_rim_width_px"] in (1.8,3.2)
         proj=Transformer.from_crs("EPSG:4326",m["projection"],always_xy=True).transform
         g=transform(proj,coast);w=transform(proj,water)
         x0,y0,x1,y1=g.bounds;cx=(x0+x1)/2;cy=(y0+y1)/2;full=max(x1-x0,y1-y0)/.85
@@ -34,7 +34,7 @@ for c in configs:
         a=np.asarray(alpha,dtype=np.float32)/255
         d=distance_transform_edt(a>=.5)
         # Opaque core, antialiased inner edge, within original land silhouette.
-        strength=np.clip(3.2+.5-d,0,1)*a
+        strength=np.clip(3.4+.5-d,0,1)*a
         if not w.is_empty:
             wm=Image.fromarray(rasterize([(w,255)],out_shape=(2048,2048),transform=from_bounds(*bounds,2048,2048),dtype="uint8"))
             if e=="S":wm=wm.rotate(180)
@@ -48,7 +48,7 @@ for c in configs:
         assert np.any(changed) and not np.any(changed & (mask==0))
         assert not np.any(changed & (d>4))
         output.save(p,dpi=(300,300),optimize=True)
-        m.update(coastal_rim_width_px=3.2,coastal_rim_color=colour,coastal_rim_opacity=1.0,coastal_rim_revision="bouvet-reference-stronger",previous_artwork_sha256=old,artwork_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),coastal_rim_changed_pixels=int(changed.sum()))
+        m.update(coastal_rim_width_px=3.4,coastal_rim_color=colour,coastal_rim_opacity=1.0,coastal_rim_revision="bouvet-reference-3.4px",previous_artwork_sha256=old,artwork_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),coastal_rim_changed_pixels=int(changed.sum()))
         mp.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n")
         print(ident,e,"rim pixels changed",int(changed.sum()),flush=True)
 font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",15)

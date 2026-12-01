@@ -1,4 +1,4 @@
-name: Strengthen Bouvet reference contours
+name: Apply exact 3.4 px Bouvet contours
 on:
   push:
     branches: [artworks/000419-000444-bouvet]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: artworks/000419-000444-bouvet
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

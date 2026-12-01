@@ -51,7 +51,7 @@ for ident,(root,source,c) in sorted(selected.items()):
             assert m["artwork_sha256"]==hashlib.sha256(png.read_bytes()).hexdigest()
             assert m["land_coverage_fraction"]>=.995 and 3<=len(m["palette"])<=6
             assert m["palette_with_background_count"]==len(m["palette"])+1<=7
-            assert m["smooth_coast"] and m["coastal_rim_width_px"]==1.8
+            assert m["smooth_coast"] and m["coastal_rim_width_px"]==3.4
             assert m["coastal_rim_color"] in m["palette"] and m["style_reference"]["reference"].startswith("Bouvetøya")
             assert m["orientation_degrees"]==(0 if e=="N" else 180)
             assert m["political_boundaries"] is False

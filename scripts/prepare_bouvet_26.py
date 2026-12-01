@@ -210,7 +210,7 @@ def main():
                     meta=json.loads(png.with_suffix(".json").read_text())
                     with Image.open(png) as im:assert im.size==(2048,2048)
                     assert hashlib.sha256(png.read_bytes()).hexdigest()==meta["artwork_sha256"]
-                    assert meta["land_coverage_fraction"]>=.995 and 3<=len(meta["palette"])<=6 and meta["smooth_coast"] and meta["coastal_rim_width_px"]==1.8 and meta["palette_with_background_count"]<=7
+                    assert meta["land_coverage_fraction"]>=.995 and 3<=len(meta["palette"])<=6 and meta["smooth_coast"] and meta["coastal_rim_width_px"]==3.4 and meta["palette_with_background_count"]<=7
             done.append(c);prior.append((name,g));curated.update([r["sourceId"],*source_aliases])
             print(ident,name,"passed",flush=True)
         except Exception as exc:
