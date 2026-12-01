@@ -1,0 +1,104 @@
+{
+  "id": "000459",
+  "letter": "A",
+  "name": "Awaji",
+  "slug": "awaji",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Hyōgo",
+  "reference": [
+    134.8288,
+    34.3884
+  ],
+  "source_id": "geonames:1864898",
+  "source_name": "Awaji Shima",
+  "source_reference": [
+    134.8288,
+    34.3884
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Seto Inland Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Minamiawaji",
+  "largest_settlement_evidence": {
+    "name": "Minamiawaji",
+    "country": "JP",
+    "lon": 134.77512,
+    "lat": 34.27396,
+    "population": 45489,
+    "source": "https://www.geonames.org/11612479"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1036,
+  "area_km2": 602.568942825405,
+  "gshhg_area_km2": 602.568942825405,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#77546e",
+        "#ad8da4",
+        "#d19c75",
+        "#ebd7b6"
+      ],
+      "#b4c8c0",
+      "Copper and lilac"
+    ],
+    "S": [
+      [
+        "#784638",
+        "#bd805b",
+        "#e7bfa1"
+      ],
+      "#4a3435",
+      "Copper and lilac"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000459-N",
+    "S": "Composed Mineral 000459-S"
+  },
+  "color_families": {
+    "N": "Copper and lilac",
+    "S": "Copper and lilac"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 142,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 213,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 14
+    }
+  }
+}

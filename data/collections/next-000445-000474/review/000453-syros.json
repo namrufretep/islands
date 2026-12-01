@@ -1,0 +1,103 @@
+{
+  "id": "000453",
+  "letter": "S",
+  "name": "Syros",
+  "slug": "syros",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Cyclades",
+  "reference": [
+    24.91922,
+    37.44145
+  ],
+  "source_id": "geonames:253775",
+  "source_name": "Nisí Sýros",
+  "source_reference": [
+    24.91922,
+    37.44145
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Ermoúpolis",
+  "largest_settlement_evidence": {
+    "name": "Ermoúpolis",
+    "country": "GR",
+    "lon": 24.9429,
+    "lat": 37.44466,
+    "population": 11351,
+    "source": "https://www.geonames.org/262603"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 463,
+  "area_km2": 88.56029892922405,
+  "gshhg_area_km2": 88.56029892922405,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#78404a",
+        "#bc8177",
+        "#f2ceb4"
+      ],
+      "#adc1db",
+      "Aegean clay"
+    ],
+    "S": [
+      [
+        "#25495b",
+        "#65a19f",
+        "#d4d7b0"
+      ],
+      "#28484a",
+      "Aegean clay"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000453-N",
+    "S": "Composed Mineral 000453-S"
+  },
+  "color_families": {
+    "N": "Aegean clay",
+    "S": "Aegean clay"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 184,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 255,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 8
+    }
+  }
+}

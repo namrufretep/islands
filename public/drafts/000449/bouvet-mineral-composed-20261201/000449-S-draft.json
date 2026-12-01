@@ -1,0 +1,174 @@
+{
+  "id": "000449",
+  "letter": "T",
+  "name": "Tiree",
+  "slug": "tiree",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "region": "Inner Hebrides",
+  "reference": [
+    -6.91006,
+    56.49434
+  ],
+  "source_id": "geonames:2635781",
+  "source_name": "Tiree",
+  "source_reference": [
+    -6.91006,
+    56.49434
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 375,
+  "area_km2": 83.552923742487,
+  "gshhg_area_km2": 83.552923742487,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#815046",
+        "#c29066",
+        "#dcdad4"
+      ],
+      "#bac8cc",
+      "Cinnamon and fog"
+    ],
+    "S": [
+      [
+        "#492f27",
+        "#985e42",
+        "#e1a77a"
+      ],
+      "#482e26",
+      "Cinnamon and fog"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000449-N",
+    "S": "Composed Mineral 000449-S"
+  },
+  "color_families": {
+    "N": "Cinnamon and fog",
+    "S": "Cinnamon and fog"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "tonal",
+    "angle_degrees": 163,
+    "relief_mix": 0.3
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 13
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -4.059118270874023,
+  "max_land_elevation_m": 136.0693817138672,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/984/631.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/984/632.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/984/633.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/985/631.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/985/632.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/985/633.tif"
+  ],
+  "resolution_m": 38.89746815270947,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=56.49434 +lon_0=-6.91006 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -5491.912149224724,
+    -6097.20267840709,
+    11436.265990834436,
+    6904.511169716104
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 9.724367038177368,
+  "artwork_print_scale_denominator": 114854.7287973705,
+  "color_mood": "Cinnamon and fog",
+  "background": "#482e26",
+  "background_name": "Composed Mineral 000449-S",
+  "color_family": "Cinnamon and fog",
+  "palette": [
+    "#492f27",
+    "#985e42",
+    "#e1a77a"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 44,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -9,
+      9
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "5b9ea31e1480ddcf49cc9406ccd4c3613be4021dc36bc07f0b712c5e222d74c2",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#492f27",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 13018,
+    "matching_darkest_colour_pixels": 13018,
+    "match_fraction": 1.0
+  }
+}

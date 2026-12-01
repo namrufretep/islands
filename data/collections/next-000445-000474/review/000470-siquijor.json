@@ -1,0 +1,103 @@
+{
+  "id": "000470",
+  "letter": "S",
+  "name": "Siquijor",
+  "slug": "siquijor",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "PH",
+  "country": "Philippines",
+  "region": "Central Visayas",
+  "reference": [
+    123.59639,
+    9.1975
+  ],
+  "source_id": "geonames:1686064",
+  "source_name": "Siquijor Island",
+  "source_reference": [
+    123.59639,
+    9.1975
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bohol Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Siquijor",
+  "largest_settlement_evidence": {
+    "name": "Siquijor",
+    "country": "PH",
+    "lon": 123.515,
+    "lat": 9.2142,
+    "population": 10259,
+    "source": "https://www.geonames.org/1686066"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 502,
+  "area_km2": 325.11474710477074,
+  "gshhg_area_km2": 325.11474710477074,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#344e83",
+        "#789fbb",
+        "#c8b487"
+      ],
+      "#e5cfaf",
+      "Ultramarine and sand"
+    ],
+    "S": [
+      [
+        "#1c4962",
+        "#6c9db1",
+        "#c8d2b5"
+      ],
+      "#21394d",
+      "Ultramarine and sand"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000470-N",
+    "S": "Composed Mineral 000470-S"
+  },
+  "color_families": {
+    "N": "Ultramarine and sand",
+    "S": "Ultramarine and sand"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 305,
+      "relief_mix": 0.3
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 16,
+      "relief_mix": 0.3
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 16
+    }
+  }
+}

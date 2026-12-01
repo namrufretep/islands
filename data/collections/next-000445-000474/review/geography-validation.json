@@ -1,0 +1,3035 @@
+[
+  {
+    "id": "000445",
+    "letter": "S",
+    "name": "Samsø",
+    "slug": "samso",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "DK",
+    "country": "Denmark",
+    "region": "Central Denmark",
+    "reference": [
+      10.61667,
+      55.86667
+    ],
+    "source_id": "geonames:2614280",
+    "source_name": "Samsø",
+    "source_reference": [
+      10.61667,
+      55.86667
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Kattegat",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Tranebjerg",
+    "largest_settlement_evidence": {
+      "name": "Tranebjerg",
+      "country": "DK",
+      "lon": 10.59723,
+      "lat": 55.8326,
+      "population": 839,
+      "source": "https://www.geonames.org/2611311"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 368,
+    "area_km2": 116.47523139011011,
+    "gshhg_area_km2": 116.47523139011011,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#214c52",
+          "#749a96",
+          "#d7c6ad"
+        ],
+        "#cfdbd5",
+        "Petrol porcelain"
+      ],
+      "S": [
+        [
+          "#273e42",
+          "#607d77",
+          "#aec8bb"
+        ],
+        "#293d40",
+        "Petrol porcelain"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000445-N",
+      "S": "Composed Mineral 000445-S"
+    },
+    "color_families": {
+      "N": "Petrol porcelain",
+      "S": "Petrol porcelain"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 0,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 71,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 9
+      }
+    }
+  },
+  {
+    "id": "000446",
+    "letter": "Æ",
+    "name": "Ærø",
+    "slug": "aero",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "DK",
+    "country": "Denmark",
+    "region": "Southern Denmark",
+    "reference": [
+      10.33333,
+      54.88333
+    ],
+    "source_id": "geonames:2625003",
+    "source_name": "Ærø",
+    "source_reference": [
+      10.33333,
+      54.88333
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Baltic Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Marstal",
+    "largest_settlement_evidence": {
+      "name": "Marstal",
+      "country": "DK",
+      "lon": 10.51726,
+      "lat": 54.85621,
+      "population": 1989,
+      "source": "https://www.geonames.org/2617030"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 426,
+    "area_km2": 94.28561315565769,
+    "gshhg_area_km2": 94.28561315565769,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#484269",
+          "#b86f63",
+          "#eac895"
+        ],
+        "#263d54",
+        "Apricot ink"
+      ],
+      "S": [
+        [
+          "#803d39",
+          "#c38968",
+          "#f0d7b4"
+        ],
+        "#f0dfc7",
+        "Apricot ink"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000446-N",
+      "S": "Composed Mineral 000446-S"
+    },
+    "color_families": {
+      "N": "Apricot ink",
+      "S": "Apricot ink"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 113,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 184,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 50,
+        "shadow_distance_px": 10
+      }
+    }
+  },
+  {
+    "id": "000447",
+    "letter": "Ö",
+    "name": "Öland",
+    "slug": "oland",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "SE",
+    "country": "Sweden",
+    "region": "Kalmar",
+    "reference": [
+      16.63333,
+      56.751
+    ],
+    "source_id": "geonames:2687204",
+    "source_name": "Öland",
+    "source_reference": [
+      16.63333,
+      56.751
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Baltic Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Södra Sandby",
+    "largest_settlement_evidence": {
+      "name": "Södra Sandby",
+      "country": "SE",
+      "lon": 16.61667,
+      "lat": 56.56667,
+      "population": 5941,
+      "source": "https://www.geonames.org/2675691"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 2101,
+    "area_km2": 1372.839634066954,
+    "gshhg_area_km2": 1372.839634066954,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#534356",
+          "#78916d",
+          "#c0c6a0"
+        ],
+        "#e8d7ce",
+        "Sage and aubergine"
+      ],
+      "S": [
+        [
+          "#444e36",
+          "#879b6f",
+          "#e3d6a8"
+        ],
+        "#35352d",
+        "Sage and aubergine"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000447-N",
+      "S": "Composed Mineral 000447-S"
+    },
+    "color_families": {
+      "N": "Sage and aubergine",
+      "S": "Sage and aubergine"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 226,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 297,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 55,
+        "shadow_distance_px": 11
+      }
+    }
+  },
+  {
+    "id": "000448",
+    "letter": "V",
+    "name": "Ven",
+    "slug": "ven",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "SE",
+    "country": "Sweden",
+    "region": "Skåne",
+    "reference": [
+      12.69878,
+      55.91004
+    ],
+    "source_id": "geonames:2663383",
+    "source_name": "Ven",
+    "source_reference": [
+      12.69878,
+      55.91004
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Øresund",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 65,
+    "area_km2": 8.225331681306145,
+    "gshhg_area_km2": 8.225331681306145,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#3f547a",
+          "#94a4b7",
+          "#e9e9df"
+        ],
+        "#dbe1ec",
+        "Silver lapis"
+      ],
+      "S": [
+        [
+          "#1b2c57",
+          "#51679a",
+          "#b3c1dc"
+        ],
+        "#303b65",
+        "Silver lapis"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000448-N",
+      "S": "Composed Mineral 000448-S"
+    },
+    "color_families": {
+      "N": "Silver lapis",
+      "S": "Silver lapis"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 339,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 50,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 39,
+        "shadow_distance_px": 12
+      }
+    }
+  },
+  {
+    "id": "000449",
+    "letter": "T",
+    "name": "Tiree",
+    "slug": "tiree",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "GB",
+    "country": "United Kingdom",
+    "region": "Inner Hebrides",
+    "reference": [
+      -6.91006,
+      56.49434
+    ],
+    "source_id": "geonames:2635781",
+    "source_name": "Tiree",
+    "source_reference": [
+      -6.91006,
+      56.49434
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 375,
+    "area_km2": 83.552923742487,
+    "gshhg_area_km2": 83.552923742487,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#815046",
+          "#c29066",
+          "#dcdad4"
+        ],
+        "#bac8cc",
+        "Cinnamon and fog"
+      ],
+      "S": [
+        [
+          "#492f27",
+          "#985e42",
+          "#e1a77a"
+        ],
+        "#482e26",
+        "Cinnamon and fog"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000449-N",
+      "S": "Composed Mineral 000449-S"
+    },
+    "color_families": {
+      "N": "Cinnamon and fog",
+      "S": "Cinnamon and fog"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 92,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 163,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 58,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 44,
+        "shadow_distance_px": 13
+      }
+    }
+  },
+  {
+    "id": "000450",
+    "letter": "C",
+    "name": "Coll",
+    "slug": "coll",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "GB",
+    "country": "United Kingdom",
+    "region": "Inner Hebrides",
+    "reference": [
+      -6.56667,
+      56.63333
+    ],
+    "source_id": "geonames:2652553",
+    "source_name": "Coll Island",
+    "source_reference": [
+      -6.56667,
+      56.63333
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 383,
+    "area_km2": 77.97699492066093,
+    "gshhg_area_km2": 77.97699492066093,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#655268",
+          "#a889a7",
+          "#b1b18b"
+        ],
+        "#d3cbbb",
+        "Mauve and olive"
+      ],
+      "S": [
+        [
+          "#3f5239",
+          "#9cae78",
+          "#cfbc90"
+        ],
+        "#394232",
+        "Mauve and olive"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000450-N",
+      "S": "Composed Mineral 000450-S"
+    },
+    "color_families": {
+      "N": "Mauve and olive",
+      "S": "Mauve and olive"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 205,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 276,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 42,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 49,
+        "shadow_distance_px": 14
+      }
+    }
+  },
+  {
+    "id": "000451",
+    "letter": "S",
+    "name": "South Uist",
+    "slug": "southuist",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "GB",
+    "country": "United Kingdom",
+    "region": "Outer Hebrides",
+    "reference": [
+      -7.35,
+      57.25
+    ],
+    "source_id": "geonames:2637305",
+    "source_name": "South Uist",
+    "source_reference": [
+      -7.35,
+      57.25
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Isle of South Uist",
+    "largest_settlement_evidence": {
+      "name": "Isle of South Uist",
+      "country": "GB",
+      "lon": -7.33337,
+      "lat": 57.24562,
+      "population": 1818,
+      "source": "https://www.geonames.org/8299850"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 980,
+    "area_km2": 317.75121823934967,
+    "gshhg_area_km2": 317.75121823934967,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#343b42",
+          "#8a9297",
+          "#c7d6d3",
+          "#f1eee1"
+        ],
+        "#e7e5df",
+        "Charcoal opal"
+      ],
+      "S": [
+        [
+          "#242a2e",
+          "#606969",
+          "#aab4ae"
+        ],
+        "#171e24",
+        "Charcoal opal"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000451-N",
+      "S": "Composed Mineral 000451-S"
+    },
+    "color_families": {
+      "N": "Charcoal opal",
+      "S": "Charcoal opal"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 318,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 29,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 47,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 54,
+        "shadow_distance_px": 15
+      }
+    }
+  },
+  {
+    "id": "000452",
+    "letter": "H",
+    "name": "Hoy",
+    "slug": "hoy",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "GB",
+    "country": "United Kingdom",
+    "region": "Orkney",
+    "reference": [
+      -3.3,
+      58.85
+    ],
+    "source_id": "geonames:2646475",
+    "source_name": "Hoy",
+    "source_reference": [
+      -3.3,
+      58.85
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "North Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 432,
+    "area_km2": 148.99020243501752,
+    "gshhg_area_km2": 148.99020243501752,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#344b6b",
+          "#7e91a4",
+          "#bd794e"
+        ],
+        "#cdd4ba",
+        "Rust and blue stone"
+      ],
+      "S": [
+        [
+          "#533a4d",
+          "#b0827d",
+          "#e9b9a2"
+        ],
+        "#3d323b",
+        "Rust and blue stone"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000452-N",
+      "S": "Composed Mineral 000452-S"
+    },
+    "color_families": {
+      "N": "Rust and blue stone",
+      "S": "Rust and blue stone"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 71,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 142,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 52,
+        "shadow_distance_px": 15
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 16
+      }
+    }
+  },
+  {
+    "id": "000453",
+    "letter": "S",
+    "name": "Syros",
+    "slug": "syros",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Cyclades",
+    "reference": [
+      24.91922,
+      37.44145
+    ],
+    "source_id": "geonames:253775",
+    "source_name": "Nisí Sýros",
+    "source_reference": [
+      24.91922,
+      37.44145
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Ermoúpolis",
+    "largest_settlement_evidence": {
+      "name": "Ermoúpolis",
+      "country": "GR",
+      "lon": 24.9429,
+      "lat": 37.44466,
+      "population": 11351,
+      "source": "https://www.geonames.org/262603"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 463,
+    "area_km2": 88.56029892922405,
+    "gshhg_area_km2": 88.56029892922405,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#78404a",
+          "#bc8177",
+          "#f2ceb4"
+        ],
+        "#adc1db",
+        "Aegean clay"
+      ],
+      "S": [
+        [
+          "#25495b",
+          "#65a19f",
+          "#d4d7b0"
+        ],
+        "#28484a",
+        "Aegean clay"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000453-N",
+      "S": "Composed Mineral 000453-S"
+    },
+    "color_families": {
+      "N": "Aegean clay",
+      "S": "Aegean clay"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 184,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 255,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 57,
+        "shadow_distance_px": 16
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 8
+      }
+    }
+  },
+  {
+    "id": "000454",
+    "letter": "S",
+    "name": "Serifos",
+    "slug": "serifos",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Cyclades",
+    "reference": [
+      24.48119,
+      37.16486
+    ],
+    "source_id": "geonames:253995",
+    "source_name": "Nisí Sérifos",
+    "source_reference": [
+      24.48119,
+      37.16486
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Livádion",
+    "largest_settlement_evidence": {
+      "name": "Livádion",
+      "country": "GR",
+      "lon": 24.51475,
+      "lat": 37.14602,
+      "population": 605,
+      "source": "https://www.geonames.org/258191"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 426,
+    "area_km2": 77.95539605927017,
+    "gshhg_area_km2": 77.95539605927017,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#696d4e",
+          "#aaa47e",
+          "#eeebd6"
+        ],
+        "#edebdf",
+        "Marble and moss"
+      ],
+      "S": [
+        [
+          "#394d45",
+          "#6d9883",
+          "#d5d4ba"
+        ],
+        "#535249",
+        "Marble and moss"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000454-N",
+      "S": "Composed Mineral 000454-S"
+    },
+    "color_families": {
+      "N": "Marble and moss",
+      "S": "Marble and moss"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 297,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 8,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 9
+      }
+    }
+  },
+  {
+    "id": "000455",
+    "letter": "T",
+    "name": "Tinos",
+    "slug": "tinos",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Cyclades",
+    "reference": [
+      25.11964,
+      37.60456
+    ],
+    "source_id": "geonames:252853",
+    "source_name": "Nisí Tínos",
+    "source_reference": [
+      25.11964,
+      37.60456
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Tínos",
+    "largest_settlement_evidence": {
+      "name": "Tínos",
+      "country": "GR",
+      "lon": 25.16343,
+      "lat": 37.53753,
+      "population": 4573,
+      "source": "https://www.geonames.org/252854"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 621,
+    "area_km2": 201.12553276975822,
+    "gshhg_area_km2": 201.12553276975822,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#51436c",
+          "#9285b1",
+          "#d7ae53"
+        ],
+        "#393343",
+        "Mustard and iris"
+      ],
+      "S": [
+        [
+          "#93602d",
+          "#c9a15b",
+          "#f1d59d"
+        ],
+        "#e5cda9",
+        "Mustard and iris"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000455-N",
+      "S": "Composed Mineral 000455-S"
+    },
+    "color_families": {
+      "N": "Mustard and iris",
+      "S": "Mustard and iris"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 50,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 121,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 46,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 10
+      }
+    }
+  },
+  {
+    "id": "000456",
+    "letter": "I",
+    "name": "Ithaca",
+    "slug": "ithaca",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Ionian Islands",
+    "reference": [
+      20.67078,
+      38.38419
+    ],
+    "source_id": "geonames:261707",
+    "source_name": "Ithaca",
+    "source_reference": [
+      20.67078,
+      38.38419
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Ionian Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Itháki",
+    "largest_settlement_evidence": {
+      "name": "Itháki",
+      "country": "GR",
+      "lon": 20.71848,
+      "lat": 38.36421,
+      "population": 1843,
+      "source": "https://www.geonames.org/261708"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 683,
+    "area_km2": 102.2542369699656,
+    "gshhg_area_km2": 102.2542369699656,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#397574",
+          "#91c2ad",
+          "#d8a19a",
+          "#f2decc"
+        ],
+        "#d1e4df",
+        "Sea foam and coral"
+      ],
+      "S": [
+        [
+          "#643649",
+          "#bc7f86",
+          "#e8c1ad"
+        ],
+        "#572d41",
+        "Sea foam and coral"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000456-N",
+      "S": "Composed Mineral 000456-S"
+    },
+    "color_families": {
+      "N": "Sea foam and coral",
+      "S": "Sea foam and coral"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 163,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 234,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 51,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 58,
+        "shadow_distance_px": 11
+      }
+    }
+  },
+  {
+    "id": "000457",
+    "letter": "K",
+    "name": "Korčula",
+    "slug": "korcula",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "HR",
+    "country": "Croatia",
+    "region": "Dalmatia",
+    "reference": [
+      16.91806,
+      42.94861
+    ],
+    "source_id": "geonames:3197708",
+    "source_name": "Korcula",
+    "source_reference": [
+      16.91806,
+      42.94861
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Adriatic Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Vela Luka",
+    "largest_settlement_evidence": {
+      "name": "Vela Luka",
+      "country": "HR",
+      "lon": 16.7225,
+      "lat": 42.96333,
+      "population": 3772,
+      "source": "https://www.geonames.org/3188326"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1020,
+    "area_km2": 277.88993875856767,
+    "gshhg_area_km2": 277.88993875856767,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#424e66",
+          "#9b9d92",
+          "#d6b66e"
+        ],
+        "#2b394b",
+        "Pewter and gold"
+      ],
+      "S": [
+        [
+          "#82753f",
+          "#b1b272",
+          "#eee0ac"
+        ],
+        "#ddd5af",
+        "Pewter and gold"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000457-N",
+      "S": "Composed Mineral 000457-S"
+    },
+    "color_families": {
+      "N": "Pewter and gold",
+      "S": "Pewter and gold"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 276,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 347,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 56,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 42,
+        "shadow_distance_px": 12
+      }
+    }
+  },
+  {
+    "id": "000458",
+    "letter": "M",
+    "name": "Mljet",
+    "slug": "mljet",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "HR",
+    "country": "Croatia",
+    "region": "Dalmatia",
+    "reference": [
+      17.54028,
+      42.74556
+    ],
+    "source_id": "geonames:3194965",
+    "source_name": "Mljet",
+    "source_reference": [
+      17.54028,
+      42.74556
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Adriatic Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Babino Polje",
+    "largest_settlement_evidence": {
+      "name": "Babino Polje",
+      "country": "HR",
+      "lon": 17.55068,
+      "lat": 42.73538,
+      "population": 262,
+      "source": "https://www.geonames.org/3204712"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 689,
+    "area_km2": 104.92561283158597,
+    "gshhg_area_km2": 104.92561283158597,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#2e5042",
+          "#729979",
+          "#c6d5aa"
+        ],
+        "#d4c7b2",
+        "Forest jade"
+      ],
+      "S": [
+        [
+          "#264238",
+          "#5f8c71",
+          "#b8ceac"
+        ],
+        "#202f28",
+        "Forest jade"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000458-N",
+      "S": "Composed Mineral 000458-S"
+    },
+    "color_families": {
+      "N": "Forest jade",
+      "S": "Forest jade"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 29,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 100,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 40,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 47,
+        "shadow_distance_px": 13
+      }
+    }
+  },
+  {
+    "id": "000459",
+    "letter": "A",
+    "name": "Awaji",
+    "slug": "awaji",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Hyōgo",
+    "reference": [
+      134.8288,
+      34.3884
+    ],
+    "source_id": "geonames:1864898",
+    "source_name": "Awaji Shima",
+    "source_reference": [
+      134.8288,
+      34.3884
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Seto Inland Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Minamiawaji",
+    "largest_settlement_evidence": {
+      "name": "Minamiawaji",
+      "country": "JP",
+      "lon": 134.77512,
+      "lat": 34.27396,
+      "population": 45489,
+      "source": "https://www.geonames.org/11612479"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1036,
+    "area_km2": 602.568942825405,
+    "gshhg_area_km2": 602.568942825405,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#77546e",
+          "#ad8da4",
+          "#d19c75",
+          "#ebd7b6"
+        ],
+        "#b4c8c0",
+        "Copper and lilac"
+      ],
+      "S": [
+        [
+          "#784638",
+          "#bd805b",
+          "#e7bfa1"
+        ],
+        "#4a3435",
+        "Copper and lilac"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000459-N",
+      "S": "Composed Mineral 000459-S"
+    },
+    "color_families": {
+      "N": "Copper and lilac",
+      "S": "Copper and lilac"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 142,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 213,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 52,
+        "shadow_distance_px": 14
+      }
+    }
+  },
+  {
+    "id": "000460",
+    "letter": "S",
+    "name": "Shōdoshima",
+    "slug": "shodoshima",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Kagawa",
+    "reference": [
+      134.26632,
+      34.50784
+    ],
+    "source_id": "geonames:1851704",
+    "source_name": "Shōdo Shima",
+    "source_reference": [
+      134.26632,
+      34.50784
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Seto Inland Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Horikoshi",
+    "largest_settlement_evidence": {
+      "name": "Horikoshi",
+      "country": "JP",
+      "lon": 134.30126,
+      "lat": 34.4575,
+      "population": 13870,
+      "source": "https://www.geonames.org/6417759"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 674,
+    "area_km2": 158.80326401804018,
+    "gshhg_area_km2": 158.80326401804018,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#2b3861",
+          "#7f90b2",
+          "#e9e3dd"
+        ],
+        "#ead9d7",
+        "Indigo and chalk"
+      ],
+      "S": [
+        [
+          "#383760",
+          "#7162a0",
+          "#c1aed3"
+        ],
+        "#252b52",
+        "Indigo and chalk"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000460-N",
+      "S": "Composed Mineral 000460-S"
+    },
+    "color_families": {
+      "N": "Indigo and chalk",
+      "S": "Indigo and chalk"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 255,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 326,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 50,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 57,
+        "shadow_distance_px": 15
+      }
+    }
+  },
+  {
+    "id": "000461",
+    "letter": "M",
+    "name": "Miyako-jima",
+    "slug": "miyakojima",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Miyako Islands",
+    "reference": [
+      125.33333,
+      24.78333
+    ],
+    "source_id": "geonames:1856779",
+    "source_name": "Miyako Island",
+    "source_reference": [
+      125.33333,
+      24.78333
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "East China Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Miyakojima",
+    "largest_settlement_evidence": {
+      "name": "Miyakojima",
+      "country": "JP",
+      "lon": 125.31109,
+      "lat": 24.79016,
+      "population": 54908,
+      "source": "https://www.geonames.org/6822158"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 609,
+    "area_km2": 163.14931874107702,
+    "gshhg_area_km2": 163.14931874107702,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#3a7276",
+          "#97c5ad",
+          "#d8bd69"
+        ],
+        "#3c4f57",
+        "Celadon and ochre"
+      ],
+      "S": [
+        [
+          "#6d7640",
+          "#aab579",
+          "#d5d5a4"
+        ],
+        "#d9dec2",
+        "Celadon and ochre"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000461-N",
+      "S": "Composed Mineral 000461-S"
+    },
+    "color_families": {
+      "N": "Celadon and ochre",
+      "S": "Celadon and ochre"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 8,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 79,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 55,
+        "shadow_distance_px": 15
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 16
+      }
+    }
+  },
+  {
+    "id": "000462",
+    "letter": "K",
+    "name": "Kuchinoerabu-jima",
+    "slug": "kuchinoerabujima",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Ōsumi Islands",
+    "reference": [
+      130.2158,
+      30.45814
+    ],
+    "source_id": "geonames:1858518",
+    "source_name": "Kuchinoerabu-jima",
+    "source_reference": [
+      130.2158,
+      30.45814
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "East China Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 269,
+    "area_km2": 38.025334569803206,
+    "gshhg_area_km2": 38.025334569803206,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#4e354c",
+          "#856374",
+          "#d1b3b0"
+        ],
+        "#b5a8b8",
+        "Volcanic wine"
+      ],
+      "S": [
+        [
+          "#442936",
+          "#894c60",
+          "#b98486"
+        ],
+        "#2b2229",
+        "Volcanic wine"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000462-N",
+      "S": "Composed Mineral 000462-S"
+    },
+    "color_families": {
+      "N": "Volcanic wine",
+      "S": "Volcanic wine"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 121,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 192,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 39,
+        "shadow_distance_px": 16
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 46,
+        "shadow_distance_px": 8
+      }
+    }
+  },
+  {
+    "id": "000463",
+    "letter": "O",
+    "name": "Orcas Island",
+    "slug": "orcasisland",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "US",
+    "country": "United States",
+    "region": "Washington",
+    "reference": [
+      -122.93824,
+      48.65427
+    ],
+    "source_id": "geonames:5805790",
+    "source_name": "Orcas Island",
+    "source_reference": [
+      -122.93824,
+      48.65427
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Salish Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 849,
+    "area_km2": 155.05086840593978,
+    "gshhg_area_km2": 155.05086840593978,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#325f50",
+          "#7b9d87",
+          "#d1d7b7"
+        ],
+        "#e4d7bc",
+        "Rainforest porcelain"
+      ],
+      "S": [
+        [
+          "#244d59",
+          "#74a3a5",
+          "#b4c1cc"
+        ],
+        "#21424a",
+        "Rainforest porcelain"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000463-N",
+      "S": "Composed Mineral 000463-S"
+    },
+    "color_families": {
+      "N": "Rainforest porcelain",
+      "S": "Rainforest porcelain"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 234,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 305,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 44,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 51,
+        "shadow_distance_px": 9
+      }
+    }
+  },
+  {
+    "id": "000464",
+    "letter": "S",
+    "name": "San Juan Island",
+    "slug": "sanjuanisland",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "US",
+    "country": "United States",
+    "region": "Washington",
+    "reference": [
+      -123.08602,
+      48.54093
+    ],
+    "source_id": "geonames:5809425",
+    "source_name": "San Juan Island",
+    "source_reference": [
+      -123.08602,
+      48.54093
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Salish Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Friday Harbor",
+    "largest_settlement_evidence": {
+      "name": "Friday Harbor",
+      "country": "US",
+      "lon": -123.01712,
+      "lat": 48.53427,
+      "population": 2340,
+      "source": "https://www.geonames.org/5795104"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 745,
+    "area_km2": 148.6728103227143,
+    "gshhg_area_km2": 148.6728103227143,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#705166",
+          "#b88b6d",
+          "#e3c893"
+        ],
+        "#b4c1ac",
+        "Ochre and plum"
+      ],
+      "S": [
+        [
+          "#513959",
+          "#9e78a1",
+          "#d8b8b2"
+        ],
+        "#573c58",
+        "Ochre and plum"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000464-N",
+      "S": "Composed Mineral 000464-S"
+    },
+    "color_families": {
+      "N": "Ochre and plum",
+      "S": "Ochre and plum"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 347,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 58,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 49,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 56,
+        "shadow_distance_px": 10
+      }
+    }
+  },
+  {
+    "id": "000465",
+    "letter": "L",
+    "name": "Lopez Island",
+    "slug": "lopezisland",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "US",
+    "country": "United States",
+    "region": "Washington",
+    "reference": [
+      -122.89296,
+      48.47871
+    ],
+    "source_id": "geonames:5801680",
+    "source_name": "Lopez Island",
+    "source_reference": [
+      -122.89296,
+      48.47871
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Salish Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 738,
+    "area_km2": 82.22738170714598,
+    "gshhg_area_km2": 82.22738170714598,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#536274",
+          "#a4bdc8",
+          "#edf3ee"
+        ],
+        "#dadfe6",
+        "Graphite and ice"
+      ],
+      "S": [
+        [
+          "#314459",
+          "#688ca0",
+          "#c0ced4"
+        ],
+        "#3b4c60",
+        "Graphite and ice"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000465-N",
+      "S": "Composed Mineral 000465-S"
+    },
+    "color_families": {
+      "N": "Graphite and ice",
+      "S": "Graphite and ice"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 100,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 171,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 54,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 40,
+        "shadow_distance_px": 11
+      }
+    }
+  },
+  {
+    "id": "000466",
+    "letter": "B",
+    "name": "Bruny Island",
+    "slug": "brunyisland",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "AU",
+    "country": "Australia",
+    "region": "Tasmania",
+    "reference": [
+      147.28512,
+      -43.35464
+    ],
+    "source_id": "geonames:2173731",
+    "source_name": "Bruny Island",
+    "source_reference": [
+      147.28512,
+      -43.35464
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Tasman Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 1853,
+    "area_km2": 373.6075504107887,
+    "gshhg_area_km2": 373.6075504107887,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#2e6a67",
+          "#83a9a0",
+          "#c4936a"
+        ],
+        "#dbc4a6",
+        "Sandstone and teal"
+      ],
+      "S": [
+        [
+          "#31564a",
+          "#85a482",
+          "#d5c5a1"
+        ],
+        "#2c4e46",
+        "Sandstone and teal"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000466-N",
+      "S": "Composed Mineral 000466-S"
+    },
+    "color_families": {
+      "N": "Sandstone and teal",
+      "S": "Sandstone and teal"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 213,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 284,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 12
+      }
+    }
+  },
+  {
+    "id": "000467",
+    "letter": "G",
+    "name": "Great Mercury Island",
+    "slug": "greatmercuryisland",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "NZ",
+    "country": "New Zealand",
+    "region": "Waikato",
+    "reference": [
+      175.8,
+      -36.61667
+    ],
+    "source_id": "geonames:2190496",
+    "source_name": "Great Mercury Island",
+    "source_reference": [
+      175.8,
+      -36.61667
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 250,
+    "area_km2": 21.762800545256212,
+    "gshhg_area_km2": 21.762800545256212,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#526077",
+          "#b7a9b5",
+          "#e9bcb0"
+        ],
+        "#bec9d8",
+        "Blush and slate"
+      ],
+      "S": [
+        [
+          "#633745",
+          "#b77c80",
+          "#ead3c8"
+        ],
+        "#452b37",
+        "Blush and slate"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000467-N",
+      "S": "Composed Mineral 000467-S"
+    },
+    "color_families": {
+      "N": "Blush and slate",
+      "S": "Blush and slate"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 326,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 37,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 50,
+        "shadow_distance_px": 13
+      }
+    }
+  },
+  {
+    "id": "000468",
+    "letter": "S",
+    "name": "Saint Kitts",
+    "slug": "saintkitts",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "KN",
+    "country": "Saint Kitts and Nevis",
+    "region": "Leeward Islands",
+    "reference": [
+      -62.75769,
+      17.33653
+    ],
+    "source_id": "geonames:3575181",
+    "source_name": "Saint Kitts",
+    "source_reference": [
+      -62.75769,
+      17.33653
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Caribbean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Basseterre",
+    "largest_settlement_evidence": {
+      "name": "Basseterre",
+      "country": "KN",
+      "lon": -62.72499,
+      "lat": 17.2955,
+      "population": 12920,
+      "source": "https://www.geonames.org/3575551"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 453,
+    "area_km2": 173.005264068639,
+    "gshhg_area_km2": 173.005264068639,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#505f39",
+          "#8f9b52",
+          "#d3b663"
+        ],
+        "#d7c5df",
+        "Golden green"
+      ],
+      "S": [
+        [
+          "#4c502a",
+          "#998c42",
+          "#f1cb75"
+        ],
+        "#313523",
+        "Golden green"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000468-N",
+      "S": "Composed Mineral 000468-S"
+    },
+    "color_families": {
+      "N": "Golden green",
+      "S": "Golden green"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 79,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 150,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 55,
+        "shadow_distance_px": 14
+      }
+    }
+  },
+  {
+    "id": "000469",
+    "letter": "N",
+    "name": "Nevis",
+    "slug": "nevis",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "KN",
+    "country": "Saint Kitts and Nevis",
+    "region": "Leeward Islands",
+    "reference": [
+      -62.58673,
+      17.15249
+    ],
+    "source_id": "geonames:3575263",
+    "source_name": "Nevis",
+    "source_reference": [
+      -62.58673,
+      17.15249
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Caribbean Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Fig Tree",
+    "largest_settlement_evidence": {
+      "name": "Fig Tree",
+      "country": "KN",
+      "lon": -62.60265,
+      "lat": 17.12623,
+      "population": 2922,
+      "source": "https://www.geonames.org/3575423"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 189,
+    "area_km2": 96.32374261816942,
+    "gshhg_area_km2": 96.32374261816942,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#784c4c",
+          "#bf8a8b",
+          "#f2e2cf"
+        ],
+        "#cfdddf",
+        "Rosewood porcelain"
+      ],
+      "S": [
+        [
+          "#744a38",
+          "#bd8f6c",
+          "#e5bd9e"
+        ],
+        "#623e31",
+        "Rosewood porcelain"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000469-N",
+      "S": "Composed Mineral 000469-S"
+    },
+    "color_families": {
+      "N": "Rosewood porcelain",
+      "S": "Rosewood porcelain"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 192,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 263,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 39,
+        "shadow_distance_px": 15
+      }
+    }
+  },
+  {
+    "id": "000470",
+    "letter": "S",
+    "name": "Siquijor",
+    "slug": "siquijor",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "PH",
+    "country": "Philippines",
+    "region": "Central Visayas",
+    "reference": [
+      123.59639,
+      9.1975
+    ],
+    "source_id": "geonames:1686064",
+    "source_name": "Siquijor Island",
+    "source_reference": [
+      123.59639,
+      9.1975
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Bohol Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Siquijor",
+    "largest_settlement_evidence": {
+      "name": "Siquijor",
+      "country": "PH",
+      "lon": 123.515,
+      "lat": 9.2142,
+      "population": 10259,
+      "source": "https://www.geonames.org/1686066"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 502,
+    "area_km2": 325.11474710477074,
+    "gshhg_area_km2": 325.11474710477074,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#344e83",
+          "#789fbb",
+          "#c8b487"
+        ],
+        "#e5cfaf",
+        "Ultramarine and sand"
+      ],
+      "S": [
+        [
+          "#1c4962",
+          "#6c9db1",
+          "#c8d2b5"
+        ],
+        "#21394d",
+        "Ultramarine and sand"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000470-N",
+      "S": "Composed Mineral 000470-S"
+    },
+    "color_families": {
+      "N": "Ultramarine and sand",
+      "S": "Ultramarine and sand"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 305,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 16,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 58,
+        "shadow_distance_px": 15
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 44,
+        "shadow_distance_px": 16
+      }
+    }
+  },
+  {
+    "id": "000471",
+    "letter": "N",
+    "name": "Nias",
+    "slug": "nias",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "ID",
+    "country": "Indonesia",
+    "region": "North Sumatra",
+    "reference": [
+      97.6181,
+      1.1215
+    ],
+    "source_id": "geonames:1214404",
+    "source_name": "Pulau Nias",
+    "source_reference": [
+      97.6181,
+      1.1215
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": "Gunungsitoli",
+    "largest_settlement_evidence": {
+      "name": "Gunungsitoli",
+      "country": "ID",
+      "lon": 97.6143,
+      "lat": 1.2888,
+      "population": 136707,
+      "source": "https://www.geonames.org/1215102"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 2311,
+    "area_km2": 4058.209898527126,
+    "gshhg_area_km2": 4058.209898527126,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#315845",
+          "#86a17b",
+          "#b88360"
+        ],
+        "#c6b6aa",
+        "Deep jade and cinnamon"
+      ],
+      "S": [
+        [
+          "#2e4539",
+          "#5d8066",
+          "#acc49c"
+        ],
+        "#1e332c",
+        "Deep jade and cinnamon"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000471-N",
+      "S": "Composed Mineral 000471-S"
+    },
+    "color_families": {
+      "N": "Deep jade and cinnamon",
+      "S": "Deep jade and cinnamon"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 58,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 129,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 42,
+        "shadow_distance_px": 16
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 49,
+        "shadow_distance_px": 8
+      }
+    }
+  },
+  {
+    "id": "000472",
+    "letter": "S",
+    "name": "São Vicente",
+    "slug": "saovicente",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "CV",
+    "country": "Cabo Verde",
+    "region": "Barlavento",
+    "reference": [
+      -24.97398,
+      16.84414
+    ],
+    "source_id": "geonames:3374197",
+    "source_name": "São Vicente",
+    "source_reference": [
+      -24.97398,
+      16.84414
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Mindelo",
+    "largest_settlement_evidence": {
+      "name": "Mindelo",
+      "country": "CV",
+      "lon": -24.98042,
+      "lat": 16.89014,
+      "population": 69013,
+      "source": "https://www.geonames.org/3374462"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 504,
+    "area_km2": 234.2447120492707,
+    "gshhg_area_km2": 234.2447120492707,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#4b4472",
+          "#43858d",
+          "#87a982",
+          "#d0aa62",
+          "#d99b88"
+        ],
+        "#28263c",
+        "Quiet mineral spectrum"
+      ],
+      "S": [
+        [
+          "#856151",
+          "#b38e7b",
+          "#c9bea0",
+          "#e6d9c8"
+        ],
+        "#e7d7b0",
+        "Quiet mineral spectrum"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000472-N",
+      "S": "Composed Mineral 000472-S"
+    },
+    "color_families": {
+      "N": "Quiet mineral spectrum",
+      "S": "Quiet mineral spectrum"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 171,
+        "relief_mix": 0.24
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 242,
+        "relief_mix": 0.24
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 47,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 54,
+        "shadow_distance_px": 9
+      }
+    }
+  },
+  {
+    "id": "000473",
+    "letter": "S",
+    "name": "Santo Antão",
+    "slug": "santoantao",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "CV",
+    "country": "Cabo Verde",
+    "region": "Barlavento",
+    "reference": [
+      -25.18255,
+      17.06876
+    ],
+    "source_id": "geonames:3374213",
+    "source_name": "Ilha de Santo Antão",
+    "source_reference": [
+      -25.18255,
+      17.06876
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Porto Novo",
+    "largest_settlement_evidence": {
+      "name": "Porto Novo",
+      "country": "CV",
+      "lon": -25.06471,
+      "lat": 17.01969,
+      "population": 11138,
+      "source": "https://www.geonames.org/3374336"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 714,
+    "area_km2": 788.9080915898895,
+    "gshhg_area_km2": 788.9080915898895,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#793d38",
+          "#b67a61",
+          "#ded6c6"
+        ],
+        "#a8bfc3",
+        "Brick and pearl"
+      ],
+      "S": [
+        [
+          "#613e37",
+          "#ae765a",
+          "#e9b68b"
+        ],
+        "#4b3631",
+        "Brick and pearl"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000473-N",
+      "S": "Composed Mineral 000473-S"
+    },
+    "color_families": {
+      "N": "Brick and pearl",
+      "S": "Brick and pearl"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 284,
+        "relief_mix": 0.3
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 355,
+        "relief_mix": 0.3
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 52,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 10
+      }
+    }
+  },
+  {
+    "id": "000474",
+    "letter": "M",
+    "name": "Mahé",
+    "slug": "mahe",
+    "collection": "Bouvet Mineral · Composed Expedition",
+    "country_code": "SC",
+    "country": "Seychelles",
+    "region": "Inner Islands",
+    "reference": [
+      55.47426,
+      -4.67643
+    ],
+    "source_id": "geonames:241274",
+    "source_name": "Mahé",
+    "source_reference": [
+      55.47426,
+      -4.67643
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": "Victoria",
+    "largest_settlement_evidence": {
+      "name": "Victoria",
+      "country": "SC",
+      "lon": 55.45501,
+      "lat": -4.62001,
+      "population": 22881,
+      "source": "https://www.geonames.org/241131"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 669,
+    "area_km2": 158.6932109960141,
+    "gshhg_area_km2": 158.6932109960141,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#276a70",
+          "#77b0ae",
+          "#d4d9b8"
+        ],
+        "#e0c3c0",
+        "Aquamarine silk"
+      ],
+      "S": [
+        [
+          "#2d4764",
+          "#7b95b1",
+          "#c8c4db"
+        ],
+        "#223443",
+        "Aquamarine silk"
+      ]
+    },
+    "background_names": {
+      "N": "Composed Mineral 000474-N",
+      "S": "Composed Mineral 000474-S"
+    },
+    "color_families": {
+      "N": "Aquamarine silk",
+      "S": "Aquamarine silk"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 37,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 108,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 57,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 11
+      }
+    }
+  }
+]

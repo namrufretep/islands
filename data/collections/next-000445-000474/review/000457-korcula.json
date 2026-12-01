@@ -1,0 +1,103 @@
+{
+  "id": "000457",
+  "letter": "K",
+  "name": "Korčula",
+  "slug": "korcula",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "HR",
+  "country": "Croatia",
+  "region": "Dalmatia",
+  "reference": [
+    16.91806,
+    42.94861
+  ],
+  "source_id": "geonames:3197708",
+  "source_name": "Korcula",
+  "source_reference": [
+    16.91806,
+    42.94861
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Adriatic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Vela Luka",
+  "largest_settlement_evidence": {
+    "name": "Vela Luka",
+    "country": "HR",
+    "lon": 16.7225,
+    "lat": 42.96333,
+    "population": 3772,
+    "source": "https://www.geonames.org/3188326"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1020,
+  "area_km2": 277.88993875856767,
+  "gshhg_area_km2": 277.88993875856767,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#424e66",
+        "#9b9d92",
+        "#d6b66e"
+      ],
+      "#2b394b",
+      "Pewter and gold"
+    ],
+    "S": [
+      [
+        "#82753f",
+        "#b1b272",
+        "#eee0ac"
+      ],
+      "#ddd5af",
+      "Pewter and gold"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000457-N",
+    "S": "Composed Mineral 000457-S"
+  },
+  "color_families": {
+    "N": "Pewter and gold",
+    "S": "Pewter and gold"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 276,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 347,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 12
+    }
+  }
+}

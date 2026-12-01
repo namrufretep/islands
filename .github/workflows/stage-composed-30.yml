@@ -1,0 +1,78 @@
+name: Stage 30 composed island pairs on corrected main
+on:
+  push:
+    branches: [artworks/stage-000445-000474]
+    paths: ['.github/workflows/stage-composed-30.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: artworks/stage-000445-000474
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow shapely numpy scipy pyproj rasterio
+      - name: Require successful pinned 30-island render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            result=$(gh api repos/namrufretep/islands/actions/runs/46669408607 --jq '[.head_sha,.status,.conclusion] | @tsv')
+            read -r sha status conclusion <<< "$result"
+            test "$sha" = "021e27b5d112b6bf79e42dfd5c23c220c957c315"
+            if [ "$status" = completed ]; then
+              test "$conclusion" = success
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46669408607
+          github-token: ${{ github.token }}
+          pattern: composed-30-*
+          path: ${{ runner.temp }}/bouvet-artifacts
+      - name: Validate across both batches and register only draft previews
+        run: python scripts/stage_composed_30.py --archive "$RUNNER_TEMP/bouvet-artifacts"
+      - name: Preserve actual visual review sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: composed-30-visual-review
+          path: data/collections/next-000445-000474/review/
+          retention-days: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Verify draft inventory stays closed
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          s=Path('src/main.js').read_text()
+          assert len(json.loads(re.search(r'const draftIds=(.*?);',s).group(1)))==474
+          assert len(json.loads(re.search(r'const previewEditions=(.*?);',s).group(1)))==948
+          m=json.loads(Path('public/nft/manifest.json').read_text())
+          assert [e['id'] for e in json.loads(re.search(r'const previewEditions=(.*?);',s).group(1))]==[f'{i:06d}-{d}' for i in range(1,475) for d in ('N','S')]
+          assert m['release_status']=='not_released'
+          assert len(m['editions'])==948
+          PY
+      - name: Commit verified previews to review branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/data/island-index-review.json docs/index-data-review.json data/collections/next-000445-000474/review public/drafts
+          git commit -m "Stage 30 new island pairs for visual review only"
+          git push origin HEAD:artworks/stage-000445-000474

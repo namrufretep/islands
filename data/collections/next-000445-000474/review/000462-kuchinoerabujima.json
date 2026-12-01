@@ -1,0 +1,96 @@
+{
+  "id": "000462",
+  "letter": "K",
+  "name": "Kuchinoerabu-jima",
+  "slug": "kuchinoerabujima",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Ōsumi Islands",
+  "reference": [
+    130.2158,
+    30.45814
+  ],
+  "source_id": "geonames:1858518",
+  "source_name": "Kuchinoerabu-jima",
+  "source_reference": [
+    130.2158,
+    30.45814
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "East China Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 269,
+  "area_km2": 38.025334569803206,
+  "gshhg_area_km2": 38.025334569803206,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4e354c",
+        "#856374",
+        "#d1b3b0"
+      ],
+      "#b5a8b8",
+      "Volcanic wine"
+    ],
+    "S": [
+      [
+        "#442936",
+        "#894c60",
+        "#b98486"
+      ],
+      "#2b2229",
+      "Volcanic wine"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000462-N",
+    "S": "Composed Mineral 000462-S"
+  },
+  "color_families": {
+    "N": "Volcanic wine",
+    "S": "Volcanic wine"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 121,
+      "relief_mix": 0.36
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 192,
+      "relief_mix": 0.36
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 8
+    }
+  }
+}

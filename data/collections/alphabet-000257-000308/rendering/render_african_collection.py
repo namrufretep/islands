@@ -181,7 +181,7 @@ for c in configs:
   offset=shadow_offset(design['azimuth_degrees'],design['shadow_distance_px']) if a.variable_lighting else (4,7) if a.style=='bouvet-original' else (11,19)
   canvas.alpha_composite(shadow,dest=offset)
   if a.smooth_coast:
-   if a.edition_dir.startswith('bouvet-mineral-deception'):
+   if a.edition_dir.startswith(('bouvet-mineral-deception','bouvet-mineral-composed')):
     ca=np.asarray(current_alpha,dtype=np.float32)/255
     dist=distance_transform_edt(ca>=.5)
     rim=Image.fromarray(np.rint(np.clip(3.4+.5-dist,0,1)*ca*255).astype('uint8'))

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "000445",
+    "name": "Samsø",
+    "max_straight_fraction": 0.1668,
+    "review_flag": false,
+    "coastline_points": 368
+  },
+  {
+    "id": "000446",
+    "name": "Ærø",
+    "max_straight_fraction": 0.1097,
+    "review_flag": false,
+    "coastline_points": 426
+  },
+  {
+    "id": "000447",
+    "name": "Öland",
+    "max_straight_fraction": 0.0841,
+    "review_flag": false,
+    "coastline_points": 2101
+  },
+  {
+    "id": "000448",
+    "name": "Ven",
+    "max_straight_fraction": 0.2202,
+    "review_flag": true,
+    "coastline_points": 65
+  },
+  {
+    "id": "000449",
+    "name": "Tiree",
+    "max_straight_fraction": 0.0655,
+    "review_flag": false,
+    "coastline_points": 375
+  },
+  {
+    "id": "000450",
+    "name": "Coll",
+    "max_straight_fraction": 0.0638,
+    "review_flag": false,
+    "coastline_points": 383
+  },
+  {
+    "id": "000451",
+    "name": "South Uist",
+    "max_straight_fraction": 0.0896,
+    "review_flag": false,
+    "coastline_points": 980
+  },
+  {
+    "id": "000452",
+    "name": "Hoy",
+    "max_straight_fraction": 0.1031,
+    "review_flag": false,
+    "coastline_points": 432
+  },
+  {
+    "id": "000453",
+    "name": "Syros",
+    "max_straight_fraction": 0.0612,
+    "review_flag": false,
+    "coastline_points": 463
+  },
+  {
+    "id": "000454",
+    "name": "Serifos",
+    "max_straight_fraction": 0.0653,
+    "review_flag": false,
+    "coastline_points": 426
+  },
+  {
+    "id": "000455",
+    "name": "Tinos",
+    "max_straight_fraction": 0.0677,
+    "review_flag": false,
+    "coastline_points": 621
+  },
+  {
+    "id": "000456",
+    "name": "Ithaca",
+    "max_straight_fraction": 0.0612,
+    "review_flag": false,
+    "coastline_points": 683
+  },
+  {
+    "id": "000457",
+    "name": "Korčula",
+    "max_straight_fraction": 0.1074,
+    "review_flag": false,
+    "coastline_points": 1020
+  },
+  {
+    "id": "000458",
+    "name": "Mljet",
+    "max_straight_fraction": 0.0727,
+    "review_flag": false,
+    "coastline_points": 689
+  },
+  {
+    "id": "000459",
+    "name": "Awaji",
+    "max_straight_fraction": 0.1092,
+    "review_flag": false,
+    "coastline_points": 1036
+  },
+  {
+    "id": "000460",
+    "name": "Shōdoshima",
+    "max_straight_fraction": 0.078,
+    "review_flag": false,
+    "coastline_points": 674
+  },
+  {
+    "id": "000461",
+    "name": "Miyako-jima",
+    "max_straight_fraction": 0.1066,
+    "review_flag": false,
+    "coastline_points": 609
+  },
+  {
+    "id": "000462",
+    "name": "Kuchinoerabu-jima",
+    "max_straight_fraction": 0.0617,
+    "review_flag": false,
+    "coastline_points": 269
+  },
+  {
+    "id": "000463",
+    "name": "Orcas Island",
+    "max_straight_fraction": 0.0954,
+    "review_flag": false,
+    "coastline_points": 849
+  },
+  {
+    "id": "000464",
+    "name": "San Juan Island",
+    "max_straight_fraction": 0.0661,
+    "review_flag": false,
+    "coastline_points": 745
+  },
+  {
+    "id": "000465",
+    "name": "Lopez Island",
+    "max_straight_fraction": 0.1565,
+    "review_flag": false,
+    "coastline_points": 738
+  },
+  {
+    "id": "000466",
+    "name": "Bruny Island",
+    "max_straight_fraction": 0.0795,
+    "review_flag": false,
+    "coastline_points": 1853
+  },
+  {
+    "id": "000467",
+    "name": "Great Mercury Island",
+    "max_straight_fraction": 0.0888,
+    "review_flag": false,
+    "coastline_points": 250
+  },
+  {
+    "id": "000468",
+    "name": "Saint Kitts",
+    "max_straight_fraction": 0.1033,
+    "review_flag": false,
+    "coastline_points": 453
+  },
+  {
+    "id": "000469",
+    "name": "Nevis",
+    "max_straight_fraction": 0.0963,
+    "review_flag": false,
+    "coastline_points": 189
+  },
+  {
+    "id": "000470",
+    "name": "Siquijor",
+    "max_straight_fraction": 0.0994,
+    "review_flag": false,
+    "coastline_points": 502
+  },
+  {
+    "id": "000471",
+    "name": "Nias",
+    "max_straight_fraction": 0.0877,
+    "review_flag": false,
+    "coastline_points": 2311
+  },
+  {
+    "id": "000472",
+    "name": "São Vicente",
+    "max_straight_fraction": 0.0757,
+    "review_flag": false,
+    "coastline_points": 504
+  },
+  {
+    "id": "000473",
+    "name": "Santo Antão",
+    "max_straight_fraction": 0.0771,
+    "review_flag": false,
+    "coastline_points": 714
+  },
+  {
+    "id": "000474",
+    "name": "Mahé",
+    "max_straight_fraction": 0.0873,
+    "review_flag": false,
+    "coastline_points": 669
+  }
+]

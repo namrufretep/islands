@@ -1,0 +1,96 @@
+{
+  "id": "000463",
+  "letter": "O",
+  "name": "Orcas Island",
+  "slug": "orcasisland",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "US",
+  "country": "United States",
+  "region": "Washington",
+  "reference": [
+    -122.93824,
+    48.65427
+  ],
+  "source_id": "geonames:5805790",
+  "source_name": "Orcas Island",
+  "source_reference": [
+    -122.93824,
+    48.65427
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Salish Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 849,
+  "area_km2": 155.05086840593978,
+  "gshhg_area_km2": 155.05086840593978,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#325f50",
+        "#7b9d87",
+        "#d1d7b7"
+      ],
+      "#e4d7bc",
+      "Rainforest porcelain"
+    ],
+    "S": [
+      [
+        "#244d59",
+        "#74a3a5",
+        "#b4c1cc"
+      ],
+      "#21424a",
+      "Rainforest porcelain"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000463-N",
+    "S": "Composed Mineral 000463-S"
+  },
+  "color_families": {
+    "N": "Rainforest porcelain",
+    "S": "Rainforest porcelain"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 234,
+      "relief_mix": 0.24
+    },
+    "S": {
+      "mode": "spatial",
+      "angle_degrees": 305,
+      "relief_mix": 0.24
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 9
+    }
+  }
+}

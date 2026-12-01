@@ -1,0 +1,103 @@
+{
+  "id": "000446",
+  "letter": "Æ",
+  "name": "Ærø",
+  "slug": "aero",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "DK",
+  "country": "Denmark",
+  "region": "Southern Denmark",
+  "reference": [
+    10.33333,
+    54.88333
+  ],
+  "source_id": "geonames:2625003",
+  "source_name": "Ærø",
+  "source_reference": [
+    10.33333,
+    54.88333
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Baltic Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Marstal",
+  "largest_settlement_evidence": {
+    "name": "Marstal",
+    "country": "DK",
+    "lon": 10.51726,
+    "lat": 54.85621,
+    "population": 1989,
+    "source": "https://www.geonames.org/2617030"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 426,
+  "area_km2": 94.28561315565769,
+  "gshhg_area_km2": 94.28561315565769,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#484269",
+        "#b86f63",
+        "#eac895"
+      ],
+      "#263d54",
+      "Apricot ink"
+    ],
+    "S": [
+      [
+        "#803d39",
+        "#c38968",
+        "#f0d7b4"
+      ],
+      "#f0dfc7",
+      "Apricot ink"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000446-N",
+    "S": "Composed Mineral 000446-S"
+  },
+  "color_families": {
+    "N": "Apricot ink",
+    "S": "Apricot ink"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 113,
+      "relief_mix": 0.3
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 184,
+      "relief_mix": 0.3
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 10
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "id": "000459",
+  "letter": "A",
+  "name": "Awaji",
+  "slug": "awaji",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Hyōgo",
+  "reference": [
+    134.8288,
+    34.3884
+  ],
+  "source_id": "geonames:1864898",
+  "source_name": "Awaji Shima",
+  "source_reference": [
+    134.8288,
+    34.3884
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Seto Inland Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Minamiawaji",
+  "largest_settlement_evidence": {
+    "name": "Minamiawaji",
+    "country": "JP",
+    "lon": 134.77512,
+    "lat": 34.27396,
+    "population": 45489,
+    "source": "https://www.geonames.org/11612479"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1036,
+  "area_km2": 602.568942825405,
+  "gshhg_area_km2": 602.568942825405,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#77546e",
+        "#ad8da4",
+        "#d19c75",
+        "#ebd7b6"
+      ],
+      "#b4c8c0",
+      "Copper and lilac"
+    ],
+    "S": [
+      [
+        "#784638",
+        "#bd805b",
+        "#e7bfa1"
+      ],
+      "#4a3435",
+      "Copper and lilac"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000459-N",
+    "S": "Composed Mineral 000459-S"
+  },
+  "color_families": {
+    "N": "Copper and lilac",
+    "S": "Copper and lilac"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "mode": "spatial",
+    "angle_degrees": 142,
+    "relief_mix": 0.36
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 14
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -81.60804748535156,
+  "max_land_elevation_m": 579.2203979492188,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1789/813.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1789/814.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1789/815.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1789/816.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1789/817.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1790/813.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1790/814.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1790/815.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1790/816.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1790/817.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1791/813.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1791/814.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1791/815.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1791/816.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1791/817.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1792/813.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1792/814.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1792/815.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1792/816.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1792/817.tif"
+  ],
+  "resolution_m": 107.7211755290862,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=34.3884 +lon_0=134.8288 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -16037.04575351169,
+    -22237.925000610216,
+    18117.03398273227,
+    24642.330589648092
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 26.93029388227155,
+  "artwork_print_scale_denominator": 318074.33719218365,
+  "color_mood": "Copper and lilac",
+  "background": "#b4c8c0",
+  "background_name": "Composed Mineral 000459-N",
+  "color_family": "Copper and lilac",
+  "palette": [
+    "#77546e",
+    "#ad8da4",
+    "#d19c75",
+    "#ebd7b6"
+  ],
+  "art_version": "4.10-bouvet-composed",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 45,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -13,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "968017811e762d0b1e2fa0bbeccf9dcc450e753d15ada4bee9d31a66e3f65240",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#77546e",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Hand-composed pigments with continuous broad spatial transitions or tonal shading; artistic color placement, not land cover",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_pixel_verification": {
+    "core_pixels": 12080,
+    "matching_darkest_colour_pixels": 12080,
+    "match_fraction": 1.0
+  }
+}

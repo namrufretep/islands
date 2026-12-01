@@ -1,0 +1,103 @@
+{
+  "id": "000473",
+  "letter": "S",
+  "name": "Santo Antão",
+  "slug": "santoantao",
+  "collection": "Bouvet Mineral · Composed Expedition",
+  "country_code": "CV",
+  "country": "Cabo Verde",
+  "region": "Barlavento",
+  "reference": [
+    -25.18255,
+    17.06876
+  ],
+  "source_id": "geonames:3374213",
+  "source_name": "Ilha de Santo Antão",
+  "source_reference": [
+    -25.18255,
+    17.06876
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Porto Novo",
+  "largest_settlement_evidence": {
+    "name": "Porto Novo",
+    "country": "CV",
+    "lon": -25.06471,
+    "lat": 17.01969,
+    "population": 11138,
+    "source": "https://www.geonames.org/3374336"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 714,
+  "area_km2": 788.9080915898895,
+  "gshhg_area_km2": 788.9080915898895,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#793d38",
+        "#b67a61",
+        "#ded6c6"
+      ],
+      "#a8bfc3",
+      "Brick and pearl"
+    ],
+    "S": [
+      [
+        "#613e37",
+        "#ae765a",
+        "#e9b68b"
+      ],
+      "#4b3631",
+      "Brick and pearl"
+    ]
+  },
+  "background_names": {
+    "N": "Composed Mineral 000473-N",
+    "S": "Composed Mineral 000473-S"
+  },
+  "color_families": {
+    "N": "Brick and pearl",
+    "S": "Brick and pearl"
+  },
+  "chromatic_design": {},
+  "mineral_design": {
+    "N": {
+      "mode": "spatial",
+      "angle_degrees": 284,
+      "relief_mix": 0.3
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 355,
+      "relief_mix": 0.3
+    }
+  },
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 10
+    }
+  }
+}
