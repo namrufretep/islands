@@ -81,4 +81,28 @@ contract IslandsMarketTest is Test {
         vm.expectRevert(); market.buy(1,alice,500000 ether);
         vm.stopPrank();
     }
+    function testUnrelatedCallerCannotChargeMaker() public {
+        vm.prank(alice); uint256 id=market.offerSwap(bob,1,2,block.timestamp+1 days);
+        vm.prank(address(0xCA901)); vm.expectRevert("Invalid offer"); market.acceptSwap(id);
+        assertEq(key.balanceOf(alice),1000000 ether);
+        assertEq(key.balanceOf(CREATOR),0);
+    }
+    function testCancelledSwapCannotChargeMaker() public {
+        vm.prank(alice); uint256 id=market.offerSwap(bob,1,2,block.timestamp+1 days);
+        vm.prank(alice); market.cancelSwap(id);
+        vm.prank(bob); vm.expectRevert("Invalid offer"); market.acceptSwap(id);
+        assertEq(key.balanceOf(alice),1000000 ether);
+        assertEq(key.balanceOf(CREATOR),0);
+    }
+    function testRevokedKeyApprovalPreventsSwap() public {
+        vm.startPrank(alice);
+        uint256 id=market.offerSwap(bob,1,2,block.timestamp+1 days);
+        key.approve(address(market),0);
+        vm.stopPrank();
+        vm.prank(bob); vm.expectRevert(); market.acceptSwap(id);
+        assertEq(nft.ownerOf(1),alice);
+        assertEq(nft.ownerOf(2),bob);
+        assertEq(key.balanceOf(alice),1000000 ether);
+        assertEq(key.balanceOf(CREATOR),0);
+    }
 }
