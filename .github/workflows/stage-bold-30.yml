@@ -1,0 +1,77 @@
+name: Stage 30 bold mineral pairs with complete retry
+on:
+  push:
+    branches: [artworks/000475-000504-bold-minerals]
+    paths: ['.github/workflows/stage-bold-30.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: artworks/000475-000504-bold-minerals
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow shapely numpy scipy pyproj rasterio
+      - name: Verify the two pinned render runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/namrufretep/islands/actions/runs/46687103000 --jq .head_sha)" = "61666b3def5bdf5ccfed843fae22ef9326660175"
+          test "$(gh api repos/namrufretep/islands/actions/runs/46687103000 --jq .status)" = completed
+          test "$(gh api repos/namrufretep/islands/actions/runs/46692272448 --jq .head_sha)" = "719d6c58c544cb64ce2ceded6757d29586ac19e5"
+          test "$(gh api repos/namrufretep/islands/actions/runs/46692272448 --jq .conclusion)" = success
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46687103000
+          github-token: ${{ github.token }}
+          pattern: bold-30-*
+          path: ${{ runner.temp }}/bold-original
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46692272448
+          github-token: ${{ github.token }}
+          pattern: bold-retry-*
+          path: ${{ runner.temp }}/bold-retry
+      - name: Validate all 30 distinct pairs and stage draft previews
+        run: python scripts/stage_bold_30.py --archive "$RUNNER_TEMP/bold-original" --archive "$RUNNER_TEMP/bold-retry"
+      - name: Preserve actual visual review sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bold-30-visual-review
+          path: data/collections/next-000475-000504/review/
+          retention-days: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Verify draft inventory stays closed
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          s=Path('src/main.js').read_text()
+          assert len(json.loads(re.search(r'const draftIds=(.*?);',s).group(1)))==504
+          assert len(json.loads(re.search(r'const previewEditions=(.*?);',s).group(1)))==1008
+          m=json.loads(Path('public/nft/manifest.json').read_text())
+          assert [e['id'] for e in json.loads(re.search(r'const previewEditions=(.*?);',s).group(1))]==[f'{i:06d}-{d}' for i in range(1,505) for d in ('N','S')]
+          assert m['release_status']=='not_released'
+          assert len(m['editions'])==1008
+          PY
+      - name: Commit verified previews to review branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/data/island-index-review.json docs/index-data-review.json data/collections/next-000475-000504/review public/drafts
+          git commit -m "Stage 30 bold mineral pairs for visual review only"
+          git push origin HEAD:artworks/000475-000504-bold-minerals
