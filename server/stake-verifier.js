@@ -124,8 +124,11 @@ export async function verifiedStake(clients,cfg,payer,{marketIds,now=BigInt(Math
  return {stakedKeys:total,stakeBlock:blockNumber,stakeBlockHash:blocks[0].hash,marketsChecked:ids.length,marketIndex:'basefriend-wallet'};
 }
 const serialize=x=>JSON.parse(JSON.stringify(x,(_,v)=>typeof v==='bigint'?v.toString():v));
-export async function buildQuote({clients,collection,signer,request,stake,now=BigInt(Math.floor(Date.now()/1000))}){
+export async function buildQuote({clients,collection,collectionCodeHash,signer,request,stake,now=BigInt(Math.floor(Date.now()/1000))}){
  collection=address(collection);
+ if(clients.length!==2||!hash32(collectionCodeHash))throw Error('Verified collection runtime hash required');
+ const codes=await pair(clients,c=>c.getBytecode({address:collection,blockNumber:stake.stakeBlock}));
+ if(codes.some(code=>!code||code==='0x'||!same(keccak256(code),collectionCodeHash)))throw Error('Collection runtime code mismatch');
  if(same(request.recipient,collection))throw Error('Invalid recipient');
  const read=(c,functionName,args=[])=>c.readContract({address:collection,abi:collectionAbi,functionName,args,blockNumber:stake.stakeBlock});
  async function consensus(name,args=[]){
@@ -158,8 +161,8 @@ export async function evaluateRequest(body,env=process.env){
  const stake=await verifiedStake(clients,cfg,request.payer,{marketIds});
  if(request.action==='preview')return serialize({verified:true,...stake,prices:Object.fromEntries(Object.keys(MODE_KEY_PRICES).map(mode=>[mode,modePriceForStake(mode,stake.stakedKeys)]))});
  // The signer is a separate, restricted service key, not the owner's wallet; never expose it.
- if(env.ISLANDS_STAKE_SIGNING_ENABLED!=='true'||!hash32(env.ISLANDS_STAKE_SIGNER_PRIVATE_KEY)||!env.ISLANDS_COLLECTION_ADDRESS)throw Error('Quote signing not enabled');
+ if(env.ISLANDS_STAKE_SIGNING_ENABLED!=='true'||!hash32(env.ISLANDS_STAKE_SIGNER_PRIVATE_KEY)||!env.ISLANDS_COLLECTION_ADDRESS||!hash32(env.ISLANDS_COLLECTION_CODE_HASH))throw Error('Quote signing not enabled');
  const signer=privateKeyToAccount(env.ISLANDS_STAKE_SIGNER_PRIVATE_KEY);
  if(same(signer.address,CREATOR_ADDRESS))throw Error('Use a separate signer');
- return buildQuote({clients,collection:env.ISLANDS_COLLECTION_ADDRESS,signer,request,stake});
+ return buildQuote({clients,collection:env.ISLANDS_COLLECTION_ADDRESS,collectionCodeHash:env.ISLANDS_COLLECTION_CODE_HASH,signer,request,stake});
 }

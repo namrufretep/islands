@@ -15,3 +15,5 @@ Initial deployment must be closed: owner/primary proceeds creator wallet, separa
 - No production payment or deployment in this preparation. No private key in chat or browser. CHEERS payment is deferred.
 
 The actual deployment interface is now separated from read-only review at /deploy-review/deploy.html. Its release gate remains blocked pending independent review and owner release. The wallet must explicitly confirm a single creation transaction; receipt and two-RPC verification precede all configuration.
+
+Security pre-review findings and residual release blockers: see docs/security-pre-review.md. Server quote signing also requires ISLANDS_COLLECTION_CODE_HASH from actual two-RPC deployment verification. Unknown checkout submission results remain locked pending reconciliation. Neither change opens paid minting or authorizes deployment.

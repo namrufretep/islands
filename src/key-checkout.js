@@ -35,6 +35,16 @@ export function normalizeSelection({mode,editionId,regionLabel}){
  if(typeof regionLabel!=='string'||!regionLabel.trim()||regionLabel.length>100)throw Error('Choose a region');
  return {mode,region:keccak256(stringToHex(regionLabel)),regionLabel};
 }
+// Keep an unknown submission locked until the owner reconciles wallet activity.
+export async function guardedWalletSubmission({storage,key,send,onHash=()=>{}}){
+ if(storage.getItem(key))throw Error('Previous transaction unresolved. Check wallet activity.');
+ storage.setItem(key,'submission-pending');
+ let hash;
+ try{hash=await send();}
+ catch(e){if(Number(e?.code)===4001||Number(e?.cause?.code)===4001||e?.name==='UserRejectedRequestError'||e?.cause?.name==='UserRejectedRequestError')storage.removeItem(key);throw e;}
+ if(!hash32(hash))throw Error('Unknown transaction result. Check wallet before retrying.');
+ onHash(hash);storage.setItem(key,hash);return hash;
+}
 export function allowanceAction(allowance,price){
  if(allowance===price)return 'mint';
  if(allowance===0n)return 'approve';
@@ -168,10 +178,7 @@ export function mountKeyCheckout({button,getWallet,getSelection,config,onConnect
    if(eth<value+gas*gasPrice)throw Error('Insufficient ETH for estimated gas and Pyth fee. L1 data fees may be additional.');
    await assertWallet(s.w);
    msg.textContent='Confirm in your wallet. Estimated execution gas: '+ethLabel(gas*gasPrice)+' (L1 data fees may be additional).';
-   const hash=await wallet.writeContract(simulation.request);
-   if(!hash32(hash))throw Error('Unknown transaction result. Check wallet before retrying.');
-   pending={hash};showHash(hash);
-   localStorage.setItem(txKey(s.w.address),hash);
+   const hash=await guardedWalletSubmission({storage:localStorage,key:txKey(s.w.address),send:()=>wallet.writeContract(simulation.request),onHash:hash=>{pending={hash};showHash(hash);}});
    msg.textContent='Submitted. Waiting for confirmation on Base…';
    const receipt=await client.waitForTransactionReceipt({hash,timeout:60000});
    if(receipt.status!=='success'){localStorage.removeItem(txKey(s.w.address));pending=null;throw Error('Transaction reverted. No mint confirmed.');}
