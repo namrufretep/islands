@@ -1,0 +1,173 @@
+{
+  "id": "000425",
+  "letter": "S",
+  "name": "Senja",
+  "slug": "senja",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "NO",
+  "country": "Norway",
+  "region": "Troms",
+  "reference": [
+    17.49306,
+    69.33111
+  ],
+  "source_id": "geonames:3139797",
+  "source_name": "Senja",
+  "source_reference": [
+    17.49306,
+    69.33111
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [
+    "geonames:9063739"
+  ],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Norwegian Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 4165,
+  "area_km2": 1613.2134483530951,
+  "gshhg_area_km2": 1613.2134483530951,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#185766",
+        "#418a95",
+        "#87c7c5",
+        "#cee5df"
+      ],
+      "#c5e1df",
+      "Glacial turquoise"
+    ],
+    "S": [
+      [
+        "#123747",
+        "#276574",
+        "#6ab5bf"
+      ],
+      "#072d3d",
+      "Glacial turquoise"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 013",
+    "S": "Mineral Background 014"
+  },
+  "color_families": {
+    "N": "Glacial turquoise",
+    "S": "Glacial turquoise"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 13
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -9.85377311706543,
+  "max_land_elevation_m": 929.4848022460938,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/279/116.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/279/117.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/279/118.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/280/116.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/280/117.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/280/118.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/281/116.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/281/117.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/281/118.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/282/116.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/282/117.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/282/118.tif"
+  ],
+  "resolution_m": 152.37941985286477,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=69.33111 +lon_0=17.49306 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -28424.73303058788,
+    -36176.86519225527,
+    23590.45368525132,
+    30138.65832771148
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 38.09485496321619,
+  "artwork_print_scale_denominator": 449939.23184901016,
+  "color_mood": "Glacial turquoise",
+  "background": "#c5e1df",
+  "background_name": "Mineral Background 013",
+  "color_family": "Glacial turquoise",
+  "palette": [
+    "#185766",
+    "#418a95",
+    "#87c7c5",
+    "#cee5df"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 51,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -12,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "cf1af347e28d3cb4154753b8094901b8727654e66f1df828907643a5677ad165",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#185766",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference"
+}

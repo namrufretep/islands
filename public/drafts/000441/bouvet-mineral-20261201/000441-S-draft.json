@@ -1,0 +1,181 @@
+{
+  "id": "000441",
+  "letter": "L",
+  "name": "Lanzarote",
+  "slug": "lanzarote",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "ES",
+  "country": "Spain",
+  "region": "Canary Islands",
+  "reference": [
+    -13.641,
+    29.01
+  ],
+  "source_id": "geonames:2515699",
+  "source_name": "Lanzarote",
+  "source_reference": [
+    -13.641,
+    29.01
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Arrecife",
+  "largest_settlement_evidence": {
+    "name": "Arrecife",
+    "country": "ES",
+    "lon": -13.54769,
+    "lat": 28.96302,
+    "population": 61351,
+    "source": "https://www.geonames.org/2521570"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 923,
+  "area_km2": 820.616475776484,
+  "gshhg_area_km2": 820.616475776484,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#481c31",
+        "#8b3956",
+        "#b9677c",
+        "#e2aebb"
+      ],
+      "#dfc7cf",
+      "Wine jasper"
+    ],
+    "S": [
+      [
+        "#251821",
+        "#563042",
+        "#965775"
+      ],
+      "#281e25",
+      "Wine jasper"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 045",
+    "S": "Mineral Background 046"
+  },
+  "color_families": {
+    "N": "Wine jasper",
+    "S": "Wine jasper"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 13
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -200.14637756347656,
+  "max_land_elevation_m": 654.1256713867188,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/944/849.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/944/850.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/944/851.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/944/852.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/945/849.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/945/850.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/945/851.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/945/852.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/946/849.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/946/850.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/946/851.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/946/852.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/947/849.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/947/850.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/947/851.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/947/852.tif"
+  ],
+  "resolution_m": 103.13796767285392,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=29.01 +lon_0=-13.641 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -23111.365669787847,
+    -19526.412638945327,
+    21774.277861438175,
+    25271.013888609974
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 25.78449191821348,
+  "artwork_print_scale_denominator": 304541.2431285057,
+  "color_mood": "Wine jasper",
+  "background": "#281e25",
+  "background_name": "Mineral Background 046",
+  "color_family": "Wine jasper",
+  "palette": [
+    "#251821",
+    "#563042",
+    "#965775"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 52,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      9,
+      9
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "be4ec0e22d0836e49212388a5b780dfba76998c9ca5a3394195a5100536d623a",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#251821",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference"
+}

@@ -1,0 +1,174 @@
+{
+  "id": "000427",
+  "letter": "L",
+  "name": "Langøya (Vesterålen)",
+  "slug": "langoyavesteralen",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "NO",
+  "country": "Norway",
+  "region": "Vesterålen",
+  "reference": [
+    14.94068,
+    68.62196
+  ],
+  "source_id": "geonames:9063668",
+  "source_name": "Langøya",
+  "source_reference": [
+    14.94068,
+    68.62196
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Norwegian Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Sortland",
+  "largest_settlement_evidence": {
+    "name": "Sortland",
+    "country": "NO",
+    "lon": 15.40498,
+    "lat": 68.69569,
+    "population": 10468,
+    "source": "https://www.geonames.org/3137405"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2969,
+  "area_km2": 891.4211199090803,
+  "gshhg_area_km2": 891.4211199090803,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#634019",
+        "#a5762d",
+        "#d5a846",
+        "#f3df9e"
+      ],
+      "#23372d",
+      "Golden ochre"
+    ],
+    "S": [
+      [
+        "#76551f",
+        "#b18b40",
+        "#ebd387"
+      ],
+      "#e9d8b0",
+      "Golden ochre"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 017",
+    "S": "Mineral Background 018"
+  },
+  "color_families": {
+    "N": "Golden ochre",
+    "S": "Golden ochre"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 9
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -29.44839096069336,
+  "max_land_elevation_m": 730.7774047851562,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/276/118.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/276/119.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/276/120.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/277/118.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/277/119.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/277/120.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/278/118.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/278/119.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/278/120.tif"
+  ],
+  "resolution_m": 113.87291427806166,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=68.62196 +lon_0=14.94068 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -23125.29223319666,
+    -5005.714177349338,
+    19546.112397274406,
+    44551.778116463094
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 28.468228569515414,
+  "artwork_print_scale_denominator": 336238.9201123868,
+  "color_mood": "Golden ochre",
+  "background": "#e9d8b0",
+  "background_name": "Mineral Background 018",
+  "color_family": "Golden ochre",
+  "palette": [
+    "#76551f",
+    "#b18b40",
+    "#ebd387"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 40,
+    "shadow_distance_px": 9,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      6,
+      -6
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "9543a5692da7baea7a88dcb49c138b4a1c607c779aa2817428f101fb6be39696",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#76551f",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference"
+}

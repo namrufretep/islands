@@ -1,0 +1,91 @@
+{
+  "id": "000442",
+  "letter": "L",
+  "name": "La Graciosa (Canary Islands)",
+  "slug": "lagraciosacanaryislands",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "ES",
+  "country": "Spain",
+  "region": "Canary Islands",
+  "reference": [
+    -13.51054,
+    29.24962
+  ],
+  "source_id": "geonames:2517127",
+  "source_name": "Graciosa Island",
+  "source_reference": [
+    -13.51054,
+    29.24962
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Caleta de Sebo",
+  "largest_settlement_evidence": {
+    "name": "Caleta de Sebo",
+    "country": "ES",
+    "lon": -13.50341,
+    "lat": 29.23147,
+    "population": 656,
+    "source": "https://www.geonames.org/2520519"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 147,
+  "area_km2": 29.111220816214015,
+  "gshhg_area_km2": 29.111220816214015,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#639a95",
+        "#a5cdc2",
+        "#e4f0e5"
+      ],
+      "#cce8e7",
+      "Pale aquamarine"
+    ],
+    "S": [
+      [
+        "#5d9c9b",
+        "#9dd7cf",
+        "#e3f3ec"
+      ],
+      "#f3e7d3",
+      "Pale aquamarine"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 047",
+    "S": "Mineral Background 048"
+  },
+  "color_families": {
+    "N": "Pale aquamarine",
+    "S": "Pale aquamarine"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 15
+    }
+  }
+}

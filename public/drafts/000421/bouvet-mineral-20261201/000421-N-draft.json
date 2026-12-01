@@ -1,0 +1,186 @@
+{
+  "id": "000421",
+  "letter": "K",
+  "name": "Karpathos",
+  "slug": "karpathos",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Dodecanese",
+  "reference": [
+    27.12377,
+    35.60819
+  ],
+  "source_id": "geonames:260893",
+  "source_name": "Nisí Kárpathos",
+  "source_reference": [
+    27.12377,
+    35.60819
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Karpathos",
+  "largest_settlement_evidence": {
+    "name": "Karpathos",
+    "country": "GR",
+    "lon": 27.21322,
+    "lat": 35.50701,
+    "population": 7790,
+    "source": "https://www.geonames.org/260895"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 883,
+  "area_km2": 312.5654727060509,
+  "gshhg_area_km2": 312.5654727060509,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#103f31",
+        "#287653",
+        "#6ba96b",
+        "#c8ddb1"
+      ],
+      "#d9c1ad",
+      "Malachite"
+    ],
+    "S": [
+      [
+        "#0f2b24",
+        "#225b43",
+        "#5e9f71"
+      ],
+      "#173b30",
+      "Malachite"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 005",
+    "S": "Mineral Background 006"
+  },
+  "color_families": {
+    "N": "Malachite",
+    "S": "Malachite"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 13
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -114.3575439453125,
+  "max_land_elevation_m": 1179.203857421875,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1176/805.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1176/806.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1176/807.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1176/808.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1177/805.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1177/806.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1177/807.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1177/808.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1178/805.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1178/806.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1178/807.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1178/808.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1179/805.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1179/806.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1179/807.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1179/808.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1180/805.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1180/806.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1180/807.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1180/808.tif"
+  ],
+  "resolution_m": 111.1211150005265,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=35.60819 +lon_0=27.12377 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -6350.262306260077,
+    -23511.53666563644,
+    10808.04872440719,
+    24848.372582592692
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 27.780278750131625,
+  "artwork_print_scale_denominator": 328113.5285448617,
+  "color_mood": "Malachite",
+  "background": "#d9c1ad",
+  "background_name": "Mineral Background 005",
+  "color_family": "Malachite",
+  "palette": [
+    "#103f31",
+    "#287653",
+    "#6ba96b",
+    "#c8ddb1"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "left",
+    "azimuth_degrees": 270,
+    "elevation_degrees": 41,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -1.0,
+      1.8369701987210297e-16
+    ],
+    "shadow_offset_px": [
+      12,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "bd75249e85da42b2f645fb9e18fe001c4aa387ca18cda0a63a0cef33e24b742e",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#103f31",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference"
+}

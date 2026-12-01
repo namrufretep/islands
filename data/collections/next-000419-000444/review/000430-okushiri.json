@@ -1,0 +1,92 @@
+{
+  "id": "000430",
+  "letter": "O",
+  "name": "Okushiri",
+  "slug": "okushiri",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Hokkaidō",
+  "reference": [
+    139.46969,
+    42.15857
+  ],
+  "source_id": "geonames:2038729",
+  "source_name": "Okushiri Tō",
+  "source_reference": [
+    139.46969,
+    42.15857
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Sea of Japan",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Okushiri",
+  "largest_settlement_evidence": {
+    "name": "Okushiri",
+    "country": "JP",
+    "lon": 139.51228,
+    "lat": 42.17213,
+    "population": 2410,
+    "source": "https://www.geonames.org/2038728"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 408,
+  "area_km2": 147.97887363511438,
+  "gshhg_area_km2": 147.97887363511438,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#344421",
+        "#728d33",
+        "#afc86b",
+        "#e2e8b3"
+      ],
+      "#343144",
+      "Lime serpentine"
+    ],
+    "S": [
+      [
+        "#455128",
+        "#8ba94c",
+        "#d4e4a5"
+      ],
+      "#c4d2a7",
+      "Lime serpentine"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 023",
+    "S": "Mineral Background 024"
+  },
+  "color_families": {
+    "N": "Lime serpentine",
+    "S": "Lime serpentine"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 36,
+      "shadow_distance_px": 15
+    }
+  }
+}

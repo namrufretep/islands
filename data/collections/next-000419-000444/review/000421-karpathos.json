@@ -1,0 +1,92 @@
+{
+  "id": "000421",
+  "letter": "K",
+  "name": "Karpathos",
+  "slug": "karpathos",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Dodecanese",
+  "reference": [
+    27.12377,
+    35.60819
+  ],
+  "source_id": "geonames:260893",
+  "source_name": "Nisí Kárpathos",
+  "source_reference": [
+    27.12377,
+    35.60819
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Karpathos",
+  "largest_settlement_evidence": {
+    "name": "Karpathos",
+    "country": "GR",
+    "lon": 27.21322,
+    "lat": 35.50701,
+    "population": 7790,
+    "source": "https://www.geonames.org/260895"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 883,
+  "area_km2": 312.5654727060509,
+  "gshhg_area_km2": 312.5654727060509,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#103f31",
+        "#287653",
+        "#6ba96b",
+        "#c8ddb1"
+      ],
+      "#d9c1ad",
+      "Malachite"
+    ],
+    "S": [
+      [
+        "#0f2b24",
+        "#225b43",
+        "#5e9f71"
+      ],
+      "#173b30",
+      "Malachite"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 005",
+    "S": "Mineral Background 006"
+  },
+  "color_families": {
+    "N": "Malachite",
+    "S": "Malachite"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 13
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "000444",
+  "letter": "B",
+  "name": "Boa Vista",
+  "slug": "boavista",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "CV",
+  "country": "Cabo Verde",
+  "region": "Barlavento Islands",
+  "reference": [
+    -22.80865,
+    16.0986
+  ],
+  "source_id": "geonames:3374854",
+  "source_name": "Ilha da Boa Vista",
+  "source_reference": [
+    -22.80865,
+    16.0986
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Sal Rei",
+  "largest_settlement_evidence": {
+    "name": "Sal Rei",
+    "country": "CV",
+    "lon": -22.91722,
+    "lat": 16.17611,
+    "population": 10936,
+    "source": "https://www.geonames.org/3374235"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 626,
+  "area_km2": 638.6165648123816,
+  "gshhg_area_km2": 638.6165648123816,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#39204d",
+        "#23549c",
+        "#258f8b",
+        "#9fb966",
+        "#e0a950",
+        "#f8e3b2"
+      ],
+      "#151d35",
+      "Chromatic mineral — one accent island"
+    ],
+    "S": [
+      [
+        "#51234e",
+        "#a3436c",
+        "#cf775b",
+        "#deb753",
+        "#a9d2be",
+        "#e5edf0"
+      ],
+      "#e8c9b6",
+      "Chromatic mineral — one accent island"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 051",
+    "S": "Mineral Background 052"
+  },
+  "color_families": {
+    "N": "Chromatic mineral — one accent island",
+    "S": "Chromatic mineral — one accent island"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 11
+    }
+  }
+}

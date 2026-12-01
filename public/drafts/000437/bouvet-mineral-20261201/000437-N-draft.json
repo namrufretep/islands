@@ -1,0 +1,170 @@
+{
+  "id": "000437",
+  "letter": "M",
+  "name": "Magnetic Island",
+  "slug": "magneticisland",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "AU",
+  "country": "Australia",
+  "region": "Queensland",
+  "reference": [
+    146.83453,
+    -19.13861
+  ],
+  "source_id": "geonames:2159112",
+  "source_name": "Magnetic Island",
+  "source_reference": [
+    146.83453,
+    -19.13861
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Coral Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Magnetic Island",
+  "largest_settlement_evidence": {
+    "name": "Magnetic Island",
+    "country": "AU",
+    "lon": 146.8485,
+    "lat": -19.15514,
+    "population": 2107,
+    "source": "https://www.geonames.org/7303211"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 201,
+  "area_km2": 55.82579889926376,
+  "gshhg_area_km2": 55.82579889926376,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#a25950",
+        "#df9681",
+        "#f5d2b2"
+      ],
+      "#f1d0bb",
+      "Coral and peach"
+    ],
+    "S": [
+      [
+        "#65353d",
+        "#b56b67",
+        "#f0b0a1"
+      ],
+      "#412c38",
+      "Coral and peach"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 037",
+    "S": "Mineral Background 038"
+  },
+  "color_families": {
+    "N": "Coral and peach",
+    "S": "Coral and peach"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 13
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -15.733778953552246,
+  "max_land_elevation_m": 493.86224365234375,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3717/2269.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3717/2270.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3718/2269.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3718/2270.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3719/2269.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3719/2270.tif"
+  ],
+  "resolution_m": 25.80163509212639,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-19.13861 +lon_0=146.83453 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -5871.67485349289,
+    -4907.5653538314,
+    5357.196738600515,
+    3944.645976536537
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 6.450408773031597,
+  "artwork_print_scale_denominator": 76185.93039013699,
+  "color_mood": "Coral and peach",
+  "background": "#f1d0bb",
+  "background_name": "Mineral Background 037",
+  "color_family": "Coral and peach",
+  "palette": [
+    "#a25950",
+    "#df9681",
+    "#f5d2b2"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "left",
+    "azimuth_degrees": 270,
+    "elevation_degrees": 58,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -1.0,
+      1.8369701987210297e-16
+    ],
+    "shadow_offset_px": [
+      12,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "7a271718c922cef98af41ea53ed16a6bcb949976d39c5a2cbef29e4b04eb53d4",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#a25950",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference"
+}

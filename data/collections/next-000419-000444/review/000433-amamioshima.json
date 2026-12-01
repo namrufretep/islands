@@ -1,0 +1,92 @@
+{
+  "id": "000433",
+  "letter": "A",
+  "name": "Amami Ōshima",
+  "slug": "amamioshima",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Amami Islands",
+  "reference": [
+    129.33333,
+    28.25
+  ],
+  "source_id": "geonames:1865354",
+  "source_name": "Amami Ōshima",
+  "source_reference": [
+    129.33333,
+    28.25
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "East China Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Amami",
+  "largest_settlement_evidence": {
+    "name": "Amami",
+    "country": "JP",
+    "lon": 129.49379,
+    "lat": 28.3769,
+    "population": 41390,
+    "source": "https://www.geonames.org/7303145"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2251,
+  "area_km2": 730.6484746838455,
+  "gshhg_area_km2": 730.6484746838455,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#74604b",
+        "#b49976",
+        "#e4d3b7"
+      ],
+      "#c7b18b",
+      "Sand and charcoal"
+    ],
+    "S": [
+      [
+        "#25221f",
+        "#53483b",
+        "#a18d72",
+        "#d1bca0"
+      ],
+      "#1e1d1b",
+      "Sand and charcoal"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 029",
+    "S": "Mineral Background 030"
+  },
+  "color_families": {
+    "N": "Sand and charcoal",
+    "S": "Sand and charcoal"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 13
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "000434",
+  "letter": "K",
+  "name": "Kumejima",
+  "slug": "kumejima",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Okinawa Islands",
+  "reference": [
+    126.77222,
+    26.35167
+  ],
+  "source_id": "geonames:1858392",
+  "source_name": "Kume Jima",
+  "source_reference": [
+    126.77222,
+    26.35167
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "East China Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Kumejima",
+  "largest_settlement_evidence": {
+    "name": "Kumejima",
+    "country": "JP",
+    "lon": 126.80502,
+    "lat": 26.34052,
+    "population": 7192,
+    "source": "https://www.geonames.org/6822157"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 226,
+  "area_km2": 60.08187343725757,
+  "gshhg_area_km2": 60.08187343725757,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#744921",
+        "#c8891d",
+        "#e8ba39",
+        "#f9e3a0"
+      ],
+      "#27384c",
+      "Saffron"
+    ],
+    "S": [
+      [
+        "#805b1a",
+        "#c29732",
+        "#f0d477"
+      ],
+      "#e2c47f",
+      "Saffron"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 031",
+    "S": "Mineral Background 032"
+  },
+  "color_families": {
+    "N": "Saffron",
+    "S": "Saffron"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 15
+    }
+  }
+}

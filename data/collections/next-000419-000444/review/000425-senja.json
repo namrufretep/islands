@@ -1,0 +1,87 @@
+{
+  "id": "000425",
+  "letter": "S",
+  "name": "Senja",
+  "slug": "senja",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "NO",
+  "country": "Norway",
+  "region": "Troms",
+  "reference": [
+    17.49306,
+    69.33111
+  ],
+  "source_id": "geonames:3139797",
+  "source_name": "Senja",
+  "source_reference": [
+    17.49306,
+    69.33111
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [
+    "geonames:9063739"
+  ],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Norwegian Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 4165,
+  "area_km2": 1613.2134483530951,
+  "gshhg_area_km2": 1613.2134483530951,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#185766",
+        "#418a95",
+        "#87c7c5",
+        "#cee5df"
+      ],
+      "#c5e1df",
+      "Glacial turquoise"
+    ],
+    "S": [
+      [
+        "#123747",
+        "#276574",
+        "#6ab5bf"
+      ],
+      "#072d3d",
+      "Glacial turquoise"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 013",
+    "S": "Mineral Background 014"
+  },
+  "color_families": {
+    "N": "Glacial turquoise",
+    "S": "Glacial turquoise"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 13
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "000422",
+  "letter": "K",
+  "name": "Kythnos",
+  "slug": "kythnos",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Cyclades",
+  "reference": [
+    24.42597,
+    37.39704
+  ],
+  "source_id": "geonames:259706",
+  "source_name": "Nisí Kýthnos",
+  "source_reference": [
+    24.42597,
+    37.39704
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Kýthnos",
+  "largest_settlement_evidence": {
+    "name": "Kýthnos",
+    "country": "GR",
+    "lon": 24.43068,
+    "lat": 37.41237,
+    "population": 0,
+    "source": "https://www.geonames.org/259707"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 684,
+  "area_km2": 104.93244559017366,
+  "gshhg_area_km2": 104.93244559017366,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#202454",
+        "#394ca4",
+        "#7198d7",
+        "#c7dcf3"
+      ],
+      "#e7bb67",
+      "Ultramarine"
+    ],
+    "S": [
+      [
+        "#242352",
+        "#51458f",
+        "#b2b0dd"
+      ],
+      "#e3d6e8",
+      "Ultramarine"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 007",
+    "S": "Mineral Background 008"
+  },
+  "color_families": {
+    "N": "Ultramarine",
+    "S": "Ultramarine"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 15
+    }
+  }
+}

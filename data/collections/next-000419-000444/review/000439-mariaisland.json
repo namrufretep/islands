@@ -1,0 +1,84 @@
+{
+  "id": "000439",
+  "letter": "M",
+  "name": "Maria Island",
+  "slug": "mariaisland",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "AU",
+  "country": "Australia",
+  "region": "Tasmania",
+  "reference": [
+    148.08,
+    -42.62
+  ],
+  "source_id": "geonames:2158733",
+  "source_name": "Maria Island",
+  "source_reference": [
+    148.08,
+    -42.62
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Tasman Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 575,
+  "area_km2": 103.95902701412669,
+  "gshhg_area_km2": 103.95902701412669,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#8a7892",
+        "#c3aec9",
+        "#eee4ed"
+      ],
+      "#efe1f1",
+      "Pearl and lilac"
+    ],
+    "S": [
+      [
+        "#77747f",
+        "#aaa4b9",
+        "#e1dbe8"
+      ],
+      "#c5c6b8",
+      "Pearl and lilac"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 041",
+    "S": "Mineral Background 042"
+  },
+  "color_families": {
+    "N": "Pearl and lilac",
+    "S": "Pearl and lilac"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 40,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 9
+    }
+  }
+}

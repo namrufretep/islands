@@ -1,0 +1,93 @@
+{
+  "id": "000420",
+  "letter": "A",
+  "name": "Astypalaia",
+  "slug": "astypalaia",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Dodecanese",
+  "reference": [
+    26.36221,
+    36.5758
+  ],
+  "source_id": "geonames:264407",
+  "source_name": "Nisí Astypálaia",
+  "source_reference": [
+    26.36221,
+    36.5758
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Astypálaia",
+  "largest_settlement_evidence": {
+    "name": "Astypálaia",
+    "country": "GR",
+    "lon": 26.35,
+    "lat": 36.55,
+    "population": 1129,
+    "source": "https://www.geonames.org/264408"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 723,
+  "area_km2": 103.25688514891928,
+  "gshhg_area_km2": 103.25688514891928,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#221b25",
+        "#57313e",
+        "#a44c3d",
+        "#eebc83"
+      ],
+      "#171920",
+      "Obsidian ember"
+    ],
+    "S": [
+      [
+        "#25191a",
+        "#59332d",
+        "#a9573e",
+        "#d6a56a"
+      ],
+      "#45242d",
+      "Obsidian ember"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 003",
+    "S": "Mineral Background 004"
+  },
+  "color_families": {
+    "N": "Obsidian ember",
+    "S": "Obsidian ember"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 11
+    }
+  }
+}

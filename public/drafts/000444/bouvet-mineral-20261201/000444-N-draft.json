@@ -1,0 +1,182 @@
+{
+  "id": "000444",
+  "letter": "B",
+  "name": "Boa Vista",
+  "slug": "boavista",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "CV",
+  "country": "Cabo Verde",
+  "region": "Barlavento Islands",
+  "reference": [
+    -22.80865,
+    16.0986
+  ],
+  "source_id": "geonames:3374854",
+  "source_name": "Ilha da Boa Vista",
+  "source_reference": [
+    -22.80865,
+    16.0986
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Sal Rei",
+  "largest_settlement_evidence": {
+    "name": "Sal Rei",
+    "country": "CV",
+    "lon": -22.91722,
+    "lat": 16.17611,
+    "population": 10936,
+    "source": "https://www.geonames.org/3374235"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 626,
+  "area_km2": 638.6165648123816,
+  "gshhg_area_km2": 638.6165648123816,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#39204d",
+        "#23549c",
+        "#258f8b",
+        "#9fb966",
+        "#e0a950",
+        "#f8e3b2"
+      ],
+      "#151d35",
+      "Chromatic mineral — one accent island"
+    ],
+    "S": [
+      [
+        "#51234e",
+        "#a3436c",
+        "#cf775b",
+        "#deb753",
+        "#a9d2be",
+        "#e5edf0"
+      ],
+      "#e8c9b6",
+      "Chromatic mineral — one accent island"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 051",
+    "S": "Mineral Background 052"
+  },
+  "color_families": {
+    "N": "Chromatic mineral — one accent island",
+    "S": "Chromatic mineral — one accent island"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 11
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -52.013240814208984,
+  "max_land_elevation_m": 361.0678405761719,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/893/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/893/931.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/893/932.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/894/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/894/931.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/894/932.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/895/930.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/895/931.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/895/932.tif"
+  ],
+  "resolution_m": 73.77174862802421,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=16.0986 +lon_0=-22.80865 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -17406.03104926294,
+    -14372.151100286055,
+    14699.433953653193,
+    14774.217206078712
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 18.442937157006053,
+  "artwork_print_scale_denominator": 217829.96642133137,
+  "color_mood": "Chromatic mineral — one accent island",
+  "background": "#151d35",
+  "background_name": "Mineral Background 051",
+  "color_family": "Chromatic mineral — one accent island",
+  "palette": [
+    "#39204d",
+    "#23549c",
+    "#258f8b",
+    "#9fb966",
+    "#e0a950",
+    "#f8e3b2"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 41,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -7,
+      -7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "92836043d7f9905d9e5b392e1ca990b1ef43b85b3888e225333180ab36fe4077",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#39204d",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 6,
+  "palette_with_background_count": 7,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference"
+}

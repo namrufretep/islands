@@ -1,0 +1,92 @@
+{
+  "id": "000441",
+  "letter": "L",
+  "name": "Lanzarote",
+  "slug": "lanzarote",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "ES",
+  "country": "Spain",
+  "region": "Canary Islands",
+  "reference": [
+    -13.641,
+    29.01
+  ],
+  "source_id": "geonames:2515699",
+  "source_name": "Lanzarote",
+  "source_reference": [
+    -13.641,
+    29.01
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Arrecife",
+  "largest_settlement_evidence": {
+    "name": "Arrecife",
+    "country": "ES",
+    "lon": -13.54769,
+    "lat": 28.96302,
+    "population": 61351,
+    "source": "https://www.geonames.org/2521570"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 923,
+  "area_km2": 820.616475776484,
+  "gshhg_area_km2": 820.616475776484,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#481c31",
+        "#8b3956",
+        "#b9677c",
+        "#e2aebb"
+      ],
+      "#dfc7cf",
+      "Wine jasper"
+    ],
+    "S": [
+      [
+        "#251821",
+        "#563042",
+        "#965775"
+      ],
+      "#281e25",
+      "Wine jasper"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 045",
+    "S": "Mineral Background 046"
+  },
+  "color_families": {
+    "N": "Wine jasper",
+    "S": "Wine jasper"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 13
+    }
+  }
+}

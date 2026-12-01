@@ -1,0 +1,180 @@
+{
+  "id": "000428",
+  "letter": "S",
+  "name": "Sørøya",
+  "slug": "soroya",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "NO",
+  "country": "Norway",
+  "region": "Finnmark",
+  "reference": [
+    22.79611,
+    70.6
+  ],
+  "source_id": "geonames:777567",
+  "source_name": "Sørøya",
+  "source_reference": [
+    22.79611,
+    70.6
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Barents Sea",
+  "ocean": "Arctic Ocean",
+  "largest_settlement": "Breivikbotn",
+  "largest_settlement_evidence": {
+    "name": "Breivikbotn",
+    "country": "NO",
+    "lon": 22.28712,
+    "lat": 70.58877,
+    "population": 0,
+    "source": "https://www.geonames.org/7626406"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2870,
+  "area_km2": 837.3622946328112,
+  "gshhg_area_km2": 837.3622946328112,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#666b70",
+        "#b6bec3",
+        "#f3f5f4"
+      ],
+      "#efefed",
+      "Snow and graphite"
+    ],
+    "S": [
+      [
+        "#111318",
+        "#333b45",
+        "#67737d"
+      ],
+      "#292a2d",
+      "Snow and graphite"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 019",
+    "S": "Mineral Background 020"
+  },
+  "color_families": {
+    "N": "Snow and graphite",
+    "S": "Snow and graphite"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 11
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -31.74052619934082,
+  "max_land_elevation_m": 647.037353515625,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/286/110.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/286/111.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/286/112.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/286/113.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/287/110.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/287/111.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/287/112.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/287/113.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/288/110.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/288/111.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/288/112.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/288/113.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/289/110.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/289/111.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/289/112.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/9/289/113.tif"
+  ],
+  "resolution_m": 133.52202398434838,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=70.6 +lon_0=22.79611 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -32011.84980212562,
+    -14428.21580253273,
+    26096.93503586279,
+    30065.09498698138
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 33.380505996087095,
+  "artwork_print_scale_denominator": 394257.9448356744,
+  "color_mood": "Snow and graphite",
+  "background": "#efefed",
+  "background_name": "Mineral Background 019",
+  "color_family": "Snow and graphite",
+  "palette": [
+    "#666b70",
+    "#b6bec3",
+    "#f3f5f4"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 47,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -7,
+      -7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "3773bc0d6523ea2d7d4f08309f0b28efe824f7ab9143904bb1da45bc64ca8433",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 1.8,
+  "coastal_rim_color": "#666b70",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference"
+}
