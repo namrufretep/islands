@@ -75,8 +75,11 @@ abstract contract IslandsCore is ERC721, ERC2981, Ownable, ReentrancyGuard {
     function _settleMint(uint256 tokenId,address recipient,string memory uri,uint256 price) internal {
         _onOfferChange(tokenId,false);
         delete mintOffers[tokenId];
-        _payExact(msg.sender,MINT_PROCEEDS_RECIPIENT,price);
+        _settleProceeds(msg.sender,tokenId,price);
         _deliverMint(tokenId,msg.sender,recipient,uri,price);
+    }
+    function _settleProceeds(address from,uint256,uint256 price) internal virtual {
+        _payExact(from,MINT_PROCEEDS_RECIPIENT,price);
     }
     function _payExact(address from,address to,uint256 price) internal {
         IERC20 key = IERC20(KEY);
