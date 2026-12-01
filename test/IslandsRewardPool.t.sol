@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+import {Test} from "forge-std/Test.sol";
+import {MintTestKey} from "./KeyMintMocks.sol";
+import {IslandsRewardPool} from "../contracts/IslandsRewardPool.sol";
+
+contract IslandsRewardPoolTest is Test {
+    MintTestKey key;
+    IslandsRewardPool pool;
+    address creator=address(0xc0);
+    address verifier=address(0xc1);
+    address[5] ranked=[address(0xa1),address(0xa2),address(0xa3),address(0xa4),address(0xa5)];
+    function setUp() public { key=new MintTestKey();pool=new IslandsRewardPool(address(key),address(this),creator,verifier); }
+    function purchase(uint256 id,uint256 price) internal { key.mint(address(pool),pool.contribution(price));pool.recordPurchase(id,price); }
+    function closeRound() internal { for(uint256 i=1;i<=100;i++)purchase(i,500000 ether); }
+    function finalize(address[5] memory addresses) internal { vm.roll(block.number+256);vm.prank(verifier);pool.finalize(1,addresses,keccak256("ranking evidence")); }
+    function testExactRoundAndClaim() public {
+        for(uint256 i=1;i<100;i++)purchase(i,500000 ether);
+        assertEq(pool.openRound(),1);assertEq(pool.paidPurchases(),99);
+        purchase(100,500000 ether);assertEq(pool.openRound(),2);
+        purchase(101,250000 ether);assertEq(pool.paidPurchases(),101);
+        finalize(ranked);
+        assertEq(pool.claimable(ranked[0]),4500000 ether);
+        assertEq(pool.claimable(ranked[1]),1875000 ether);
+        assertEq(pool.claimable(ranked[2]),750000 ether);
+        assertEq(pool.claimable(ranked[3]),225000 ether);
+        assertEq(pool.claimable(ranked[4]),150000 ether);
+        vm.prank(ranked[0]);pool.claim();
+        assertEq(key.balanceOf(ranked[0]),4500000 ether);
+        assertEq(key.balanceOf(address(pool)),pool.liabilities());
+        vm.expectRevert();vm.prank(ranked[0]);pool.claim();
+        vm.expectRevert();vm.prank(verifier);pool.finalize(1,ranked,keccak256("again"));
+    }
+    function testInvalidPurchasesAndRankings() public {
+        vm.expectRevert();pool.recordPurchase(1,100 ether);
+        purchase(1,100 ether);
+        vm.expectRevert();pool.recordPurchase(1,100 ether);
+        vm.expectRevert();vm.prank(address(0xdead));pool.recordPurchase(2,100 ether);
+        for(uint256 i=2;i<=100;i++)purchase(i,100 ether);
+        vm.expectRevert();vm.prank(verifier);pool.finalize(1,ranked,keccak256("too early"));
+        vm.roll(block.number+256);
+        address[5] memory bad=ranked;bad[0]=creator;
+        vm.expectRevert();vm.prank(verifier);pool.finalize(1,bad,keccak256("creator"));
+        bad=ranked;bad[1]=bad[0];
+        vm.expectRevert();vm.prank(verifier);pool.finalize(1,bad,keccak256("duplicate"));
+        vm.expectRevert();pool.finalize(1,ranked,keccak256("unauthorized"));
+    }
+    function testEmptySlotsCarryForward() public {
+        closeRound();address[5] memory few;few[0]=ranked[0];
+        finalize(few);
+        (uint256 funds,,,)=pool.rounds(2);
+        assertEq(funds,3000000 ether);assertEq(pool.liabilities(),7500000 ether);
+    }
+    function testFuzzContribution(uint128 amount) public view { assertEq(pool.contribution(amount),uint256(amount)*15/100); }
+}
