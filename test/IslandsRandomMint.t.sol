@@ -6,6 +6,7 @@ import {MintTestKey,MintRejectingReceiver} from "./KeyMintMocks.sol";
 
 contract MockIslandsEntropy is IIslandsEntropy {
     uint64 public counter;
+    mapping(uint64=>Request) private requests;
     uint128 public constant FEE=0.000005 ether;
     address public constant PROVIDER=address(0x1234);
     function getFeeV2(address provider,uint32) external pure returns(uint128) {
@@ -13,10 +14,17 @@ contract MockIslandsEntropy is IIslandsEntropy {
     }
     function requestV2(address provider,uint32) external payable returns(uint64) {
         require(provider==PROVIDER && msg.value==FEE,"Invalid request");
-        return ++counter;
+        uint64 seq=++counter;requests[seq]=Request(provider,seq,1,bytes32(0),uint64(block.number),msg.sender,false,1,50);return seq;
     }
     function fulfill(IslandsLaunch nft,uint64 id,uint256 word) external {
         nft._entropyCallback(id,PROVIDER,bytes32(word));
+        if(requests[id].requester!=address(0)) requests[id].callbackStatus=0;
+    }
+    function getRequestV2(address,uint64 seq) external view returns(Request memory) {return requests[seq];}
+    function markFailed(uint64 seq) external {requests[seq].callbackStatus=3;}
+    function revealWithCallback(address provider,uint64 seq,bytes32,bytes32 providerContribution) external {
+        Request storage r=requests[seq];require(provider==PROVIDER && (r.callbackStatus==1 || r.callbackStatus==3),"Not recoverable");
+        IslandsLaunch(r.requester)._entropyCallback(seq,provider,providerContribution);r.callbackStatus=0;
     }
 }
 contract IslandsRandomMintTest is Test {
@@ -44,6 +52,7 @@ contract IslandsRandomMintTest is Test {
             string memory uri=nft.editionMetadataURI(id,false);
             nft.registerEdition(id,false,uri,bytes32(id));
             nft.setEditionRegion(2*id-1,id==3?ASIA:EUROPE);
+            nft.setRandomEligibility(2*id-1,true);
             nft.setMintOffer(2*id-1,uri,750000 ether);
         }
         nft.configureRandomness(address(entropy),PROVIDER,500000);
@@ -109,6 +118,7 @@ contract IslandsRandomMintTest is Test {
         string memory uri=nft.editionMetadataURI(10000,true);
         nft.registerEdition(10000,true,uri,bytes32(uint256(1234)));
         nft.setEditionRegion(20000,EUROPE);
+        nft.setRandomEligibility(20000,true);
         nft.setMintOffer(20000,uri,750000 ether);
         vm.expectRevert("Already minted");nft.setMintOffer(1,URI,750000 ether);
         vm.stopPrank();
@@ -139,9 +149,9 @@ contract IslandsRandomMintTest is Test {
         entropy.fulfill(nft,2,1);
         vm.expectRevert();nft.expireRandomMint();
         vm.warp(4600);
-        // Late callback is ignored; the ready second draw remains valid after its deadline.
-        entropy.fulfill(nft,1,2);
+        // Expire only while Pyth reports the request as not started; late callback after expiry is ignored.
         nft.expireRandomMint();
+        entropy.fulfill(nft,1,2);
         assertEq(nft.randomRefunds(alice),250000 ether);assertEq(nft.escrowedKey(),750000 ether);
         vm.expectRevert();nft.expireRandomMint();
         assertEq(nft.allocateRandomMint(),3);
@@ -167,6 +177,36 @@ contract IslandsRandomMintTest is Test {
         vm.prank(carol);vm.expectRevert();nft.requestRandomMint{value:FEE}(bytes32(0),bob,250000 ether);
         entropy.fulfill(nft,1,0);nft.allocateRandomMint();
         vm.prank(carol);nft.requestRandomMint{value:FEE}(ASIA,bob,500000 ether);
+    }
+    function testDirectOnlyInventoryStaysAvailableDuringGlobalDraw() public {
+        vm.startPrank(CREATOR);
+        string memory uri=nft.editionMetadataURI(4,false);
+        nft.registerEdition(4,false,uri,bytes32(uint256(4)));
+        nft.setEditionRegion(7,EUROPE);nft.setMintOffer(7,uri,750000 ether);
+        vm.stopPrank();
+        request(bytes32(0),250000 ether);
+        assertEq(nft.availableInPool(bytes32(0)),3);
+        bytes32 hash=keccak256(bytes(uri));
+        vm.prank(carol);nft.mintWithKey(7,750000 ether,hash,carol);
+        assertEq(nft.ownerOf(7),carol);
+        vm.prank(CREATOR);vm.expectRevert();nft.setRandomEligibility(5,false);
+        entropy.fulfill(nft,1,2);assertEq(nft.allocateRandomMint(),5);
+    }
+    function testRevealedFailedCallbackCannotBeRefundedAndCanRecoverLate() public {
+        uint256 id=request(bytes32(0),250000 ether);
+        entropy.markFailed(1);vm.warp(4600);
+        vm.expectRevert(IslandsLaunch.RandomRecoveryRequired.selector);nft.expireRandomMint();
+        nft.recoverRandomMint(id,bytes32(0),bytes32(uint256(1)));
+        assertEq(nft.allocateRandomMint(),3);
+        nft.claimRandomMint(id,address(0));
+        assertEq(nft.ownerOf(3),bob);assertEq(nft.randomRefunds(alice),0);
+    }
+    function testUnexpiredOrRecoveredDrawCannotRefund() public {
+        uint256 id=request(bytes32(0),250000 ether);
+        vm.warp(4600);entropy.fulfill(nft,1,0);
+        vm.expectRevert();nft.expireRandomMint();
+        nft.allocateRandomMint();nft.claimRandomMint(id,address(0));
+        assertEq(nft.ownerOf(1),bob);
     }
     function testAllTiers() public view {
         uint256[6] memory count=[uint256(0),1,5,15,30,50];

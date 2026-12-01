@@ -9,6 +9,10 @@ import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 
 // ABI-compatible subset of Pyth Entropy v2. The caller pays the live native fee.
 interface IIslandsEntropy {
+    // Exact static tuple layout of EntropyStructsV2.Request.
+    struct Request { address provider; uint64 sequenceNumber; uint32 numHashes; bytes32 commitment; uint64 blockNumber; address requester; bool useBlockhash; uint8 callbackStatus; uint16 gasLimit10k; }
+    function getRequestV2(address provider,uint64 sequenceNumber) external view returns(Request memory);
+    function revealWithCallback(address provider,uint64 sequenceNumber,bytes32 userContribution,bytes32 providerContribution) external;
     function getFeeV2(address provider,uint32 gasLimit) external view returns(uint128);
     function requestV2(address provider,uint32 gasLimit) external payable returns(uint64);
 }
@@ -24,6 +28,7 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     struct Draw { uint256 id; uint64 sequence; uint64 expiresAt; address payer; address recipient; bytes32 region; uint256 price; uint256 word; bool ready; }
     struct Claim { uint256 tokenId; address payer; address recipient; uint256 price; }
     mapping(uint256=>bytes32) public editionRegion;
+    mapping(uint256=>bool) public randomEligible;
     mapping(bytes32=>uint256[]) private pools;
     mapping(bytes32=>mapping(uint256=>uint256)) private poolIndex;
     mapping(uint256=>bool) public reservedEdition;
@@ -46,6 +51,8 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     uint32 public entropyCallbackGas;
     error IncorrectEntropyFee();
     error RandomDrawNotExpired();
+    error RandomRecoveryRequired();
+    event RandomEligibilitySet(uint256 indexed tokenId,bool eligible);
     event RandomMintExpired(uint256 indexed drawId,address indexed payer,uint256 refund);
     event RandomRefundWithdrawn(address indexed payer,uint256 amount);
     bool public randomMintEnabled;
@@ -160,6 +167,18 @@ contract IslandsLaunch is IslandsCore, EIP712 {
         editionRegion[tokenId]=region;
         emit EditionRegionSet(tokenId,region);
     }
+    // Explicit, pre-release designation: direct-only slots never enter a random pool.
+    // Listed slots may change designation only when no random draws are outstanding.
+    function setRandomEligibility(uint256 tokenId,bool eligible) external onlyOwner nonReentrant {
+        if(pendingDraws!=0 || reservedEdition[tokenId]) revert InventoryLocked();
+        if(editions[tokenId].metadataHash==bytes32(0) || _ownerOf(tokenId)!=address(0) || (eligible && editionRegion[tokenId]==bytes32(0))) revert InvalidRandomConfig();
+        randomEligible[tokenId]=eligible;
+        if(mintOffers[tokenId].price!=0) {
+            if(eligible){_addPool(bytes32(0),tokenId);_addPool(editionRegion[tokenId],tokenId);}
+            else _removeEdition(tokenId);
+        }
+        emit RandomEligibilitySet(tokenId,eligible);
+    }
     function availableInPool(bytes32 region) external view returns(uint256) {return pools[region].length;}
     function poolTokenAt(bytes32 region,uint256 index) external view returns(uint256) {return pools[region][index];}
     function _addPool(bytes32 region,uint256 tokenId) private {
@@ -183,7 +202,8 @@ contract IslandsLaunch is IslandsCore, EIP712 {
     }
     function _onOfferChange(uint256 tokenId,bool listed) internal override {
         if(reservedEdition[tokenId]) revert InventoryLocked();
-        // Direct purchases and new listings outside a pending regional pool can continue.
+        if(!randomEligible[tokenId]) return;
+        // Direct-only purchases and new listings can continue during any pending draw.
         // A pending global draw necessarily protects the whole shared inventory.
         if(pendingInRegion[bytes32(0)]!=0 || pendingInRegion[editionRegion[tokenId]]!=0) revert InventoryLocked();
         if(!listed){_removeEdition(tokenId);return;}
@@ -251,13 +271,13 @@ contract IslandsLaunch is IslandsCore, EIP712 {
         sequenceDraw[sk]=id;
         emit RandomMintRequested(id,sequence,msg.sender,region,price);
     }
-    // Pyth may retry the same callback. Store exactly one timely result, without transfers or loops.
+    // Pyth may retry the same callback, including after the timeout until expiry is executed.
     function _entropyCallback(uint64 sequence,address provider,bytes32 randomNumber) external {
         if(msg.sender!=entropy) revert InvalidRandomConfig();
         if(provider!=entropyProvider) return;
         uint256 id=sequenceDraw[_sequenceKey(msg.sender,provider,sequence)];
         Draw storage d=draws[id];
-        if(id==0 || d.id==0 || d.ready || block.timestamp>=d.expiresAt) return;
+        if(id==0 || d.id==0 || d.ready) return;
         d.word=uint256(randomNumber);d.ready=true;
         emit RandomnessReceived(id);
     }
@@ -270,7 +290,7 @@ contract IslandsLaunch is IslandsCore, EIP712 {
         nextDraw++;
         if(pendingDraws==0) admissionClosesAt=0;
     }
-    // Anyone can advance the FIFO head. A ready result cannot be cancelled even after the deadline.
+    // Anyone can advance the FIFO head. A recorded result cannot be cancelled even after the deadline.
     function allocateRandomMint() external nonReentrant returns(uint256 tokenId) {
         Draw memory d=draws[nextDraw];
         if(!d.ready) revert RandomUnavailable();
@@ -282,14 +302,28 @@ contract IslandsLaunch is IslandsCore, EIP712 {
         _finishDraw(d);
         emit RandomMintAllocated(d.id,tokenId);
     }
-    // Expiration is objective and permissionless, never a buyer-controlled reroll.
+    // A public callback failure is recoverable and must never be treated as an unrevealed draw.
     // Queue advancement has no external calls; refund delivery cannot block other buyers.
     function expireRandomMint() external nonReentrant {
         Draw memory d=draws[nextDraw];
         if(d.id==0 || d.ready || block.timestamp<d.expiresAt) revert RandomDrawNotExpired();
+        if(entropyRequestStatus(d.id)!=1) revert RandomRecoveryRequired();
         randomRefunds[d.payer]+=d.price;
         _finishDraw(d);
         emit RandomMintExpired(d.id,d.payer,d.price);
+    }
+    function entropyRequestStatus(uint256 drawId) public view returns(uint8) {
+        Draw memory d=draws[drawId];
+        if(d.id==0) revert RandomUnavailable();
+        IIslandsEntropy.Request memory req=IIslandsEntropy(entropy).getRequestV2(entropyProvider,d.sequence);
+        if(req.requester!=address(this) || req.provider!=entropyProvider || req.sequenceNumber!=d.sequence) revert RandomRecoveryRequired();
+        return req.callbackStatus;
+    }
+    // Same sequence and original contributions only: Pyth validates the commitments.
+    function recoverRandomMint(uint256 drawId,bytes32 userContribution,bytes32 providerContribution) external nonReentrant {
+        Draw memory d=draws[drawId];
+        if(d.id==0 || d.ready) revert RandomUnavailable();
+        IIslandsEntropy(entropy).revealWithCallback(entropyProvider,d.sequence,userContribution,providerContribution);
     }
     function withdrawRandomRefund() external nonReentrant {
         uint256 price=randomRefunds[msg.sender];
