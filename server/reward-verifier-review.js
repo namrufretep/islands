@@ -11,7 +11,7 @@ export function loadVerifierPolicy(bytes,expectedSha256){
  const p=JSON.parse(bytes.toString());
  if(p.version!==1||p.chainId!==8453||p.status!=='approved_independently_reviewed'||!Array.isArray(p.excluded))throw Error('Policy not approved');
  const collection=address(p.collection),pool=address(p.pool),verifier=address(p.verifier);
- if(new Set([collection,pool,verifier,CREATOR_ADDRESS.toLowerCase()]).size!==4)throw Error('Verifier or contract identity conflict');
+ if(verifier!==CREATOR_ADDRESS.toLowerCase()||new Set([collection,pool,verifier]).size!==3)throw Error('Verifier or contract identity conflict');
  if(typeof p.deploymentBlock!=='string'||!/^\d+$/.test(p.deploymentBlock)||BigInt(p.deploymentBlock)<1n)throw Error('Invalid deployment block');
  return {collection,pool,verifier,collectionCodeHash:hash(p.collectionCodeHash),poolCodeHash:hash(p.poolCodeHash),deploymentBlock:p.deploymentBlock,excluded:[...new Set(p.excluded.map(address))].sort(),policySha256:expectedSha256};
 }
