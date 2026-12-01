@@ -1,0 +1,178 @@
+{
+  "id": "000433",
+  "letter": "A",
+  "name": "Amami Ōshima",
+  "slug": "amamioshima",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Amami Islands",
+  "reference": [
+    129.33333,
+    28.25
+  ],
+  "source_id": "geonames:1865354",
+  "source_name": "Amami Ōshima",
+  "source_reference": [
+    129.33333,
+    28.25
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "East China Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Amami",
+  "largest_settlement_evidence": {
+    "name": "Amami",
+    "country": "JP",
+    "lon": 129.49379,
+    "lat": 28.3769,
+    "population": 41390,
+    "source": "https://www.geonames.org/7303145"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2251,
+  "area_km2": 730.6484746838455,
+  "gshhg_area_km2": 730.6484746838455,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#74604b",
+        "#b49976",
+        "#e4d3b7"
+      ],
+      "#c7b18b",
+      "Sand and charcoal"
+    ],
+    "S": [
+      [
+        "#25221f",
+        "#53483b",
+        "#a18d72",
+        "#d1bca0"
+      ],
+      "#1e1d1b",
+      "Sand and charcoal"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 029",
+    "S": "Mineral Background 030"
+  },
+  "color_families": {
+    "N": "Sand and charcoal",
+    "S": "Sand and charcoal"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 13
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -92.4171142578125,
+  "max_land_elevation_m": 1508.218017578125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/879/426.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/879/427.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/879/428.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/880/426.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/880/427.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/880/428.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/881/426.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/881/427.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/881/428.tif"
+  ],
+  "resolution_m": 132.46812486394566,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=28.25 +lon_0=129.33333 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -19573.748644372474,
+    -15649.70656021617,
+    38076.379296416686,
+    31217.984574622034
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 33.117031215986415,
+  "artwork_print_scale_denominator": 391146.0379840915,
+  "color_mood": "Sand and charcoal",
+  "background": "#c7b18b",
+  "background_name": "Mineral Background 029",
+  "color_family": "Sand and charcoal",
+  "palette": [
+    "#74604b",
+    "#b49976",
+    "#e4d3b7"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 48,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -12,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "dd14ca98b1e96d9de31096a3cee95f5ae13c9e8555a105c9b9077ef0bcf3d74f",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#74604b",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_revision": "bouvet-reference-3.4px",
+  "previous_artwork_sha256": "e05659a597cfc58622be98a88f723dce13283b95d36fa14bbf639395eb6b9975",
+  "coastal_rim_changed_pixels": 38642
+}

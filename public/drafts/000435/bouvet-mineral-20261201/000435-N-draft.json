@@ -1,0 +1,165 @@
+{
+  "id": "000435",
+  "letter": "U",
+  "name": "Ulva Island (New Zealand)",
+  "slug": "ulvaislandnewzealand",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "NZ",
+  "country": "New Zealand",
+  "region": "Southland",
+  "reference": [
+    168.13009,
+    -46.92843
+  ],
+  "source_id": "geonames:6203348",
+  "source_name": "Ulva Island",
+  "source_reference": [
+    168.13009,
+    -46.92843
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Paterson Inlet",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 89,
+  "area_km2": 3.0556828430671823,
+  "gshhg_area_km2": 3.0556828430671823,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#364b35",
+        "#829778",
+        "#d1dbb9"
+      ],
+      "#cbd5ba",
+      "Soft moss"
+    ],
+    "S": [
+      [
+        "#202e23",
+        "#516f4a",
+        "#91b482"
+      ],
+      "#3e503b",
+      "Soft moss"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 033",
+    "S": "Mineral Background 034"
+  },
+  "color_families": {
+    "N": "Soft moss",
+    "S": "Soft moss"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 9
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -5.283669948577881,
+  "max_land_elevation_m": 69.0,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3960/2653.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3960/2654.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3961/2653.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/3961/2654.tif"
+  ],
+  "resolution_m": 8.330961255272946,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-46.92843 +lon_0=168.13009 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -1441.198000733577,
+    -1153.4965080375994,
+    2184.436337561209,
+    517.1587995236763
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 2.0827403138182365,
+  "artwork_print_scale_denominator": 24599.295045097282,
+  "color_mood": "Soft moss",
+  "background": "#cbd5ba",
+  "background_name": "Mineral Background 033",
+  "color_family": "Soft moss",
+  "palette": [
+    "#364b35",
+    "#829778",
+    "#d1dbb9"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "top",
+    "azimuth_degrees": 0,
+    "elevation_degrees": 53,
+    "shadow_distance_px": 8,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.0,
+      -1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "8cd87a203fd05d8426971d648356a5f344a8c3041584eceeb218df201150e888",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#364b35",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_revision": "bouvet-reference-3.4px",
+  "previous_artwork_sha256": "0732a5862323272456571bb145b3c64a3a2dc916d899f63cb57483d9acf119ac",
+  "coastal_rim_changed_pixels": 21356
+}

@@ -1,0 +1,91 @@
+{
+  "id": "000423",
+  "letter": "P",
+  "name": "Patmos",
+  "slug": "patmos",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Dodecanese",
+  "reference": [
+    26.54803,
+    37.33199
+  ],
+  "source_id": "geonames:255687",
+  "source_name": "Nisí Pátmos",
+  "source_reference": [
+    26.54803,
+    37.33199
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Skála",
+  "largest_settlement_evidence": {
+    "name": "Skála",
+    "country": "GR",
+    "lon": 26.543,
+    "lat": 37.32218,
+    "population": 1747,
+    "source": "https://www.geonames.org/253737"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 432,
+  "area_km2": 37.51149560080998,
+  "gshhg_area_km2": 37.51149560080998,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#a58c57",
+        "#d9c18c",
+        "#f8efc5"
+      ],
+      "#d9d3a9",
+      "Ivory and honey"
+    ],
+    "S": [
+      [
+        "#97835b",
+        "#d8c49e",
+        "#f5e8ca"
+      ],
+      "#fbf1da",
+      "Ivory and honey"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 009",
+    "S": "Mineral Background 010"
+  },
+  "color_families": {
+    "N": "Ivory and honey",
+    "S": "Ivory and honey"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 9
+    }
+  }
+}

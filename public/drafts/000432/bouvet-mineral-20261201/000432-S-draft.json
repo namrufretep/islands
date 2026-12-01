@@ -1,0 +1,185 @@
+{
+  "id": "000432",
+  "letter": "T",
+  "name": "Tanegashima",
+  "slug": "tanegashima",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Ōsumi Islands",
+  "reference": [
+    130.9954,
+    30.59488
+  ],
+  "source_id": "geonames:1850687",
+  "source_name": "Tanega Shima",
+  "source_reference": [
+    130.9954,
+    30.59488
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "East China Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Nishinoomote",
+  "largest_settlement_evidence": {
+    "name": "Nishinoomote",
+    "country": "JP",
+    "lon": 131.0,
+    "lat": 30.73333,
+    "population": 17832,
+    "source": "https://www.geonames.org/1855203"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 934,
+  "area_km2": 455.4812948190849,
+  "gshhg_area_km2": 455.4812948190849,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4c254c",
+        "#8e548b",
+        "#c59ec1",
+        "#f1d9e8"
+      ],
+      "#e3d8c5",
+      "Plum and lavender"
+    ],
+    "S": [
+      [
+        "#321a36",
+        "#744573",
+        "#bc83ae"
+      ],
+      "#573047",
+      "Plum and lavender"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 027",
+    "S": "Mineral Background 028"
+  },
+  "color_families": {
+    "N": "Plum and lavender",
+    "S": "Plum and lavender"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 11
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -30.745845794677734,
+  "max_land_elevation_m": 277.2013854980469,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1767/839.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1767/840.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1767/841.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1767/842.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1768/839.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1768/840.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1768/841.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1768/842.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1769/839.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1769/840.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1769/841.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1769/842.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1770/839.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1770/840.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1770/841.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1770/842.tif"
+  ],
+  "resolution_m": 126.53324665834865,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=30.59488 +lon_0=130.9954 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -14165.84850766712,
+    -27844.302690529228,
+    8459.658958865954,
+    27222.966255184103
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 31.63331166458716,
+  "artwork_print_scale_denominator": 373621.7913140216,
+  "color_mood": "Plum and lavender",
+  "background": "#573047",
+  "background_name": "Mineral Background 028",
+  "color_family": "Plum and lavender",
+  "palette": [
+    "#321a36",
+    "#744573",
+    "#bc83ae"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 41,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -11
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "bf63af76eadedd00663b08f4012a49aad380f77b0266d394948312923fd47235",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#321a36",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_revision": "bouvet-reference-3.4px",
+  "previous_artwork_sha256": "e32c534e819da8697b833933e9d11645735341fb731caf13b304dc1ef5b4859c",
+  "coastal_rim_changed_pixels": 17816
+}

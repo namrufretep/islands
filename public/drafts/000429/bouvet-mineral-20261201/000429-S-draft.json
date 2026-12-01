@@ -1,0 +1,175 @@
+{
+  "id": "000429",
+  "letter": "K",
+  "name": "Kea",
+  "slug": "kea",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Cyclades",
+  "reference": [
+    24.332,
+    37.61355
+  ],
+  "source_id": "geonames:260347",
+  "source_name": "Nisí Kéa",
+  "source_reference": [
+    24.332,
+    37.61355
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Kéa",
+  "largest_settlement_evidence": {
+    "name": "Kéa",
+    "country": "GR",
+    "lon": 24.35,
+    "lat": 37.63333,
+    "population": 0,
+    "source": "https://www.geonames.org/260348"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 492,
+  "area_km2": 135.60405591876315,
+  "gshhg_area_km2": 135.60405591876315,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#603123",
+        "#ad5941",
+        "#d99065",
+        "#f2ceb0"
+      ],
+      "#a9c5ba",
+      "Terracotta clay"
+    ],
+    "S": [
+      [
+        "#653a31",
+        "#b36e59",
+        "#e6b39a"
+      ],
+      "#e0a293",
+      "Terracotta clay"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 021",
+    "S": "Mineral Background 022"
+  },
+  "color_families": {
+    "N": "Terracotta clay",
+    "S": "Terracotta clay"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 13
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -25.574081420898438,
+  "max_land_elevation_m": 559.18798828125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1161/792.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1161/793.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1162/792.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1162/793.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1163/792.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1163/793.tif"
+  ],
+  "resolution_m": 42.50962648112536,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=37.61355 +lon_0=24.332 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -6104.238831787284,
+    -10246.053368167763,
+    6917.6175024602,
+    8254.136076417992
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 10.62740662028134,
+  "artwork_print_scale_denominator": 125520.55063324417,
+  "color_mood": "Terracotta clay",
+  "background": "#e0a293",
+  "background_name": "Mineral Background 022",
+  "color_family": "Terracotta clay",
+  "palette": [
+    "#653a31",
+    "#b36e59",
+    "#e6b39a"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 45,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -9,
+      -9
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "bf9e8e1174ba2271a0bdacff42db9938b4d242850a55c56762132f21c8b04ac6",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#653a31",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 3,
+  "palette_with_background_count": 4,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_revision": "bouvet-reference-3.4px",
+  "previous_artwork_sha256": "5fa9a0801de88eb31df31b24b994ecf71767c2a8786022c34c466cdb42727a57",
+  "coastal_rim_changed_pixels": 25046
+}

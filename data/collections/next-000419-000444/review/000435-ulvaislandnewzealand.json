@@ -1,0 +1,84 @@
+{
+  "id": "000435",
+  "letter": "U",
+  "name": "Ulva Island (New Zealand)",
+  "slug": "ulvaislandnewzealand",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "NZ",
+  "country": "New Zealand",
+  "region": "Southland",
+  "reference": [
+    168.13009,
+    -46.92843
+  ],
+  "source_id": "geonames:6203348",
+  "source_name": "Ulva Island",
+  "source_reference": [
+    168.13009,
+    -46.92843
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Paterson Inlet",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 89,
+  "area_km2": 3.0556828430671823,
+  "gshhg_area_km2": 3.0556828430671823,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#364b35",
+        "#829778",
+        "#d1dbb9"
+      ],
+      "#cbd5ba",
+      "Soft moss"
+    ],
+    "S": [
+      [
+        "#202e23",
+        "#516f4a",
+        "#91b482"
+      ],
+      "#3e503b",
+      "Soft moss"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 033",
+    "S": "Mineral Background 034"
+  },
+  "color_families": {
+    "N": "Soft moss",
+    "S": "Soft moss"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 9
+    }
+  }
+}

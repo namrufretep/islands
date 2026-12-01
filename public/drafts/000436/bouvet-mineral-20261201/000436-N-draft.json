@@ -1,0 +1,182 @@
+{
+  "id": "000436",
+  "letter": "K",
+  "name": "King Island",
+  "slug": "kingisland",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "AU",
+  "country": "Australia",
+  "region": "Tasmania",
+  "reference": [
+    143.98647,
+    -39.87628
+  ],
+  "source_id": "geonames:2161357",
+  "source_name": "King Island",
+  "source_reference": [
+    143.98647,
+    -39.87628
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bass Strait",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Currie",
+  "largest_settlement_evidence": {
+    "name": "Currie",
+    "country": "AU",
+    "lon": 143.85385,
+    "lat": -39.92976,
+    "population": 659,
+    "source": "https://www.geonames.org/2169638"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1151,
+  "area_km2": 1109.6360161163393,
+  "gshhg_area_km2": 1109.6360161163393,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#103940",
+        "#276a71",
+        "#72a8a7",
+        "#bfd7c7"
+      ],
+      "#b9a2a0",
+      "Petrol stone"
+    ],
+    "S": [
+      [
+        "#092c32",
+        "#1b5962",
+        "#59949a"
+      ],
+      "#11383c",
+      "Petrol stone"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 035",
+    "S": "Mineral Background 036"
+  },
+  "color_families": {
+    "N": "Petrol stone",
+    "S": "Petrol stone"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 11
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -42.348854064941406,
+  "max_land_elevation_m": 161.7122344970703,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/920/634.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/920/635.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/920/636.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/920/637.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/921/634.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/921/635.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/921/636.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/921/637.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/922/634.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/922/635.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/922/636.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/922/637.tif"
+  ],
+  "resolution_m": 147.75688171254475,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-39.87628 +lon_0=143.98647 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -12774.524260727785,
+    -31457.848787493484,
+    13659.215931770852,
+    32845.94613380599
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 36.93922042813619,
+  "artwork_print_scale_denominator": 436290.0050567267,
+  "color_mood": "Petrol stone",
+  "background": "#b9a2a0",
+  "background_name": "Mineral Background 035",
+  "color_family": "Petrol stone",
+  "palette": [
+    "#103940",
+    "#276a71",
+    "#72a8a7",
+    "#bfd7c7"
+  ],
+  "art_version": "4.9-bouvet-mineral",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 44,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -7,
+      -7
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "81fd0e2b80632802cbdce61ec34f070215c3daebe3e032e52642e3dd9a66fe16",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#103940",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Single continuous mineral tonal field; soft transitions; original Bouvet reference",
+  "coastal_rim_opacity": 1.0,
+  "coastal_rim_revision": "bouvet-reference-3.4px",
+  "previous_artwork_sha256": "3f9a10abb8373a93f5e9bf2c81258ebc790a21d7eb2fff0f160007f4089f3179",
+  "coastal_rim_changed_pixels": 19636
+}

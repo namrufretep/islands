@@ -1,0 +1,92 @@
+{
+  "id": "000424",
+  "letter": "S",
+  "name": "Skopelos",
+  "slug": "skopelos",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "GR",
+  "country": "Greece",
+  "region": "Northern Sporades",
+  "reference": [
+    23.68639,
+    39.12917
+  ],
+  "source_id": "geonames:253580",
+  "source_name": "Nisí Skópelos",
+  "source_reference": [
+    23.68639,
+    39.12917
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Aegean Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Skópelos",
+  "largest_settlement_evidence": {
+    "name": "Skópelos",
+    "country": "GR",
+    "lon": 23.72686,
+    "lat": 39.12144,
+    "population": 2886,
+    "source": "https://www.geonames.org/253581"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 378,
+  "area_km2": 98.72721111851033,
+  "gshhg_area_km2": 98.72721111851033,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4c192a",
+        "#952d48",
+        "#c96775",
+        "#edc0b9"
+      ],
+      "#b0c9d4",
+      "Crimson stone"
+    ],
+    "S": [
+      [
+        "#371a2a",
+        "#6f3049",
+        "#bb7b8b"
+      ],
+      "#352933",
+      "Crimson stone"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 011",
+    "S": "Mineral Background 012"
+  },
+  "color_families": {
+    "N": "Crimson stone",
+    "S": "Crimson stone"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 11
+    }
+  }
+}

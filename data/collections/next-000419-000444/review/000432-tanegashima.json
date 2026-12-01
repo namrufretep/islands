@@ -1,0 +1,92 @@
+{
+  "id": "000432",
+  "letter": "T",
+  "name": "Tanegashima",
+  "slug": "tanegashima",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Ōsumi Islands",
+  "reference": [
+    130.9954,
+    30.59488
+  ],
+  "source_id": "geonames:1850687",
+  "source_name": "Tanega Shima",
+  "source_reference": [
+    130.9954,
+    30.59488
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "East China Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Nishinoomote",
+  "largest_settlement_evidence": {
+    "name": "Nishinoomote",
+    "country": "JP",
+    "lon": 131.0,
+    "lat": 30.73333,
+    "population": 17832,
+    "source": "https://www.geonames.org/1855203"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 934,
+  "area_km2": 455.4812948190849,
+  "gshhg_area_km2": 455.4812948190849,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#4c254c",
+        "#8e548b",
+        "#c59ec1",
+        "#f1d9e8"
+      ],
+      "#e3d8c5",
+      "Plum and lavender"
+    ],
+    "S": [
+      [
+        "#321a36",
+        "#744573",
+        "#bc83ae"
+      ],
+      "#573047",
+      "Plum and lavender"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 027",
+    "S": "Mineral Background 028"
+  },
+  "color_families": {
+    "N": "Plum and lavender",
+    "S": "Plum and lavender"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 11
+    }
+  }
+}

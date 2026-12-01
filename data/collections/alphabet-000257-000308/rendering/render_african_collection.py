@@ -140,6 +140,9 @@ for c in configs:
    if hi-lo<.025:raise RuntimeError('Insufficient broad relief contrast: '+c['name'])
    tone=np.clip((lighting-lo)/(hi-lo),0,1)
    tone=tone*tone*(3-2*tone)
+   if a.edition_dir.startswith("bouvet-mineral"):
+    # Broad, restrained transitions; preserve the physical coastline separately.
+    tone=.04+.92*gaussian_filter(tone,1.8)
   else:
    lighting=gaussian_filter(.68*hill+.32*elevation,4)
    lo,hi=np.percentile(lighting[land],[3,97]);tone=np.clip((lighting-lo)/max(hi-lo,.025),0,1)
@@ -166,14 +169,14 @@ for c in configs:
   shadow=Image.new('RGBA',(2048,2048),tuple(np.maximum(hexrgb(background)*.36,8).astype('uint8'))+(0,));shadow.putalpha(blurred)
   offset=shadow_offset(design['azimuth_degrees'],design['shadow_distance_px']) if a.variable_lighting else (4,7) if a.style=='bouvet-original' else (11,19)
   canvas.alpha_composite(shadow,dest=offset)
-  if a.smooth_coast:art=Image.composite(Image.new('RGB',art.size,darkest(palette)),art,inner_rim(current_alpha))
+  if a.smooth_coast:art=Image.composite(Image.new('RGB',art.size,darkest(palette)),art,inner_rim(current_alpha,width=3.4,opacity=1.0) if a.edition_dir.startswith('bouvet-mineral') else inner_rim(current_alpha))
   art=art.convert('RGBA');art.putalpha(current_alpha);canvas.alpha_composite(art)
   if current_water:
    surface=Image.new('RGBA',(2048,2048),tuple(np.clip(hexrgb(background)*.96,0,255).astype('uint8'))+(255,));surface.putalpha(current_water);canvas.alpha_composite(surface)
   stem=out/(c['id']+'-'+edition+'-draft');png=stem.with_suffix('.png');canvas.convert('RGB').save(png,dpi=(300,300),optimize=True)
   metadata={**c,**validation,'id':c['id'],'edition':edition,'orientation_degrees':angle,'status':'verified_coastline','source':c['coastline_source'],'projection':crs,'bounds_m':[x0,y0,x1,y1],'canvas_px':2048,'dpi_target':300,'artwork_extent_px':1740.8,'artwork_meters_per_pixel':full/2048,'artwork_print_scale_denominator':full/2048*300/.0254,'color_mood':mood,'background':background,'background_name':c['background_names'][edition],'color_family':c['color_families'][edition],'palette':palette,'art_version':'4.5-alphabet' if a.edition_dir.startswith('alphabet') else '4.4-africa','art_status':'experimental_draft','terrain_guided':True,'whole_island_terrain':True,'surface_finish':'bouvet_wash','surface_model':'Soft Stone: continuous rounded mineral relief from physical shoreline and public elevation','lighting':{'screen_direction':'upper_left','elevation_degrees':45,'shared_surface':True},'political_boundaries':False,'attribution':('GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles'+('; © OpenStreetMap contributors, ODbL' if any('openstreetmap.org' in url for url in c.get('water_sources',[])) else '')) if a.edition_dir.startswith('alphabet') else '© OpenStreetMap contributors, ODbL; GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; Mapzen elevation tiles','artwork_sha256':hashlib.sha256(png.read_bytes()).hexdigest(),'geography_note':'Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.'}
   metadata['render_style']=a.style
-  if a.smooth_coast:metadata.update(smooth_coast=True,coastal_mask_supersample=4,coastal_rounding_max_px=6,coastal_rim_width_px=1.8,coastal_rim_color=darkest(palette))
+  if a.smooth_coast:metadata.update(smooth_coast=True,coastal_mask_supersample=4,coastal_rounding_max_px=6,coastal_rim_width_px=3.4 if a.edition_dir.startswith('bouvet-mineral') else 1.8,coastal_rim_color=darkest(palette))
   if a.style=='bouvet-original':
    metadata.update(art_version='4.6-bouvet',surface_finish='bouvet_original',surface_model='Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome',style_reference={'island_id':'000001','art_version':'3.8','reference':'Bouvetøya original North-Up and South-Up'},shadow_opacity=shadow_opacity)
    metadata['attribution']='GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles'
@@ -182,6 +185,8 @@ for c in configs:
    metadata['lighting']={**design,'shared_surface':True,'azimuth_convention':'clockwise from screen top','horizontal_light_vector':[lx,ly],'shadow_offset_px':list(offset),'consistent_relief_and_cast_shadow':True}
   if c.get('chromatic_design'):
    metadata.update(art_version='4.8-bouvet-chromatic',chromatic_model_revision=3,chromatic_design=c['chromatic_design'][edition],palette_stop_count=len(palette),colour_model='Continuous spatial/terrain colour field; directional sculptural light applied independently',chromatic_artistic_field=True)
+  if a.edition_dir.startswith('bouvet-mineral'):
+   metadata.update(art_version='4.9-bouvet-mineral',palette_stop_count=len(palette),palette_with_background_count=len(palette)+1,colour_model='Single continuous mineral tonal field; soft transitions; original Bouvet reference')
   stem.with_suffix('.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
   print(c['id'],c['name'],edition,'rendered',png.stat().st_size,'bytes',flush=True)
  del canvas,art,alpha,terrain,mosaic

@@ -1,0 +1,91 @@
+{
+  "id": "000437",
+  "letter": "M",
+  "name": "Magnetic Island",
+  "slug": "magneticisland",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "AU",
+  "country": "Australia",
+  "region": "Queensland",
+  "reference": [
+    146.83453,
+    -19.13861
+  ],
+  "source_id": "geonames:2159112",
+  "source_name": "Magnetic Island",
+  "source_reference": [
+    146.83453,
+    -19.13861
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Coral Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Magnetic Island",
+  "largest_settlement_evidence": {
+    "name": "Magnetic Island",
+    "country": "AU",
+    "lon": 146.8485,
+    "lat": -19.15514,
+    "population": 2107,
+    "source": "https://www.geonames.org/7303211"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 201,
+  "area_km2": 55.82579889926376,
+  "gshhg_area_km2": 55.82579889926376,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#a25950",
+        "#df9681",
+        "#f5d2b2"
+      ],
+      "#f1d0bb",
+      "Coral and peach"
+    ],
+    "S": [
+      [
+        "#65353d",
+        "#b56b67",
+        "#f0b0a1"
+      ],
+      "#412c38",
+      "Coral and peach"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 037",
+    "S": "Mineral Background 038"
+  },
+  "color_families": {
+    "N": "Coral and peach",
+    "S": "Coral and peach"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 58,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 13
+    }
+  }
+}

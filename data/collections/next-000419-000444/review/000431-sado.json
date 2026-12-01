@@ -1,0 +1,91 @@
+{
+  "id": "000431",
+  "letter": "S",
+  "name": "Sado",
+  "slug": "sado",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "JP",
+  "country": "Japan",
+  "region": "Niigata",
+  "reference": [
+    138.39464,
+    38.02447
+  ],
+  "source_id": "geonames:1853314",
+  "source_name": "Sadoga Shima",
+  "source_reference": [
+    138.39464,
+    38.02447
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Sea of Japan",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Sado",
+  "largest_settlement_evidence": {
+    "name": "Sado",
+    "country": "JP",
+    "lon": 138.35931,
+    "lat": 38.02496,
+    "population": 51492,
+    "source": "https://www.geonames.org/6825492"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1289,
+  "area_km2": 864.7217308090737,
+  "gshhg_area_km2": 864.7217308090737,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#13496b",
+        "#1d8dbb",
+        "#8fd1ea"
+      ],
+      "#f2d2b5",
+      "Cerulean enamel"
+    ],
+    "S": [
+      [
+        "#255776",
+        "#589fc1",
+        "#bcdeee"
+      ],
+      "#c3dcec",
+      "Cerulean enamel"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 025",
+    "S": "Mineral Background 026"
+  },
+  "color_families": {
+    "N": "Cerulean enamel",
+    "S": "Cerulean enamel"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 9
+    }
+  }
+}

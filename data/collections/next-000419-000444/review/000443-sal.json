@@ -1,0 +1,91 @@
+{
+  "id": "000443",
+  "letter": "S",
+  "name": "Sal",
+  "slug": "sal",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "CV",
+  "country": "Cabo Verde",
+  "region": "Barlavento Islands",
+  "reference": [
+    -22.92688,
+    16.74792
+  ],
+  "source_id": "geonames:3374248",
+  "source_name": "Sal Island",
+  "source_reference": [
+    -22.92688,
+    16.74792
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Espargos",
+  "largest_settlement_evidence": {
+    "name": "Espargos",
+    "country": "CV",
+    "lon": -22.9446,
+    "lat": 16.75524,
+    "population": 24500,
+    "source": "https://www.geonames.org/8521418"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 518,
+  "area_km2": 225.8278042439331,
+  "gshhg_area_km2": 225.8278042439331,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#252c21",
+        "#4f5941",
+        "#82916b"
+      ],
+      "#444738",
+      "Basalt olive"
+    ],
+    "S": [
+      [
+        "#4d5535",
+        "#93966b",
+        "#d9d9a6"
+      ],
+      "#b6b28a",
+      "Basalt olive"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 049",
+    "S": "Mineral Background 050"
+  },
+  "color_families": {
+    "N": "Basalt olive",
+    "S": "Basalt olive"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 9
+    }
+  }
+}

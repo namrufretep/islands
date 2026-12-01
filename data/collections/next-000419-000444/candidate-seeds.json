@@ -1,0 +1,563 @@
+[
+  {
+    "id": "000419",
+    "name": "Alonnisos",
+    "aliases": [
+      "Alonissos",
+      "Nisos Alonnisos",
+      "Nisos Alonissos",
+      "Nisí Alónnisos"
+    ],
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Northern Sporades",
+    "water": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      23.9,
+      39.2
+    ],
+    "area_range": [
+      45,
+      90
+    ]
+  },
+  {
+    "id": "000420",
+    "name": "Astypalaia",
+    "aliases": [
+      "Astypalea",
+      "Astipalea",
+      "Nisos Astypalaia",
+      "Nisí Astypálaia"
+    ],
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Dodecanese",
+    "water": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      26.35,
+      36.57
+    ],
+    "area_range": [
+      70,
+      130
+    ]
+  },
+  {
+    "id": "000421",
+    "name": "Karpathos",
+    "aliases": [
+      "Nisos Karpathos",
+      "Karpathos Island",
+      "Nisí Kárpathos"
+    ],
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Dodecanese",
+    "water": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      27.15,
+      35.63
+    ],
+    "area_range": [
+      240,
+      370
+    ]
+  },
+  {
+    "id": "000422",
+    "name": "Kythnos",
+    "aliases": [
+      "Kithnos",
+      "Nisos Kythnos",
+      "Nisos Kithnos",
+      "Nisí Kýthnos"
+    ],
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Cyclades",
+    "water": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      24.4,
+      37.4
+    ],
+    "area_range": [
+      75,
+      125
+    ]
+  },
+  {
+    "id": "000423",
+    "name": "Patmos",
+    "aliases": [
+      "Nisos Patmos",
+      "Patmos Island",
+      "Nisí Pátmos"
+    ],
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Dodecanese",
+    "water": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      26.55,
+      37.31
+    ],
+    "area_range": [
+      25,
+      48
+    ]
+  },
+  {
+    "id": "000424",
+    "name": "Skopelos",
+    "aliases": [
+      "Nisos Skopelos",
+      "Skopelos Island",
+      "Nisí Skópelos"
+    ],
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Northern Sporades",
+    "water": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      23.7,
+      39.11
+    ],
+    "area_range": [
+      70,
+      120
+    ]
+  },
+  {
+    "id": "000425",
+    "name": "Senja",
+    "aliases": [
+      "Senja Island"
+    ],
+    "country_code": "NO",
+    "country": "Norway",
+    "region": "Troms",
+    "water": "Norwegian Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      17.45,
+      69.28
+    ],
+    "area_range": [
+      1400,
+      1750
+    ]
+  },
+  {
+    "id": "000426",
+    "name": "Andøya",
+    "aliases": [
+      "Andoy",
+      "Andoya",
+      "Andøy"
+    ],
+    "country_code": "NO",
+    "country": "Norway",
+    "region": "Vesterålen",
+    "water": "Norwegian Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      15.95,
+      69.13
+    ],
+    "area_range": [
+      400,
+      560
+    ]
+  },
+  {
+    "id": "000427",
+    "name": "Langøya (Vesterålen)",
+    "aliases": [
+      "Langoya",
+      "Langøya",
+      "Langøy"
+    ],
+    "country_code": "NO",
+    "country": "Norway",
+    "region": "Vesterålen",
+    "water": "Norwegian Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      14.95,
+      68.79
+    ],
+    "area_range": [
+      750,
+      970
+    ]
+  },
+  {
+    "id": "000428",
+    "name": "Sørøya",
+    "aliases": [
+      "Soroya",
+      "Soroy",
+      "Sørøy"
+    ],
+    "country_code": "NO",
+    "country": "Norway",
+    "region": "Finnmark",
+    "water": "Barents Sea",
+    "ocean": "Arctic Ocean",
+    "reference_seed": [
+      22.5,
+      70.63
+    ],
+    "area_range": [
+      690,
+      950
+    ]
+  },
+  {
+    "id": "000429",
+    "name": "Kea",
+    "aliases": [
+      "Nisí Kéa",
+      "Tzia"
+    ],
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Cyclades",
+    "water": "Aegean Sea",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      24.31,
+      37.61
+    ],
+    "area_range": [
+      90,
+      150
+    ]
+  },
+  {
+    "id": "000430",
+    "name": "Okushiri",
+    "aliases": [
+      "Okushiri To",
+      "Okushiri Jima",
+      "Okushiri Island"
+    ],
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Hokkaidō",
+    "water": "Sea of Japan",
+    "ocean": "Pacific Ocean",
+    "reference_seed": [
+      139.46,
+      42.17
+    ],
+    "area_range": [
+      115,
+      175
+    ]
+  },
+  {
+    "id": "000431",
+    "name": "Sado",
+    "aliases": [
+      "Sado Island",
+      "Sado Shima",
+      "Sado Ga Shima",
+      "Sadogashima"
+    ],
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Niigata",
+    "water": "Sea of Japan",
+    "ocean": "Pacific Ocean",
+    "reference_seed": [
+      138.38,
+      38.04
+    ],
+    "area_range": [
+      740,
+      1000
+    ]
+  },
+  {
+    "id": "000432",
+    "name": "Tanegashima",
+    "aliases": [
+      "Tanega Shima",
+      "Tanegashima Island"
+    ],
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Ōsumi Islands",
+    "water": "East China Sea",
+    "ocean": "Pacific Ocean",
+    "reference_seed": [
+      130.99,
+      30.6
+    ],
+    "area_range": [
+      380,
+      510
+    ]
+  },
+  {
+    "id": "000433",
+    "name": "Amami Ōshima",
+    "aliases": [
+      "Amami O Shima",
+      "Amami Oshima",
+      "Amami O-jima",
+      "Amami Gunto"
+    ],
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Amami Islands",
+    "water": "East China Sea",
+    "ocean": "Pacific Ocean",
+    "reference_seed": [
+      129.35,
+      28.3
+    ],
+    "area_range": [
+      600,
+      820
+    ]
+  },
+  {
+    "id": "000434",
+    "name": "Kumejima",
+    "aliases": [
+      "Kume Jima",
+      "Kume Island",
+      "Kume Shima"
+    ],
+    "country_code": "JP",
+    "country": "Japan",
+    "region": "Okinawa Islands",
+    "water": "East China Sea",
+    "ocean": "Pacific Ocean",
+    "reference_seed": [
+      126.78,
+      26.35
+    ],
+    "area_range": [
+      48,
+      75
+    ]
+  },
+  {
+    "id": "000435",
+    "name": "Ulva Island (New Zealand)",
+    "aliases": [
+      "Ulva Island",
+      "Te Wharawhara"
+    ],
+    "country_code": "NZ",
+    "country": "New Zealand",
+    "region": "Southland",
+    "water": "Paterson Inlet",
+    "ocean": "Pacific Ocean",
+    "reference_seed": [
+      168.12,
+      -46.93
+    ],
+    "area_range": [
+      1.5,
+      4
+    ]
+  },
+  {
+    "id": "000436",
+    "name": "King Island",
+    "aliases": [
+      "King Island Tasmania"
+    ],
+    "country_code": "AU",
+    "country": "Australia",
+    "region": "Tasmania",
+    "water": "Bass Strait",
+    "ocean": "Indian Ocean",
+    "reference_seed": [
+      143.98,
+      -39.9
+    ],
+    "area_range": [
+      900,
+      1300
+    ]
+  },
+  {
+    "id": "000437",
+    "name": "Magnetic Island",
+    "aliases": [
+      "Magnetic Island Queensland",
+      "Yunbenun"
+    ],
+    "country_code": "AU",
+    "country": "Australia",
+    "region": "Queensland",
+    "water": "Coral Sea",
+    "ocean": "Pacific Ocean",
+    "reference_seed": [
+      146.85,
+      -19.13
+    ],
+    "area_range": [
+      40,
+      65
+    ]
+  },
+  {
+    "id": "000438",
+    "name": "Phillip Island (Victoria)",
+    "aliases": [
+      "Phillip Island",
+      "Phillip Island Victoria"
+    ],
+    "country_code": "AU",
+    "country": "Australia",
+    "region": "Victoria",
+    "water": "Bass Strait",
+    "ocean": "Indian Ocean",
+    "reference_seed": [
+      145.22,
+      -38.49
+    ],
+    "area_range": [
+      80,
+      125
+    ]
+  },
+  {
+    "id": "000439",
+    "name": "Maria Island",
+    "aliases": [
+      "Maria Island Tasmania"
+    ],
+    "country_code": "AU",
+    "country": "Australia",
+    "region": "Tasmania",
+    "water": "Tasman Sea",
+    "ocean": "Pacific Ocean",
+    "reference_seed": [
+      148.05,
+      -42.65
+    ],
+    "area_range": [
+      95,
+      145
+    ]
+  },
+  {
+    "id": "000440",
+    "name": "Fuerteventura",
+    "aliases": [
+      "Isla de Fuerteventura"
+    ],
+    "country_code": "ES",
+    "country": "Spain",
+    "region": "Canary Islands",
+    "water": "North Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      -14.05,
+      28.42
+    ],
+    "area_range": [
+      1500,
+      1850
+    ]
+  },
+  {
+    "id": "000441",
+    "name": "Lanzarote",
+    "aliases": [
+      "Isla de Lanzarote"
+    ],
+    "country_code": "ES",
+    "country": "Spain",
+    "region": "Canary Islands",
+    "water": "North Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      -13.62,
+      29.03
+    ],
+    "area_range": [
+      720,
+      950
+    ]
+  },
+  {
+    "id": "000442",
+    "name": "La Graciosa (Canary Islands)",
+    "aliases": [
+      "Isla de La Graciosa",
+      "Graciosa",
+      "La Graciosa"
+    ],
+    "country_code": "ES",
+    "country": "Spain",
+    "region": "Canary Islands",
+    "water": "North Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      -13.51,
+      29.25
+    ],
+    "area_range": [
+      22,
+      38
+    ]
+  },
+  {
+    "id": "000443",
+    "name": "Sal",
+    "aliases": [
+      "Ilha do Sal",
+      "Sal Island"
+    ],
+    "country_code": "CV",
+    "country": "Cabo Verde",
+    "region": "Barlavento Islands",
+    "water": "North Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      -22.94,
+      16.75
+    ],
+    "area_range": [
+      170,
+      260
+    ]
+  },
+  {
+    "id": "000444",
+    "name": "Boa Vista",
+    "aliases": [
+      "Ilha da Boa Vista",
+      "Boavista",
+      "Boa Vista Island"
+    ],
+    "country_code": "CV",
+    "country": "Cabo Verde",
+    "region": "Barlavento Islands",
+    "water": "North Atlantic Ocean",
+    "ocean": "Atlantic Ocean",
+    "reference_seed": [
+      -22.8,
+      16.1
+    ],
+    "area_range": [
+      530,
+      700
+    ]
+  }
+]

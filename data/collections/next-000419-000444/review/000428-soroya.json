@@ -1,0 +1,91 @@
+{
+  "id": "000428",
+  "letter": "S",
+  "name": "Sørøya",
+  "slug": "soroya",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "NO",
+  "country": "Norway",
+  "region": "Finnmark",
+  "reference": [
+    22.79611,
+    70.6
+  ],
+  "source_id": "geonames:777567",
+  "source_name": "Sørøya",
+  "source_reference": [
+    22.79611,
+    70.6
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Barents Sea",
+  "ocean": "Arctic Ocean",
+  "largest_settlement": "Breivikbotn",
+  "largest_settlement_evidence": {
+    "name": "Breivikbotn",
+    "country": "NO",
+    "lon": 22.28712,
+    "lat": 70.58877,
+    "population": 0,
+    "source": "https://www.geonames.org/7626406"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2870,
+  "area_km2": 837.3622946328112,
+  "gshhg_area_km2": 837.3622946328112,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#666b70",
+        "#b6bec3",
+        "#f3f5f4"
+      ],
+      "#efefed",
+      "Snow and graphite"
+    ],
+    "S": [
+      [
+        "#111318",
+        "#333b45",
+        "#67737d"
+      ],
+      "#292a2d",
+      "Snow and graphite"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 019",
+    "S": "Mineral Background 020"
+  },
+  "color_families": {
+    "N": "Snow and graphite",
+    "S": "Snow and graphite"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 11
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "000440",
+  "letter": "F",
+  "name": "Fuerteventura",
+  "slug": "fuerteventura",
+  "collection": "Bouvet Mineral · World Expedition",
+  "country_code": "ES",
+  "country": "Spain",
+  "region": "Canary Islands",
+  "reference": [
+    -14.03074,
+    28.38113
+  ],
+  "source_id": "geonames:2517481",
+  "source_name": "Fuerteventura",
+  "source_reference": [
+    -14.03074,
+    28.38113
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Atlantic Ocean",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Puerto del Rosario",
+  "largest_settlement_evidence": {
+    "name": "Puerto del Rosario",
+    "country": "ES",
+    "lon": -13.86272,
+    "lat": 28.50038,
+    "population": 35667,
+    "source": "https://www.geonames.org/2512186"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 1488,
+  "area_km2": 1659.001555400552,
+  "gshhg_area_km2": 1659.001555400552,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#5d3529",
+        "#a36948",
+        "#d4a47b",
+        "#edce9f"
+      ],
+      "#24494a",
+      "Copper patina"
+    ],
+    "S": [
+      [
+        "#5b402d",
+        "#b67a46",
+        "#e8be8c"
+      ],
+      "#e9c8a9",
+      "Copper patina"
+    ]
+  },
+  "background_names": {
+    "N": "Mineral Background 043",
+    "S": "Mineral Background 044"
+  },
+  "color_families": {
+    "N": "Copper patina",
+    "S": "Copper patina"
+  },
+  "chromatic_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 54,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 11
+    }
+  }
+}
