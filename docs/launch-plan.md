@@ -13,3 +13,5 @@ Initial deployment must be closed: owner/primary proceeds creator wallet, separa
 - Review BaseFriend source and enumeration completeness; configure two RPCs and separate restricted signer, rate limiting, rotation, signed quote tests. Both mint modes remain disabled until configuration approved.
 - Genuine Pyth callback and keeper/recovery test, real paid checkout test in each mode, wallet UX, ownership index/Gallery/Atlas/leaderboards, OpenSea verification and royalty enforcement review.
 - No production payment or deployment in this preparation. No private key in chat or browser. CHEERS payment is deferred.
+
+The actual deployment interface is now separated from read-only review at /deploy-review/deploy.html. Its release gate remains blocked pending independent review and owner release. The wallet must explicitly confirm a single creation transaction; receipt and two-RPC verification precede all configuration.
