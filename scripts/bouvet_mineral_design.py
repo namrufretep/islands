@@ -1,46 +1,428 @@
-"""Restrained mineral palettes inspired by original Bouvetøya.
-3–6 island pigment stops plus one distinct background = at most seven.
-Hue follows a narrow mineral range, never a competing spatial rainbow field.
+"""Bouvet structure, intentionally individual art direction; one chromatic accent island.
+Each artwork uses 3–6 island pigments plus one background; interpolation remains continuous.
 """
-import colorsys
-# 52 distinct, deliberately curated screen backgrounds, alternating dark/light.
-BACKGROUNDS="""#cedbdb #252630 #d5c7b1 #243b3a #c9c4ce #4b3038 #abb8ad #182a39
-#eee3d7 #54483a #b8c5d5 #2b3a28 #d8c6c2 #1e2731 #b0a49a #665a70
-#e4e6d9 #353c47 #8c9f9e #3b2526 #d2d2bd #263c4d #c1a8a0 #1b312a
-#d3d9e3 #524430 #eee8df #30363c #b4a1b9 #26302e #d1bc99 #42354c
-#bacfc5 #1e243b #d9cdbf #544743 #a9bacd #2c423b #e1d6e5 #3c3031
-#c2b9a2 #152c39 #d6e1d5 #4b3b56 #a3a4a8 #413c2c #e4d7bf #29384a
-#b9ccce #533b2e #dfc3bb #202d35""".split()
-# base hue, hue drift across a gradient, saturation, low/high luminosity, name.
-PROFILES=[
-(186,10,.36,.19,.80,"Glacial turquoise"),(27,8,.25,.19,.72,"Volcanic ash"),
-(35,12,.28,.43,.89,"Limestone"),(212,-12,.27,.12,.49,"Midnight slate"),
-(350,12,.26,.23,.70,"Rose quartz"),(105,-20,.19,.28,.80,"Lichen"),
-(230,13,.30,.24,.77,"Blue shale"),(39,-13,.43,.27,.78,"Amber"),
-(0,0,.03,.44,.92,"Pale marble"),(270,16,.22,.11,.45,"Smoky amethyst"),
-(155,12,.34,.18,.72,"Jade"),(19,12,.35,.21,.76,"Copper stone"),
-(195,-15,.16,.28,.80,"Silver mist"),(32,10,.16,.57,.93,"Ivory"),
-(6,-12,.30,.13,.53,"Garnet"),(82,15,.20,.27,.71,"Olive serpentine"),
-(218,8,.31,.16,.64,"Lapis dusk"),(316,-16,.18,.32,.82,"Mauve stone"),
-(24,18,.27,.33,.84,"Sandstone"),(169,17,.21,.12,.53,"Deep soapstone"),
-(0,0,.04,.16,.58,"Graphite"),(202,-8,.29,.45,.90,"Glacier blue"),
-(52,-12,.29,.30,.77,"Ochre"),(280,-12,.15,.22,.63,"Violet ash"),
-(142,12,.22,.47,.87,"Pale celadon"),(15,-8,.24,.10,.46,"Dark jasper")]
-COUNTS=(3,4,3,5,4,6,3,4,5,3,4,3,6)
+ROWS=[
+  [
+    "Aegean porcelain",
+    "#f0e9df",
+    "#f0f3e8",
+    [
+      "#798b83",
+      "#b6c8bd",
+      "#eaf1dd"
+    ],
+    [
+      "#627c91",
+      "#a8c0d0",
+      "#e7edf4"
+    ]
+  ],
+  [
+    "Obsidian ember",
+    "#171920",
+    "#45242d",
+    [
+      "#221b25",
+      "#57313e",
+      "#a44c3d",
+      "#eebc83"
+    ],
+    [
+      "#25191a",
+      "#59332d",
+      "#a9573e",
+      "#d6a56a"
+    ]
+  ],
+  [
+    "Malachite",
+    "#d9c1ad",
+    "#173b30",
+    [
+      "#103f31",
+      "#287653",
+      "#6ba96b",
+      "#c8ddb1"
+    ],
+    [
+      "#0f2b24",
+      "#225b43",
+      "#5e9f71"
+    ]
+  ],
+  [
+    "Ultramarine",
+    "#e7bb67",
+    "#e3d6e8",
+    [
+      "#202454",
+      "#394ca4",
+      "#7198d7",
+      "#c7dcf3"
+    ],
+    [
+      "#242352",
+      "#51458f",
+      "#b2b0dd"
+    ]
+  ],
+  [
+    "Ivory and honey",
+    "#d9d3a9",
+    "#fbf1da",
+    [
+      "#a58c57",
+      "#d9c18c",
+      "#f8efc5"
+    ],
+    [
+      "#97835b",
+      "#d8c49e",
+      "#f5e8ca"
+    ]
+  ],
+  [
+    "Crimson stone",
+    "#b0c9d4",
+    "#352933",
+    [
+      "#4c192a",
+      "#952d48",
+      "#c96775",
+      "#edc0b9"
+    ],
+    [
+      "#371a2a",
+      "#6f3049",
+      "#bb7b8b"
+    ]
+  ],
+  [
+    "Glacial turquoise",
+    "#c5e1df",
+    "#072d3d",
+    [
+      "#185766",
+      "#418a95",
+      "#87c7c5",
+      "#cee5df"
+    ],
+    [
+      "#123747",
+      "#276574",
+      "#6ab5bf"
+    ]
+  ],
+  [
+    "Violet dusk",
+    "#c9b8d7",
+    "#222039",
+    [
+      "#36224d",
+      "#795493",
+      "#b8a0cc"
+    ],
+    [
+      "#20152d",
+      "#4e376a",
+      "#9b76b9",
+      "#d0bdd9"
+    ]
+  ],
+  [
+    "Golden ochre",
+    "#23372d",
+    "#e9d8b0",
+    [
+      "#634019",
+      "#a5762d",
+      "#d5a846",
+      "#f3df9e"
+    ],
+    [
+      "#76551f",
+      "#b18b40",
+      "#ebd387"
+    ]
+  ],
+  [
+    "Snow and graphite",
+    "#efefed",
+    "#292a2d",
+    [
+      "#666b70",
+      "#b6bec3",
+      "#f3f5f4"
+    ],
+    [
+      "#111318",
+      "#333b45",
+      "#67737d"
+    ]
+  ],
+  [
+    "Terracotta clay",
+    "#a9c5ba",
+    "#e0a293",
+    [
+      "#603123",
+      "#ad5941",
+      "#d99065",
+      "#f2ceb0"
+    ],
+    [
+      "#653a31",
+      "#b36e59",
+      "#e6b39a"
+    ]
+  ],
+  [
+    "Lime serpentine",
+    "#343144",
+    "#c4d2a7",
+    [
+      "#344421",
+      "#728d33",
+      "#afc86b",
+      "#e2e8b3"
+    ],
+    [
+      "#455128",
+      "#8ba94c",
+      "#d4e4a5"
+    ]
+  ],
+  [
+    "Cerulean enamel",
+    "#f2d2b5",
+    "#c3dcec",
+    [
+      "#13496b",
+      "#1d8dbb",
+      "#8fd1ea"
+    ],
+    [
+      "#255776",
+      "#589fc1",
+      "#bcdeee"
+    ]
+  ],
+  [
+    "Plum and lavender",
+    "#e3d8c5",
+    "#573047",
+    [
+      "#4c254c",
+      "#8e548b",
+      "#c59ec1",
+      "#f1d9e8"
+    ],
+    [
+      "#321a36",
+      "#744573",
+      "#bc83ae"
+    ]
+  ],
+  [
+    "Sand and charcoal",
+    "#c7b18b",
+    "#1e1d1b",
+    [
+      "#74604b",
+      "#b49976",
+      "#e4d3b7"
+    ],
+    [
+      "#25221f",
+      "#53483b",
+      "#a18d72",
+      "#d1bca0"
+    ]
+  ],
+  [
+    "Saffron",
+    "#27384c",
+    "#e2c47f",
+    [
+      "#744921",
+      "#c8891d",
+      "#e8ba39",
+      "#f9e3a0"
+    ],
+    [
+      "#805b1a",
+      "#c29732",
+      "#f0d477"
+    ]
+  ],
+  [
+    "Soft moss",
+    "#cbd5ba",
+    "#3e503b",
+    [
+      "#364b35",
+      "#829778",
+      "#d1dbb9"
+    ],
+    [
+      "#202e23",
+      "#516f4a",
+      "#91b482"
+    ]
+  ],
+  [
+    "Petrol stone",
+    "#b9a2a0",
+    "#11383c",
+    [
+      "#103940",
+      "#276a71",
+      "#72a8a7",
+      "#bfd7c7"
+    ],
+    [
+      "#092c32",
+      "#1b5962",
+      "#59949a"
+    ]
+  ],
+  [
+    "Coral and peach",
+    "#f1d0bb",
+    "#412c38",
+    [
+      "#a25950",
+      "#df9681",
+      "#f5d2b2"
+    ],
+    [
+      "#65353d",
+      "#b56b67",
+      "#f0b0a1"
+    ]
+  ],
+  [
+    "Cobalt and ink",
+    "#b7c7df",
+    "#182641",
+    [
+      "#1d355d",
+      "#426caa",
+      "#88b2d8",
+      "#d2e3ed"
+    ],
+    [
+      "#111c36",
+      "#304f88",
+      "#829ec9"
+    ]
+  ],
+  [
+    "Pearl and lilac",
+    "#efe1f1",
+    "#c5c6b8",
+    [
+      "#8a7892",
+      "#c3aec9",
+      "#eee4ed"
+    ],
+    [
+      "#77747f",
+      "#aaa4b9",
+      "#e1dbe8"
+    ]
+  ],
+  [
+    "Copper patina",
+    "#24494a",
+    "#e9c8a9",
+    [
+      "#5d3529",
+      "#a36948",
+      "#d4a47b",
+      "#edce9f"
+    ],
+    [
+      "#5b402d",
+      "#b67a46",
+      "#e8be8c"
+    ]
+  ],
+  [
+    "Wine jasper",
+    "#dfc7cf",
+    "#281e25",
+    [
+      "#481c31",
+      "#8b3956",
+      "#b9677c",
+      "#e2aebb"
+    ],
+    [
+      "#251821",
+      "#563042",
+      "#965775"
+    ]
+  ],
+  [
+    "Pale aquamarine",
+    "#cce8e7",
+    "#f3e7d3",
+    [
+      "#639a95",
+      "#a5cdc2",
+      "#e4f0e5"
+    ],
+    [
+      "#5d9c9b",
+      "#9dd7cf",
+      "#e3f3ec"
+    ]
+  ],
+  [
+    "Basalt olive",
+    "#444738",
+    "#b6b28a",
+    [
+      "#252c21",
+      "#4f5941",
+      "#82916b"
+    ],
+    [
+      "#4d5535",
+      "#93966b",
+      "#d9d9a6"
+    ]
+  ],
+  [
+    "Chromatic mineral — one accent island",
+    "#151d35",
+    "#e8c9b6",
+    [
+      "#39204d",
+      "#23549c",
+      "#258f8b",
+      "#9fb966",
+      "#e0a950",
+      "#f8e3b2"
+    ],
+    [
+      "#51234e",
+      "#a3436c",
+      "#cf775b",
+      "#deb753",
+      "#a9d2be",
+      "#e5edf0"
+    ]
+  ]
+]
 DIRECTIONS=["top","upper_right","right","lower_right","bottom","lower_left","left","upper_left"]
 def design(i,e):
+    name,bn,bs,pn,ps=ROWS[i]
     j=2*i+e
-    # Scramble profile order so neighbouring works are not siblings in hue.
-    h,drift,s,lo,hi,name=PROFILES[(j*11+j//26*3)%len(PROFILES)]
-    n=COUNTS[j%len(COUNTS)]
-    palette=[]
-    for k in range(n):
-        t=k/(n-1)
-        hue=(h+drift*t+((j//26)*5))%360
-        sat=s*(1-.28*t)
-        lum=lo+(hi-lo)*t
-        palette.append("#"+"".join(f"{round(v*255):02x}" for v in colorsys.hls_to_rgb(hue/360,lum,sat)))
     az=(i*3+e*5)%8
-    return [palette,BACKGROUNDS[j],name],name,dict(screen_direction=DIRECTIONS[az],azimuth_degrees=45*az,elevation_degrees=39+j%16,shadow_distance_px=8+j%8)
-assert len(BACKGROUNDS)==len(set(BACKGROUNDS))==52
+    return [pn if e==0 else ps,bn if e==0 else bs,name],name,dict(screen_direction=DIRECTIONS[az],azimuth_degrees=45*az,elevation_degrees=36+(j*7)%23,shadow_distance_px=8+j%8)
+backgrounds=[design(i,e)[0][1] for i in range(26) for e in range(2)]
+assert len(backgrounds)==len(set(backgrounds))==52
 assert all(3<=len(design(i,e)[0][0])<=6 for i in range(26) for e in range(2))
+assert len([r for r in ROWS if r[0].startswith("Chromatic")])==1

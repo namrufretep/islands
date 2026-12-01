@@ -1,9 +1,11 @@
-name: Render 26 Bouvet mineral islands
+name: Render 26 Bouvet islands — varied palettes v2
 on:
   push:
     branches: [artworks/000419-000444-bouvet]
     paths:
       - '.github/workflows/render-bouvet-26.yml'
+      - 'scripts/bouvet_mineral_design.py'
+      - 'scripts/prepare_bouvet_26.py'
   workflow_dispatch:
 permissions:
   contents: read

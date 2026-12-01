@@ -111,7 +111,7 @@ def main():
                 return v
             keys={namekey(x) for x in aliases}
             nearby=[r for r in by_cc.get(cc,[]) if r.get("sourceId") not in curated and distance(r,lon,lat)<100]
-            explicit={"000317":"geonames:661485","000329":"geonames:262089","000341":"geonames:253923","000354":"geonames:1643838","000400":"geonames:6631955"}
+            explicit={"000419":"geonames:265262","000420":"geonames:264407","000421":"geonames:260893","000422":"geonames:259706","000423":"geonames:255687","000424":"geonames:253580","000429":"geonames:260347"}
             matches=[r for r in nearby if normal(r["name"]) in aliases or namekey(r["name"]) in keys or r["sourceId"]==explicit.get(ident)]
             if ident in explicit:matches=[r for r in matches if r["sourceId"]==explicit[ident]]
             if not matches:
@@ -150,7 +150,7 @@ def main():
                         if g.distance(Point(x,y))>.025:continue
                         if g.distance(Point(lon,lat))>.08:continue
                         options.append((r,g,[g]))
-            if not options and ident in {"000395","000397","000400","000406","000408","000368","000380","000381","000387","000388","000415","000416"}:
+            if not options and ident in {"000419","000420","000421","000422","000423","000424","000429","000435"}:
                 # Independently supplied seed can identify a polygon when the gazetteer
                 # reference lies offshore. Both points must be near that polygon.
                 frame=gpd.read_file(shape_dir/f"GSHHS_f_L{level}.shp",bbox=(lon-.18,lat-.18,lon+.18,lat+.18))
@@ -210,7 +210,7 @@ def main():
                     meta=json.loads(png.with_suffix(".json").read_text())
                     with Image.open(png) as im:assert im.size==(2048,2048)
                     assert hashlib.sha256(png.read_bytes()).hexdigest()==meta["artwork_sha256"]
-                    assert meta["land_coverage_fraction"]>=.995 and 3<=len(meta["palette"])<=6 and meta["smooth_coast"] and meta["coastal_rim_width_px"]==1.8
+                    assert meta["land_coverage_fraction"]>=.995 and 3<=len(meta["palette"])<=6 and meta["smooth_coast"] and meta["coastal_rim_width_px"]==1.8 and meta["palette_with_background_count"]<=7
             done.append(c);prior.append((name,g));curated.update([r["sourceId"],*source_aliases])
             print(ident,name,"passed",flush=True)
         except Exception as exc:

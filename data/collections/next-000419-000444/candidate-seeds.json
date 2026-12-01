@@ -5,7 +5,8 @@
     "aliases": [
       "Alonissos",
       "Nisos Alonnisos",
-      "Nisos Alonissos"
+      "Nisos Alonissos",
+      "Nisí Alónnisos"
     ],
     "country_code": "GR",
     "country": "Greece",
@@ -27,7 +28,8 @@
     "aliases": [
       "Astypalea",
       "Astipalea",
-      "Nisos Astypalaia"
+      "Nisos Astypalaia",
+      "Nisí Astypálaia"
     ],
     "country_code": "GR",
     "country": "Greece",
@@ -48,7 +50,8 @@
     "name": "Karpathos",
     "aliases": [
       "Nisos Karpathos",
-      "Karpathos Island"
+      "Karpathos Island",
+      "Nisí Kárpathos"
     ],
     "country_code": "GR",
     "country": "Greece",
@@ -70,7 +73,8 @@
     "aliases": [
       "Kithnos",
       "Nisos Kythnos",
-      "Nisos Kithnos"
+      "Nisos Kithnos",
+      "Nisí Kýthnos"
     ],
     "country_code": "GR",
     "country": "Greece",
@@ -91,7 +95,8 @@
     "name": "Patmos",
     "aliases": [
       "Nisos Patmos",
-      "Patmos Island"
+      "Patmos Island",
+      "Nisí Pátmos"
     ],
     "country_code": "GR",
     "country": "Greece",
@@ -112,7 +117,8 @@
     "name": "Skopelos",
     "aliases": [
       "Nisos Skopelos",
-      "Skopelos Island"
+      "Skopelos Island",
+      "Nisí Skópelos"
     ],
     "country_code": "GR",
     "country": "Greece",
@@ -216,25 +222,23 @@
   },
   {
     "id": "000429",
-    "name": "Kvaløya (Troms)",
+    "name": "Kea",
     "aliases": [
-      "Kvaloya",
-      "Kvaloy",
-      "Kvaløya",
-      "Kvaløy"
+      "Nisí Kéa",
+      "Tzia"
     ],
-    "country_code": "NO",
-    "country": "Norway",
-    "region": "Troms",
-    "water": "Norwegian Sea",
+    "country_code": "GR",
+    "country": "Greece",
+    "region": "Cyclades",
+    "water": "Aegean Sea",
     "ocean": "Atlantic Ocean",
     "reference_seed": [
-      18.57,
-      69.66
+      24.31,
+      37.61
     ],
     "area_range": [
-      630,
-      850
+      90,
+      150
     ]
   },
   {
@@ -350,23 +354,23 @@
   },
   {
     "id": "000435",
-    "name": "Stewart Island (Rakiura)",
+    "name": "Ulva Island (New Zealand)",
     "aliases": [
-      "Stewart Island",
-      "Rakiura"
+      "Ulva Island",
+      "Te Wharawhara"
     ],
     "country_code": "NZ",
     "country": "New Zealand",
     "region": "Southland",
-    "water": "Foveaux Strait",
+    "water": "Paterson Inlet",
     "ocean": "Pacific Ocean",
     "reference_seed": [
-      168.05,
-      -47
+      168.12,
+      -46.93
     ],
     "area_range": [
-      1500,
-      2000
+      1.5,
+      4
     ]
   },
   {
