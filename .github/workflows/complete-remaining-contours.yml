@@ -1,4 +1,4 @@
-name: Audit island contours through 000315
+name: Audit island contours through 000316
 on:
   push:
     branches: [main]
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Audit registered island previews 000001 through 000315 only
+      - name: Audit registered island previews 000001 through 000316 only
         run: |
           mkdir -p review-output
           python - <<'PY'
@@ -28,10 +28,10 @@ jobs:
           from pathlib import Path
           source=Path('src/main.js').read_text()
           entries=json.loads(re.search(r'const previewEditions=(.*?);',source).group(1))
-          scoped=[e for e in entries if 1<=int(e['islandId'])<=315]
-          assert len(scoped)==630 and len({e['id'] for e in scoped})==630
-          assert {int(e['islandId']) for e in scoped}==set(range(1,316))
-          for i in range(1,316):
+          scoped=[e for e in entries if 1<=int(e['islandId'])<=316]
+          assert len(scoped)==632 and len({e['id'] for e in scoped})==632
+          assert {int(e['islandId']) for e in scoped}==set(range(1,317))
+          for i in range(1,317):
               assert {e['id'][-1] for e in scoped if int(e['islandId'])==i}=={'N','S'}
           corrected=[]
           for e in scoped:
@@ -43,14 +43,14 @@ jobs:
               assert hashlib.sha256(p.read_bytes()).hexdigest()==m['artwork_sha256'], str(p)
               assert m['id']==e['islandId'] and m['edition']==e['id'][-1], str(p)
               corrected.append(e['id'])
-          assert len(corrected)==504
-          report={'scope':'000001-000315','registered_islands':315,'registered_editions':630,'protected_original_islands':63,'corrected_islands':252,'corrected_editions':504,'technical_audit':'passed','individual_visual_review':'pending','outside_scope':'not reviewed or modified'}
+          assert len(corrected)==506
+          report={'scope':'000001-000316','registered_islands':316,'registered_editions':632,'protected_original_islands':63,'corrected_islands':253,'corrected_editions':506,'technical_audit':'passed','individual_visual_review':'pending','outside_scope':'not reviewed or modified'}
           Path('review-output/final-contour-audit.json').write_text(json.dumps(report,indent=2)+'\n')
           print(json.dumps(report,indent=2))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: scoped-contour-audit-000001-000315
+          name: scoped-contour-audit-000001-000316
           path: review-output/final-contour-audit.json
           retention-days: 30
