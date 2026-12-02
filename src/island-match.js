@@ -1,4 +1,5 @@
 // Artistic matching only: no identity, demographics or personality inference.
+import {geographicSignals,scoreGeography} from './island-match-geography.js';
 const themes=[
  {name:'Ocean & exploration',words:['ocean','sea','sailing','surf','travel','explore','adventure','diving','water','beach'],mood:/ocean|atlantic|pacific|marine|aqua|turquoise|blue|lapis/i,reason:'Ocean-inspired colors echo the exploration themes you shared.'},
  {name:'Art & design',words:['art','artist','design','music','creative','painting','drawing','photography','nft','artwork','poetry','composer'],mood:/rose|orchid|amethyst|purple|violet|coral|gold|copper|lilac|pink/i,reason:'Expressive mineral colors echo your creative interests.'},
@@ -22,16 +23,19 @@ export function rankIslandMatches({bio='',activity='',palette=[],seed=''},editio
  const b=tokens(bio),a=tokens(activity);
  const signals=themes.map(t=>({...t,score:t.words.reduce((n,w)=>n+(b.has(w)?2:0)+(a.has(w)?3:0),0)})).filter(t=>t.score>0);
  const validColors=[...new Set(palette)].filter(c=>Object.hasOwn(colors,c));
- if(!signals.length&&!validColors.length)return [];
+ const geoSignals=geographicSignals(bio,activity);
+ if(!signals.length&&!validColors.length&&!geoSignals.length)return [];
  const seen=new Set();
  return editions.filter(e=>{
   if(!/^\d{6}-[NS]$/.test(e?.id||'')||seen.has(e.id)||e.chain?.minted===true||e.chain?.reserved===true)return false;
   seen.add(e.id);
   return preview?true:e.chain?.verified===true&&e.chain?.minted===false&&e.chain?.available===true;
  }).map(e=>{
-  const matches=signals.filter(t=>t.mood.test(e.mood||''));
-  const cs=validColors.filter(c=>colors[c].test(e.mood||''));
-  return {id:e.id,name:e.name,orientation:e.orientation,mood:e.mood,score:matches.reduce((n,t)=>n+t.score,0)+cs.length*5,
-    reasons:[...matches.map(t=>t.reason),...(cs.length?['The artwork palette echoes colors in your profile picture.']:[])],tie:hash(seed+'|'+e.id)};
+  const paletteText=[e.mood,...(e.artworkColors||[])].filter(Boolean).join(' ');
+  const matches=signals.filter(t=>t.mood.test(paletteText));
+  const cs=validColors.filter(c=>colors[c].test(paletteText));
+  const geo=scoreGeography(e.geography,geoSignals);
+  return {id:e.id,name:e.name,orientation:e.orientation,mood:e.mood,score:matches.reduce((n,t)=>n+t.score,0)+cs.length*5+geo.score,
+    reasons:[...geo.reasons,...matches.map(t=>t.reason),...(cs.length?['The artwork palette echoes colors in your profile picture.']:[])],tie:hash(seed+'|'+e.id)};
  }).filter(e=>e.score>0).sort((x,y)=>y.score-x.score||x.tie-y.tie||x.id.localeCompare(y.id));
 }

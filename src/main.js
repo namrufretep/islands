@@ -27,6 +27,7 @@ import {createSchematicAtlas} from './schematic-atlas.js';
 import {orientationLabel} from './atlas-orientation.js';
 import {sdk} from '@farcaster/miniapp-sdk';
 import {mountIslandMatch} from './island-match-view.js';
+import {matchGeography} from './island-match-geography.js';
 let miniApp=false;
 // No collection has been deployed/released. Replace with verified chain state before release.
 const collectionReleased=false;
@@ -625,4 +626,5 @@ function openOffer(edition){
 // Wishlist is independent of paid mint and never requests a transaction.
 mountWishlist($('index'),{getWallet:()=>({address:connectedAddress,provider:connectedProvider}),connect:()=>openWalletDialog()});
 
-mountIslandMatch($('islandMatch'),{sdk,getEditions:()=>previewEditions.map(e=>({...e,chain:findEdition(e.id)?.chain})),preview:true,onMint:id=>openMint('direct',id)});
+const matchRegistry=new Map(registry.map(row=>[row[0],row]));
+mountIslandMatch($('islandMatch'),{sdk,getEditions:()=>previewEditions.map(e=>matchGeography({...e,chain:findEdition(e.id)?.chain},matchRegistry.get(e.name),islandFacts[e.name],draftTraits[e.name])),preview:true,onMint:id=>openMint('direct',id)});
