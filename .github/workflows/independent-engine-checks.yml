@@ -108,7 +108,7 @@ jobs:
         with:
           version: stable
       - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
-      - run: python -m pip install halmos==0.3.3 z3-solver==4.13.4.0
+      - run: python -m pip install halmos==0.3.3 z3-solver==4.12.6.0
       - name: Retry original unchanged property using alternate solver
         shell: bash
         run: |
