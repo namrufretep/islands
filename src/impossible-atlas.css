@@ -417,3 +417,9 @@ body nav button[data-page="cheers"]{
 .gallery-page-numbers .current-page{background:#103521!important;color:#fff0d7!important;border-color:#103521!important}
 .gallery-page-numbers button:focus-visible{outline:2px solid #082818;outline-offset:1px}
 #worldMap{touch-action:none}
+
+/* FAQ is a secondary header shortcut; nine primary destinations fit a 3 × 3 grid. */
+body header .header-faq{display:inline-flex;align-items:center;gap:7px;margin-top:8px;min-height:44px;padding:3px 4px;background:transparent!important;border:0!important;color:var(--atlas-ink,#082818)!important;font:700 12px/1.3 "Courier New",monospace!important;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.header-faq span{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;text-decoration:none;font-size:13px}
+.header-faq[aria-current="page"]{font-weight:900!important;text-decoration-thickness:2px}
+.header-faq:focus-visible{outline:2px solid currentColor;outline-offset:2px}
