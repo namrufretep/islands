@@ -1,0 +1,52 @@
+name: Royalty rounding and remainder only
+on:
+  push:
+    branches:
+      - launch/collector-pool-wishlist
+    paths:
+      - '.github/workflows/royalty-rounding-only.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  royalty:
+    name: Halmos — ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Rounding
+            property: checkRoyaltyFloor
+          - label: Remainder
+            property: checkRoyaltyRemainder
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: python -m pip install halmos==0.3.3
+      - name: Check one unchanged full-width property
+        env:
+          PROPERTY: ${{ matrix.property }}
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p security-reports
+          git rev-parse HEAD > security-reports/source-commit.txt
+          halmos --version | tee security-reports/halmos-version.txt
+          halmos --contract IslandsRoyaltyLemmas --function "$PROPERTY" --solver-timeout-assertion 1800s 2>&1 | tee security-reports/royalty.log
+          grep -q "\\[PASS\\].*$PROPERTY" security-reports/royalty.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: royalty-${{ matrix.property }}
+          path: security-reports/
+          if-no-files-found: warn
