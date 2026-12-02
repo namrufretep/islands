@@ -111,6 +111,13 @@ function openWalletDialog(intent='connect'){
 
 let currentIslandDetail=null,indexReview=null;
 const detailShards=new Map();
+function loadDetailShard(shard){
+ if(!detailShards.has(shard)){
+  const pending=fetch('/data/island-details/'+shard+'.json').then(r=>{if(!r.ok)throw Error('Island details unavailable');return r.json()}).then(data=>{if(!data?.records||typeof data.records!=='object')throw Error('Invalid island details');return data;}).catch(()=>{detailShards.delete(shard);return null;});
+  detailShards.set(shard,pending);
+ }
+ return detailShards.get(shard);
+}
 const reviewReady=fetch('/data/island-index-review.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{indexReview=data;return data}).catch(()=>null);
 const adminPreview=createAdminPreview({origin:location.origin,verify:async payload=>{
  const [{createPublicClient,http},{base}]=await Promise.all([import('viem'),import('viem/chains')]);
@@ -250,8 +257,7 @@ function islandDetails(name,record=registry.find(r=>r[0]===name)){
   let facts=record?.[5]?null:review?.curated?.[name];
   if(record?.[5]){
    const id=record[5].split(':')[1],shard=Number(id)%32;
-   if(!detailShards.has(shard))detailShards.set(shard,fetch('/data/island-details/'+shard+'.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>null));
-   facts=(await detailShards.get(shard))?.records?.[id];
+   facts=(await loadDetailShard(shard))?.records?.[id];
   }
   if(!Number.isFinite(fact?.area)&&Number.isFinite(facts?.areaKm2)){
    field('Area',areaFormat.format(facts.areaKm2)+' km² (approx.)');
@@ -639,10 +645,8 @@ const matchRegistry=new Map(registry.map(row=>[row[0],row]));
 async function worldMatchCandidates(){
  if(!await loadGlobalIslands())throw Error('World index unavailable');
  const review=await reviewReady;if(!review)throw Error('Island index review unavailable');
- const shards=await Promise.all(Array.from({length:32},(_,i)=>{
-  if(!detailShards.has(i))detailShards.set(i,fetch('/data/island-details/'+i+'.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>null));
-  return detailShards.get(i);
- }));
+ const shards=await Promise.all(Array.from({length:32},(_,i)=>loadDetailShard(i)));
+ if(shards.some(shard=>!shard))throw Error('World island details unavailable; please retry');
  const grouped=new Map();
  for(const e of previewEditions){const list=grouped.get(e.name)||[];list.push(matchGeography({...e,chain:findEdition(e.id)?.chain},matchRegistry.get(e.name),islandFacts[e.name],draftTraits[e.name]));grouped.set(e.name,list);}
  const curated=registry.map(r=>{const editions=grouped.get(r[0])||[];const f=islandFacts[r[0]];const geo=matchGeography({orientation:'North-Up'},r,{area:f?.area??review.curated?.[r[0]]?.areaKm2},draftTraits[r[0]]).geography;return {key:'curated:'+r[0],name:r[0],country:r[1],record:r,geography:geo,editions};});

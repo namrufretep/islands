@@ -9,13 +9,21 @@ const origin='https://islands-kappa.vercel.app';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const size=(s,max,initial)=>Math.min(initial,Math.floor(max/Math.max(1,Array.from(s).length)*1.6));
 let world=null,outlines=null;
+const worldOutlines=new Map();
 function worldCatalog(){if(world)return world;const review=JSON.parse(readFileSync(new URL('../public/data/island-index-review.json',import.meta.url),'utf8'));const excluded=new Set([...aliases,...review.curatedAliases,...Object.keys(review.duplicateOf)]);const rows=JSON.parse(readFileSync(new URL('../public/data/world-islands.json',import.meta.url),'utf8'));world=new Map(rows.filter(r=>!excluded.has(r.sourceId)).map(r=>[r.sourceId,r]));return world;}
 function outlineFor(id){try{outlines??=JSON.parse(readFileSync(new URL('../public/data/island-match-outlines.json',import.meta.url),'utf8'));return outlines[id.slice(0,6)]||null;}catch{return null;}}
+function worldOutlineFor(id){
+ try{
+  const key=id.slice(9),shard=Number(key)%32;
+  if(!worldOutlines.has(shard))worldOutlines.set(shard,JSON.parse(readFileSync(new URL('../public/data/world-match-outlines-'+shard+'.json',import.meta.url),'utf8')));
+  return worldOutlines.get(shard)?.[key]||null;
+ }catch{return null;}
+}
 export function publicMatchCard(id,theme){
  const curated=cardModel(id,theme,catalog);if(curated)return {...curated,outline:outlineFor(id)};
  if(typeof id!=='string'||!/^geonames:[1-9]\d{0,11}$/.test(id)||typeof theme!=='string'||!/^(0|[1-9]\d?)$/.test(theme)||!storyThemes[Number(theme)])return null;
  const row=worldCatalog().get(id);if(!row)return null;
- const orientation='North-Up',name=row.name;return {id,name,orientation,story:islandStory({id,name,orientation,contributions:[{key:storyThemes[Number(theme)],weight:1}]}),outline:null};
+ const orientation='North-Up',name=row.name;return {id,name,orientation,story:islandStory({id,name,orientation,contributions:[{key:storyThemes[Number(theme)],weight:1}]}),outline:worldOutlineFor(id)};
 }
 export function cardUrls(model){
  const page=matchCardUrl(model,origin);const image=new URL(page);image.searchParams.set('format','png');
