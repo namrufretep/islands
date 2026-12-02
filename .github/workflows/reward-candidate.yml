@@ -7,6 +7,7 @@ on:
       - 'foundry.toml'
       - 'scripts/export-reward-review.py'
       - 'scripts/prepare-closed-reward-review.py'
+      - 'scripts/simulate-reward-creation.py'
       - '.github/workflows/reward-candidate.yml'
 permissions:
   contents: read
@@ -41,11 +42,16 @@ jobs:
       - name: Bind closed-creation review digest (no transaction output)
         run: |
           python scripts/prepare-closed-reward-review.py reward-review/reward-candidate.json reward-review/closed-creation-review.json
+      - name: Read-only Base creation simulation (no signing or broadcast)
+        run: |
+          python scripts/simulate-reward-creation.py reward-review/reward-candidate.json reward-review/closed-creation-review.json reward-review/base-creation-simulation.json
       - name: Upload review artifact (no deployment approval)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: reward-candidate-unsigned-review
           path: |
             reward-review/reward-candidate.json
             reward-review/closed-creation-review.json
+            reward-review/base-creation-simulation.json
           if-no-files-found: error
