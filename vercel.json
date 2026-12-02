@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/island-match-card.js": {
+      "includeFiles": "public/data/*.json"
+    }
+  }
+}
