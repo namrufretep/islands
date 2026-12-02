@@ -3,11 +3,15 @@ on:
   pull_request:
     paths:
       - 'server/wishlist-schema*'
+      - 'server/supabase-preflight.sql'
+      - 'server/reward-storage-policy.sql'
       - 'api/wishlist.js'
       - '.github/workflows/wishlist-db.yml'
   push:
     paths:
       - 'server/wishlist-schema*'
+      - 'server/supabase-preflight.sql'
+      - 'server/reward-storage-policy.sql'
       - '.github/workflows/wishlist-db.yml'
 permissions:
   contents: read
@@ -38,3 +42,21 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema-moderation.test.sql
       - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema-auth.sql
       - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema-auth.test.sql
+      - name: Simulate storage catalog and verify read-only preflight
+        run: |
+          psql -v ON_ERROR_STOP=1 -c "create schema storage; create table storage.buckets(id text primary key, public boolean, file_size_limit bigint, allowed_mime_types text[]); create table storage.objects(bucket_id text); alter table storage.objects enable row level security; insert into storage.buckets values ('reward-evidence',true,3000000,array['application/json']);"
+          psql -v ON_ERROR_STOP=1 -f server/reward-storage-policy.sql
+          psql -v ON_ERROR_STOP=1 -f server/supabase-preflight.sql
+          psql -v ON_ERROR_STOP=1 -c 'grant select(wallet) on public.islands_wishlist_auth to anon'
+          if psql -v ON_ERROR_STOP=1 -f server/supabase-preflight.sql > /tmp/negative.log 2>&1; then cat /tmp/negative.log; exit 1; fi
+          grep -q 'Unexpected client column privilege' /tmp/negative.log
+          psql -v ON_ERROR_STOP=1 -c 'revoke select(wallet) on public.islands_wishlist_auth from anon'
+          psql -v ON_ERROR_STOP=1 -c 'grant execute on function public.islands_wishlist_moderate(text,text,text,bigint,text) to authenticated'
+          if psql -v ON_ERROR_STOP=1 -f server/supabase-preflight.sql > /tmp/negative.log 2>&1; then cat /tmp/negative.log; exit 1; fi
+          grep -q 'Unexpected client RPC privilege' /tmp/negative.log
+          psql -v ON_ERROR_STOP=1 -c 'revoke execute on function public.islands_wishlist_moderate(text,text,text,bigint,text) from authenticated'
+          psql -v ON_ERROR_STOP=1 -c 'alter policy islands_reward_evidence_no_client_access on storage.objects using (true) with check (true)'
+          if psql -v ON_ERROR_STOP=1 -f server/supabase-preflight.sql > /tmp/negative.log 2>&1; then cat /tmp/negative.log; exit 1; fi
+          grep -q 'Wrong restrictive storage policy' /tmp/negative.log
+          psql -v ON_ERROR_STOP=1 -f server/reward-storage-policy.sql
+          psql -v ON_ERROR_STOP=1 -f server/supabase-preflight.sql

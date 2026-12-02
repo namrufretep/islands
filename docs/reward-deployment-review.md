@@ -3,7 +3,7 @@
 The old closed-deployment approval does not authorize this candidate. Do not send a creation transaction, configure inventory, approve KEY or enable public mint on the basis of this document.
 
 ## Reproduce
-Run the Reward candidate review artifacts GitHub workflow. It compiles Solidity 0.8.24 with optimizer runs 1 and via IR, records actual dependency Git commits, source hashes and both contracts' ABI, bytecode templates, immutable references and sizes. A clean rebuild must match. Artifacts stay in CI; the public legacy deployment pages are untouched. The constructor requires an independent ranking verifier address; unsigned templates are not final creation data, and runtime template hashes are not deployed runtime hashes.
+Run the Reward candidate review artifacts GitHub workflow. It compiles Solidity 0.8.24 with optimizer runs 1 and via IR, records actual dependency Git commits, source hashes and both contracts' ABI, bytecode templates, immutable references and sizes. A clean rebuild must match. Artifacts stay in CI; the public legacy deployment pages are untouched. The current constructor requires the creator as ranking verifier (see superseding decision below); unsigned templates are not final creation data, and runtime template hashes are not deployed runtime hashes.
 
 ## Verified baseline 0fb79c986d6052fb486e0f493d0fe1952b33b143
 - 136 unit/integration tests passed, 4 fork tests skipped in the regular job.
@@ -14,7 +14,7 @@ Run the Reward candidate review artifacts GitHub workflow. It compiles Solidity 
 
 ## Required before closed creation
 1. Establish whether the old creation was ever signed; reconcile any ambiguous submission using wallet history and receipt. Do not duplicate deployment.
-2. Select an independently operated ranking verifier, with operational recovery and published evidence process. Confirm identity, creator exclusions and key custody; do not share private keys in chat.
+2. Confirm the creator-only ranking verifier and creator exclusions, operational recovery, published evidence process and key custody. This is a centralized approval model, not an independent ranking authority. Do not share private keys in chat.
 3. Review both reward contracts and all relevant source/build inputs; resolve or explicitly independently assess findings. Trading and swapping remain disabled, neither market is part of the deployment.
 4. Bind the actual constructor verifier to the exact reviewed creation template; compute final creation data hash, verify reproducibility and explicit owner approval for this specific candidate. Do not reuse the previous approval.
 5. On explicit approval only: one Base 8453 zero-value creation transaction (gas only). No KEY approval. Confirm receipt and reconcile any uncertain submission before retrying.

@@ -18,3 +18,6 @@ Main app checkout and reward interfaces additionally require VITE_ISLANDS_RELEAS
 
 ## Before any paid launch
 Independent review of exact candidate, KEY token dependencies, Slither findings and unresolved Halmos proof; verify deployed bytecode, parameters, recovery and reward evidence. No blanket safety approval from automated tests. Only then consider separately activating release flags and onchain mint. Keep reward approval and other feature gates separate.
+
+## Current staging handoff
+Run the updated `server/supabase-preflight.sql` in the existing dedicated project. It checks all four RLS tables, five RPCs, server privileges, client column privileges, and reward storage policy. This is read-only and does not apply or change schemas. A successful local PostgreSQL test is not a successful live Supabase preflight. Next real-device action: test wallet disconnect and reload without overriding MetaMask warnings; if native Farcaster staging is inaccessible, keep Wishlist disabled in production. No new environment variables are needed for this preflight.
