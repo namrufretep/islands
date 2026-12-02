@@ -1,6 +1,7 @@
 import {paletteFromPixels} from './island-match.js';
 import {rankWorldIslands} from './island-match-world.js';
 import {collectIslandSignals} from './island-match-flow.js';
+import {outlinePoints} from './island-match-outline.js';
 import {matchCardUrl} from './island-match-card.js';
 import {matchShareText} from './island-match-story.js';
 import './island-match.css';
@@ -14,6 +15,7 @@ async function paletteFromImage(src){
  }catch{return [];}
 }
 function timed(p,ms){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Timed out')),ms);})]).finally(()=>clearTimeout(timer));}
+let outlineCatalog=null;
 export function mountIslandMatch(panel,{sdk,getCandidates,released,preview,onMint,onView,onRequest}){
  panel.classList.add('island-match-panel');
  panel.innerHTML='<div class="im-hero"><svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="45" rx="47" ry="35" fill="none" stroke="currentColor" opacity=".3"/><ellipse cx="60" cy="45" rx="35" ry="26" fill="none" stroke="currentColor" opacity=".5"/><path d="M47 13 61 19 65 29 82 35 77 48 88 59 69 70 61 62 45 76 34 61 40 48 28 38 41 29Z" fill="#b9d1c0" stroke="#607e70" stroke-width="2"/><path d="M60 4v9M60 77v9M5 45h11M104 45h11" stroke="currentColor"/></svg><p class="eyebrow">PERSONAL DISCOVERY · FREE</p><h2>FIND YOUR ISLAND</h2><p>Every island has its own character. Which one matches your Farcaster universe?</p></div><div class="im-controls"><label class="im-consent"><input type="checkbox" data-consent> <span>Use my public bio, recent casts and PFP colors for this one-time artistic match. My FID is sent to our profile service and Hypersnap; colors are sampled on my device.</span></label><button class="primary im-main" type="button" data-match>FIND MY ISLAND</button><details class="im-manual"><summary>Prefer to enter your own interests?</summary><label>Profile description<textarea data-bio maxlength="1000" rows="2" placeholder="Art, sailing, music, building…"></textarea></label><label>Recent casts / community topics<textarea data-activity maxlength="4000" rows="3" placeholder="Paste public casts or topics"></textarea></label><label>Optional profile image<input type="file" accept="image/png,image/jpeg,image/webp" data-file></label><button class="outline" type="button" data-manual>Match my own inputs</button></details><p data-status role="status" aria-live="polite"></p><div data-result></div><small>Artistic recommendation, not a personality test. No profile text is stored by this feature.</small></div>';
@@ -38,6 +40,11 @@ export function mountIslandMatch(panel,{sdk,getCandidates,released,preview,onMin
   const card=document.createElement('div');card.className='im-result';
   const label=document.createElement('p');label.className='eyebrow';label.textContent='YOUR ISLAND MATCH';
   const title=document.createElement('h2');title.textContent=match.name;
+  const symbol=document.createElement('div');symbol.className='im-island-symbol';symbol.setAttribute('aria-hidden','true');
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 220 140');
+  const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx','110');circle.setAttribute('cy','70');circle.setAttribute('r','48');circle.setAttribute('fill','none');circle.setAttribute('stroke','currentColor');circle.setAttribute('opacity','.35');
+  const compass=document.createElementNS(ns,'path');compass.setAttribute('d','M110 32L120 60L148 70L120 80L110 108L100 80L72 70L100 60Z');compass.setAttribute('fill','currentColor');svg.append(circle,compass);symbol.append(svg);
+  if(/^\d{6}-[NS]$/.test(match.id)){outlineCatalog??=fetch('/data/island-match-outlines.json').then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>null);void outlineCatalog.then(data=>{const points=outlinePoints(data?.[match.id.slice(0,6)]?.points,match.orientation,110,70,126);if(!points||!symbol.isConnected)return;const poly=document.createElementNS(ns,'polygon');poly.setAttribute('points',points);poly.setAttribute('fill','currentColor');svg.replaceChildren(poly);});}
   const info=document.createElement('p');info.className='im-edition';info.textContent=match.country+' · '+(match.state==='missing'?'Artwork not created yet':match.orientation+' · '+match.mood);
   const story=document.createElement('div');story.className='im-story';
   if(match.story){const subtitle=document.createElement('h3');subtitle.textContent=match.story.title;const poem=document.createElement('p');poem.textContent=match.story.poem;story.append(subtitle,poem);}
@@ -49,7 +56,7 @@ export function mountIslandMatch(panel,{sdk,getCandidates,released,preview,onMin
   const share=document.createElement('button');share.className='outline';share.textContent='Share my island';
   share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[matchCardUrl(match,location.origin)]});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
   const actions=document.createElement('div');actions.className='im-actions';actions.append(next,share);
-  card.append(label,title,info,story,explanation,action,price,actions);result.append(card);
+  card.append(label,symbol,title,info,story,explanation,action,price,actions);result.append(card);
  }
  async function finish(data,note='',run=revision){
   busy(true);status.textContent='Searching the world island index…';

@@ -1,4 +1,4 @@
-import {geographicSignals,scoreGeography} from './island-match-geography.js';
+import {geographicSignals} from './island-match-geography.js';
 import {rankIslandMatches} from './island-match.js';
 import {islandStory} from './island-match-story.js';
 const hash=s=>{let h=2166136261;for(const c of s){h=Math.imul(h^c.codePointAt(0),16777619);}return h>>>0;};
@@ -14,13 +14,19 @@ export function rankWorldIslands(signals,candidates,{released=false,limit=40}={}
  if(!bio&&!activity&&!palette.length)return [];
  const geo=geographicSignals(bio,activity),seed=String(hash(String(signals.seed||'')+'|'+bio+'|'+activity+'|'+palette.join(',')));
  const seen=new Set(),ranked=[];
+ const compare=(a,b)=>b.score-a.score||a.tie-b.tie||a.candidate.key.localeCompare(b.candidate.key);
+ const cap=Math.max(1,Math.min(100,Math.trunc(limit)||40));
  for(const c of candidates){
   if(!c?.key||seen.has(c.key))continue;seen.add(c.key);
   const hits=c.geography?geo.filter(r=>r.test(c.geography)):[];
-  const score=scoreGeography(c.geography,geo);
-  ranked.push({candidate:c,score:score.score,reasons:score.reasons,hits,tie:hash(seed+'|'+c.key)});
+  const score=hits.reduce((sum,r)=>sum+Math.min(8,r.weight*2),0);
+  const entry={candidate:c,score,hits,tie:hash(seed+'|'+c.key)};
+  if(ranked.length===cap&&compare(entry,ranked[cap-1])>=0)continue;
+  let lo=0,hi=ranked.length;while(lo<hi){const mid=(lo+hi)>>1;if(compare(entry,ranked[mid])<0)hi=mid;else lo=mid+1;}
+  ranked.splice(lo,0,entry);if(ranked.length>cap)ranked.pop();
  }
- return ranked.sort((a,b)=>b.score-a.score||a.tie-b.tie||a.candidate.key.localeCompare(b.candidate.key)).slice(0,limit).map(({candidate:c,score,reasons,hits})=>{
+ return ranked.map(({candidate:c,score,hits})=>{
+  const reasons=hits.map(r=>r.reason(c.geography));
   const editions=c.editions||[],state=islandMatchState(editions,{released});
   // Palette and artistic interests select orientation only after the island is chosen.
   const artistic=rankIslandMatches(signals,editions.map(e=>({...e,chain:null})),{preview:true})[0];
