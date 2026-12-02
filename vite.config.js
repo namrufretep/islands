@@ -1,6 +1,8 @@
 import {defineConfig} from 'vite';
 import {fileURLToPath} from 'node:url';
+import {farcasterPreviewPlugin} from './scripts/farcaster-preview.mjs';
 export default defineConfig({
+ plugins:[farcasterPreviewPlugin()],
  build:{rollupOptions:{input:{
   main:fileURLToPath(new URL('./index.html',import.meta.url)),
   testnet:fileURLToPath(new URL('./testnet/index.html',import.meta.url)),
