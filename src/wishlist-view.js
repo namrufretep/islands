@@ -1,3 +1,4 @@
+import {ensureBase} from './base-network.js';
 import {mountWishlistModeration} from './wishlist-moderation-view.js';
 import {normalizeWish,wishlistMessage} from './wishlist.js';
 const el=(doc,tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n;};
@@ -38,8 +39,11 @@ export function mountWishlist(parent,{getWallet,connect}){
   const {address,provider}=getWallet();if(!address||!provider){status.textContent='Connect your wallet first, then submit again.';connect();return;}
   busy=true;setEnabled();status.textContent='Confirm the wishlist signature in your wallet. No transaction.';
   try{
+   await ensureBase(request=>provider.request(request),message=>{status.textContent=message;});
+   if(getWallet().address?.toLowerCase()!==address.toLowerCase()||getWallet().provider!==provider)throw Error('Wallet changed; submit again.');
+   status.textContent='Confirm the wishlist signature in your wallet. No transaction.';
    const payload=normalizeWish({action,wallet:address,nonce:hex(crypto.getRandomValues(new Uint8Array(16))),issuedAt:Date.now(),name:island,country:territory});
-   const signature=await provider.request({method:'personal_sign',params:[messageHex(wishlistMessage(payload)),address]});
+   const signature=await provider.request({method:'personal_sign',params:[messageHex(wishlistMessage(payload,doc.location.hostname)),address]});
    if(getWallet().address?.toLowerCase()!==payload.wallet||getWallet().provider!==provider)throw Error('Wallet changed; submit again.');
    const r=await fetch('/api/wishlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,signature})});
    const data=await r.json();if(!r.ok)throw Error(data.error||'Request not accepted.');

@@ -1,3 +1,4 @@
+import {requestSigningDomain} from '../server/wishlist-signing-domain.js';
 import {createPublicClient,http,verifyMessage} from 'viem';
 import {base} from 'viem/chains';
 import {normalizeWish,wishlistMessage,validWishTime} from '../src/wishlist.js';
@@ -22,14 +23,15 @@ export default async function handler(req,res){
  if(req.method==='GET'){
   try{return res.status(200).json({items:await rpc(db,'islands_wishlist_list',{})});}catch{return res.status(502).json({error:'Wishlist unavailable.'});}
  }
- let p,signature;try{
+ let p,signature,domain;try{
+  domain=requestSigningDomain(req);
   const body=typeof req.body==='string'?JSON.parse(req.body):req.body;
   if(!body||JSON.stringify(body).length>12000)throw Error();
   p=normalizeWish(body);signature=body.signature;
   if(!validWishTime(p.issuedAt)||typeof signature!=='string'||!/^0x(?:[0-9a-f]{2}){1,4096}$/i.test(signature))throw Error();
  }catch{return res.status(400).json({error:'Invalid or expired request.'});}
  try{
-  const args={address:p.wallet,message:wishlistMessage(p),signature};
+  const args={address:p.wallet,message:wishlistMessage(p,domain),signature};
   let valid=false;
   try{valid=await verifyMessage(args);}catch{}
   if(!valid&&process.env.ISLANDS_BASE_RPC_A){

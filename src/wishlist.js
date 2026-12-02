@@ -1,3 +1,4 @@
+import {signingDomain} from './wishlist-signing-domain.js';
 // Shared signing format; no transaction, approval or token transfer is requested.
 const walletPattern=/^0x[0-9a-f]{40}$/i;
 const noncePattern=/^[0-9a-f]{32}$/;
@@ -14,8 +15,8 @@ export function normalizeWish(payload){
  const key=JSON.stringify([name.toLowerCase(),country.toLowerCase()]);
  return {action:payload.action,wallet:payload.wallet.toLowerCase(),nonce:payload.nonce,issuedAt:payload.issuedAt,name,country,key};
 }
-export function wishlistMessage(payload){
+export function wishlistMessage(payload,domain){
  const p=normalizeWish(payload);
- return ['ISLANDS Wishlist — signature only','Domain: islands-kappa.vercel.app','Chain: Base (8453)','No payment, approval or transaction.','Action: '+p.action,'Wallet: '+p.wallet,'Island: '+p.name,'Country or territory: '+p.country,'Nonce: '+p.nonce,'Issued at: '+p.issuedAt].join('\n');
+ return ['ISLANDS Wishlist — signature only','Domain: '+signingDomain(domain),'Chain: Base (8453)','No payment, approval or transaction.','Action: '+p.action,'Wallet: '+p.wallet,'Island: '+p.name,'Country or territory: '+p.country,'Nonce: '+p.nonce,'Issued at: '+p.issuedAt].join('\n');
 }
 export function validWishTime(issuedAt,now=Date.now()){return Number.isSafeInteger(issuedAt)&&issuedAt<=now+30000&&issuedAt>=now-300000;}

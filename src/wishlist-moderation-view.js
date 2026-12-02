@@ -1,3 +1,4 @@
+import {ensureBase} from './base-network.js';
 import {CREATOR_ADDRESS} from './launch-config.js';
 import {moderationMessage,normalizeModeration} from './wishlist-moderation.js';
 import {toHex} from 'viem';
@@ -15,9 +16,12 @@ export function mountWishlistModeration(root,{getWallet,onUpdated}){
   if(busy||!creator())return;
   const w=getWallet(),v=version;busy=true;disable();status.textContent='Confirm the moderation signature. No transaction or gas.';
   try{
+   await ensureBase(request=>w.provider.request(request),message=>{status.textContent=message;});
+   if(v!==version||!creator()||w.provider!==getWallet().provider)throw Error('Wallet changed.');
+   status.textContent='Confirm the moderation signature. No transaction or gas.';
    const nonce=toHex(crypto.getRandomValues(new Uint8Array(16))).slice(2);
    const p=normalizeModeration({action,wallet:w.address,nonce,issuedAt:Date.now(),key});
-   const signature=await w.provider.request({method:'personal_sign',params:[toHex(moderationMessage(p)),w.address]});
+   const signature=await w.provider.request({method:'personal_sign',params:[toHex(moderationMessage(p,doc.location.hostname)),w.address]});
    if(v!==version||!creator()||w.provider!==getWallet().provider)throw Error('Wallet changed.');
    const r=await fetch('/api/wishlist-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...p,signature}),signal:AbortSignal.timeout(15000)});
    const data=await r.json();if(!r.ok||!Array.isArray(data.items))throw Error(data.error||'Moderation unavailable.');
