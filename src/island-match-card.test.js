@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import sharp from 'sharp';
+import catalog from '../server/island-match-card-catalog.js';
+import {publicMatchCard,cardUrls,cardHtml,cardPng} from '../server/island-match-card.js';
+import {matchCardUrl} from './island-match-card.js';
+test('card catalog exactly matches all prepared editions',()=>{
+ const source=readFileSync(new URL('./main.js',import.meta.url),'utf8');
+ const editions=JSON.parse(source.match(/const previewEditions=(.*?);/)[1]);
+ assert.deepEqual(catalog,Object.fromEntries(editions.map(e=>[e.id,e.name])));
+});
+test('share card contains only allowlisted catalog and story, with direct discovery link',()=>{
+ const model=publicMatchCard('000001-N','1');assert.ok(model);
+ const url=matchCardUrl({...model,bio:'private',seed:'123456789'},'https://islands-kappa.vercel.app');
+ assert.equal(url,cardUrls(model).page);assert.ok(!url.includes('private')&&!url.includes('123456789'));
+ const html=cardHtml(model);assert.match(html,/fc:miniapp/);assert.match(html,/\?find=1/);assert.match(html,/NOT PROOF OF OWNERSHIP|not proof of ownership/i);assert.ok(!html.includes('/drafts/'));
+ for(const [id,theme] of [['000000-N','1'],['000001-N','12'],['000001-N','1<script>'],[['000001-N'],'1']])assert.equal(publicMatchCard(id,theme),null);
+});
+test('actual PNG is a 1200x800 share image',async()=>{
+ const png=await cardPng(publicMatchCard('000001-N','1'));const m=await sharp(png).metadata();
+ assert.equal(m.format,'png');assert.equal(m.width,1200);assert.equal(m.height,800);
+});

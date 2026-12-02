@@ -628,3 +628,5 @@ mountWishlist($('index'),{getWallet:()=>({address:connectedAddress,provider:conn
 
 const matchRegistry=new Map(registry.map(row=>[row[0],row]));
 mountIslandMatch($('islandMatch'),{sdk,getEditions:()=>previewEditions.map(e=>matchGeography({...e,chain:findEdition(e.id)?.chain},matchRegistry.get(e.name),islandFacts[e.name],draftTraits[e.name])),preview:true,onMint:id=>openMint('direct',id)});
+
+if(new URLSearchParams(location.search).get('find')==='1'){show('discover');requestAnimationFrame(()=>$('islandMatch').scrollIntoView({block:'start'}));}

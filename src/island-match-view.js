@@ -1,5 +1,6 @@
 import {rankIslandMatches,paletteFromPixels} from './island-match.js';
 import {collectIslandSignals} from './island-match-flow.js';
+import {matchCardUrl} from './island-match-card.js';
 import {matchShareText} from './island-match-story.js';
 import './island-match.css';
 async function paletteFromImage(src){
@@ -45,7 +46,7 @@ export function mountIslandMatch(panel,{sdk,getEditions,preview,onMint}){
   action.onclick=()=>{if(!preview&&consent()&&signals&&rankIslandMatches(signals,getEditions()).some(e=>e.id===match.id))onMint(match.id);else status.textContent='This edition is not currently verified as available.';};
   const next=document.createElement('button');next.className='outline';next.textContent='Find another match';next.disabled=matches.length<2;next.onclick=()=>{index=(index+1)%matches.length;showMatch();};
   const share=document.createElement('button');share.className='outline';share.textContent='Share my island';
-  share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[location.origin+'/?mint=blind#islandMatch']});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
+  share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[matchCardUrl(match,location.origin)]});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
   const actions=document.createElement('div');actions.className='im-actions';actions.append(next,share);
   card.append(label,title,info,story,explanation,action,price,actions);result.append(card);
  }

@@ -47,6 +47,7 @@ const motifs={
   ['The Color Compass','A connection through color, leading from your profile palette to a new island.']]
 };
 function stableIndex(value,count){let h=2166136261;for(const c of value){h=Math.imul(h^c.codePointAt(0),16777619);}return (h>>>0)%count;}
+export const storyThemes=Object.freeze(Object.keys(motifs));
 export function islandStory({id,name,orientation,contributions=[]}){
  const choices=contributions.filter(c=>Object.hasOwn(motifs,c.key)&&Number.isFinite(c.weight)&&c.weight>0).sort((a,b)=>b.weight-a.weight||a.key.localeCompare(b.key));
  if(!choices.length)return null;

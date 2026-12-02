@@ -16,9 +16,8 @@
     "leaflet": "^1.9.4",
     "viem": "2.58.7",
     "vite": "^6.1.0",
-    "@farcaster/quick-auth": "0.0.6"
-  },
-  "devDependencies": {
+    "@farcaster/quick-auth": "0.0.6",
     "sharp": "^0.35.5"
-  }
+  },
+  "devDependencies": {}
 }
