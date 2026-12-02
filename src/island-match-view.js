@@ -1,4 +1,6 @@
 import {rankIslandMatches,paletteFromPixels} from './island-match.js';
+import {collectIslandSignals} from './island-match-flow.js';
+import './island-match.css';
 async function paletteFromImage(src){
  const image=new Image();image.crossOrigin='anonymous';image.referrerPolicy='no-referrer';
  try{
@@ -8,56 +10,58 @@ async function paletteFromImage(src){
   return paletteFromPixels(ctx.getImageData(0,0,32,32).data);
  }catch{return [];}
 }
+function timed(p,ms){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Timed out')),ms);})]).finally(()=>clearTimeout(timer));}
 export function mountIslandMatch(panel,{sdk,getEditions,preview,onMint}){
- panel.innerHTML='<p class="eyebrow">PERSONAL DISCOVERY</p><h2>FIND YOUR ISLAND</h2><p>Which island matches your Farcaster universe? A free, playful match based on your interests and profile colors.</p><label><input type="checkbox" data-consent> I agree to use the information I enter and optionally my public Farcaster bio, casts and profile picture for this match.</label><p><button class="outline" type="button" data-import>Use my Farcaster profile &amp; casts</button></p><p><label>Profile description<textarea data-bio maxlength="1000" rows="2" placeholder="Your bio or interests"></textarea></label></p><p><label>Recent casts / community topics<textarea data-activity maxlength="4000" rows="3" placeholder="Paste a few public casts or topics"></textarea></label></p><button class="outline" type="button" data-pfp>Use my Farcaster PFP colors</button><p><label>Or choose a profile image locally<input type="file" accept="image/png,image/jpeg,image/webp" data-file></label></p><p><small>Automatic import requires Farcaster sign-in and an enabled service; manual input is always available. Image colors are calculated on this device when the image host permits it. No profile data is stored by this feature.</small></p><button class="primary" type="button" data-match>FIND MY ISLAND</button><p data-status role="status"></p><div data-result></div>';
- const el=s=>panel.querySelector(s),status=el('[data-status]'),result=el('[data-result]');
- let palette=[],seed='',matches=[],index=0,revision=0;
+ panel.classList.add('island-match-panel');
+ panel.innerHTML='<div class="im-hero"><svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="45" rx="47" ry="35" fill="none" stroke="currentColor" opacity=".3"/><ellipse cx="60" cy="45" rx="35" ry="26" fill="none" stroke="currentColor" opacity=".5"/><path d="M47 13 61 19 65 29 82 35 77 48 88 59 69 70 61 62 45 76 34 61 40 48 28 38 41 29Z" fill="#b9d1c0" stroke="#607e70" stroke-width="2"/><path d="M60 4v9M60 77v9M5 45h11M104 45h11" stroke="currentColor"/></svg><p class="eyebrow">PERSONAL DISCOVERY · FREE</p><h2>FIND YOUR ISLAND</h2><p>Every island has its own character. Which one matches your Farcaster universe?</p></div><div class="im-controls"><label class="im-consent"><input type="checkbox" data-consent> <span>Use my public bio, recent casts and PFP colors for this one-time artistic match. My FID is sent to our profile service and Hypersnap; colors are sampled on my device.</span></label><button class="primary im-main" type="button" data-match>FIND MY ISLAND</button><details class="im-manual"><summary>Prefer to enter your own interests?</summary><label>Profile description<textarea data-bio maxlength="1000" rows="2" placeholder="Art, sailing, music, building…"></textarea></label><label>Recent casts / community topics<textarea data-activity maxlength="4000" rows="3" placeholder="Paste public casts or topics"></textarea></label><label>Optional profile image<input type="file" accept="image/png,image/jpeg,image/webp" data-file></label><button class="outline" type="button" data-manual>Match my own inputs</button></details><p data-status role="status" aria-live="polite"></p><div data-result></div><small>Artistic recommendation, not a personality test. No profile text is stored by this feature.</small></div>';
+ const el=s=>panel.querySelector(s),status=el('[data-status]'),result=el('[data-result]'),main=el('[data-match]'),manualButton=el('[data-manual]');
+ let palette=[],signals=null,matches=[],index=0,revision=0;
  const consent=()=>el('[data-consent]').checked;
- const reset=()=>{revision++;palette=[];seed='';matches=[];index=0;result.replaceChildren();el('[data-file]').value='';el('[data-bio]').value='';el('[data-activity]').value='';status.textContent='';};
+ const busy=v=>{main.disabled=v;manualButton.disabled=v;main.textContent=v?'FINDING YOUR ISLAND…':'FIND MY ISLAND';panel.setAttribute('aria-busy',String(v));};
+ const reset=()=>{revision++;palette=[];signals=null;matches=[];index=0;result.replaceChildren();el('[data-file]').value='';el('[data-bio]').value='';el('[data-activity]').value='';status.textContent='';busy(false);};
  el('[data-consent]').onchange=()=>{if(!consent())reset();};
  const requireConsent=()=>{if(!consent()){status.textContent='Please agree before using profile data.';return false;}return true;};
- el('[data-import]').onclick=async()=>{
-  if(!requireConsent())return;const run=++revision;status.textContent='Importing your public profile…';
-  try{
-   const r=await sdk.quickAuth.fetch('/api/island-match-profile',{method:'POST',signal:AbortSignal.timeout(12000)});
-   if(!r.ok)throw Error('Import unavailable');
-   const p=await r.json();if(typeof p.bio!=='string'||typeof p.activity!=='string')throw Error('Invalid profile');
-   if(run!==revision||!consent())return;
-   el('[data-bio]').value=p.bio.slice(0,1000);el('[data-activity]').value=p.activity.slice(0,4000);
-   status.textContent='Public profile imported. Add your PFP colors or find your island.';
-  }catch{if(run===revision&&consent())status.textContent='Automatic import unavailable. You can enter your bio and casts manually.';}
- };
- el('[data-pfp]').onclick=async()=>{
-  if(!requireConsent())return;const run=++revision;status.textContent='Reading your profile colors…';
-  let p=[],fid='';
-  try{const c=await sdk.context;fid=String(c?.user?.fid||'');const url=new URL(c?.user?.pfpUrl||'');if(url.protocol==='https:')p=await paletteFromImage(url.href);}catch{}
-  if(run!==revision||!consent())return;palette=p;seed=fid;
-  status.textContent=p.length?'Profile colors: '+p.join(', '):'Profile image unavailable. Choose a local image or use your interests.';
- };
+ const manual=()=>({bio:el('[data-bio]').value,activity:el('[data-activity]').value,palette});
  el('[data-file]').onchange=async()=>{
   if(!requireConsent()){el('[data-file]').value='';return;}
   const file=el('[data-file]').files?.[0];if(!file)return;
   if(file.size>5*1024*1024||!['image/png','image/jpeg','image/webp'].includes(file.type)){status.textContent='Choose PNG, JPEG or WebP under 5 MB.';return;}
-  const run=++revision,url=URL.createObjectURL(file);let p=[];
+  const run=++revision,url=URL.createObjectURL(file);let p=[];busy(true);
   try{p=await paletteFromImage(url);}finally{URL.revokeObjectURL(url);}
-  if(run!==revision||!consent())return;palette=p;status.textContent=p.length?'Profile colors: '+p.join(', '):'Image could not be read.';
+  if(run!==revision||!consent())return;palette=p;busy(false);status.textContent=p.length?'Profile colors ready.':'Image could not be read.';
  };
  function showMatch(){
   result.replaceChildren();const match=matches[index];if(!match)return;
+  const card=document.createElement('div');card.className='im-result';
+  const label=document.createElement('p');label.className='eyebrow';label.textContent='YOUR ISLAND MATCH';
   const title=document.createElement('h2');title.textContent=match.name;
-  const info=document.createElement('p');info.textContent=match.orientation+' · '+match.mood+' · #'+match.id;
+  const info=document.createElement('p');info.className='im-edition';info.textContent=match.orientation+' · '+match.mood+' · #'+match.id;
   const reason=document.createElement('p');reason.textContent=match.reasons.join(' ');
-  const action=document.createElement('button');action.className='primary';action.textContent=preview?'Mint not open yet':'WANT TO MINT? · 750,000 $KEY';action.disabled=preview;
-  action.onclick=()=>{if(!preview&&consent()&&rankIslandMatches({bio:el('[data-bio]').value,activity:el('[data-activity]').value,palette,seed},getEditions()).some(e=>e.id===match.id))onMint(match.id);};
+  const action=document.createElement('button');action.className='primary im-main';action.textContent='WANT TO MINT?';action.disabled=preview;
+  const price=document.createElement('small');price.textContent=preview?'Mint not open yet · Destination 750,000 $KEY before verified staking discounts':'Destination · 750,000 $KEY before verified staking discounts';
+  action.onclick=()=>{if(!preview&&consent()&&signals&&rankIslandMatches(signals,getEditions()).some(e=>e.id===match.id))onMint(match.id);else status.textContent='This edition is not currently verified as available.';};
   const next=document.createElement('button');next.className='outline';next.textContent='Find another match';next.disabled=matches.length<2;next.onclick=()=>{index=(index+1)%matches.length;showMatch();};
   const share=document.createElement('button');share.className='outline';share.textContent='Share my island';
-  share.onclick=async()=>{const text='I found my island! 🏝️ '+match.name+' · '+match.orientation+'\nWhich island are you?';try{await sdk.actions.composeCast({text,embeds:[location.origin+'/?mint=blind']});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
-  result.append(title,info,reason,action,next,share);
+  share.onclick=async()=>{if(!consent())return;const text='I found my island! 🏝️ '+match.name+' · '+match.orientation+'\nWhich island are you?';try{await sdk.actions.composeCast({text,embeds:[location.origin+'/?mint=blind#islandMatch']});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
+  const actions=document.createElement('div');actions.className='im-actions';actions.append(next,share);
+  card.append(label,title,info,reason,action,price,actions);result.append(card);
  }
- el('[data-match]').onclick=()=>{
-  if(!requireConsent())return;
-  matches=rankIslandMatches({bio:el('[data-bio]').value,activity:el('[data-activity]').value,palette,seed},getEditions(),{preview});index=0;
-  status.textContent=matches.length?(preview?'Preview match · NFT availability is not live.':'Your island match'):'No suitable match yet. Try adding interests or profile colors.';
+ function finish(data,note=''){
+  signals=data;matches=rankIslandMatches(data,getEditions(),{preview});index=0;
+  status.textContent=(note?note+' ':'')+(matches.length?(preview?'Preview match · NFT availability is not live.':'Your island match'):'No suitable match yet. Try adding your interests or profile colors.');
   showMatch();
+ }
+ manualButton.onclick=()=>{if(!requireConsent())return;revision++;busy(false);finish(manual());};
+ main.onclick=async()=>{
+  if(!requireConsent())return;
+  const run=++revision;busy(true);result.replaceChildren();signals=null;matches=[];status.textContent='Reading your public profile and picture colors…';
+  const data=await collectIslandSignals({
+   profile:async()=>{if(!await timed(sdk.isInMiniApp(),3000))throw Error('Not in Farcaster');const r=await timed(sdk.quickAuth.fetch('/api/island-match-profile',{method:'POST',signal:AbortSignal.timeout(12000)}),15000);if(!r.ok)throw Error('Import unavailable');return r.json();},
+   pfp:async()=>{const c=await timed(sdk.context,4000);const url=new URL(c?.user?.pfpUrl||'');if(url.protocol!=='https:')throw Error('Invalid image');return {fid:String(c?.user?.fid||''),palette:await paletteFromImage(url.href)};}
+  },manual());
+  if(run!==revision||!consent())return;busy(false);
+  const note=[data.profileOK?'Public profile read.':'Public profile import unavailable.',data.pfpOK?'PFP colors read.':'PFP colors unavailable.'].join(' ');
+  if(!data.profileOK)el('.im-manual').open=true;
+  finish(data,note);
  };
 }
