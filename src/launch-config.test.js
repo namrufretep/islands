@@ -41,3 +41,11 @@ test('signed eligibility is bound to contract, chain and recipient',()=>{
  assert.notEqual(hash,hashTypedData({...original,domain:{...original.domain,chainId:84532}}));
  assert.notEqual(hash,hashTypedData(stakingQuoteTypedData('0x0000000000000000000000000000000000005678',message)));
 });
+
+ test('reward release review shows the agreed split and no false inventory blocker',()=>{
+ const plan=JSON.parse(readFileSync(new URL('../public/launch/release-plan.json',import.meta.url)));
+ assert.equal(plan.primary_proceeds_percent,85);assert.equal(plan.reward_pool_percent,15);
+ assert.equal(plan.reward_round_paid_editions,100);assert.deepEqual(plan.reward_rank_shares_percent,[60,25,10,3,2]);
+ assert.equal(plan.reward_pool_address,null);assert.equal(plan.reward_policy_status,'candidate_not_activated');
+ assert.equal(plan.blockers.includes('500-island preparation target not reached'),plan.prepared_islands<plan.target_islands);
+ });
