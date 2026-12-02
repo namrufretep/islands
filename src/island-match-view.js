@@ -1,5 +1,6 @@
 import {rankIslandMatches,paletteFromPixels} from './island-match.js';
 import {collectIslandSignals} from './island-match-flow.js';
+import {matchShareText} from './island-match-story.js';
 import './island-match.css';
 async function paletteFromImage(src){
  const image=new Image();image.crossOrigin='anonymous';image.referrerPolicy='no-referrer';
@@ -36,15 +37,17 @@ export function mountIslandMatch(panel,{sdk,getEditions,preview,onMint}){
   const label=document.createElement('p');label.className='eyebrow';label.textContent='YOUR ISLAND MATCH';
   const title=document.createElement('h2');title.textContent=match.name;
   const info=document.createElement('p');info.className='im-edition';info.textContent=match.orientation+' · '+match.mood+' · #'+match.id;
-  const reason=document.createElement('p');reason.textContent=match.reasons.join(' ');
+  const story=document.createElement('div');story.className='im-story';
+  if(match.story){const subtitle=document.createElement('h3');subtitle.textContent=match.story.title;const poem=document.createElement('p');poem.textContent=match.story.poem;story.append(subtitle,poem);}
+  const explanation=document.createElement('details');explanation.className='im-explanation';const summary=document.createElement('summary');summary.textContent='Why this island?';const reason=document.createElement('p');reason.textContent=match.reasons.join(' ');explanation.append(summary,reason);
   const action=document.createElement('button');action.className='primary im-main';action.textContent='WANT TO MINT?';action.disabled=preview;
   const price=document.createElement('small');price.textContent=preview?'Mint not open yet · Destination 750,000 $KEY before verified staking discounts':'Destination · 750,000 $KEY before verified staking discounts';
   action.onclick=()=>{if(!preview&&consent()&&signals&&rankIslandMatches(signals,getEditions()).some(e=>e.id===match.id))onMint(match.id);else status.textContent='This edition is not currently verified as available.';};
   const next=document.createElement('button');next.className='outline';next.textContent='Find another match';next.disabled=matches.length<2;next.onclick=()=>{index=(index+1)%matches.length;showMatch();};
   const share=document.createElement('button');share.className='outline';share.textContent='Share my island';
-  share.onclick=async()=>{if(!consent())return;const text='I found my island! 🏝️ '+match.name+' · '+match.orientation+'\nWhich island are you?';try{await sdk.actions.composeCast({text,embeds:[location.origin+'/?mint=blind#islandMatch']});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
+  share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[location.origin+'/?mint=blind#islandMatch']});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
   const actions=document.createElement('div');actions.className='im-actions';actions.append(next,share);
-  card.append(label,title,info,reason,action,price,actions);result.append(card);
+  card.append(label,title,info,story,explanation,action,price,actions);result.append(card);
  }
  function finish(data,note=''){
   signals=data;matches=rankIslandMatches(data,getEditions(),{preview});index=0;

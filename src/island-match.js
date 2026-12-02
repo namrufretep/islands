@@ -1,5 +1,6 @@
 // Artistic matching only: no identity, demographics or personality inference.
 import {geographicSignals,scoreGeography} from './island-match-geography.js';
+import {islandStory} from './island-match-story.js';
 const themes=[
  {name:'Ocean & exploration',words:['ocean','sea','sailing','surf','travel','explore','adventure','diving','water','beach'],mood:/ocean|atlantic|pacific|marine|aqua|turquoise|blue|lapis/i,reason:'Ocean-inspired colors echo the exploration themes you shared.'},
  {name:'Art & design',words:['art','artist','design','music','creative','painting','drawing','photography','nft','artwork','poetry','composer'],mood:/rose|orchid|amethyst|purple|violet|coral|gold|copper|lilac|pink/i,reason:'Expressive mineral colors echo your creative interests.'},
@@ -35,7 +36,9 @@ export function rankIslandMatches({bio='',activity='',palette=[],seed=''},editio
   const matches=signals.filter(t=>t.mood.test(paletteText));
   const cs=validColors.filter(c=>colors[c].test(paletteText));
   const geo=scoreGeography(e.geography,geoSignals);
-  return {id:e.id,name:e.name,orientation:e.orientation,mood:e.mood,score:matches.reduce((n,t)=>n+t.score,0)+cs.length*5+geo.score,
+  const contributions=[...matches.map(t=>({key:t.name,weight:t.score})),...(e.geography?geoSignals.filter(r=>r.test(e.geography)).map(r=>({key:r.id,weight:Math.min(8,r.weight*2)})):[]),...(cs.length?[{key:'palette',weight:cs.length*5}]:[])];
+  const story=islandStory({id:e.id,name:e.name,orientation:e.orientation,contributions});
+  return {id:e.id,name:e.name,orientation:e.orientation,mood:e.mood,story,score:matches.reduce((n,t)=>n+t.score,0)+cs.length*5+geo.score,
     reasons:[...geo.reasons,...matches.map(t=>t.reason),...(cs.length?['The artwork palette echoes colors in your profile picture.']:[])],tie:hash(seed+'|'+e.id)};
  }).filter(e=>e.score>0).sort((x,y)=>y.score-x.score||x.tie-y.tie||x.id.localeCompare(y.id));
 }
