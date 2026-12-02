@@ -4,16 +4,31 @@ on:
     paths:
       - 'contracts/**'
       - 'test/IslandsFeeProperties.t.sol'
+      - 'scripts/prove-fee-arithmetic.py'
       - '.github/workflows/independent-engine-checks.yml'
   pull_request:
     paths:
       - 'contracts/**'
       - 'test/IslandsFeeProperties.t.sol'
+      - 'scripts/prove-fee-arithmetic.py'
       - '.github/workflows/independent-engine-checks.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  arithmetic:
+    name: Supplemental integer arithmetic proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install z3-solver==4.13.4.0
+      - run: python scripts/prove-fee-arithmetic.py
   halmos:
     name: Halmos symbolic fee properties
     runs-on: ubuntu-latest

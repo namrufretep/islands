@@ -19,3 +19,6 @@ Release remains blocked for payments, reward approval, and marketplace until the
 
 ## Follow-up
 The 600-second Halmos run (46781804162) again timed out on checkRoyalty. Both discount properties passed; Echidna and extended Foundry fuzz passed. Do not claim symbolic proof or remove the check. Slither remains blocked. No contract or payment gate change.
+
+## Supplemental arithmetic verification
+Added an independent Z3 integer-model job for royalty rounding, the 15% contribution, all six possible eligible-winner counts, and full-ranking rounding residue. The model assumes the mathematical division formulas; it is not EVM execution verification or proof of the OpenZeppelin Math.mulDiv implementation. Added full uint256 fuzz and explicit boundary tests against the actual fee library and reward pool contribution. Original Halmos property, required pass checks, timeout, Slither gate and contract sources remain unchanged. No deployment approval.

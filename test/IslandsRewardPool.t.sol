@@ -74,5 +74,21 @@ contract IslandsRewardPoolTest is Test {
         assertEq(pool.claimable(ranked[0]),prize);assertEq(pool.liabilities(),liabilities);
         assertEq(key.balanceOf(address(pool)),liabilities);
     }
+    // Independent quotient/remainder reference avoids overflowing price*15.
+    function testFuzzContributionFullWidth(uint256 amount) public view {
+        uint256 expected=(amount/100)*15+((amount%100)*15)/100;
+        uint256 actual=pool.contribution(amount);
+        assertEq(actual,expected);
+        assertLe(actual,amount);
+        assertEq((amount-actual)+actual,amount);
+    }
+    function testContributionBoundaries() public view {
+        uint256 max=type(uint256).max;
+        uint256[9] memory values=[uint256(0),1,6,7,99,100,101,max-1,max];
+        for(uint256 i;i<values.length;i++){
+            uint256 n=values[i];
+            assertEq(pool.contribution(n),(n/100)*15+((n%100)*15)/100);
+        }
+    }
     function testFuzzContribution(uint128 amount) public view { assertEq(pool.contribution(amount),uint256(amount)*15/100); }
 }
