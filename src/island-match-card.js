@@ -1,0 +1,13 @@
+import {islandStory,storyThemes} from './island-match-story.js';
+export function matchCardUrl(match,origin){
+ if(!/^(?:\d{6}-[NS]|geonames:[1-9]\d{0,11})$/.test(match?.id||''))throw Error('Invalid edition');
+ const theme=storyThemes.indexOf(match.story?.theme);
+ if(theme<0)throw Error('Invalid story theme');
+ const url=new URL('/api/island-match-card',origin);url.searchParams.set('id',match.id);url.searchParams.set('theme',String(theme));return url.href;
+}
+export function cardModel(id,theme,catalog){
+ if(typeof id!=='string'||!/^\d{6}-[NS]$/.test(id)||!Object.hasOwn(catalog,id)||typeof theme!=='string'||!/^(0|[1-9]\d?)$/.test(theme))return null;
+ const key=storyThemes[Number(theme)];if(!key)return null;
+ const name=catalog[id],orientation=id.endsWith('-N')?'North-Up':'South-Up';
+ return {id,name,orientation,story:islandStory({id,name,orientation,contributions:[{key,weight:1}]})};
+}
