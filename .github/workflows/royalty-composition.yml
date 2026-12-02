@@ -1,0 +1,69 @@
+name: Royalty quotient-remainder composition
+on:
+  push:
+    branches:
+      - launch/collector-pool-wishlist
+    paths:
+      - 'test/IslandsRoyaltyDigitProof.t.sol'
+      - 'scripts/prove-royalty-composition.py'
+      - '.github/workflows/royalty-composition.yml'
+      - 'contracts/IslandsFees.sol'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integer-composition:
+    name: Quotient and remainder induction — all uint256 values
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install z3-solver==4.13.4.0
+      - name: Prove induction and coverage
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p security-reports
+          git rev-parse HEAD > security-reports/source-commit.txt
+          python scripts/prove-royalty-composition.py | tee security-reports/royalty-composition.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: royalty-composition-integer
+          path: security-reports/
+  evm-local:
+    name: Halmos actual library definition and digit lemma
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: python -m pip install halmos==0.3.3
+      - name: Prove actual library definition and local digit step
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p security-reports
+          git rev-parse HEAD > security-reports/source-commit.txt
+          halmos --contract IslandsRoyaltyLemmas --function checkRoyaltyDefinition --solver-timeout-assertion 600s 2>&1 | tee security-reports/royalty-definition.log
+          grep -q "\\[PASS\\].*checkRoyaltyDefinition" security-reports/royalty-definition.log
+          halmos --contract IslandsRoyaltyDigitProof --function checkDigitTransition --solver-timeout-assertion 600s 2>&1 | tee security-reports/royalty-digit.log
+          grep -q "\\[PASS\\].*checkDigitTransition" security-reports/royalty-digit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: royalty-composition-evm-local
+          path: security-reports/
