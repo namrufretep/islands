@@ -2,3 +2,18 @@
 .im-story{display:grid;gap:8px;padding:14px 0;border-top:1px solid #aec6bb55;border-bottom:1px solid #aec6bb55}.im-story h3{margin:0;color:#d9c99d;font-family:Georgia,serif;font-weight:400;font-size:clamp(20px,5vw,27px)}.im-story p{font-family:Georgia,serif;font-style:italic;line-height:1.55}.im-explanation{text-align:left;font-size:.85em;color:#bed3cb}.im-explanation summary{cursor:pointer}.im-explanation p{margin:8px 0 0!important;line-height:1.5}
 
 .im-island-symbol{width:100%;max-width:220px;margin:0 auto;color:#c5d5c5;line-height:0}.im-island-symbol svg{display:block;width:100%;height:auto}
+
+/* Keep match cards legible across all Atlas themes. The global Atlas palette
+   deliberately uses !important, so these scoped overrides must win. */
+.page #islandMatch .im-hero,.page #islandMatch .im-result{color:#edf2ed!important;border-radius:0!important}
+.page #islandMatch .im-hero{background:#16332f!important}
+.page #islandMatch .im-result{background:#1e343e!important;padding:clamp(16px,4vw,22px);min-width:0}
+.page #islandMatch :is(.im-hero,.im-result) :is(h2,h3,p,small,summary){color:#edf2ed!important;overflow-wrap:anywhere}
+.page #islandMatch :is(.im-hero,.im-result) .eyebrow{background:transparent!important;color:#bed3cb!important;border:0!important;padding:0!important;font-size:12px!important;line-height:1.5!important}
+.page #islandMatch .im-result .im-edition,.page #islandMatch .im-result small,.page #islandMatch .im-explanation summary{color:#bed3cb!important}
+.page #islandMatch .im-story h3{color:#ead9af!important;font-family:Georgia,serif!important}
+.page #islandMatch .im-story p{color:#edf2ed!important;font-family:Georgia,serif!important}
+.page #islandMatch .im-result .outline{color:#edf2ed!important;border-color:#aec6bb!important;background:transparent!important;min-height:44px}
+.page #islandMatch .im-result .primary{background:#c5d5c5!important;color:#16332f!important;border-color:#c5d5c5!important}
+.page #islandMatch .im-island-symbol{max-width:170px}
+.page #islandMatch .im-result button{white-space:normal;overflow-wrap:anywhere}
