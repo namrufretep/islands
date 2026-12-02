@@ -1,5 +1,5 @@
 """Synthetic local Anvil benchmark. No live RPC, wallet, signing or broadcasting to Base."""
-import json, subprocess, urllib.request, collections
+import json, subprocess, urllib.request, collections, time
 from pathlib import Path
 URL = "http://127.0.0.1:8545"
 CREATOR = "0xfc5708cb64604dcf6f62de5d63a051ed577e10c1"
@@ -18,9 +18,20 @@ def cast(*args):
 def tx(sender, data, to=None):
     item = dict({"from":sender}, data=data, gas=hex(15_000_000))
     if to: item["to"]=to
+    estimate=int(rpc("eth_estimateGas",item),16)
+    item["gas"]=hex(estimate+max(10000,estimate//5))
     h=rpc("eth_sendTransaction",item)
-    receipt=rpc("eth_getTransactionReceipt",h)
-    if not receipt or receipt["status"]!="0x1": raise RuntimeError(f"Local tx failed: {h}")
+    receipt=None
+    for _ in range(100):
+        receipt=rpc("eth_getTransactionReceipt",h)
+        if receipt is not None: break
+        time.sleep(0.1)
+    if receipt is None: raise RuntimeError(f"Local receipt missing: {h}")
+    if int(receipt["status"],16)!=1:
+        print(json.dumps(receipt),flush=True)
+        try: print(json.dumps(rpc("debug_traceTransaction",h,{"disableStorage":True,"disableMemory":True,"disableStack":True}))[-4000:],flush=True)
+        except Exception as e: print(e,flush=True)
+        raise RuntimeError(f"Local transaction reverted: {h}; estimated {estimate}")
     return receipt
 def call(sig,*args):
     data=cast("calldata",sig,*args)
