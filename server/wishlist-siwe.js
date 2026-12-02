@@ -1,7 +1,5 @@
 import {createHash,randomBytes} from 'node:crypto';
-import {getAddress} from 'viem';
-import {createSiweMessage} from 'viem/siwe';
-import {signingDomain} from '../src/wishlist-signing-domain.js';
+import {createWishlistLogin} from '../src/wishlist-login.js';
 export const CHALLENGE='__Host-islands-wish-challenge',SESSION='__Host-islands-wish-session';
 export const newToken=()=>randomBytes(32).toString('hex');
 export const tokenHash=token=>createHash('sha256').update(token).digest('hex');
@@ -17,8 +15,5 @@ export function cookie(name,value,maxAge){
 }
 export function loginMessage(domain,row){
  const issuedAt=new Date(Number(row.issued_ms));
- return createSiweMessage({domain:signingDomain(domain),address:getAddress(row.wallet),
-  statement:'Sign in to the ISLANDS wishlist for 30 minutes. No payment or token permission.',
-  uri:'https://'+domain+'/',version:'1',chainId:8453,nonce:row.nonce,
-  issuedAt,expirationTime:new Date(issuedAt.getTime()+1800000)});
+ return createWishlistLogin(domain,row.wallet,row.nonce,issuedAt);
 }

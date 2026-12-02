@@ -16,3 +16,6 @@ The combined scan reports seven medium findings, all from incorrect-equality, an
 Halmos: discount tiers and monotonicity passed, full uint256 royalty assertion timed out at 180 seconds. Increase assertion timeout to 600 seconds without changing the property, contract or pass criteria. A timeout is not a proof or a counterexample. Echidna and extended Foundry fuzz passed; they do not substitute for the missing symbolic result.
 
 Release remains blocked for payments, reward approval, and marketplace until the candidate identity, live dependencies, and review are complete. MetaMask risk warning is independently unresolved; do not advise users to override it.
+
+## Follow-up
+The 600-second Halmos run (46781804162) again timed out on checkRoyalty. Both discount properties passed; Echidna and extended Foundry fuzz passed. Do not claim symbolic proof or remove the check. Slither remains blocked. No contract or payment gate change.

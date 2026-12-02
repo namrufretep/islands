@@ -388,7 +388,7 @@ $('paykey').onclick=()=>{$('paykey').classList.add('selected');$('paycheers').cl
 $('paycheers').onclick=()=>{$('paycheers').classList.add('selected');$('paykey').classList.remove('selected');$('paymentnote').textContent='CHEERS quote unavailable. The displayed 500,000 KEY is the reference price, not a CHEERS quote.'};
 $('verifyStakeButton').onclick=verifyConnectedStake;
 function setConnectedWallet(provider,accounts,source,reason='connect'){
- const previousAddress=connectedAddress;
+ const previousAddress=connectedAddress,previousProvider=connectedProvider;
  const next=accounts?.[0]||'';
  detachWalletUI();detachWalletUI=()=>{};
  const binding=++walletBinding;
@@ -398,7 +398,7 @@ function setConnectedWallet(provider,accounts,source,reason='connect'){
  $('wallet').value=next;$('connect').textContent=next?next.slice(0,6)+'…'+next.slice(-4):'Connect wallet';
  $('status').textContent=next?'Wallet connected. No transaction requested.':'Wallet disconnected from ISLANDS.';
  renderWalletDialog();
- document.dispatchEvent(new CustomEvent('islands-wallet-changed',{detail:{previousAddress,address:next,reason}}));
+ document.dispatchEvent(new CustomEvent('islands-wallet-changed',{detail:{previousAddress,address:next,providerChanged:!!previousProvider&&previousProvider!==connectedProvider,reason}}));
  if(next){
   const update=values=>{if(binding!==walletBinding)return;setConnectedWallet(provider,values,source,'account-change');};
   const disconnected=()=>{if(binding!==walletBinding)return;setConnectedWallet(null,[],null,'provider-disconnect');};

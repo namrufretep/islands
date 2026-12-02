@@ -21,3 +21,19 @@ test('session tokens are random and cookies host-only with strict protections',(
  assert.equal(readToken({headers:{cookie:SESSION+'='+token+'; '+SESSION+'='+token}},SESSION),null);
  assert.match(cookie(SESSION,token,1800),/Path=\/; Secure; HttpOnly; SameSite=Strict; Max-Age=1800$/);
 });
+
+test('client signs only the expected canonical wishlist SIWE challenge',async()=>{
+ const {validateWishlistLogin}=await import('./wishlist-login.js');
+ const message=loginMessage(host,row),expected={domain:host,wallet:account.address,now:row.issued_ms+1000};
+ assert.equal(validateWishlistLogin(message,expected),message);
+ for(const changed of [
+  message.replace(host,'unrelated.example'),
+  message.replace('Chain ID: 8453','Chain ID: 1'),
+  message.replace('No payment or token permission.','Authorize a transfer.'),
+  message+'\nResources:\n- https://unrelated.example',
+  loginMessage(host,{...row,issued_ms:row.issued_ms-301000}),
+  loginMessage(host,{...row,issued_ms:row.issued_ms+32000}),
+  loginMessage(host,{...row,nonce:'shortnonce'})
+ ])assert.throws(()=>validateWishlistLogin(changed,expected));
+ assert.throws(()=>validateWishlistLogin(message,{...expected,wallet:'0x'+'ab'.repeat(20)}));
+});
