@@ -3,6 +3,7 @@ pragma solidity ^0.8.24;
 
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {ERC2981} from "@openzeppelin/contracts/token/common/ERC2981.sol";
+import {IslandsFees} from "./IslandsFees.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -35,6 +36,12 @@ abstract contract IslandsRewardCore is ERC721, ERC2981, Ownable, ReentrancyGuard
         MINT_PROCEEDS_RECIPIENT = payout;
         ROYALTY_RECIPIENT = royaltyRecipient;
         _setDefaultRoyalty(royaltyRecipient, CREATOR_FEE_BPS);
+    }
+    /// @notice Fixed 10% ERC-2981 royalty. Divide directly to avoid overflow
+    /// in the pinned OpenZeppelin 5.2.0 multiplication for large sale prices.
+    /// No per-token or mutable royalty settings are exposed by this collection.
+    function royaltyInfo(uint256, uint256 salePrice) public view override returns (address, uint256) {
+        return (ROYALTY_RECIPIENT, IslandsFees.royalty(salePrice));
     }
     function contractURI() external view returns (string memory) {
         return collectionMetadataURI;

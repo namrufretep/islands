@@ -43,6 +43,23 @@ contract IslandsRewardDirectTest is Test {
         assertEq(royaltyRecipient,address(bytes20(hex"69d77152842eff2642af99cde5b8513e7c77b1b3")));assertEq(royaltyAmount,1000);
         assertEq(nft.ROYALTY_RECIPIENT(),royaltyRecipient);
     }
+    function testRoyaltyActualCollectionFullWidthBoundaries() public view {
+        uint256 max=type(uint256).max;
+        uint256[10] memory values=[uint256(0),1,9,10,11,100,max/1000,max/1000+1,max-1,max];
+        for(uint256 i;i<values.length;i++){
+            (address recipient,uint256 amount)=nft.royaltyInfo(1,values[i]);
+            assertEq(recipient,nft.ROYALTY_RECIPIENT());
+            assertEq(amount,values[i]/10);
+        }
+        assertTrue(nft.supportsInterface(0x2a55205a));
+    }
+    function testFuzzActualCollectionRoyalty(uint256 salePrice,uint256 tokenId) public view {
+        (address recipient,uint256 amount)=nft.royaltyInfo(tokenId,salePrice);
+        assertEq(recipient,nft.ROYALTY_RECIPIENT());
+        assertEq(amount,salePrice/10);
+        assertLe(amount*10,salePrice);
+        assertLt(salePrice-amount*10,10);
+    }
     function testRejectOtherNetwork() public {
         vm.chainId(84532);vm.expectRevert("Base mainnet only");new IslandsRewardLaunch(CREATOR);
     }
