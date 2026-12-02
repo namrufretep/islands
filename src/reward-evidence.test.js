@@ -19,7 +19,10 @@ test('requires distinct HTTPS providers',()=>{
 });
 
 import {buildRewardEvidence} from '../server/reward-evidence.js';
-import {keccak256} from 'viem';
+import {keccak256,decodeFunctionData,parseAbi,toHex,sha256} from 'viem';
+import {CREATOR_ADDRESS} from './launch-config.js';
+import {loadVerifierPolicy,independentlyReviewRound} from '../server/reward-verifier-review.js';
+import {validateApprovalBundle} from './reward-approval.js';
 const collection=address(10),pool=address(11),creator=address(12),verifier=address(13);
 const blockHash='0x'+'1'.repeat(64),tx='0x'+'2'.repeat(64);
 const code='0x6000',codeHash=keccak256(code);
@@ -83,7 +86,7 @@ test('end-of-block ownership across 100 paid editions, same-block transfers, gif
  canonicalOwners.set(31n,wallets[5]);canonicalOwners.set(101n,wallets[4]);
  const balances=new Map();
  for(const owner of canonicalOwners.values())balances.set(owner,(balances.get(owner)||0n)+1n);
- function client({badHash=false,futureLog=false,wrongOwner=false}={}){
+ function client({badHash=false,futureLog=false,wrongOwner=false,approver=creator}={}){
   return {
    getChainId:async()=>8453,
    getBlock:async({blockTag,blockNumber})=>({number:blockTag?500n:blockNumber,hash:blockHash}),
@@ -98,7 +101,7 @@ test('end-of-block ownership across 100 paid editions, same-block transfers, gif
     assert.equal(blockNumber,100n);
     switch(functionName){
      case 'collection':return collection;
-     case 'creator':case 'rankingVerifier':return creator;
+     case 'creator':case 'rankingVerifier':return approver;
      case 'rewardPool':return pool;
      case 'issuedCount':return 101n;
      case 'paidPurchases':return 100n;
@@ -116,6 +119,28 @@ test('end-of-block ownership across 100 paid editions, same-block transfers, gif
  assert.equal(result.evidence.paidTokenIds.length,100);
  assert.equal(result.evidence.logs.length,108);
  assert.equal(result.evidence.balances.find(r=>r.address===wallets[4]).editions,6);
+ // A separate full pipeline fixture uses the configured creator identity and pinned policy.
+ const approvedCreator=CREATOR_ADDRESS.toLowerCase();
+ const policyText=JSON.stringify({version:1,rankingRule:'paid_artworks_v1',chainId:8453,status:'approved_independently_reviewed',
+  collection,pool,verifier:approvedCreator,collectionCodeHash:codeHash,poolCodeHash:codeHash,
+  deploymentBlock:'100',excluded:[creator]});
+ // Synthetic test policy only; never use this digest as production approval.
+ const digest=sha256(toHex(policyText)).slice(2);
+ const policy=loadVerifierPolicy(Buffer.from(policyText),digest);
+ const published=await buildRewardEvidence({...policy,round:'1',clients:[client({approver:approvedCreator}),client({approver:approvedCreator})]});
+ const review=await independentlyReviewRound({policy,round:'1',published,clients:[client({approver:approvedCreator}),client({approver:approvedCreator})]});
+ const bundle={...published,review,policyText};
+ const checked=validateApprovalBundle(bundle,{collection,pool,codeHash,poolCodeHash:codeHash},digest);
+ assert.deepEqual(checked.winners,[a,b,c,wallets[3],wallets[5]]);
+ assert.deepEqual(checked.allocation.map(r=>r.amountAtoms),['6750000','2812500','1125000','337500','225000']);
+ assert.equal(checked.carry,0n);
+ const decoded=decodeFunctionData({abi:parseAbi(['function finalize(uint256,address[5],bytes32)']),data:review.transaction.data});
+ assert.equal(review.transaction.to,pool);assert.equal(review.transaction.value,'0');
+ assert.equal(decoded.functionName,'finalize');assert.equal(decoded.args[0],checked.round);
+ assert.deepEqual(decoded.args[1].map(x=>x.toLowerCase()),checked.winners);
+ assert.equal(decoded.args[2],checked.evidenceHash);
+ await assert.rejects(independentlyReviewRound({policy,round:'1',published,clients:[client({approver:approvedCreator}),client({approver:approvedCreator,wrongOwner:true})]}));
+ assert.throws(()=>validateApprovalBundle({...bundle,review:{...review,allocation:review.allocation.map((r,i)=>i===0?{...r,amountAtoms:'999'}:r)}},{collection,pool,codeHash,poolCodeHash:codeHash},digest));
  for(const opts of [{badHash:true},{futureLog:true},{wrongOwner:true}])
   await assert.rejects(buildRewardEvidence(config([client(opts),client(opts)])));
 });

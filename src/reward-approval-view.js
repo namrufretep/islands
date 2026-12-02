@@ -13,15 +13,15 @@ export function mountRewardApproval(root,{config,getWallet,policyDigest,enabled}
  const el=id=>root.querySelector('#'+id),status=el('rewardApproveStatus'),input=el('rewardApproveInput'),file=el('rewardApproveFile'),review=el('rewardApproveReview'),preview=el('rewardApprovePreview'),confirm=el('rewardApproveConfirm'),send=el('rewardApproveSend');
  const ready=!!config&&enabled===true&&/^[0-9a-f]{64}$/.test(policyDigest||'');
  const client=ready?createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})}):null;
- let snapshot=null,busy=false;
+ let snapshot=null,busy=false,walletRevision=0;
  const lockKey=config?'islands:reward-finalize:8453:'+config.pool.toLowerCase()+':'+CREATOR_ADDRESS.toLowerCase():'';
  function reset(){snapshot=null;preview.hidden=true;confirm.checked=false;send.disabled=true;}
  function sync(){root.hidden=!same(getWallet().address,CREATOR_ADDRESS);if(root.hidden){reset();file.value='';}else if(!ready)status.textContent='Reward approval not enabled yet.';input.hidden=!ready;}
- document.addEventListener('islands-wallet-changed',()=>{reset();file.value='';sync();if(ready&&!root.hidden&&!busy)void review.onclick?.();});
+ document.addEventListener('islands-wallet-changed',()=>{walletRevision++;reset();file.value='';sync();if(ready&&!root.hidden&&!busy)void review.onclick?.();});
  sync();
  if(!ready)return;
  function lock(v){busy=v;review.disabled=v;file.disabled=v;confirm.disabled=v;send.disabled=v||!confirm.checked||!snapshot;}
- async function assertWallet(w){const current=getWallet();if(!w.provider||!same(w.address,CREATOR_ADDRESS)||!same(current.address,w.address)||current.provider!==w.provider||BigInt(await w.provider.request({method:'eth_chainId'}))!==8453n||!same((await w.provider.request({method:'eth_accounts'}))?.[0],CREATOR_ADDRESS))throw Error('Connect the creator wallet on Base.');}
+ async function assertWallet(w,revision){const current=getWallet();if(revision!==walletRevision)throw Error('Wallet changed; review again.');if(!w.provider||!same(w.address,CREATOR_ADDRESS)||!same(current.address,w.address)||current.provider!==w.provider||BigInt(await w.provider.request({method:'eth_chainId'}))!==8453n||!same((await w.provider.request({method:'eth_accounts'}))?.[0],CREATOR_ADDRESS))throw Error('Connect the creator wallet on Base.');if(revision!==walletRevision)throw Error('Wallet changed; review again.');}
  async function pending(){const h=localStorage.getItem(lockKey);if(!h)return false;if(!/^0x[0-9a-f]{64}$/i.test(h))throw Error('Previous submission unresolved. Check wallet history.');const r=await client.getTransactionReceipt({hash:h});if(!same(r.from,CREATOR_ADDRESS)||!same(r.to,config.pool))throw Error('Previous receipt identity mismatch.');localStorage.removeItem(lockKey);return true;}
  async function assertLive(s){
   const code=await client.getBytecode({address:config.collection});if(!code||!same(keccak256(code),config.codeHash))throw Error('Collection identity mismatch.');
@@ -35,7 +35,7 @@ export function mountRewardApproval(root,{config,getWallet,policyDigest,enabled}
  review.onclick=async()=>{
   if(busy)return;reset();lock(true);
   try{
-   const w=getWallet();await assertWallet(w);await pending();
+   const w=getWallet(),revision=walletRevision;await assertWallet(w,revision);await pending();
    const selected=file.files?.[0];let bundle;
    if(selected){if(selected.size>3_000_000)throw Error('Evidence file too large.');bundle=JSON.parse(await selected.text());}
    else{
@@ -52,8 +52,8 @@ export function mountRewardApproval(root,{config,getWallet,policyDigest,enabled}
     if(!response.ok)throw Error('Verified ranking unavailable.');
     bundle=await response.json();if(bundle?.evidence?.round!==String(round))throw Error('Wrong round returned.');
    }
-   const s=validateApprovalBundle(bundle,config,policyDigest);await assertLive(s);await assertWallet(w);
-   snapshot={...s,w};el('rewardApproveSummary').textContent='Round '+s.round+' · '+amount(s.funds)+' · Snapshot block '+s.close;
+   const s=validateApprovalBundle(bundle,config,policyDigest);await assertLive(s);await assertWallet(w,revision);
+   snapshot={...s,w,revision};el('rewardApproveSummary').textContent='Round '+s.round+' · '+amount(s.funds)+' · Snapshot block '+s.close;
    const list=el('rewardApproveWinners');list.replaceChildren();for(const r of s.allocation){const li=root.ownerDocument.createElement('li');li.textContent=(r.winner===zeroAddress?'Unfilled place':r.winner)+' — '+amount(r.amountAtoms);list.append(li);}
    el('rewardApproveCarry').textContent='Carry forward: '+amount(s.carry);
    el('rewardApproveHash').textContent='Evidence hash: '+s.evidenceHash;preview.hidden=false;
@@ -63,13 +63,13 @@ export function mountRewardApproval(root,{config,getWallet,policyDigest,enabled}
  send.onclick=async()=>{
   if(busy||!snapshot||!confirm.checked)return;const s=snapshot;reset();lock(true);
   try{
-   await assertWallet(s.w);if(await pending())throw Error('Previous approval confirmed; review again.');
+   await assertWallet(s.w,s.revision);if(await pending())throw Error('Previous approval confirmed; review again.');
    await assertLive(s);
    const {request}=await client.simulateContract({address:config.pool,abi,functionName:'finalize',args:[s.round,s.winners,s.evidenceHash],account:s.w.address});
-   await assertWallet(s.w);
+   await assertWallet(s.w,s.revision);
    const wallet=createWalletClient({account:s.w.address,chain:base,transport:custom(s.w.provider)});
    status.textContent='Confirm round '+s.round+' once in your wallet. Gas only; no KEY approval.';
-   const hash=await guardedWalletSubmission({storage:localStorage,key:lockKey,send:()=>wallet.writeContract(request)});
+   const hash=await guardedWalletSubmission({storage:localStorage,key:lockKey,send:()=>{if(s.revision!==walletRevision)throw Error('Wallet changed; review again.');return wallet.writeContract(request);}});
    status.textContent='Submitted: '+hash;
    const receipt=await client.waitForTransactionReceipt({hash,timeout:60000});
    if(!same(receipt.from,CREATOR_ADDRESS)||!same(receipt.to,config.pool))throw Error('Receipt identity mismatch.');
