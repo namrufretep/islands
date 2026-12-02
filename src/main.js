@@ -26,7 +26,8 @@ import {sdk} from '@farcaster/miniapp-sdk';
 let miniApp=false;
 // No collection has been deployed/released. Replace with verified chain state before release.
 const collectionReleased=false;
-const keyCheckoutConfig=checkoutConfig(import.meta.env);
+const nativeMatchTest=new URLSearchParams(location.search).get('find')==='1';
+const keyCheckoutConfig=nativeMatchTest?null:checkoutConfig(import.meta.env);
 const root=document.querySelector('#app');
 root.innerHTML=`<main><header><div class="header-identity"><div class="brand">◈ ISLANDS<small>COLLECT THE WORLD · V0.18</small></div><div id="atlasThemePicker" class="atlas-theme-picker" role="group" aria-label="App background color"></div></div><div class="header-actions"><button id="adminPreview" class="outline">Administrator</button><button id="connect" class="outline">Connect wallet</button><div class="creator-actions"><details id="tipOwnerHeader" class="creator-apps tip-menu"><summary class="outline">Tip the owner</summary><ul aria-label="Choose a tipping method"><li><a class="tip-owner" href="https://cheers.up.railway.app/web/tip?to=namrufretep" target="_blank" rel="noopener noreferrer">CHEERS tipping</a></li><li><button type="button" data-owner-tip="KEY">Send $KEY</button></li><li><button type="button" data-owner-tip="ETH">Send ETH</button></li></ul></details><details id="creatorAppsHeader" class="creator-apps"><summary class="outline">More apps</summary><ul aria-label="More apps by @namrufretep"><li><a href="https://farcaster.xyz/miniapps/eXbFHHd5HjQC/binary-pixels" target="_blank" rel="noopener noreferrer" data-creator-app><strong>Binary Pixels</strong><span>9 × 9 generative pixel art</span></a></li><li><a href="https://farcaster.xyz/miniapps/HHINhvnbb5QQ/all-the-flags-alone" target="_blank" rel="noopener noreferrer" data-creator-app><strong>All The Flags Alone</strong><span>Hand-drawn flags from around the world</span></a></li></ul></details></div></div></header>
 <div id="status" role="status"></div>
@@ -426,12 +427,14 @@ async function initFarcaster(){
   }
  }catch{/* Explicit connection remains available even if initial detection failed. */}
 }
-mountRandomMintRecovery($('randomMintRecovery'),()=>({provider:connectedProvider,address:connectedAddress}),import.meta.env.VITE_ISLANDS_COLLECTION_ADDRESS);
+if(!nativeMatchTest)mountRandomMintRecovery($('randomMintRecovery'),()=>({provider:connectedProvider,address:connectedAddress}),import.meta.env.VITE_ISLANDS_COLLECTION_ADDRESS);
+else $('randomMintRecovery').hidden=true;
 mountKeyCheckout({button:$('mintCheckout'),config:keyCheckoutConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog(),onDraw:id=>{const input=$('recoveryDraw');if(input)input.value=String(id);}});
 if(keyCheckoutConfig){$('mintCheckout').disabled=false;$('mintCheckout').textContent='Review KEY mint';}
 initFarcaster();
 // Keep the recipient selected in both the web and Farcaster tipping flows.
-document.querySelectorAll('.tip-owner').forEach(link=>{link.onclick=async event=>{
+document.querySelectorAll('.tip-owner').forEach(link=>{if(nativeMatchTest){link.removeAttribute('href');link.setAttribute('aria-disabled','true');}link.onclick=async event=>{
+ if(nativeMatchTest){event.preventDefault();return;}
  if(!miniApp||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
  const fallbackUrl=event.currentTarget.href;
@@ -450,7 +453,7 @@ $('ownerTipClose').onclick=()=>{if(!tipBusy)tipDialog.close();};
 tipDialog.addEventListener('cancel',event=>{if(tipBusy)event.preventDefault();});
 $('ownerTipConnect').onclick=()=>{tipDialog.close();openWalletDialog();};
 document.querySelectorAll('[data-owner-tip]').forEach(button=>button.onclick=()=>{
- if(tipBusy)return;
+ if(nativeMatchTest||tipBusy)return;
  button.closest('details').open=false;
  tipAsset=button.dataset.ownerTip;tipSubmitted=false;
  const unit=tipAsset==='KEY'?'$KEY':'ETH';
@@ -464,7 +467,7 @@ document.querySelectorAll('[data-owner-tip]').forEach(button=>button.onclick=()=
 });
 $('ownerTipForm').onsubmit=async event=>{
  event.preventDefault();
- if(tipBusy||tipSubmitted)return;
+ if(nativeMatchTest||tipBusy||tipSubmitted)return;
  if(!connectedProvider){$('ownerTipMessage').textContent='Connect your wallet first.';$('ownerTipConnect').hidden=false;return;}
  tipBusy=true;
  $('ownerTipSend').disabled=$('ownerTipClose').disabled=$('ownerTipAmount').disabled=true;
@@ -577,7 +580,8 @@ async function worldMatchCandidates(){
 }
 
 // Explicit native smoke test entry only; not a new public mint launch.
-if(new URLSearchParams(location.search).get('find')==='1'){
+if(nativeMatchTest){
+ document.querySelectorAll('.tip-menu').forEach(menu=>menu.hidden=true);
  $('islandMatch').hidden=false;
  mountIslandMatch($('islandMatch'),{sdk,getCandidates:worldMatchCandidates,released:false,preview:true,onMint:()=>{},onView:match=>openIsland(match.record,match.id.startsWith('geonames:')?null:match.id,{fromIndex:true}),onRequest:match=>openIsland(match.record,null,{fromIndex:true})});
  show('discover');requestAnimationFrame(()=>$('islandMatch').scrollIntoView({block:'start'}));
