@@ -1,4 +1,5 @@
-import {rankIslandMatches,paletteFromPixels} from './island-match.js';
+import {paletteFromPixels} from './island-match.js';
+import {rankWorldIslands} from './island-match-world.js';
 import {collectIslandSignals} from './island-match-flow.js';
 import {matchCardUrl} from './island-match-card.js';
 import {matchShareText} from './island-match-story.js';
@@ -13,7 +14,7 @@ async function paletteFromImage(src){
  }catch{return [];}
 }
 function timed(p,ms){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Timed out')),ms);})]).finally(()=>clearTimeout(timer));}
-export function mountIslandMatch(panel,{sdk,getEditions,preview,onMint}){
+export function mountIslandMatch(panel,{sdk,getCandidates,released,preview,onMint,onView,onRequest}){
  panel.classList.add('island-match-panel');
  panel.innerHTML='<div class="im-hero"><svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="45" rx="47" ry="35" fill="none" stroke="currentColor" opacity=".3"/><ellipse cx="60" cy="45" rx="35" ry="26" fill="none" stroke="currentColor" opacity=".5"/><path d="M47 13 61 19 65 29 82 35 77 48 88 59 69 70 61 62 45 76 34 61 40 48 28 38 41 29Z" fill="#b9d1c0" stroke="#607e70" stroke-width="2"/><path d="M60 4v9M60 77v9M5 45h11M104 45h11" stroke="currentColor"/></svg><p class="eyebrow">PERSONAL DISCOVERY · FREE</p><h2>FIND YOUR ISLAND</h2><p>Every island has its own character. Which one matches your Farcaster universe?</p></div><div class="im-controls"><label class="im-consent"><input type="checkbox" data-consent> <span>Use my public bio, recent casts and PFP colors for this one-time artistic match. My FID is sent to our profile service and Hypersnap; colors are sampled on my device.</span></label><button class="primary im-main" type="button" data-match>FIND MY ISLAND</button><details class="im-manual"><summary>Prefer to enter your own interests?</summary><label>Profile description<textarea data-bio maxlength="1000" rows="2" placeholder="Art, sailing, music, building…"></textarea></label><label>Recent casts / community topics<textarea data-activity maxlength="4000" rows="3" placeholder="Paste public casts or topics"></textarea></label><label>Optional profile image<input type="file" accept="image/png,image/jpeg,image/webp" data-file></label><button class="outline" type="button" data-manual>Match my own inputs</button></details><p data-status role="status" aria-live="polite"></p><div data-result></div><small>Artistic recommendation, not a personality test. No profile text is stored by this feature.</small></div>';
  const el=s=>panel.querySelector(s),status=el('[data-status]'),result=el('[data-result]'),main=el('[data-match]'),manualButton=el('[data-manual]');
@@ -37,25 +38,27 @@ export function mountIslandMatch(panel,{sdk,getEditions,preview,onMint}){
   const card=document.createElement('div');card.className='im-result';
   const label=document.createElement('p');label.className='eyebrow';label.textContent='YOUR ISLAND MATCH';
   const title=document.createElement('h2');title.textContent=match.name;
-  const info=document.createElement('p');info.className='im-edition';info.textContent=match.orientation+' · '+match.mood+' · #'+match.id;
+  const info=document.createElement('p');info.className='im-edition';info.textContent=match.country+' · '+(match.state==='missing'?'Artwork not created yet':match.orientation+' · '+match.mood);
   const story=document.createElement('div');story.className='im-story';
   if(match.story){const subtitle=document.createElement('h3');subtitle.textContent=match.story.title;const poem=document.createElement('p');poem.textContent=match.story.poem;story.append(subtitle,poem);}
   const explanation=document.createElement('details');explanation.className='im-explanation';const summary=document.createElement('summary');summary.textContent='Why this island?';const reason=document.createElement('p');reason.textContent=match.reasons.join(' ');explanation.append(summary,reason);
-  const action=document.createElement('button');action.className='primary im-main';action.textContent='WANT TO MINT?';action.disabled=preview;
-  const price=document.createElement('small');price.textContent=preview?'Mint not open yet · Destination 750,000 $KEY before verified staking discounts':'Destination · 750,000 $KEY before verified staking discounts';
-  action.onclick=()=>{if(!preview&&consent()&&signals&&rankIslandMatches(signals,getEditions()).some(e=>e.id===match.id))onMint(match.id);else status.textContent='This edition is not currently verified as available.';};
+  const action=document.createElement('button');action.className='primary im-main';action.textContent=match.state==='missing'?'REQUEST MY ISLAND':match.state==='collected'?'VIEW COLLECTED ISLAND':match.state==='available'?'WANT TO MINT?':'VIEW ISLAND';action.disabled=false;
+  const price=document.createElement('small');price.textContent=match.state==='missing'?'Request via the wishlist · no purchase':match.state==='available'&&!preview?'Destination · 750,000 $KEY before verified staking discounts':match.state==='prepared'?'Artwork prepared · mint not open yet':match.state==='unknown'?'Availability not verified':'View island details';
+  action.onclick=async()=>{if(!consent())return;if(match.state==='missing')return onRequest(match);if(match.state==='available'&&!preview){try{const latest=rankWorldIslands(signals,await getCandidates(),{released}).find(e=>e.key===match.key);if(consent()&&latest?.editionIds.includes(match.id))return onMint(match.id);}catch{}status.textContent='Availability changed or could not be verified.';return;}onView(match);};
   const next=document.createElement('button');next.className='outline';next.textContent='Find another match';next.disabled=matches.length<2;next.onclick=()=>{index=(index+1)%matches.length;showMatch();};
   const share=document.createElement('button');share.className='outline';share.textContent='Share my island';
-  share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[matchCardUrl(match,location.origin)]});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
+  share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[/^\d{6}-[NS]$/.test(match.id)?matchCardUrl(match,location.origin):location.origin+'/?find=1']});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
   const actions=document.createElement('div');actions.className='im-actions';actions.append(next,share);
   card.append(label,title,info,story,explanation,action,price,actions);result.append(card);
  }
- function finish(data,note=''){
-  signals=data;matches=rankIslandMatches(data,getEditions(),{preview});index=0;
-  status.textContent=(note?note+' ':'')+(matches.length?(preview?'Preview match · NFT availability is not live.':'Your island match'):'No suitable match yet. Try adding your interests or profile colors.');
-  showMatch();
+ async function finish(data,note='',run=revision){
+  busy(true);status.textContent='Searching the world island index…';
+  try{const candidates=await getCandidates();if(run!==revision||!consent())return;signals=data;matches=rankWorldIslands(data,candidates,{released});index=0;
+  status.textContent=(note?note+' ':'')+(matches.length?'Your island match · '+candidates.length.toLocaleString('en-US')+' index candidates':'No suitable match yet. Try adding your interests or profile colors.');showMatch();}
+  catch{if(run===revision&&consent())status.textContent='World index unavailable. Please try again.';}
+  finally{if(run===revision)busy(false);}
  }
- manualButton.onclick=()=>{if(!requireConsent())return;revision++;busy(false);finish(manual());};
+ manualButton.onclick=()=>{if(!requireConsent())return;revision++;void finish(manual());};
  main.onclick=async()=>{
   if(!requireConsent())return;
   const run=++revision;busy(true);result.replaceChildren();signals=null;matches=[];status.textContent='Reading your public profile and picture colors…';
@@ -66,6 +69,6 @@ export function mountIslandMatch(panel,{sdk,getEditions,preview,onMint}){
   if(run!==revision||!consent())return;busy(false);
   const note=[data.profileOK?'Public profile read.':'Public profile import unavailable.',data.pfpOK?'PFP colors read.':'PFP colors unavailable.'].join(' ');
   if(!data.profileOK)el('.im-manual').open=true;
-  finish(data,note);
+  void finish(data,note,run);
  };
 }

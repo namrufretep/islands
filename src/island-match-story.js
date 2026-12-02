@@ -44,7 +44,8 @@ const motifs={
  palette:[
   ['The Chromatic Echo','A shared family of colors links your profile image and this artwork.'],
   ['A Palette in Common','The island’s recorded colors offer a visual echo of your profile picture.'],
-  ['The Color Compass','A connection through color, leading from your profile palette to a new island.']]
+  ['The Color Compass','A connection through color, leading from your profile palette to a new island.']],
+ discovery:[['The Unwritten Map','A new name on the map, a starting point for an imagined journey.'],['A Place to Begin','A fragment of the world waiting to be discovered.']]
 };
 function stableIndex(value,count){let h=2166136261;for(const c of value){h=Math.imul(h^c.codePointAt(0),16777619);}return (h>>>0)%count;}
 export const storyThemes=Object.freeze(Object.keys(motifs));
