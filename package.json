@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "node scripts/build-app-assets.mjs && node scripts/build-thumbnails.mjs && node scripts/build-share-pages.mjs && node scripts/build-nft-metadata.mjs && node scripts/build-mainnet-release.mjs",
+    "predev": "node scripts/build-app-assets.mjs && node scripts/build-thumbnails.mjs && node scripts/build-share-pages.mjs && node scripts/build-nft-metadata.mjs && node scripts/build-mainnet-release.mjs && node scripts/build-island-match-outlines.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-app-assets.mjs && node scripts/build-thumbnails.mjs && node scripts/build-share-pages.mjs && node scripts/build-nft-metadata.mjs && node scripts/build-mainnet-release.mjs",
+    "prebuild": "node scripts/build-app-assets.mjs && node scripts/build-thumbnails.mjs && node scripts/build-share-pages.mjs && node scripts/build-nft-metadata.mjs && node scripts/build-mainnet-release.mjs && node scripts/build-island-match-outlines.mjs",
     "build": "vite build",
-    "pretest": "node scripts/build-app-assets.mjs && node scripts/build-thumbnails.mjs && node scripts/build-share-pages.mjs && node scripts/build-nft-metadata.mjs && node scripts/build-mainnet-release.mjs",
+    "pretest": "node scripts/build-app-assets.mjs && node scripts/build-thumbnails.mjs && node scripts/build-share-pages.mjs && node scripts/build-nft-metadata.mjs && node scripts/build-mainnet-release.mjs && node scripts/build-island-match-outlines.mjs",
     "test": "node --test src/*.test.js"
   },
   "dependencies": {
