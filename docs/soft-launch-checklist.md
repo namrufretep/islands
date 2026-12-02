@@ -1,0 +1,20 @@
+# ISLANDS pre-launch / soft-launch checklist
+Draft, not a production or contract deployment approval.
+
+## Default main app policy
+Missing or invalid VITE_ISLANDS_RELEASE_MODE means pre-launch. Atlas, index, gallery with existing visibility rules, public key lookups and informational leaderboards remain available. No mock NFT ownership or rewards. Wishlist has its own existing server feature switch and must not be enabled on Production until native-wallet testing and permission checks pass.
+
+Main app checkout and reward interfaces additionally require VITE_ISLANDS_RELEASE_MODE=live; all existing identity and feature checks remain. Owner tipping (including external CHEERS link in the tip menu) requires live mode and VITE_ISLANDS_OWNER_TIPS_ENABLED=true. Main app random mint recovery is separately opt-in via live mode and VITE_ISLANDS_RECOVERY_ENABLED=true; do not disable real users' recovery after a funded launch. No existing funded deployment has been verified. Recovery identity review remains required before enabling it. Trading and swapping remain disabled. Separate testnet and administrative deployment review pages are not production mint routes and are not covered by this main-app UI gate. UI configuration is not an onchain security boundary.
+
+## Before publishing the free app
+- [ ] Verify latest Preview build and automated web checks.
+- [ ] Test disconnect, refresh, account change and session logout on a real device.
+- [ ] Verify native Farcaster SIWE cookie/session flow, request, moderation, vote, withdraw. Keep production Wishlist disabled until tested.
+- [ ] Resolve or clearly account for MetaMask domain warning (issue 318721); no warning overrides.
+- [ ] Review Production env scopes; no secrets in VITE_ variables; keep paid release mode unset.
+- [ ] Confirm actual deployed contract state and all mainnet payment gates; reconcile any earlier wallet deployment.
+- [ ] Verify public gallery/atlas/index on mobile and confirm intended public artwork visibility; gallery currently only displays confirmed mints.
+- [ ] Obtain explicit publication decision; do not automatically merge or promote.
+
+## Before any paid launch
+Independent review of exact candidate, KEY token dependencies, Slither findings and unresolved Halmos proof; verify deployed bytecode, parameters, recovery and reward evidence. No blanket safety approval from automated tests. Only then consider separately activating release flags and onchain mint. Keep reward approval and other feature gates separate.
