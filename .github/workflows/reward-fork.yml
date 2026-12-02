@@ -27,7 +27,7 @@ jobs:
         run: |
           set -o pipefail
           forge test --match-contract '^IslandsRewardLaunchForkTest$' -vvv | tee reward-fork.log
-          grep -q '2 tests passed, 0 failed, 0 skipped' reward-fork.log
+          grep -q '3 tests passed, 0 failed, 0 skipped' reward-fork.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
