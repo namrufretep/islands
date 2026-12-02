@@ -3,7 +3,7 @@ pragma solidity ^0.8.24;
 import {Test} from "forge-std/Test.sol";
 import {IslandsRewardLaunch} from "../contracts/IslandsRewardLaunch.sol";
 import {IslandsRewardLaunchBase} from "../contracts/IslandsRewardLaunchBase.sol";
-import {MintTestKey,MintRejectingReceiver,MintFeeKey} from "./KeyMintMocks.sol";
+import {MintTestKey,MintRejectingReceiver,MintFeeKey,MintSenderFeeKey} from "./KeyMintMocks.sol";
 
 contract IslandsRewardDirectTest is Test {
     address constant CREATOR=address(bytes20(hex"fc5708cb64604dcf6f62de5d63a051ed577e10c1"));
@@ -149,6 +149,33 @@ contract IslandsRewardDirectTest is Test {
     function testPauseStopsDiscountPayment() public {
         enable();IslandsRewardLaunchBase.MintQuote memory q=quote();bytes memory sig=sign(q);
         vm.prank(CREATOR);nft.setKeyMintEnabled(false);vm.expectRevert("KEY mint disabled");mint(q,sig,562500 ether);
+    }
+    // Slither incorrect-equality: compare transaction deltas, not absolute balances.
+    function testPreexistingBalancesDoNotBlockExactMint() public {
+        enable();
+        address pool=address(nft.rewardPool());
+        key.mint(CREATOR,17 ether);key.mint(pool,23 ether);
+        vm.prank(alice);nft.mintWithKey(1,750000 ether,keccak256(bytes(URI)),alice);
+        assertEq(key.balanceOf(CREATOR),17 ether+750000 ether*85/100);
+        assertEq(key.balanceOf(pool),23 ether+750000 ether*15/100);
+        assertEq(key.balanceOf(alice),250000 ether);
+        assertEq(nft.rewardPool().paidPurchases(),1);
+        assertEq(nft.rewardPool().liabilities(),750000 ether*15/100);
+        assertEq(nft.ownerOf(1),alice);
+    }
+    function testSenderTaxCannotOverchargeSignedBuyer() public {
+        enable();
+        MintSenderFeeKey template=new MintSenderFeeKey();vm.etch(KEY,address(template).code);
+        IslandsRewardLaunchBase.MintQuote memory q=quote();bytes memory sig=sign(q);
+        vm.expectRevert("Unexpected mint debit");mint(q,sig,562500 ether);
+        assertEq(key.balanceOf(alice),1000000 ether);
+        assertEq(key.allowance(alice,address(nft)),750000 ether);
+        assertEq(key.balanceOf(CREATOR),0);
+        assertEq(key.balanceOf(address(nft.rewardPool())),0);
+        assertEq(nft.rewardPool().paidPurchases(),0);
+        assertEq(nft.rewardPool().liabilities(),0);
+        assertEq(nft.issuedCount(),0);assertEq(nft.quoteNonces(alice),0);
+        (uint256 price,)=nft.mintOffers(1);assertEq(price,750000 ether);
     }
     function testTaxedTokenCannotUnderpayCreator() public {
         enable();MintFeeKey template=new MintFeeKey();vm.etch(KEY,address(template).code);
