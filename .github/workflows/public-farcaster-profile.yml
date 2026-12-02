@@ -1,0 +1,26 @@
+name: Public Farcaster profile connectivity
+on:
+  push:
+    branches:
+      - launch/collector-pool-wishlist
+    paths:
+      - 'server/island-match-profile.js'
+      - 'scripts/probe-public-farcaster.mjs'
+      - '.github/workflows/public-farcaster-profile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  connectivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test src/island-match-profile.test.js
+      - name: Probe public endpoints without keys
+        run: node scripts/probe-public-farcaster.mjs
