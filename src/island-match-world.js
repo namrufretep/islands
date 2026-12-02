@@ -12,7 +12,7 @@ export function islandMatchState(editions,{released=false}={}){
 export function rankWorldIslands(signals,candidates,{released=false,limit=40}={}){
  const bio=String(signals.bio||'').trim(),activity=String(signals.activity||'').trim(),palette=Array.isArray(signals.palette)?signals.palette:[];
  if(!bio&&!activity&&!palette.length)return [];
- const geo=geographicSignals(bio,activity),seed=String(signals.seed||'')+'|'+bio+'|'+activity+'|'+palette.join(',');
+ const geo=geographicSignals(bio,activity),seed=String(hash(String(signals.seed||'')+'|'+bio+'|'+activity+'|'+palette.join(',')));
  const seen=new Set(),ranked=[];
  for(const c of candidates){
   if(!c?.key||seen.has(c.key))continue;seen.add(c.key);
