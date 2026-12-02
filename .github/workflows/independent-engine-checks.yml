@@ -4,12 +4,14 @@ on:
     paths:
       - 'contracts/**'
       - 'test/IslandsFeeProperties.t.sol'
+      - 'test/IslandsRoyaltyLemmas.t.sol'
       - 'scripts/prove-fee-arithmetic.py'
       - '.github/workflows/independent-engine-checks.yml'
   pull_request:
     paths:
       - 'contracts/**'
       - 'test/IslandsFeeProperties.t.sol'
+      - 'test/IslandsRoyaltyLemmas.t.sol'
       - 'scripts/prove-fee-arithmetic.py'
       - '.github/workflows/independent-engine-checks.yml'
   workflow_dispatch:
@@ -59,6 +61,66 @@ jobs:
         if: always()
         with:
           name: islands-halmos-report
+          path: security-reports/
+  halmos-royalty-lemmas:
+    name: Halmos decomposed full-width royalty properties
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: python -m pip install halmos==0.3.3
+      - name: Check each independent full-width lemma
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p security-reports
+          git rev-parse HEAD > security-reports/source-commit.txt
+          halmos --contract IslandsRoyaltyLemmas --function check --solver-timeout-assertion 600s 2>&1 | tee security-reports/royalty-lemmas.log
+          for fn in checkRoyaltyDefinition checkRoyaltyBound checkRoyaltyMultiplicationSafe checkRoyaltyFloor checkRoyaltyRemainder checkRoyaltyConservation; do
+            grep -q "\\[PASS\\].*$fn" security-reports/royalty-lemmas.log
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: islands-royalty-lemmas
+          path: security-reports/
+  halmos-royalty-alternate:
+    name: Halmos original royalty property with Z3 backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: python -m pip install halmos==0.3.3 z3-solver==4.13.4.0
+      - name: Retry original unchanged property using alternate solver
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p security-reports
+          git rev-parse HEAD > security-reports/source-commit.txt
+          halmos --contract IslandsFeeProperties --function checkRoyalty --solver z3 --solver-timeout-assertion 600s 2>&1 | tee security-reports/royalty-z3.log
+          grep -q "\\[PASS\\].*checkRoyalty" security-reports/royalty-z3.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: islands-royalty-alternate
           path: security-reports/
   echidna:
     name: Echidna fee-policy assertions
