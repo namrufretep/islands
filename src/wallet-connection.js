@@ -20,16 +20,27 @@ export async function resolveFarcasterProvider(sdk,{timeout=5000}={}){
   throw error;
  }
 }
-export async function requestWalletAccounts(provider){
+export async function requestWalletAccounts(provider,{choose=false}={}){
+ if(choose){
+  try{await provider.request({method:'wallet_requestPermissions',params:[{eth_accounts:{}}]});}
+  catch(e){if(Number(e?.code)===4001)throw e;throw Error('This wallet could not open an account selector. Change the account in your wallet, then connect again.');}
+ }
  // Prefer the existing Farcaster session, avoiding a disruptive native wallet prompt.
  let accounts=[];
  try{accounts=await withTimeout(provider.request({method:'eth_accounts'}),3500,'Account lookup timed out.')}catch{}
  if(!/^0x[a-fA-F0-9]{40}$/.test(accounts?.[0]??''))accounts=await provider.request({method:'eth_requestAccounts'});
- if(!/^0x[a-fA-F0-9]{40}$/.test(accounts?.[0]??''))throw Error('No wallet account was returned. Please choose an account in Farcaster.');
+ if(!/^0x[a-fA-F0-9]{40}$/.test(accounts?.[0]??''))throw Error('No wallet account was returned. Please choose an account in your wallet.');
  return accounts;
 }
 export function walletError(error){
  if(error?.code===4001)return 'Wallet connection cancelled. You can try again.';
- if(error?.code===-32002)return 'A wallet request is already open. Please confirm it in Farcaster.';
+ if(error?.code===-32002)return 'A wallet request is already open. Please confirm it in your wallet.';
  return error?.message||'Wallet connection failed. Please retry.';
+}
+
+const reconnectKey='islands.wallet.autoconnect.v1';
+export function walletReconnectPreference(storage){
+ let allowed=true;
+ try{allowed=storage?.getItem(reconnectKey)!=='off';}catch{}
+ return {allowed:()=>allowed,set(value){allowed=!!value;try{storage?.setItem(reconnectKey,allowed?'on':'off');}catch{}}};
 }

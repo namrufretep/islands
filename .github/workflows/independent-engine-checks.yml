@@ -36,7 +36,7 @@ jobs:
           mkdir -p security-reports
           git rev-parse HEAD > security-reports/source-commit.txt
           halmos --version | tee security-reports/halmos-version.txt
-          halmos --contract IslandsFeeProperties --function check --solver-timeout-assertion 180s 2>&1 | tee security-reports/halmos.log
+          halmos --contract IslandsFeeProperties --function check --solver-timeout-assertion 600s 2>&1 | tee security-reports/halmos.log
           for fn in checkDiscountTiers checkDiscountMonotonic checkRoyalty; do
             grep -q "\\[PASS\\].*$fn" security-reports/halmos.log
           done

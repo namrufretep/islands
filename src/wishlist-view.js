@@ -15,7 +15,20 @@ export function mountWishlist(parent,{getWallet,connect}){
  const signout=el(doc,'button','Sign out of wishlist');signout.type='button';signout.className='outline';
  const withdraw=el(doc,'button','Withdraw my vote');withdraw.type='button';withdraw.className='outline';
  form.append(name,country,submit,withdraw);panel.append(heading,intro,form,refresh,signout,status,list);parent.insertBefore(panel,parent.querySelector('#indexList'));
- let available=false,busy=false;
+ let available=false,busy=false,walletRevision=0,logoutPending=Promise.resolve();
+ const logout=()=>{
+  const work=logoutPending.catch(()=>{}).then(async()=>{
+   const r=await fetch('/api/wishlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({auth:'logout'}),credentials:'same-origin'});
+   if(!r.ok)throw Error('Could not sign out. Session expires automatically.');
+  });
+  logoutPending=work;return work;
+ };
+ doc.addEventListener('islands-wallet-changed',e=>{
+  const {previousAddress,address,reason}=e.detail||{};
+  if(reason==='manual-disconnect'||(previousAddress&&previousAddress.toLowerCase()!==address?.toLowerCase())){
+   walletRevision++;void logout().catch(()=>{status.textContent='Wallet disconnected or changed; previous wishlist session could not be revoked. It expires automatically.';});
+  }
+ });
  const setEnabled=()=>{submit.disabled=withdraw.disabled=!available||busy;signout.disabled=busy;for(const b of list.querySelectorAll('button'))b.disabled=!available||busy;};
  async function load(){
   refresh.disabled=true;
@@ -40,7 +53,10 @@ export function mountWishlist(parent,{getWallet,connect}){
   const {address,provider}=getWallet();if(!address||!provider){status.textContent='Connect your wallet first, then submit again.';connect();return;}
   busy=true;setEnabled();status.textContent='Checking wishlist sign-in…';
   try{
-   const sameWallet=()=>getWallet().address?.toLowerCase()===address.toLowerCase()&&getWallet().provider===provider;
+   const revision=walletRevision;
+   const sameWallet=()=>revision===walletRevision&&getWallet().address?.toLowerCase()===address.toLowerCase()&&getWallet().provider===provider;
+   await logoutPending;
+   if(!sameWallet())throw Error('Wallet changed; submit again.');
    const post=async data=>{
     const r=await fetch('/api/wishlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'same-origin'});
     const result=await r.json();if(!r.ok)throw Error(result.error||'Wishlist unavailable.');return result;
@@ -51,11 +67,13 @@ export function mountWishlist(parent,{getWallet,connect}){
     await ensureBase(request=>provider.request(request),message=>{status.textContent=message;});
     if(!sameWallet())throw Error('Wallet changed; submit again.');
     const {message}=await post({auth:'challenge',wallet:address});
-    if(typeof message!=='string'||!sameWallet())throw Error('Invalid challenge or wallet changed.');
+    if(!sameWallet()){await logout();throw Error('Wallet changed; submit again.');}
+    if(typeof message!=='string')throw Error('Invalid challenge.');
     status.textContent='Sign in to the wishlist for 30 minutes. No transaction. Reject any wallet safety alert.';
     const signature=await provider.request({method:'personal_sign',params:[messageHex(message),address]});
     if(!sameWallet())throw Error('Wallet changed; submit again.');
     const verified=await post({auth:'verify',signature});
+    if(!sameWallet()){await logout();throw Error('Wallet changed; submit again.');}
     if(verified.wallet!==address.toLowerCase())throw Error('Sign-in wallet mismatch.');
    }
    if(!sameWallet())throw Error('Wallet changed; submit again.');
@@ -69,6 +87,6 @@ export function mountWishlist(parent,{getWallet,connect}){
  }
  form.onsubmit=e=>{e.preventDefault();void write('request',name.value,country.value);};
  withdraw.onclick=()=>{if(form.reportValidity())void write('withdraw',name.value,country.value);};
- signout.onclick=async()=>{if(busy)return;busy=true;setEnabled();try{const r=await fetch('/api/wishlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({auth:'logout'}),credentials:'same-origin'});if(!r.ok)throw Error();status.textContent='Signed out of wishlist.';}catch{status.textContent='Could not sign out. Session expires automatically.';}finally{busy=false;setEnabled();}};
+ signout.onclick=async()=>{if(busy)return;busy=true;setEnabled();try{await logout();status.textContent='Signed out of wishlist.';}catch{status.textContent='Could not sign out. Session expires automatically.';}finally{busy=false;setEnabled();}};
  refresh.onclick=load;mountWishlistModeration(panel,{getWallet,onUpdated:load});setEnabled();void load();
 }

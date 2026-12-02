@@ -2,7 +2,7 @@ import {mountWishlist} from './wishlist-view.js';
 import {buildLeaderboards} from './leaderboards.js';
 import {renderLeaderboards} from './leaderboard-view.js';
 import {createKeyPortfolio,renderCreatorMarkets,keyCount} from './key-portfolio.js';
-import {resolveFarcasterProvider,requestWalletAccounts,farcasterLaunchUrl,walletError,withTimeout} from './wallet-connection.js';
+import {resolveFarcasterProvider,requestWalletAccounts,farcasterLaunchUrl,walletError,withTimeout,walletReconnectPreference} from './wallet-connection.js';
 import {galleryInventory,hasVerifiedMint} from './gallery-inventory.js';
 import {createAdminPreview,administratorWallet} from './admin-preview.js';
 import {sendOwnerTip} from './owner-tip.js';
@@ -74,15 +74,25 @@ const islandContours=[
 const $=id=>document.getElementById(id);
 mountAtlasThemePicker($('atlasThemePicker'));
 const walletDialog=document.createElement('dialog');walletDialog.className='wallet-dialog';walletDialog.setAttribute('aria-labelledby','walletDialogTitle');
-walletDialog.innerHTML='<div class="wallet-dialog-heading"><h2 id="walletDialogTitle">Connect wallet</h2><button class="outline" id="walletClose" aria-label="Close wallet connection">Close ×</button></div><p id="walletHelp">Connect your existing Farcaster wallet. No transaction is requested.</p><p id="walletMessage" role="status" aria-live="polite"></p><button id="walletFarcaster" class="outline">Connect Farcaster wallet</button><a id="openFarcaster" class="artwork-link">Open ISLANDS in Farcaster ↗</a><button id="walletBrowser" class="outline" hidden>Connect browser wallet</button><button id="walletVerify" class="outline" hidden>Verify administrator signature</button>';
+walletDialog.innerHTML='<div class="wallet-dialog-heading"><h2 id="walletDialogTitle">Connect wallet</h2><button class="outline" id="walletClose" aria-label="Close wallet connection">Close ×</button></div><p id="walletHelp">Choose a wallet. No transaction is requested.</p><p id="walletCurrent" aria-live="polite"></p><p id="walletMessage" role="status" aria-live="polite"></p><button id="walletFarcaster" class="outline">Connect Farcaster wallet</button><a id="openFarcaster" class="artwork-link">Open ISLANDS in Farcaster ↗</a><button id="walletBrowser" class="outline" hidden>Connect browser wallet</button><button id="walletSwitch" class="outline" hidden>Switch account</button><button id="walletDisconnect" class="outline" hidden>Disconnect wallet</button><button id="walletVerify" class="outline" hidden>Verify administrator signature</button>';
 document.body.append(walletDialog);
 $('openFarcaster').href=farcasterLaunchUrl(location.origin);
-$('walletClose').onclick=()=>walletDialog.close();
-let walletIntent='connect',walletAttempt=0,walletConnecting=false,connectedProvider=null,detachWalletUI=()=>{};
+$('walletClose').onclick=()=>{if(walletConnecting)walletAttempt++;walletDialog.close();};
+let walletIntent='connect',walletAttempt=0,walletConnecting=false,connectedProvider=null,connectedSource=null,detachWalletUI=()=>{},walletBinding=0;
+ let reconnectStorage;try{reconnectStorage=window.localStorage;}catch{}
+ const reconnect=walletReconnectPreference(reconnectStorage);
+ function renderWalletDialog(){
+  $('walletCurrent').textContent=connectedAddress?'Connected '+(connectedSource==='farcaster'?'Farcaster':'browser')+' wallet: '+connectedAddress:'No wallet connected.';
+  $('walletCurrent').style.overflowWrap='anywhere';
+  $('walletSwitch').hidden=$('walletDisconnect').hidden=!connectedAddress;
+  $('walletFarcaster').disabled=$('walletBrowser').disabled=$('walletSwitch').disabled=$('walletDisconnect').disabled=walletConnecting;
+  $('walletBrowser').hidden=!window.ethereum;
+  $('walletVerify').hidden=!adminPreview.state().eligible;
+ }
 function openWalletDialog(intent='connect'){
  walletIntent=intent;$('walletDialogTitle').textContent=intent==='administrator'?'Administrator access':'Connect wallet';
- $('walletHelp').textContent=intent==='administrator'?'Connect the creator wallet 0xfc57…10c1, then verify a read-only signature to view every artwork.':'Connect your existing Farcaster wallet. No transaction is requested.';
- $('walletMessage').textContent='';$('walletBrowser').hidden=!window.ethereum;$('walletVerify').hidden=!adminPreview.state().eligible;
+ $('walletHelp').textContent=intent==='administrator'?'Connect the creator wallet 0xfc57…10c1, then verify a read-only signature to view every artwork.':'Choose Farcaster or an available browser wallet. No transaction is requested.';
+ $('walletMessage').textContent='';renderWalletDialog();
  if(!walletDialog.open)walletDialog.show();
 }
 
@@ -377,30 +387,50 @@ function updateWalletPricing(){
 $('paykey').onclick=()=>{$('paykey').classList.add('selected');$('paycheers').classList.remove('selected');updateWalletPricing();};
 $('paycheers').onclick=()=>{$('paycheers').classList.add('selected');$('paykey').classList.remove('selected');$('paymentnote').textContent='CHEERS quote unavailable. The displayed 500,000 KEY is the reference price, not a CHEERS quote.'};
 $('verifyStakeButton').onclick=verifyConnectedStake;
-function setConnectedWallet(provider,accounts){
- $('verifiedStakeResult').textContent='Verify staked BaseFriend Keys for this wallet.';
- detachWalletUI();connectedAddress=accounts[0]||'';keyPortfolio.clear();connectedProvider=provider;adminPreview.bind(provider,accounts);document.dispatchEvent(new Event('islands-wallet-changed'));
- const update=next=>{$('verifiedStakeResult').textContent='Verify staked BaseFriend Keys for this wallet.';if(next?.[0])connectedProvider=provider;else connectedProvider=null;connectedAddress=next?.[0]||'';document.dispatchEvent(new Event('islands-wallet-changed'));keyPortfolio.clear();$('wallet').value=next?.[0]||'';$('connect').textContent=next?.[0]?next[0].slice(0,6)+'…'+next[0].slice(-4):'Connect wallet';$('status').textContent=next?.[0]?'Wallet account changed.':'Wallet disconnected.';if(connectedAddress)void keyPortfolio.load(connectedAddress);};
- const disconnected=()=>{connectedProvider=null;update([])};provider.on?.('accountsChanged',update);provider.on?.('disconnect',disconnected);detachWalletUI=()=>{provider.removeListener?.('accountsChanged',update);provider.removeListener?.('disconnect',disconnected)};
- $('wallet').value=accounts[0]||'';$('connect').textContent=accounts[0]?accounts[0].slice(0,6)+'…'+accounts[0].slice(-4):'Connect wallet';
- $('status').textContent=accounts[0]?'Wallet connected. No transaction requested.':'Wallet disconnected.';
- if(connectedAddress)void keyPortfolio.load(connectedAddress);
+function setConnectedWallet(provider,accounts,source,reason='connect'){
+ const previousAddress=connectedAddress;
+ const next=accounts?.[0]||'';
+ detachWalletUI();detachWalletUI=()=>{};
+ const binding=++walletBinding;
+ connectedAddress=next;connectedProvider=next?provider:null;connectedSource=next?source:null;
+ keyPortfolio.clear();adminPreview.bind(connectedProvider,next?[next]:[]);
+ $('verifiedStakeResult').textContent=next?'Verify staked BaseFriend Keys for this wallet.':'Connect your wallet first.';
+ $('wallet').value=next;$('connect').textContent=next?next.slice(0,6)+'…'+next.slice(-4):'Connect wallet';
+ $('status').textContent=next?'Wallet connected. No transaction requested.':'Wallet disconnected from ISLANDS.';
+ renderWalletDialog();
+ document.dispatchEvent(new CustomEvent('islands-wallet-changed',{detail:{previousAddress,address:next,reason}}));
+ if(next){
+  const update=values=>{if(binding!==walletBinding)return;setConnectedWallet(provider,values,source,'account-change');};
+  const disconnected=()=>{if(binding!==walletBinding)return;setConnectedWallet(null,[],null,'provider-disconnect');};
+  provider.on?.('accountsChanged',update);provider.on?.('disconnect',disconnected);
+  detachWalletUI=()=>{provider.removeListener?.('accountsChanged',update);provider.removeListener?.('disconnect',disconnected)};
+  void keyPortfolio.load(next);
+ }
 }
-async function connectWallet(source){
+async function connectWallet(source,{choose=false}={}){
  if(walletConnecting)return;walletConnecting=true;const attempt=++walletAttempt;
- $('walletFarcaster').disabled=$('walletBrowser').disabled=true;$('walletMessage').textContent='Confirm the connection in your wallet…';
+ renderWalletDialog();$('walletMessage').textContent='Confirm the connection in your wallet…';
  try{
   const provider=source==='browser'?window.ethereum:await resolveFarcasterProvider(sdk);
-  if(!provider)throw Error('No browser wallet detected. Open ISLANDS in Farcaster.');
-  const accounts=await requestWalletAccounts(provider);if(attempt!==walletAttempt)return;
-  miniApp=source==='farcaster'||miniApp;setConnectedWallet(provider,accounts);
+  if(!provider)throw Error('No browser wallet detected. Use a wallet browser or open ISLANDS in Farcaster.');
+  const accounts=await requestWalletAccounts(provider,{choose});if(attempt!==walletAttempt)return;
+  reconnect.set(true);miniApp=source==='farcaster'||miniApp;setConnectedWallet(provider,accounts,source);
   if(walletIntent==='administrator'){
-   $('walletMessage').textContent=adminPreview.state().eligible?'Creator wallet connected. Choose “Verify administrator signature” to open the preview.':'This address is connected, but administrator preview belongs to 0xfc57…10c1. Switch to that wallet in Farcaster.';
+   $('walletMessage').textContent=adminPreview.state().eligible?'Creator wallet connected. Choose “Verify administrator signature” to open the preview.':'This address is connected, but administrator preview belongs to 0xfc57…10c1. Change accounts in your wallet.';
   }else walletDialog.close();
- }catch(e){$('walletMessage').textContent=walletError(e)}finally{walletConnecting=false;$('walletFarcaster').disabled=$('walletBrowser').disabled=false}
+ }catch(e){if(attempt===walletAttempt)$('walletMessage').textContent=walletError(e)}finally{walletConnecting=false;renderWalletDialog();}
 }
 $('connect').onclick=()=>openWalletDialog();
 $('walletFarcaster').onclick=()=>connectWallet('farcaster');$('walletBrowser').onclick=()=>connectWallet('browser');
+$('walletDisconnect').onclick=()=>{
+ walletAttempt++;reconnect.set(false);setConnectedWallet(null,[],null,'manual-disconnect');
+ $('walletMessage').textContent='Disconnected from ISLANDS. Your wallet permissions are unchanged. Reconnect manually when ready.';
+};
+$('walletSwitch').onclick=()=>{
+ if(connectedSource==='browser')return connectWallet('browser',{choose:true});
+ walletAttempt++;reconnect.set(false);setConnectedWallet(null,[],null,'manual-disconnect');
+ $('walletMessage').textContent='Disconnected. Choose another account in your Farcaster wallet if supported, then reconnect, or use a browser wallet.';
+};
 async function read(button,out,url,format){button.disabled=true;out.textContent='Loading…';try{const r=await fetch(url);if(!r.ok)throw Error();const p=await r.json();out.replaceChildren();format(p.data,out)}catch{out.textContent='Data unavailable. Try again later.'}finally{button.disabled=false}}
 const keyPortfolio=createKeyPortfolio($('positions'),{onPortfolio:p=>{walletPortfolio=p;updateWalletPricing();},onBusy:busy=>{$('holdings').disabled=busy;},fetchPage:async(wallet,cursor)=>{
  const query=new URLSearchParams({wallet});if(cursor)query.set('cursor',cursor);
@@ -418,12 +448,13 @@ async function initFarcaster(){
   miniApp=await sdk.isInMiniApp();
   if(miniApp){
    Promise.resolve().then(()=>sdk.actions.ready()).catch(()=>{});
+   if(!reconnect.allowed())return;
    const provider=await resolveFarcasterProvider(sdk,{timeout:2500});
    const accounts=await withTimeout(provider.request({method:'eth_accounts'}),4000,'Farcaster account lookup timed out.');
-   if(walletAttempt===initialAttempt&&!connectedProvider&&accounts?.[0])setConnectedWallet(provider,accounts);
-  }else if(window.ethereum){
+   if(reconnect.allowed()&&walletAttempt===initialAttempt&&!connectedProvider&&accounts?.[0])setConnectedWallet(provider,accounts,'farcaster','auto-connect');
+  }else if(window.ethereum&&reconnect.allowed()){
    const accounts=await window.ethereum.request({method:'eth_accounts'});
-   if(walletAttempt===initialAttempt&&!connectedProvider&&accounts?.[0])setConnectedWallet(window.ethereum,accounts);
+   if(reconnect.allowed()&&walletAttempt===initialAttempt&&!connectedProvider&&accounts?.[0])setConnectedWallet(window.ethereum,accounts,'browser','auto-connect');
   }
  }catch{/* Explicit connection remains available even if initial detection failed. */}
 }
