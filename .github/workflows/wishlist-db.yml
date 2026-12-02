@@ -36,3 +36,5 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema-moderation.sql
       - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema.test.sql
       - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema-moderation.test.sql
+      - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema-auth.sql
+      - run: psql -v ON_ERROR_STOP=1 -f server/wishlist-schema-auth.test.sql
