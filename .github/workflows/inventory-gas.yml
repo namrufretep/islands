@@ -1,0 +1,40 @@
+name: Inventory registration gas benchmark
+on:
+  push:
+    branches:
+      - launch/collector-pool-wishlist
+    paths:
+      - 'scripts/benchmark-inventory-gas.py'
+      - '.github/workflows/inventory-gas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: forge build
+      - name: Run isolated local transactions
+        shell: bash
+        run: |
+          set -euo pipefail
+          anvil --host 127.0.0.1 --port 8545 --chain-id 8453 --silent > /tmp/anvil-inventory.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if cast chain-id --rpc-url http://127.0.0.1:8545; then break; fi
+            sleep 1
+          done
+          python3 scripts/benchmark-inventory-gas.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inventory-local-gas
+          path: security-reports/
