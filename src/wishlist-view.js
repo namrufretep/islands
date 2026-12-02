@@ -15,7 +15,7 @@ export function mountWishlist(parent,{getWallet,connect}){
  const refresh=el(doc,'button','Refresh wishlist');refresh.type='button';refresh.className='outline';
  const signout=el(doc,'button','Sign out of wishlist');signout.type='button';signout.className='outline';
  const withdraw=el(doc,'button','Withdraw my vote');withdraw.type='button';withdraw.className='outline';
- form.append(name,country,submit,withdraw);panel.append(heading,intro,form,refresh,signout,status,list);parent.insertBefore(panel,parent.querySelector('#indexList'));
+ form.append(name,country,submit,withdraw);panel.append(heading,intro,form,refresh,signout,status,list);parent.append(panel);
  let available=false,busy=false,walletRevision=0,logoutPending=Promise.resolve(),logoutRequired=false;
  const logout=()=>{
   logoutRequired=true;
