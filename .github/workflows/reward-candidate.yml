@@ -6,6 +6,7 @@ on:
       - 'contracts/IslandsReward*.sol'
       - 'foundry.toml'
       - 'scripts/export-reward-review.py'
+      - 'scripts/prepare-closed-reward-review.py'
       - '.github/workflows/reward-candidate.yml'
 permissions:
   contents: read
@@ -37,9 +38,14 @@ jobs:
           forge build --force
           python scripts/export-reward-review.py
           cmp /tmp/first-candidate.json reward-review/reward-candidate.json
+      - name: Bind closed-creation review digest (no transaction output)
+        run: |
+          python scripts/prepare-closed-reward-review.py reward-review/reward-candidate.json reward-review/closed-creation-review.json
       - name: Upload review artifact (no deployment approval)
         uses: actions/upload-artifact@v4
         with:
           name: reward-candidate-unsigned-review
-          path: reward-review/reward-candidate.json
+          path: |
+            reward-review/reward-candidate.json
+            reward-review/closed-creation-review.json
           if-no-files-found: error
