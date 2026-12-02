@@ -8,8 +8,9 @@ import pathlib
 import re
 import sys
 import urllib.request
+import urllib.error
 
-RPCS = ("https://mainnet.base.org", "https://base-rpc.publicnode.com")
+RPCS = ("https://mainnet.base.org", "https://base-rpc.publicnode.com", "https://base.drpc.org")
 CREATOR = "0xfc5708cb64604dcf6f62de5d63a051ed577e10c1"
 KEY = "0xb0ca1e094a1779018b194ac6151ece8d6f05db07"
 
@@ -21,9 +22,12 @@ def rpc(url, method, params):
                       "eth_getBalance", "eth_getTransactionCount", "eth_call", "eth_estimateGas"}:
         raise ValueError("Read-only RPC allowlist")
     req = urllib.request.Request(url, data=json.dumps({"jsonrpc":"2.0","id":1,
-        "method":method,"params":params}).encode(), headers={"Content-Type":"application/json"})
-    with urllib.request.urlopen(req, timeout=40) as response:
-        result = json.load(response)
+        "method":method,"params":params}).encode(), headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"ISLANDS-ReadOnly-Review/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as response:
+            result = json.load(response)
+    except urllib.error.URLError as exc:
+        raise ConnectionError(f"{url} {method}: {exc}") from exc
     if "error" in result or "result" not in result:
         raise ValueError(f"{url} {method}: {result.get('error', 'missing result')}")
     return result["result"]
@@ -63,14 +67,25 @@ def simulate(manifest_raw,review):
     if sha(data)!=review["creationDataSha256"] or sha(runtime)!=c["runtimeTemplateSha256"]:
         raise ValueError("Creation or runtime hash mismatch")
     tips=[]
+    selected=[]
     for url in RPCS:
-        if int(rpc(url,"eth_chainId",[]),16)!=8453:
-            raise ValueError("Wrong RPC chain")
-        tips.append(int(rpc(url,"eth_getBlockByNumber",["finalized",False])["number"],16))
+        try:
+            if int(rpc(url,"eth_chainId",[]),16)!=8453:
+                raise ValueError("Wrong RPC chain: "+url)
+            tip=int(rpc(url,"eth_getBlockByNumber",["finalized",False])["number"],16)
+        except ConnectionError as exc:
+            print("Provider unavailable during preflight:",exc,flush=True)
+            continue
+        selected.append(url)
+        tips.append(tip)
+        if len(selected)==2:
+            break
+    if len(selected)!=2:
+        raise ValueError("Two accessible independent providers required")
     block=hex(min(tips))
     tx={"from":CREATOR,"data":"0x"+data.hex(),"value":"0x0"}
     observations=[]
-    for url in RPCS:
+    for url in selected:
         header=rpc(url,"eth_getBlockByNumber",[block,False])
         code=bytecode(rpc(url,"eth_getCode",[KEY,block]))
         simulated=bytecode(rpc(url,"eth_call",[tx,block]))
