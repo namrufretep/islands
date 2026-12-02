@@ -25,3 +25,7 @@ test('wrong policy hash, tampered evidence and incorrect amount reject approval'
 });
 
 test('policy bytes and additional exclusions must be independently pinned',()=>{const x=wrap();assert.throws(()=>validateApprovalBundle({...x,policyText:policyText+' '},config,policy));assert.throws(()=>validateApprovalBundle(wrap({...evidence,exclusions:[...evidence.exclusions,addr(99)].sort()}),config,policy));});
+
+test('creator approval rejects transfer events outside the reviewed snapshot window',()=>{
+ for(const block of ['9','101']){const changed=logs.map((l,i)=>i===0?{...l,block}:l);assert.throws(()=>validateApprovalBundle(wrap({...evidence,logs:changed}),config,policy));}
+});

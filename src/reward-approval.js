@@ -14,13 +14,13 @@ export function validateApprovalBundle(bundle,config,policyDigest){
  if(JSON.stringify(expectedExclusions)!==JSON.stringify(e.exclusions))throw Error('Exclusion policy mismatch.');
  if(e.version!==3||e.chainId!==8453||!same(e.collection,config.collection)||!same(e.pool,config.pool)||!same(e.collectionCodeHash,config.codeHash)||!same(e.poolCodeHash,config.poolCodeHash)||!same(e.creator,CREATOR_ADDRESS)||!same(e.verifier,CREATOR_ADDRESS)||!same(review.verifier,CREATOR_ADDRESS)||review.round!==e.round||review.snapshotBlock!==e.close)throw Error('Evidence identity mismatch.');
  if(keccak256(toHex(JSON.stringify(e)))!==evidenceHash||review.evidenceHash!==evidenceHash)throw Error('Evidence hash mismatch.');
- const round=uint(e.round),close=uint(e.close),funds=uint(e.funds);
- if(round===0n||close===0n||!Array.isArray(e.logs)||!Array.isArray(e.paidTokenIds)||!Array.isArray(e.exclusions)||!Array.isArray(e.ranked)||e.ranked.length!==5||!e.exclusions.every(addr))throw Error('Incomplete evidence.');
+ const round=uint(e.round),close=uint(e.close),funds=uint(e.funds),start=uint(e.deploymentBlock);
+ if(round===0n||start===0n||close<start||!Array.isArray(e.logs)||!Array.isArray(e.paidTokenIds)||!Array.isArray(e.exclusions)||!Array.isArray(e.ranked)||e.ranked.length!==5||!e.exclusions.every(addr))throw Error('Incomplete evidence.');
  for(const required of [CREATOR_ADDRESS,config.collection,config.pool])if(!e.exclusions.some(a=>same(a,required)))throw Error('Required exclusion missing.');
  const paid=new Set(e.paidTokenIds);
  if(paid.size!==e.paidTokenIds.length||BigInt(paid.size)!==uint(e.paid)||uint(e.paid)<round*100n)throw Error('Incomplete paid history.');
  const ranking=rankTransfers(e.logs,e.exclusions,paid);
- if(BigInt(ranking.mintedCount)!==uint(e.issued)||e.logs.some(l=>uint(l.block)>close))throw Error('Incomplete snapshot.');
+ if(BigInt(ranking.mintedCount)!==uint(e.issued)||e.logs.some(l=>uint(l.block)<start||uint(l.block)>close))throw Error('Incomplete snapshot.');
  const winners=[...ranking.ranked,...Array(5-ranking.ranked.length).fill(zeroAddress)];
  if(JSON.stringify(winners)!==JSON.stringify(e.ranked))throw Error('Reconstructed ranking mismatch.');
  const shares=[60n,25n,10n,3n,2n];

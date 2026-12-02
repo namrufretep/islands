@@ -66,3 +66,56 @@ test('gifts never qualify; a paid NFT stays eligible after transfer; orientation
 });
 
 test('more artworks wins even with fewer geographic islands',()=>{const logs=[event(0,1,zero,a),event(1,2,zero,a),event(2,3,zero,a),event(3,4,zero,a),event(4,5,zero,b),event(5,7,zero,b),event(6,9,zero,b)];assert.deepEqual(rankTransfers(logs,[],new Set(logs.map(l=>l.id))).ranked,[a,b]);});
+
+test('end-of-block ownership across 100 paid editions, same-block transfers, gift and later transfer',async()=>{
+ const wallets=[a,b,c,address(4),address(5),address(6),creator];
+ const counts=[30,25,20,10,5,5,5];
+ const initial=counts.flatMap((n,i)=>Array(n).fill(wallets[i]));
+ const history=initial.map((to,i)=>({args:{from:zero,to,tokenId:BigInt(i+1)},blockNumber:100n,logIndex:i,transactionHash:tx,blockHash}));
+ const transfer=(id,from,to,index,block=100n)=>({args:{from,to,tokenId:BigInt(id)},blockNumber:block,logIndex:index,transactionHash:tx,blockHash});
+ // The 100th mint closes the round, but later transfers in that same block count.
+ for(let id=1;id<=6;id++)history.push(transfer(id,a,wallets[3],99+id));
+ history.push(transfer(31,b,wallets[5],106));
+ history.push(transfer(101,zero,wallets[4],107)); // free gift
+ const future=transfer(7,a,wallets[5],0,101n);
+ const canonicalOwners=new Map(initial.map((owner,i)=>[BigInt(i+1),owner]));
+ for(let id=1;id<=6;id++)canonicalOwners.set(BigInt(id),wallets[3]);
+ canonicalOwners.set(31n,wallets[5]);canonicalOwners.set(101n,wallets[4]);
+ const balances=new Map();
+ for(const owner of canonicalOwners.values())balances.set(owner,(balances.get(owner)||0n)+1n);
+ function client({badHash=false,futureLog=false,wrongOwner=false}={}){
+  return {
+   getChainId:async()=>8453,
+   getBlock:async({blockTag,blockNumber})=>({number:blockTag?500n:blockNumber,hash:blockHash}),
+   getBytecode:async({blockNumber})=>blockNumber===99n?undefined:code,
+   getLogs:async({fromBlock,toBlock})=>{
+    assert.equal(fromBlock,100n);assert.equal(toBlock,100n);
+    const logs=history.map(l=>badHash&&l.logIndex===105?{...l,blockHash:'0x'+'9'.repeat(64)}:l);
+    return futureLog?[...logs,future]:logs;
+   },
+   readContract:async({functionName,args,blockNumber})=>{
+    if(functionName==='rounds'){assert.equal(blockNumber,500n);return [11250000n,100n,false,'0x'+'0'.repeat(64)];}
+    assert.equal(blockNumber,100n);
+    switch(functionName){
+     case 'collection':return collection;
+     case 'creator':case 'rankingVerifier':return creator;
+     case 'rewardPool':return pool;
+     case 'issuedCount':return 101n;
+     case 'paidPurchases':return 100n;
+     case 'countedToken':return args[0]<=100n;
+     case 'balanceOf':return balances.get(args[0])||0n;
+     case 'ownerOf':return wrongOwner&&args[0]===7n?wallets[5]:canonicalOwners.get(args[0]);
+     default:throw Error('Unexpected read');
+    }
+   }
+  };
+ }
+ const result=await buildRewardEvidence(config([client(),client()]));
+ assert.deepEqual(result.evidence.ranked,[a,b,c,wallets[3],wallets[5]]);
+ assert.deepEqual(result.evidence.rewardBalances.map(r=>[r.address,r.editions]),[[a,24],[b,24],[c,20],[wallets[3],16],[wallets[5],6],[wallets[4],5],[creator,5]].sort((x,y)=>y[1]-x[1]||(x[0]<y[0]?-1:1)));
+ assert.equal(result.evidence.paidTokenIds.length,100);
+ assert.equal(result.evidence.logs.length,108);
+ assert.equal(result.evidence.balances.find(r=>r.address===wallets[4]).editions,6);
+ for(const opts of [{badHash:true},{futureLog:true},{wrongOwner:true}])
+  await assert.rejects(buildRewardEvidence(config([client(opts),client(opts)])));
+});

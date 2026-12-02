@@ -78,7 +78,7 @@ export async function buildRewardEvidence({clients,collection,pool,collectionCod
  for(let start=deploymentBlock;start<=close;start+=chunk){
   const end=start+chunk-1n<close?start+chunk-1n:close;
   const page=await pair(clients,async c=>(await c.getLogs({address:collection,event:transfer,fromBlock:start,toBlock:end,strict:true})).map(canonicalLog).sort((a,b)=>BigInt(a.block)===BigInt(b.block)?a.index-b.index:BigInt(a.block)<BigInt(b.block)?-1:1));
-  for(const l of page){if(BigInt(l.block)<start||BigInt(l.block)>end)throw Error('Log outside requested range');logs.push(l);}
+  for(const l of page){if(BigInt(l.block)<start||BigInt(l.block)>end)throw Error('Log outside requested range');if(BigInt(l.block)===close&&l.blockHash!==state.blockHash)throw Error('Transfer snapshot block hash mismatch');logs.push(l);}
  }
  const exclusions=[...new Set([state.creator,collection,pool,...excluded.map(addr)])].sort();
  const history=rankTransfers(logs,exclusions,new Set());
