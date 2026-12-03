@@ -35,11 +35,15 @@ export async function readFlexibleAvailability(client,config,{editionIds,regions
   }
  }
  const counts=Object.fromEntries(await Promise.all([...new Set(regions)].map(async region=>[region,await cr('availableInPool',[keccak256(stringToHex(region))])])));
- const [open,randomOpen,pending,admission]=await Promise.all([cr('keyMintEnabled'),cr('randomMintEnabled'),cr('pendingDraws'),cr('admissionClosesAt')]);
+ const [open,randomOpen,pending,admission,globalAvailable]=await Promise.all([cr('keyMintEnabled'),cr('randomMintEnabled'),cr('pendingDraws'),cr('admissionClosesAt'),cr('availableInPool',['0x'+'00'.repeat(32)])]);
+ assertRegionalTotal(counts,globalAvailable);
  const admissible=open&&randomOpen&&pending<16n&&(pending===0n||block.timestamp<admission);
  const requestable=Object.fromEntries(Object.entries(counts).map(([region,count])=>[region,admissible&&count>pending?count-pending:0n]));
  if(!eq((await client.getBlock({blockNumber:block.number})).hash,block.hash))throw Error('Inventory snapshot changed');
- return {listed,counts,requestable,open,randomOpen,pending,block:block.number};
+ return {listed,counts,requestable,open,randomOpen,pending,globalAvailable,block:block.number};
+}
+export function assertRegionalTotal(counts,globalAvailable){
+ if(typeof globalAvailable!=='bigint'||Object.values(counts).some(n=>typeof n!=='bigint'||n<0n)||Object.values(counts).reduce((a,b)=>a+b,0n)!==globalAvailable)throw Error('Regional pools do not reconcile with global inventory');
 }
 export function validateRegionCatalog(c,total){
  if(c?.version!==1||c.total!==total||!Array.isArray(c.regions)||!c.regions.length||c.regions.length>250)throw Error('Invalid region catalog');
@@ -62,7 +66,7 @@ export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAva
    onRegions(canonical);
    const inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});
    onAvailability(inventory);
-   status.textContent=(c.open?'Contract mint enabled':'Contract mint closed')+' · '+c.available+' editions in shared random inventory · '+(c.randomOpen?'random enabled':'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Base block '+c.block+'. Exact purchase and discount verified at checkout.';
+   status.textContent=(inventory.open?'Contract mint enabled':'Contract mint closed')+' · '+inventory.globalAvailable+' editions in shared random inventory · '+(inventory.randomOpen?'random enabled':'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Inventory block '+inventory.block+' · Price block '+c.block+'. Exact purchase and discount verified at checkout.';
   }catch(e){onAvailability(null);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
   finally{button.disabled=false;}
  };void button.onclick();
