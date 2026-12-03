@@ -1,0 +1,36 @@
+name: Investigate existing smart account batch compatibility
+on:
+  push:
+    paths:
+      - '.github/workflows/wallet-batch-compatibility.yml'
+      - 'scripts/wallet-batch-compatibility.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      ISLANDS_BASE_RPC_A: https://mainnet.base.org
+      ISLANDS_BASE_RPC_B: https://base-rpc.publicnode.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: remaining-inventory-batches-unsigned
+          run-id: 47082258460
+          github-token: ${{ github.token }}
+          path: /tmp/batches
+      - run: node scripts/wallet-batch-compatibility.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wallet-batch-compatibility
+          path: /tmp/wallet-batch-compatibility.json
+          if-no-files-found: error
