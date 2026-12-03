@@ -34,3 +34,6 @@ Owner confirmed separately signed Preview domain verified in Farcaster; Vercel e
 
 ## Follow-up owner confirmation — 3 December 2026
 Owner reports SQL zero-vote migration executed successfully, approved island remains visible with zero votes, second MetaMask wallet connects without a warning, creator controls absent and voting/withdrawal successful. This is owner-reported UI evidence, not independent penetration testing, proof of direct endpoint authorization, or formal Blockaid clearance. Existing automated database moderation and authentication tests remain green. Session revocation across refresh/account switch and direct database permission checks remain to be verified. No production config or payment flags changed.
+
+## Publication scope update — 3 December 2026
+Owner wants a single complete launch including minting, not a separate public free-only release. The free-app readiness checks above remain required as part of the full release; keep the preview available for testing only. Follow the ordered gates in docs/launch-plan.md. This decision does not authorize closed creation, payments, production promotion or bypass of security gates.
