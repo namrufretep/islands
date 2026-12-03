@@ -1,0 +1,27 @@
+name: Flexible deployment preparation (unsigned)
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['scripts/prepare-flexible-deployment.py', '.github/workflows/flexible-deployment-preparation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: forge build
+      - run: python3 scripts/prepare-flexible-deployment.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flexible-unsigned-deployment-review
+          path: security-reports/flexible-unsigned/
