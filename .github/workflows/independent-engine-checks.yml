@@ -31,6 +31,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install z3-solver==4.13.4.0
       - run: python scripts/prove-fee-arithmetic.py
+      - run: python scripts/check-muldiv-inverse-seed.py
   halmos:
     name: Halmos symbolic fee properties
     runs-on: ubuntu-latest
