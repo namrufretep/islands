@@ -14,6 +14,9 @@ export const flexibleAbi=parseAbi([
  'function mintOffers(uint256) view returns (bool listed,string metadataURI)',
  'function verifierVersion() view returns (uint256)','function quoteNonces(address) view returns (uint256)',
  'function discountVerifier() view returns (address)',
+ 'function availableInPool(bytes32) view returns (uint256)','function entropyFee() view returns (uint256)',
+ 'function pendingDrawForPayer(address) view returns (uint256)',
+ 'function editions(uint256) view returns (bytes32 metadataHash,bytes32 imageSha256)',
  'function mintWithStakingQuote((address payer,address recipient,address paymentToken,uint256 tokenId,uint256 basePrice,uint256 stakedKeys,uint256 stakeBlock,uint256 issuedAt,uint256 deadline,uint256 nonce,uint256 verifierVersion,bytes32 metadataHash),bytes,uint256)',
  'function requestRandomMintWithQuote((address payer,address recipient,address paymentToken,bytes32 region,uint256 basePrice,uint256 stakedKeys,uint256 stakeBlock,uint256 issuedAt,uint256 deadline,uint256 nonce,uint256 verifierVersion),bytes,uint256) payable returns (uint256)',
  'function randomRefunds(address,address) view returns (uint256)','function withdrawRandomRefund(address)',
@@ -52,3 +55,33 @@ export async function readFlexiblePayment(client,{collection,codeHash,token,bloc
  return {token,enabled:p[0],prices:{blind:p[1],regional:p[2],direct:p[3]},blockNumber};
 }
 export function displayFlexiblePrice(atoms,decimals){return formatUnits(atoms,decimals);}
+
+const commonFields=[['payer','address'],['recipient','address'],['paymentToken','address']];
+const tailFields=[['basePrice','uint256'],['stakedKeys','uint256'],['stakeBlock','uint256'],['issuedAt','uint256'],['deadline','uint256'],['nonce','uint256'],['verifierVersion','uint256']];
+export function flexibleTypedData(collection,mode,message){
+ if(!addr(collection)||!Object.hasOwn(FLEXIBLE_MODES,mode))throw Error('Invalid flexible quote domain');
+ const direct=mode==='direct',primaryType=direct?'MintQuote':'RandomMintQuote';
+ const fields=[...commonFields,direct?['tokenId','uint256']:['region','bytes32'],...tailFields,...(direct?[['metadataHash','bytes32']]:[])].map(([name,type])=>({name,type}));
+ return {domain:{name:'ISLANDS Flexible Mint',version:'2',chainId:8453,verifyingContract:collection},types:{[primaryType]:fields},primaryType,message};
+}
+export function flexibleDiscountPrice(basePrice,stake){
+ if(typeof basePrice!=='bigint'||basePrice<100n||basePrice>=2n**128n||typeof stake!=='bigint'||stake<0n||stake>=2n**256n)throw Error('Invalid verified price or stake');
+ const bps=stake>=50n?2500n:stake>=30n?2000n:stake>=15n?1500n:stake>=5n?1000n:stake>=1n?500n:0n;
+ return basePrice*(10000n-bps)/10000n;
+}
+// Unsigned exact-payment call construction; no wallet interaction.
+export function encodeFlexibleMint({mode,paymentToken,recipient,price,tokenId,metadataHash,region,quote,signature,entropyFee=0n}){
+ if(!Object.hasOwn(FLEXIBLE_MODES,mode)||!addr(paymentToken)||!addr(recipient)||typeof price!=='bigint'||price<=0n||price>=2n**128n)throw Error('Invalid mint');
+ const direct=mode==='direct';
+ if(direct&&(!hash(metadataHash)||typeof tokenId!=='bigint'||tokenId<1n||entropyFee!==0n))throw Error('Invalid direct mint');
+ if(!direct&&(!/^0x[0-9a-f]{64}$/i.test(region||'')||(mode==='blind')!==/^0x0+$/.test(region)||typeof entropyFee!=='bigint'||entropyFee<0n))throw Error('Invalid random mint');
+ let functionName,args;
+ if(quote){
+  if(!eq(quote.paymentToken,paymentToken)||!eq(quote.recipient,recipient)||!/^0x[0-9a-f]{130}$/i.test(signature||'')||flexibleDiscountPrice(quote.basePrice,quote.stakedKeys)!==price||(direct?(quote.tokenId!==tokenId||!eq(quote.metadataHash,metadataHash)):!eq(quote.region,region)))throw Error('Quote does not match purchase');
+  functionName=direct?'mintWithStakingQuote':'requestRandomMintWithQuote';args=[quote,signature,price];
+ }else{
+  functionName=direct?'mintWithToken':'requestRandomMint';
+  args=direct?[tokenId,paymentToken,price,metadataHash,recipient]:[paymentToken,region,recipient,price];
+ }
+ return {data:encodeFunctionData({abi:flexibleAbi,functionName,args}),value:entropyFee};
+}
