@@ -71,15 +71,40 @@ contract FlexibleLaunchTest is Test {
  function testPaidRandomClaimRetainsOriginalPriceAndTokenAfterDisable() public {
   setupInventory();vm.prank(ALICE);uint256 id=nft.requestRandomMint{value:FEE}(address(alt),bytes32(0),BOB,1000);
   vm.prank(CREATOR);nft.configurePayment(address(alt),false,5000,6000,7000);
-  entropy.fulfill(IslandsRewardLaunchBase(address(nft)),1,0);nft.allocateRandomMint();nft.claimRandomMint(id,address(0));
+  entropy.fulfill(IslandsRewardLaunchBase(address(nft)),1,0);nft.allocateRandomMint(id);nft.claimRandomMint(id,address(0));
   assertEq(alt.balanceOf(CREATOR),850);assertEq(alt.balanceOf(address(nft.rewardPool())),150);assertEq(nft.escrowed(address(alt)),0);assertEq(nft.ownerOf(1),BOB);
  }
  function testRefundOriginalTokenAfterPriceChange() public {
   setupInventory();uint256 before=alt.balanceOf(ALICE);
   vm.prank(ALICE);nft.requestRandomMint{value:FEE}(address(alt),REGION,BOB,2000);
   vm.prank(CREATOR);nft.configurePayment(address(alt),false,5000,6000,7000);
-  vm.warp(4600);nft.expireRandomMint();assertEq(nft.randomRefunds(ALICE,address(alt)),2000);
+  vm.warp(4600);nft.expireRandomMint(1);assertEq(nft.randomRefunds(ALICE,address(alt)),2000);
   vm.prank(ALICE);nft.withdrawRandomRefund(address(alt));assertEq(alt.balanceOf(ALICE),before);assertEq(nft.escrowed(address(alt)),0);
+ }
+ function testStaleQueueActionsCannotProcessAnotherDraw() public {
+  setupInventory();
+  vm.prank(ALICE);uint256 first=nft.requestRandomMint{value:FEE}(address(alt),bytes32(0),ALICE,1000);
+  alt.mint(BOB,10000);vm.deal(BOB,1 ether);
+  vm.startPrank(BOB);alt.approve(address(nft),10000);uint256 second=nft.requestRandomMint{value:FEE}(address(alt),REGION,BOB,2000);vm.stopPrank();
+  entropy.fulfill(IslandsRewardLaunchBase(address(nft)),1,0);
+  nft.allocateRandomMint(first);
+  assertEq(nft.nextDraw(),second);
+  vm.warp(4600);
+  vm.expectRevert();nft.expireRandomMint(first);
+  assertEq(nft.nextDraw(),second);assertEq(nft.randomRefunds(BOB,address(alt)),0);
+  nft.expireRandomMint(second);assertEq(nft.randomRefunds(BOB,address(alt)),2000);
+ }
+ function testStaleAllocationCannotProcessReadyNextDraw() public {
+  setupInventory();
+  vm.prank(ALICE);uint256 first=nft.requestRandomMint{value:FEE}(address(alt),bytes32(0),ALICE,1000);
+  alt.mint(BOB,10000);vm.deal(BOB,1 ether);
+  vm.startPrank(BOB);alt.approve(address(nft),10000);uint256 second=nft.requestRandomMint{value:FEE}(address(alt),REGION,BOB,2000);vm.stopPrank();
+  entropy.fulfill(IslandsRewardLaunchBase(address(nft)),1,0);entropy.fulfill(IslandsRewardLaunchBase(address(nft)),2,0);
+  nft.allocateRandomMint(first);
+  vm.expectRevert();nft.allocateRandomMint(first);
+  assertEq(nft.nextDraw(),second);
+  nft.allocateRandomMint(second);
+  assertEq(nft.nextDraw(),second+1);
  }
  function testOldDiscountQuoteInvalidatedOnRepricing() public {
   setupInventory();uint256 signer=0xBEEF;vm.prank(CREATOR);nft.setDiscountVerifier(vm.addr(signer));
