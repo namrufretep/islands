@@ -122,6 +122,48 @@ jobs:
         with:
           name: islands-royalty-alternate
           path: security-reports/
+  halmos-royalty-int-blast:
+    name: Halmos original royalty property with cvc5 integer encoding
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: python -m pip install halmos==0.3.3
+      - name: Install cvc5 and record version
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y cvc5
+          mkdir -p security-reports/int-blast
+          cvc5 --version | tee security-reports/int-blast/cvc5-version.txt
+          git rev-parse HEAD > security-reports/int-blast/source-commit.txt
+      - name: Verify solver on positive and negative full-width control queries
+        shell: bash
+        run: |
+          set -euo pipefail
+          cvc5 --lang=smt2 --produce-models --solve-bv-as-int=sum --tlimit-per=30000 scripts/royalty-int-blast-unsat.smt2 | tee security-reports/int-blast/control-unsat.log
+          grep -qx unsat security-reports/int-blast/control-unsat.log
+          cvc5 --lang=smt2 --produce-models --solve-bv-as-int=sum --tlimit-per=30000 scripts/royalty-int-blast-sat.smt2 | tee security-reports/int-blast/control-sat.log
+          grep -qx sat security-reports/int-blast/control-sat.log
+      - name: Run the unchanged original Halmos property with integer encoding
+        shell: bash
+        run: |
+          set -euo pipefail
+          halmos --contract IslandsFeeProperties --function checkRoyalty --solver-command "cvc5 --lang=smt2 --produce-models --solve-bv-as-int=sum" --solver-timeout-assertion 600s 2>&1 | tee security-reports/int-blast/halmos.log
+          grep -q "\\[PASS\\].*checkRoyalty" security-reports/int-blast/halmos.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: islands-royalty-int-blast
+          path: security-reports/int-blast/
   echidna:
     name: Echidna fee-policy assertions
     runs-on: ubuntu-latest
