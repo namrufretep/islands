@@ -29,18 +29,26 @@ def first_block(url,target,upper):
     return lo
 def nonce(url,n):return int(rpc(url,"eth_getTransactionCount",ADDRESS,hex(n)),16)
 def main():
-    heads=[block(u,"finalized") for u in RPCS]
-    upper=min(int(b["number"],16) for b in heads)
+    # Wait only for finalized nonce coverage of the four observed new nonces.
+    deadline=time.monotonic()+1200
+    while True:
+        heads=[block(u,"finalized") for u in RPCS]
+        upper=min(int(b["number"],16) for b in heads)
+        counts=[nonce(u,upper) for u in RPCS]
+        print(json.dumps({"finalizedBlock":upper,"finalizedNonces":counts,"targetNonce":18392}),flush=True)
+        if counts[0]==counts[1] and counts[0]>=18392:break
+        if time.monotonic()>=deadline:raise RuntimeError("Observed nonce range not yet finalized; do not unlock")
+        time.sleep(30)
     final=[block(u,upper) for u in RPCS]
     assert final[0]["hash"]==final[1]["hash"],"finalized block disagreement"
     # Continue immediately after the previously fully reconciled block.
-    start=65448026
+    start=65453772
     end=upper
     assert end>=start
     for n in (start-1,start,end):
         pair=[block(u,n) for u in RPCS]
         assert pair[0]["hash"]==pair[1]["hash"],"boundary disagreement"
-    assert block(RPCS[0],start-1)["hash"]=="0x8f0d2f903f810c14f6a135a19f002f14822c916a75b20d96900f7b792510c274","Prior checkpoint changed"
+    assert block(RPCS[0],start-1)["hash"]=="0xf0d07ceb8f337cc86119c4e479e2decd566239d19d99f26a50a600a738eb9ce9","Prior checkpoint changed"
     bounds=[(nonce(u,start-1),nonce(u,end)) for u in RPCS]
     assert bounds[0]==bounds[1],"historical nonce disagreement"
     a,b=bounds[0]; assert a==18388 and 0<=b-a<=2000,"unexpected nonce range"
