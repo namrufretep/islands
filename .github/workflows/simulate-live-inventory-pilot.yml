@@ -33,7 +33,8 @@ jobs:
       - name: Simulate eight owner calls on local fork only
         run: |
           anvil --host 127.0.0.1 --port 8545 --fork-url https://base-rpc.publicnode.com --fork-block-number 65482752 --chain-id 8453 >/tmp/anvil-pilot.log 2>&1 &
-          trap 'kill $! 2>/dev/null || true' EXIT
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; tail -n 120 /tmp/anvil-pilot.log' EXIT
           python -u scripts/simulate-live-inventory-pilot.py
       - uses: actions/upload-artifact@v4
         with:

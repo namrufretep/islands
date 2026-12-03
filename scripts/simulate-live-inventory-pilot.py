@@ -18,10 +18,25 @@ def words(v):return [v[i:i+64] for i in range(2,len(v),64)]
 def number(v):return int(v,16)
 def send(sig,*args):
     tx={"from":OWNER,"to":COL,"data":calldata(sig,*args),"value":"0x0"}
-    gas=rpc("eth_estimateGas",[tx]);tx["gas"]=hex(int(gas,16)*12//10)
+    print(json.dumps({"localCall":sig,"args":list(args),"from":OWNER}),flush=True)
+    # Verify the exact call from the impersonated owner before mining it.
+    rpc("eth_call",[tx,"latest"])
+    gas=rpc("eth_estimateGas",[tx])
+    tx["gas"]=hex(max(int(gas,16)*2,500000))
+    tx["nonce"]=rpc("eth_getTransactionCount",[OWNER,"pending"])
     h=rpc("eth_sendTransaction",[tx])
-    receipt=rpc("eth_getTransactionReceipt",[h])
-    assert receipt and receipt["status"]=="0x1","Local simulated call failed"
+    receipt=None
+    for _ in range(20):
+        receipt=rpc("eth_getTransactionReceipt",[h])
+        if receipt:break
+        time.sleep(0.25)
+    print(json.dumps({"localReceipt":receipt,"gasEstimate":gas,"gasLimit":tx["gas"]}),flush=True)
+    if not receipt or int(receipt["status"],16)!=1:
+        try:
+            trace=rpc("debug_traceTransaction",[h,{"disableStorage":True,"disableMemory":True,"disableStack":True}])
+            print(json.dumps({"traceFailed":trace.get("failed"),"returnValue":trace.get("returnValue"),"lastSteps":trace.get("structLogs",[])[-10:]}),flush=True)
+        except Exception as e:print("Local trace unavailable:",str(e),flush=True)
+        raise RuntimeError("Local simulated call failed: "+sig)
     return {"function":sig,"estimatedGas":int(gas,16),"gasUsed":int(receipt["gasUsed"],16)}
 def main():
     for _ in range(60):
