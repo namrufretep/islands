@@ -34,15 +34,16 @@ def main():
     final=[block(u,upper) for u in RPCS]
     assert final[0]["hash"]==final[1]["hash"],"finalized block disagreement"
     # Continue immediately after the previously fully reconciled block.
-    start=65328122
+    start=65448026
     end=upper
     assert end>=start
     for n in (start-1,start,end):
         pair=[block(u,n) for u in RPCS]
         assert pair[0]["hash"]==pair[1]["hash"],"boundary disagreement"
+    assert block(RPCS[0],start-1)["hash"]=="0x8f0d2f903f810c14f6a135a19f002f14822c916a75b20d96900f7b792510c274","Prior checkpoint changed"
     bounds=[(nonce(u,start-1),nonce(u,end)) for u in RPCS]
     assert bounds[0]==bounds[1],"historical nonce disagreement"
-    a,b=bounds[0]; assert a==18386 and 0<=b-a<=2000,"unexpected nonce range"
+    a,b=bounds[0]; assert a==18388 and 0<=b-a<=2000,"unexpected nonce range"
     print(json.dumps({"startBlock":start,"endBlock":end,"nonceStart":a,"nonceEnd":b,"directOutgoingExpected":b-a}),flush=True)
     # Discover blocks with outgoing transactions by recursively splitting historical nonce
     # ranges. This avoids explorer API availability and verifies exact nonce coverage.
@@ -87,6 +88,7 @@ def main():
         for k in ("hash","nonce","from","to","blockHash","blockNumber","input"):
             assert ts[0][k]==ts[1][k],f"RPC transaction disagreement: {k}"
         assert t["from"].lower()==ADDRESS and int(t["nonce"],16)==n and start<=int(t["blockNumber"],16)<=end
+        print(json.dumps({"observedNonce":n,"hash":h,"block":int(t["blockNumber"],16),"to":t["to"]}),flush=True)
         if t["to"] is not None:continue
         receipts=[rpc(u,"eth_getTransactionReceipt",h) for u in RPCS]
         for k in ("transactionHash","blockHash","status","contractAddress"):
