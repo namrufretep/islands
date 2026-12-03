@@ -6,6 +6,17 @@ import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 /// @notice One common 100-purchase round; separate accounting and payouts per ERC20.
 contract IslandsFlexibleRewardPool is ReentrancyGuard {
+    error ErrInvalidConfiguration();
+    error ErrInvalidPurchase();
+    error ErrInvalidToken();
+    error ErrPoolUnderfunded();
+    error ErrCreatorApprovalOnly();
+    error ErrRoundNotFinalizable();
+    error ErrIneligibleWinner();
+    error ErrDuplicateWinner();
+    error ErrNoReward();
+    error ErrInexactReward();
+
     using SafeERC20 for IERC20;
     address public immutable collection;
     address public immutable creator;
@@ -24,26 +35,26 @@ contract IslandsFlexibleRewardPool is ReentrancyGuard {
     event RoundFinalized(uint256 indexed round,bytes32 evidenceHash);
     event PrizeAllocated(uint256 indexed round,address indexed paymentToken,address indexed winner,uint256 rank,uint256 amount);
     event PrizeClaimed(address indexed winner,address indexed paymentToken,uint256 amount);
-    constructor(address collection_,address creator_){require(collection_!=address(0)&&creator_!=address(0)&&creator_!=collection_,"Invalid configuration");collection=collection_;creator=creator_;}
+    constructor(address collection_,address creator_){if(!(collection_!=address(0)&&creator_!=address(0)&&creator_!=collection_)) revert ErrInvalidConfiguration();collection=collection_;creator=creator_;}
     function contribution(uint256 amount) public pure returns(uint256){return Math.mulDiv(amount,15,100);}
     function openRound() public view returns(uint256){return paidPurchases/100+1;}
     function recordPurchase(uint256 id,address token,uint256 price) external nonReentrant {
-        require(msg.sender==collection&&id!=0&&!countedToken[id]&&price>0,"Invalid purchase");
-        if(!knownToken[token]){require(tokens.length<3&&token.code.length!=0,"Invalid token");knownToken[token]=true;tokens.push(token);}
+        if(!(msg.sender==collection&&id!=0&&!countedToken[id]&&price>0)) revert ErrInvalidPurchase();
+        if(!knownToken[token]){if(!(tokens.length<3&&token.code.length!=0)) revert ErrInvalidToken();knownToken[token]=true;tokens.push(token);}
         uint256 amount=contribution(price);
-        require(IERC20(token).balanceOf(address(this))>=liabilities[token]+amount,"Pool underfunded");
+        if(!(IERC20(token).balanceOf(address(this))>=liabilities[token]+amount)) revert ErrPoolUnderfunded();
         uint256 round=openRound();countedToken[id]=true;liabilities[token]+=amount;funds[round][token]+=amount;paidPurchases++;
         emit PurchaseRecorded(round,id,token,price,amount);
         if(paidPurchases%100==0){rounds[round].closeBlock=block.number;emit RoundClosed(round,block.number);}
     }
     function finalize(uint256 id,address[5] calldata ranked,bytes32 evidenceHash) external nonReentrant {
-        require(msg.sender==creator,"Creator approval only");
-        Round storage r=rounds[id];require(r.closeBlock!=0&&!r.finalized&&block.number>=r.closeBlock+256&&evidenceHash!=bytes32(0),"Round not finalizable");
+        if(!(msg.sender==creator)) revert ErrCreatorApprovalOnly();
+        Round storage r=rounds[id];if(!(r.closeBlock!=0&&!r.finalized&&block.number>=r.closeBlock+256&&evidenceHash!=bytes32(0))) revert ErrRoundNotFinalizable();
         bool empty;
         for(uint256 i;i<5;i++){
             address winner=ranked[i];if(winner==address(0)){empty=true;continue;}
-            require(!empty&&winner!=creator&&winner!=collection&&winner!=address(this),"Ineligible winner");
-            for(uint256 j;j<i;j++)require(ranked[j]!=winner,"Duplicate winner");
+            if(!(!empty&&winner!=creator&&winner!=collection&&winner!=address(this))) revert ErrIneligibleWinner();
+            for(uint256 j;j<i;j++)if(!(ranked[j]!=winner)) revert ErrDuplicateWinner();
             winners[id][i+1]=winner;
         }
         r.finalized=true;r.evidenceHash=evidenceHash;
@@ -60,11 +71,11 @@ contract IslandsFlexibleRewardPool is ReentrancyGuard {
         emit RoundFinalized(id,evidenceHash);
     }
     function claim(address token) external nonReentrant {
-        uint256 amount=claimable[msg.sender][token];require(amount!=0,"No reward");
+        uint256 amount=claimable[msg.sender][token];if(!(amount!=0)) revert ErrNoReward();
         claimable[msg.sender][token]=0;liabilities[token]-=amount;
         IERC20 asset=IERC20(token);uint256 a=asset.balanceOf(address(this));uint256 b=asset.balanceOf(msg.sender);
         asset.safeTransfer(msg.sender,amount);
-        require(asset.balanceOf(address(this))+amount==a&&asset.balanceOf(msg.sender)==b+amount,"Inexact reward");
+        if(!(asset.balanceOf(address(this))+amount==a&&asset.balanceOf(msg.sender)==b+amount)) revert ErrInexactReward();
         emit PrizeClaimed(msg.sender,token,amount);
     }
 }

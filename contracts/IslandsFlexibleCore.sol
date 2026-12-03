@@ -11,6 +11,13 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 
 /// @notice Shared mint implementation; deployment wrappers fix network-specific settings.
 abstract contract IslandsFlexibleCore is ERC721, ERC2981, Ownable, ReentrancyGuard {
+    error ErrInvalidConfiguration();
+    error ErrEmptyCollectionURI();
+    error ErrInvalidMintOffer();
+    error ErrAlreadyMinted();
+    error ErrInexactPayment();
+    error ErrInvalidIsland();
+
     using SafeERC20 for IERC20;
     address public immutable CREATOR;
     address public immutable MINT_PROCEEDS_RECIPIENT;
@@ -30,7 +37,7 @@ abstract contract IslandsFlexibleCore is ERC721, ERC2981, Ownable, ReentrancyGua
     uint256 public issuedCount;
     mapping(uint256 => string) private metadata;
     constructor(address key,address creator,address payout,address royaltyRecipient,string memory name_,string memory symbol_) ERC721(name_, symbol_) Ownable(creator) {
-        require(key != address(0) && creator != address(0) && payout != address(0) && royaltyRecipient != address(0), "Invalid configuration");
+        if(!(key != address(0) && creator != address(0) && payout != address(0) && royaltyRecipient != address(0))) revert ErrInvalidConfiguration();
         KEY = key;
         CREATOR = creator;
         MINT_PROCEEDS_RECIPIENT = payout;
@@ -47,7 +54,7 @@ abstract contract IslandsFlexibleCore is ERC721, ERC2981, Ownable, ReentrancyGua
         return collectionMetadataURI;
     }
     function setContractURI(string calldata uri) external onlyOwner {
-        require(bytes(uri).length != 0, "Empty collection URI");
+        if(!(bytes(uri).length != 0)) revert ErrEmptyCollectionURI();
         collectionMetadataURI = uri;
         emit ContractURIUpdated();
     }
@@ -58,8 +65,8 @@ abstract contract IslandsFlexibleCore is ERC721, ERC2981, Ownable, ReentrancyGua
     function setMintOffer(uint256 tokenId,string calldata uri) external onlyOwner nonReentrant { _list(tokenId,uri); }
     function _list(uint256 tokenId,string memory uri) internal {
         _validateEdition(tokenId,uri);
-        require(tokenId != 0 && bytes(uri).length != 0,"Invalid mint offer");
-        require(_ownerOf(tokenId) == address(0),"Already minted");
+        if(!(tokenId != 0 && bytes(uri).length != 0)) revert ErrInvalidMintOffer();
+        if(!(_ownerOf(tokenId) == address(0))) revert ErrAlreadyMinted();
         _onOfferChange(tokenId,true);
         mintOffers[tokenId] = MintOffer(true,uri);
         emit MintOfferUpdated(tokenId,true,keccak256(bytes(uri)));
@@ -82,7 +89,7 @@ abstract contract IslandsFlexibleCore is ERC721, ERC2981, Ownable, ReentrancyGua
         uint256 beforeFrom=token.balanceOf(from);
         if(from==address(this)) token.safeTransfer(to,price);
         else token.safeTransferFrom(from,to,price);
-        require(token.balanceOf(to)==beforeTo+price && token.balanceOf(from)+price==beforeFrom,"Inexact payment");
+        if(!(token.balanceOf(to)==beforeTo+price && token.balanceOf(from)+price==beforeFrom)) revert ErrInexactPayment();
     }
     function _deliverMint(uint256 tokenId,address payer,address recipient,string memory uri,address paymentToken,uint256 price) internal {
         metadata[tokenId]=uri;
@@ -91,7 +98,7 @@ abstract contract IslandsFlexibleCore is ERC721, ERC2981, Ownable, ReentrancyGua
         emit PaidMint(tokenId,payer,recipient,paymentToken,price,MINT_PROCEEDS_RECIPIENT);
     }
     function issue(address recipient, uint256 islandId, string calldata uri) external onlyOwner nonReentrant {
-        require(islandId != 0 && bytes(uri).length != 0, "Invalid island");
+        if(!(islandId != 0 && bytes(uri).length != 0)) revert ErrInvalidIsland();
         _validateEdition(islandId,uri);
         _onOfferChange(islandId,false);
         delete mintOffers[islandId];

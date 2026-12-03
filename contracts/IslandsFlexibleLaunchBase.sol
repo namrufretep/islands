@@ -19,6 +19,30 @@ interface IIslandsFlexibleEntropy {
 /// @notice Base launch candidate: direct and asynchronous random mints with authenticated staking discounts.
 /// @dev Pyth Entropy and staking verifier must be configured and tested before production use.
 abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
+    error ErrInvalidPaymentConfiguration();
+    error ErrMaximumThreePaymentTokens();
+    error ErrPaymentUnavailable();
+    error ErrBaseMainnetOnly();
+    error ErrInvalidGeographicID();
+    error ErrInvalidEditionMetadata();
+    error ErrWrongCanonicalMetadataURI();
+    error ErrEditionAlreadyRegistered();
+    error ErrUnregisteredOrChangedEdition();
+    error ErrInvalidClosedBatch();
+    error ErrInvalidRegion();
+    error ErrMintUnavailable();
+    error ErrMintOfferChanged();
+    error ErrPriceChanged();
+    error ErrKEYMintDisabled();
+    error ErrInvalidRecipientOrPayer();
+    error ErrDiscountVerifierUnavailable();
+    error ErrExpiredOrInvalidQuote();
+    error ErrInvalidStakeSnapshot();
+    error ErrQuoteNonceChanged();
+    error ErrInvalidStakingProof();
+    error ErrEditionUnavailable();
+    error ErrDiscountPriceChanged();
+
     uint256 public constant CHAIN_ID = 8453;
     struct PaymentConfig { bool enabled; uint128 discovery; uint128 expedition; uint128 destination; }
     mapping(address=>PaymentConfig) public payments;
@@ -31,9 +55,9 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
         _configurePayment(token,enabled,discovery,expedition,destination);
     }
     function _configurePayment(address token,bool enabled,uint128 discovery,uint128 expedition,uint128 destination) internal {
-        require(token.code.length!=0 && token!=address(this) && discovery>=100 && expedition>=100 && destination>=100,"Invalid payment configuration");
+        if(!(token.code.length!=0 && token!=address(this) && discovery>=100 && expedition>=100 && destination>=100)) revert ErrInvalidPaymentConfiguration();
         if(!knownPayment[token]){
-            require(paymentTokens.length<3,"Maximum three payment tokens");
+            if(!(paymentTokens.length<3)) revert ErrMaximumThreePaymentTokens();
             knownPayment[token]=true;paymentTokens.push(token);
         }
         payments[token]=PaymentConfig(enabled,discovery,expedition,destination);
@@ -42,7 +66,7 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
     }
     function priceForStake(address token,uint8 mode,uint256 stake) public view returns(uint256){
         PaymentConfig memory p=payments[token];
-        require(p.enabled && mode<3,"Payment unavailable");
+        if(!(p.enabled && mode<3)) revert ErrPaymentUnavailable();
         uint256 amount=mode==0?p.discovery:mode==1?p.expedition:p.destination;
         return amount*(10000-IslandsFees.discountBps(stake))/10000;
     }
@@ -118,17 +142,17 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
     event StakingDiscountApplied(address indexed payer,uint256 indexed tokenId,uint256 stakedKeys,uint256 stakeBlock,uint256 price);
 
     constructor() IslandsFlexibleCore(IslandsFees.KEY,IslandsFees.CREATOR,IslandsFees.MINT_PROCEEDS_RECIPIENT,IslandsFees.ROYALTY_RECIPIENT,"ISLANDS","ISLANDS") EIP712("ISLANDS Flexible Mint","2") {
-        require(block.chainid == CHAIN_ID,"Base mainnet only");
+        if(!(block.chainid == CHAIN_ID)) revert ErrBaseMainnetOnly();
         _configurePayment(KEY,true,350000 ether,600000 ether,1000000 ether);
     }
 
     /// @notice North-Up = 2*islandId-1; South-Up = 2*islandId. No launch supply cap.
     function editionTokenId(uint256 islandId,bool southUp) public pure returns(uint256) {
-        require(islandId != 0 && islandId <= type(uint256).max / 2,"Invalid geographic ID");
+        if(!(islandId != 0 && islandId <= type(uint256).max / 2)) revert ErrInvalidGeographicID();
         return islandId * 2 - (southUp ? 0 : 1);
     }
     function editionMetadataURI(uint256 islandId,bool southUp) public pure returns(string memory) {
-        require(islandId != 0,"Invalid geographic ID");
+        if(!(islandId != 0)) revert ErrInvalidGeographicID();
         string memory id=Strings.toString(islandId);
         while(bytes(id).length<6) id=string.concat("0",id);
         return string.concat("https://islands-kappa.vercel.app/nft/",id,southUp ? "-S.json" : "-N.json");
@@ -137,24 +161,24 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
     function registerEdition(uint256 islandId,bool southUp,string calldata uri,bytes32 imageSha256) external onlyOwner { _register(islandId,southUp,uri,imageSha256); }
     function _register(uint256 islandId,bool southUp,string memory uri,bytes32 imageSha256) internal {
         uint256 tokenId=editionTokenId(islandId,southUp);
-        require(bytes(uri).length != 0 && imageSha256 != bytes32(0),"Invalid edition metadata");
-        require(keccak256(bytes(uri)) == keccak256(bytes(editionMetadataURI(islandId,southUp))),"Wrong canonical metadata URI");
-        require(editions[tokenId].metadataHash == bytes32(0),"Edition already registered");
+        if(!(bytes(uri).length != 0 && imageSha256 != bytes32(0))) revert ErrInvalidEditionMetadata();
+        if(!(keccak256(bytes(uri)) == keccak256(bytes(editionMetadataURI(islandId,southUp))))) revert ErrWrongCanonicalMetadataURI();
+        if(!(editions[tokenId].metadataHash == bytes32(0))) revert ErrEditionAlreadyRegistered();
         editions[tokenId]=Edition(keccak256(bytes(uri)),imageSha256);
         emit EditionRegistered(tokenId,islandId,southUp,uri,imageSha256);
     }
     function _validateEdition(uint256 tokenId,string memory uri) internal view override {
         bytes32 registered=editions[tokenId].metadataHash;
-        require(registered != bytes32(0) && registered == keccak256(bytes(uri)),"Unregistered or changed edition");
+        if(!(registered != bytes32(0) && registered == keccak256(bytes(uri)))) revert ErrUnregisteredOrChangedEdition();
     }
     struct IslandBatch { uint256 islandId; bytes32 region; bytes32 northImageSha256; bytes32 southImageSha256; }
     /// @notice Register, assign region, enable shared pools and list both orientations atomically.
     /// @dev Only closed inventory preparation. A failed item reverts the entire batch.
     function registerIslandBatch(IslandBatch[] calldata batch) external onlyOwner nonReentrant {
-        require(!keyMintEnabled && !randomMintEnabled && pendingDraws==0 && batch.length>0 && batch.length<=16,"Invalid closed batch");
+        if(!(!keyMintEnabled && !randomMintEnabled && pendingDraws==0 && batch.length>0 && batch.length<=16)) revert ErrInvalidClosedBatch();
         for(uint256 i;i<batch.length;i++){
             IslandBatch calldata e=batch[i];
-            require(e.region!=bytes32(0),"Invalid region");
+            if(!(e.region!=bytes32(0))) revert ErrInvalidRegion();
             for(uint256 j;j<2;j++){
                 bool south=j==1;uint256 tokenId=editionTokenId(e.islandId,south);
                 string memory uri=editionMetadataURI(e.islandId,south);
@@ -172,10 +196,10 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
         emit DiscountVerifierChanged(verifier,verifierVersion);
     }
     function mintWithToken(uint256 tokenId,address paymentToken,uint256 expectedPrice,bytes32 expectedMetadataHash,address recipient) external nonReentrant {
-        require(keyMintEnabled && recipient!=address(0) && recipient!=address(this) && msg.sender!=MINT_PROCEEDS_RECIPIENT,"Mint unavailable");
+        if(!(keyMintEnabled && recipient!=address(0) && recipient!=address(this) && msg.sender!=MINT_PROCEEDS_RECIPIENT)) revert ErrMintUnavailable();
         MintOffer memory offer=mintOffers[tokenId];
-        require(offer.listed && _ownerOf(tokenId)==address(0) && expectedMetadataHash==keccak256(bytes(offer.metadataURI)),"Mint offer changed");
-        require(expectedPrice==priceForStake(paymentToken,2,0),"Price changed");
+        if(!(offer.listed && _ownerOf(tokenId)==address(0) && expectedMetadataHash==keccak256(bytes(offer.metadataURI)))) revert ErrMintOfferChanged();
+        if(!(expectedPrice==priceForStake(paymentToken,2,0))) revert ErrPriceChanged();
         _settleMint(tokenId,recipient,offer.metadataURI,paymentToken,expectedPrice);
     }
     function quoteDigest(MintQuote calldata quote) public view returns(bytes32) {
@@ -188,18 +212,18 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
     /// @dev The signing service must independently verify the payer's staked Creator and Club Keys across all BaseFriend markets.
     /// Holding liquid keys, a UI slider or self-reported counts are not eligibility proofs.
     function mintWithStakingQuote(MintQuote calldata quote,bytes calldata signature,uint256 expectedPrice) external nonReentrant {
-        require(keyMintEnabled,"KEY mint disabled");
-        require(quote.payer == msg.sender && quote.recipient != address(0) && msg.sender != MINT_PROCEEDS_RECIPIENT,"Invalid recipient or payer");
-        require(discountVerifier != address(0) && quote.verifierVersion == verifierVersion,"Discount verifier unavailable");
-        require(quote.issuedAt <= block.timestamp && quote.deadline >= block.timestamp && quote.deadline > quote.issuedAt && quote.deadline - quote.issuedAt <= MAX_QUOTE_AGE,"Expired or invalid quote");
-        require(quote.stakeBlock != 0 && quote.stakeBlock <= block.number && block.number - quote.stakeBlock <= 300,"Invalid stake snapshot");
-        require(quote.nonce == quoteNonces[msg.sender],"Quote nonce changed");
-        require(SignatureChecker.isValidSignatureNow(discountVerifier,quoteDigest(quote),signature),"Invalid staking proof");
+        if(!(keyMintEnabled)) revert ErrKEYMintDisabled();
+        if(!(quote.payer == msg.sender && quote.recipient != address(0) && msg.sender != MINT_PROCEEDS_RECIPIENT)) revert ErrInvalidRecipientOrPayer();
+        if(!(discountVerifier != address(0) && quote.verifierVersion == verifierVersion)) revert ErrDiscountVerifierUnavailable();
+        if(!(quote.issuedAt <= block.timestamp && quote.deadline >= block.timestamp && quote.deadline > quote.issuedAt && quote.deadline - quote.issuedAt <= MAX_QUOTE_AGE)) revert ErrExpiredOrInvalidQuote();
+        if(!(quote.stakeBlock != 0 && quote.stakeBlock <= block.number && block.number - quote.stakeBlock <= 300)) revert ErrInvalidStakeSnapshot();
+        if(!(quote.nonce == quoteNonces[msg.sender])) revert ErrQuoteNonceChanged();
+        if(!(SignatureChecker.isValidSignatureNow(discountVerifier,quoteDigest(quote),signature))) revert ErrInvalidStakingProof();
         MintOffer memory offer=mintOffers[quote.tokenId];
-        require(offer.listed && _ownerOf(quote.tokenId) == address(0),"Edition unavailable");
-        require(quote.basePrice == priceForStake(quote.paymentToken,2,0) && quote.metadataHash == keccak256(bytes(offer.metadataURI)),"Mint offer changed");
+        if(!(offer.listed && _ownerOf(quote.tokenId) == address(0))) revert ErrEditionUnavailable();
+        if(!(quote.basePrice == priceForStake(quote.paymentToken,2,0) && quote.metadataHash == keccak256(bytes(offer.metadataURI)))) revert ErrMintOfferChanged();
         uint256 price=priceForStake(quote.paymentToken,2,quote.stakedKeys);
-        require(price == expectedPrice,"Discount price changed");
+        if(!(price == expectedPrice)) revert ErrDiscountPriceChanged();
         quoteNonces[msg.sender]++;
         _settleMint(quote.tokenId,quote.recipient,offer.metadataURI,quote.paymentToken,price);
         emit StakingDiscountApplied(msg.sender,quote.tokenId,quote.stakedKeys,quote.stakeBlock,price);

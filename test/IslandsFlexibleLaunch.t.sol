@@ -51,7 +51,7 @@ contract FlexibleLaunchTest is Test {
   setupInventory();
   vm.prank(CREATOR);nft.configurePayment(KEY,true,400000 ether,700000 ether,1200000 ether);
   bytes32 h=metadataHash(1);
-  vm.prank(ALICE);vm.expectRevert("Price changed");nft.mintWithToken(1,KEY,1000000 ether,h,ALICE);
+  vm.prank(ALICE);vm.expectRevert(bytes4(keccak256("ErrPriceChanged()")));nft.mintWithToken(1,KEY,1000000 ether,h,ALICE);
   vm.prank(ALICE);nft.mintWithToken(1,KEY,1200000 ether,h,ALICE);
   assertEq(key.balanceOf(CREATOR),1020000 ether);assertEq(key.balanceOf(address(nft.rewardPool())),180000 ether);
   assertEq(nft.ownerOf(1),ALICE);assertEq(nft.availableInPool(bytes32(0)),3);
@@ -66,7 +66,7 @@ contract FlexibleLaunchTest is Test {
   MintTestKey third=new MintTestKey();MintTestKey fourth=new MintTestKey();
   vm.prank(ALICE);vm.expectRevert();nft.configurePayment(KEY,true,100,100,100);
   vm.startPrank(CREATOR);nft.configurePayment(address(alt),true,100,100,100);nft.configurePayment(address(third),true,100,100,100);
-  vm.expectRevert("Maximum three payment tokens");nft.configurePayment(address(fourth),true,100,100,100);vm.stopPrank();
+  vm.expectRevert(bytes4(keccak256("ErrMaximumThreePaymentTokens()")));nft.configurePayment(address(fourth),true,100,100,100);vm.stopPrank();
  }
  function testPaidRandomClaimRetainsOriginalPriceAndTokenAfterDisable() public {
   setupInventory();vm.prank(ALICE);uint256 id=nft.requestRandomMint{value:FEE}(address(alt),bytes32(0),BOB,1000);
@@ -86,7 +86,7 @@ contract FlexibleLaunchTest is Test {
   IslandsFlexibleLaunchBase.MintQuote memory q=IslandsFlexibleLaunchBase.MintQuote(ALICE,BOB,address(alt),1,3000,50,999,1000,1300,0,nft.verifierVersion(),metadataHash(1));
   (uint8 v,bytes32 r,bytes32 s)=vm.sign(signer,nft.quoteDigest(q));bytes memory sig=abi.encodePacked(r,s,v);
   vm.prank(CREATOR);nft.configurePayment(address(alt),true,1000,2000,4000);
-  vm.prank(ALICE);vm.expectRevert("Discount verifier unavailable");nft.mintWithStakingQuote(q,sig,2250);
+  vm.prank(ALICE);vm.expectRevert(bytes4(keccak256("ErrDiscountVerifierUnavailable()")));nft.mintWithStakingQuote(q,sig,2250);
  }
  function testMixed100PurchasesAndSeparatePrizes() public {
   IslandsFlexibleRewardPool pool=new IslandsFlexibleRewardPool(address(this),CREATOR);
