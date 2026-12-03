@@ -1,0 +1,33 @@
+name: Prepare scalable unsigned remaining inventory batches
+on:
+  push:
+    paths:
+      - '.github/workflows/prepare-remaining-inventory-batches.yml'
+      - 'scripts/prepare-remaining-inventory-batches.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: shared-mint-inventory-offline-review
+          run-id: 47067234548
+          github-token: ${{ github.token }}
+          path: /tmp/inventory
+      - run: node scripts/prepare-remaining-inventory-batches.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remaining-inventory-batches-unsigned
+          path: /tmp/remaining-inventory-batches.json
+          if-no-files-found: error
