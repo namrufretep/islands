@@ -39,8 +39,8 @@ export async function readFlexibleSnapshot(client,{config,account,selection,paym
   const uri='https://islands-kappa.vercel.app/nft/'+selection.editionId+'.json';metadataHash=keccak256(stringToHex(uri));
   if(!offer[0]||offer[1]!==uri||!same(metadataHash,edition[0]))throw Error('Edition unavailable or metadata changed');
  }else{
-  const [active,count,pending,entropyFee]=await Promise.all([cr('randomMintEnabled'),cr('availableInPool',[selection.region]),cr('pendingDrawForPayer',[account]),cr('entropyFee')]);
-  if(active!==true||count===0n||pending!==0n)throw Error('Random mint unavailable or pending');fee=entropyFee;
+  const [active,count,pending,entropyFee,totalPending,admissionClosesAt]=await Promise.all([cr('randomMintEnabled'),cr('availableInPool',[selection.region]),cr('pendingDrawForPayer',[account]),cr('entropyFee'),cr('pendingDraws'),cr('admissionClosesAt')]);
+  if(active!==true||count<=totalPending||pending!==0n||totalPending>=16n||(totalPending>0n&&block.timestamp>=admissionClosesAt))throw Error('Random mint unavailable or pending');fee=entropyFee;
  }
  const final=await client.getBlock({blockNumber});if(!same(final.hash,block.hash))throw Error('Base snapshot reorganized');
  return {account,collection:config.collection,asset,selection,basePrice,verifier,version,nonce,balance,allowance,metadataHash,fee,blockNumber,now:block.timestamp};
