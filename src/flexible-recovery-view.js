@@ -8,7 +8,7 @@ export function mountFlexibleRecovery({root,rewards,config,getWallet,onConnect})
  const client=createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})});
  root.hidden=false;rewards.hidden=false;
  root.innerHTML='<h2>My Mint Requests</h2><p>Recover the original result, not a new draw. Refunds retain the original payment asset. Gas and oracle fees are separate.</p><label>Request ID <input inputmode="numeric" placeholder="Active request"></label><button type="button" class="outline" data-refresh>Check requests</button><p role="status" aria-live="polite"></p><div data-actions></div>';
- rewards.innerHTML='<h2>Collector Rewards</h2><p>One round per 100 paid artworks; balances remain separate by payment asset.</p><button type="button" class="outline" data-refresh>Refresh rewards</button><p role="status" aria-live="polite"></p><div data-actions></div>';
+ rewards.innerHTML='<h2>Collector Rewards</h2><p>Round rules are fixed for the current round; balances remain separate by payment asset.</p><button type="button" class="outline" data-refresh>Refresh rewards</button><p role="status" aria-live="polite"></p><div data-actions></div>';
  const input=root.querySelector('input'),rs=root.querySelector('[role=status]'),ra=root.querySelector('[data-actions]'),ps=rewards.querySelector('[role=status]'),pa=rewards.querySelector('[data-actions]');
  let busy=false,version=0;
  const invalidate=()=>{version++;ra.replaceChildren();pa.replaceChildren();};
@@ -55,7 +55,7 @@ export function mountFlexibleRecovery({root,rewards,config,getWallet,onConnect})
   try{
    const w=getWallet(),s=await readFlexibleRewards(client,config,w.address);
    if(ticket!==version||!same(w.address,getWallet().address))throw Error('Wallet changed');
-   ps.textContent='Round '+s.round+' · '+s.paid+' paid artworks · '+s.remaining+' until next reward round.';
+   ps.textContent='Round '+s.round+' · '+s.paid+' paid artworks · '+s.remaining+' until next reward round · '+s.target+' purchases per round · '+s.bps/100+'% reward contribution · '+s.shares.length+' winners.';
    for(const a of s.assets){
     const line=document.createElement('p');line.textContent=a.label+' pool: '+amount(a,a.fund)+' · Your claimable reward: '+amount(a,a.claimable);pa.append(line);
     if(config.transactions&&w.provider&&a.claimable>0n)addButton(pa,'Claim '+amount(a,a.claimable),()=>send(w,async()=>{
