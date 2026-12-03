@@ -19,8 +19,8 @@ def main():
     rows={}
     for e in plan["editions"]:
         i,orientation=e["artwork_id"].split("-")
-        row=rows.setdefault(int(i),{"region":e["region"]})
-        assert row["region"]==e["region"] and orientation in ("N","S") and orientation not in row
+        row=rows.setdefault(int(i),{"region":e["mint_region"]})
+        assert row["region"]==e["mint_region"] and orientation in ("N","S") and orientation not in row
         row[orientation]="0x"+e["image_sha256"]
         assert sha(pathlib.Path("public"+__import__("urllib.parse",fromlist=["urlparse"]).urlparse(e["image_url"]).path).read_bytes())==e["image_sha256"]
     assert len(rows)==504 and len(plan["editions"])==1008
