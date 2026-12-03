@@ -11,6 +11,7 @@ import {mountFlexibleCheckoutReview} from './flexible-checkout-view.js';
 import {mountFlexibleRecovery} from './flexible-recovery-view.js';
 import {mountFlexibleCatalog,proposedKeyPrice} from './flexible-catalog.js';
 import {mountFlexibleRewardReview} from './flexible-reward-approval.js';
+import {mountRewardPolicyEditor} from './flexible-reward-policy-view.js';
 import {sendOwnerTip} from './owner-tip.js';
 import {releaseMode} from './release-mode.js';
 import {mountAtlasThemePicker} from './atlas-theme.js';
@@ -142,7 +143,7 @@ const adminPreview=createAdminPreview({origin:location.origin,verify:async paylo
  $('launchReview').hidden=!state.active;
  $('flexiblePriceReview').hidden=!state.active;
  $('flexibleRewardReview').hidden=!state.active||!flexibleReviewConfig;
- if(!state.active)clearFlexibleRewardReview();
+ if(!state.active){clearFlexibleRewardReview();clearRewardPolicyEditor();}
  if(!state.active)clearFlexiblePriceReview();
  if(!state.active)document.querySelector('.artwork-viewer[open]')?.close();
  renderGallery();
@@ -150,6 +151,7 @@ const adminPreview=createAdminPreview({origin:location.origin,verify:async paylo
 }});
 const clearFlexiblePriceReview=mountFlexiblePriceReview($('flexiblePriceReview'));
 const clearFlexibleRewardReview=mountFlexibleRewardReview($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active});
+const clearRewardPolicyEditor=mountRewardPolicyEditor($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress})});
 $('adminPreview').onclick=()=>{if(adminPreview.state().active)adminPreview.exit();else openWalletDialog('administrator')};
 $('walletVerify').onclick=async()=>{try{await adminPreview.enter();walletDialog.close();show('gallery');$('status').textContent='Administrator preview active · expires in 30 minutes.'}catch(e){$('walletMessage').textContent=walletError(e)}};
 
