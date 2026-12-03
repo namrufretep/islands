@@ -14,6 +14,7 @@ function mock({paid=100n,wrongOwner=false,funds=1500n,listed=tokens,finalized=50
  readContract:async({functionName,args})=>{
   switch(functionName){
    case 'rounds':return [100n,false,'0x'+'0'.repeat(64)];
+   case 'roundPolicy':return [1500,100,[6000,2500,1000,300,200],0n];
    case 'collection':return collection;
    case 'creator':return creator;
    case 'rewardPool':return pool;
@@ -32,7 +33,7 @@ const config=clients=>({clients,collection,pool,collectionCodeHash:codeHash,pool
 test('multi-token reward evidence excludes creator and gifts, ranks paid artworks and retains separate funds',async()=>{
  const x=await buildFlexibleRewardEvidence(config([mock(),mock()]));
  const y=await buildFlexibleRewardEvidence(config([mock(),mock()]));
- assert.equal(x.evidenceHash,y.evidenceHash);assert.equal(x.evidence.version,4);
+ assert.equal(x.evidenceHash,y.evidenceHash);assert.equal(x.evidence.version,5);
  assert.deepEqual(x.evidence.ranked,[a,b,zero,zero,zero]);assert.equal(x.evidence.paidTokenIds.length,100);
  assert.equal(x.evidence.funds[alt],'1500');assert.equal(x.evidence.funds[tokens[0]],'3000');
 });
