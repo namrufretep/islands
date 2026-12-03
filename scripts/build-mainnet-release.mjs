@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {canonicalTokenId,MAINNET_CHAIN_ID,KEY_ADDRESS,CREATOR_ADDRESS,ROYALTY_RECIPIENT,DIRECT_KEY_PRICE,LAUNCH_ISLAND_TARGET,STAKE_TIERS,directPriceForStake,modePriceForStake} from '../src/launch-config.js';
+import {mintRegionFor,MINT_REGIONS} from '../src/mint-regions.js';
 import {discount} from '../src/pricing.js';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -18,13 +19,14 @@ const entries=manifest.editions.map(entry=>{
  const traits=Object.fromEntries(metadata.attributes.map(t=>[t.trait_type,t.value]));
  if(traits['Artwork ID']!==entry.artwork_id||traits.Orientation!==(entry.artwork_id.endsWith('-N')?'North-Up':'South-Up'))throw Error('Metadata identity mismatch');
  if(entry.metadata_uri!==`https://islands-kappa.vercel.app/nft/${entry.artwork_id}.json`)throw Error('Unexpected metadata URI');
- return {token_id:canonicalTokenId(entry.artwork_id),artwork_id:entry.artwork_id,island_id:traits['Island ID'],island:traits.Island,orientation:traits.Orientation,region:traits.Region,metadata_uri:entry.metadata_uri,metadata_sha256:sha(read(metadataPath)),image_url:metadata.image,image_sha256:imageSha,release_status:'not_released'};
+ return {token_id:canonicalTokenId(entry.artwork_id),artwork_id:entry.artwork_id,island_id:traits['Island ID'],island:traits.Island,orientation:traits.Orientation,region:traits.Region,mint_region:mintRegionFor({country:traits.Country,region:traits.Region,ocean:traits.Ocean,island:traits.Island}),metadata_uri:entry.metadata_uri,metadata_sha256:sha(read(metadataPath)),image_url:metadata.image,image_sha256:imageSha,release_status:'not_released'};
 }).sort((a,b)=>a.token_id-b.token_id);
 if(new Set(entries.map(e=>e.token_id)).size!==entries.length)throw Error('Duplicate token allocation');
 const islands=new Set(entries.map(e=>e.island_id));
 const regionCounts=new Map(),islandRegions=new Map();
-for(const e of entries){if(typeof e.region!=='string'||!e.region.trim()||e.region!==e.region.trim()||e.region.length>100)throw Error('Invalid canonical region: '+e.artwork_id);if(islandRegions.has(e.island_id)&&islandRegions.get(e.island_id)!==e.region)throw Error('North/South region mismatch: '+e.island_id);islandRegions.set(e.island_id,e.region);regionCounts.set(e.region,(regionCounts.get(e.region)||0)+1);}
-const regionCatalog=[...regionCounts].sort(([a],[b])=>a.localeCompare(b,'en')).map(([label,preparedEditions])=>({label,preparedEditions}));
+for(const e of entries){if(typeof e.region!=='string'||!e.region.trim()||e.region!==e.region.trim()||e.region.length>100)throw Error('Invalid canonical region: '+e.artwork_id);if(islandRegions.has(e.island_id)&&islandRegions.get(e.island_id)!==e.mint_region)throw Error('North/South region mismatch: '+e.island_id);islandRegions.set(e.island_id,e.mint_region);regionCounts.set(e.mint_region,(regionCounts.get(e.mint_region)||0)+1);}
+const regionCatalog=MINT_REGIONS.map(label=>({label,preparedEditions:regionCounts.get(label)||0}));
+if(regionCatalog.some(r=>r.preparedEditions<2))throw Error('Empty launch mint region');
 if(regionCatalog.reduce((n,r)=>n+r.preparedEditions,0)!==entries.length)throw Error('Region inventory mismatch');
 for(const id of islands)if(entries.filter(e=>e.island_id===id).length!==2)throw Error('Missing North/South pair: '+id);
 const tiers=STAKE_TIERS.map(count=>({minimum_staked_basefriend_keys:count,discount_percent:discount(count),direct_price_key:(directPriceForStake(count)/10n**18n).toString(),blind_price_key:(modePriceForStake('blind',count)/10n**18n).toString(),regional_price_key:(modePriceForStake('regional',count)/10n**18n).toString()}));
