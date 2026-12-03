@@ -1,0 +1,29 @@
+name: Reconcile actual closed inventory pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/reconcile-actual-inventory-pilot.yml'
+      - 'scripts/reconcile-actual-inventory-pilot.mjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ISLANDS_BASE_RPC_A: https://mainnet.base.org
+      ISLANDS_BASE_RPC_B: https://base-rpc.publicnode.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: node scripts/reconcile-actual-inventory-pilot.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-inventory-pilot
+          path: /tmp/verified-inventory-pilot.json
+          if-no-files-found: error
