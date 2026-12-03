@@ -14,7 +14,7 @@ const config={chainId:8453,reviewed:true,collection,pool,collectionCodeHash:code
 const selection={mode:'direct',tokenId:1n,editionId:'000001-N'};
 const request={config,account,selection,paymentToken:token};
 function client(overrides={}){
- const values={owner:CREATOR_ADDRESS,CREATOR:CREATOR_ADDRESS,KEY:KEY_ADDRESS,rewardPool:pool,keyMintEnabled:true,collection,creator:CREATOR_ADDRESS,contribution:15n,decimals:6,payments:[true,350000n,600000n,1000000n],discountVerifier:signer.address,verifierVersion:3n,quoteNonces:0n,balanceOf:2000000n,allowance:0n,priceForStake:1000000n,mintOffers:[true,uri],editions:[metadataHash,blockHash],...overrides};
+ const values={owner:CREATOR_ADDRESS,CREATOR:CREATOR_ADDRESS,KEY:KEY_ADDRESS,rewardPool:pool,keyMintEnabled:true,collection,creator:CREATOR_ADDRESS,contribution:15n,pendingDraws:0n,admissionClosesAt:0n,decimals:6,payments:[true,350000n,600000n,1000000n],discountVerifier:signer.address,verifierVersion:3n,quoteNonces:0n,balanceOf:2000000n,allowance:0n,priceForStake:1000000n,mintOffers:[true,uri],editions:[metadataHash,blockHash],...overrides};
  return {getChainId:async()=>8453,getBlock:async()=>({number:1000n,hash:blockHash,timestamp:1000n}),getBytecode:async()=>code,readContract:async({functionName,blockNumber})=>{assert.equal(blockNumber,1000n);return values[functionName];}};
 }
 const env={VITE_ISLANDS_RELEASE_MODE:'live',VITE_ISLANDS_FLEXIBLE_REVIEW_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED:'true',VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify(config)};
@@ -57,4 +57,12 @@ test('random request includes chosen token and exact entropy fee',async()=>{
  const region='0x'+'00'.repeat(32),s=await readFlexibleSnapshot(client({priceForStake:350000n,randomMintEnabled:true,availableInPool:10n,pendingDrawForPayer:0n,entropyFee:5n}),{...request,selection:{mode:'blind',region}});
  const p=planFlexibleCheckout({...s,allowance:350000n});assert.equal(p.value,5n);
  const d=decodeFunctionData({abi:flexibleAbi,data:p.data});assert.equal(d.functionName,'requestRandomMint');assert.equal(d.args[0].toLowerCase(),token);assert.equal(d.args[3],350000n);
+});
+
+test('regional requests reject exhausted or locked pools even with listed editions',async()=>{
+ const selection={mode:'regional',region:keccak256(stringToHex('Europe'))};
+ const state={priceForStake:600000n,randomMintEnabled:true,availableInPool:3n,pendingDrawForPayer:0n,entropyFee:5n,pendingDraws:1n,admissionClosesAt:1100n};
+ const req={...request,selection};
+ assert.equal((await readFlexibleSnapshot(client(state),req)).basePrice,600000n);
+ for(const change of [{availableInPool:1n},{pendingDraws:16n},{admissionClosesAt:1000n},{randomMintEnabled:false},{pendingDrawForPayer:2n}])await assert.rejects(readFlexibleSnapshot(client({...state,...change}),req),/unavailable/);
 });
