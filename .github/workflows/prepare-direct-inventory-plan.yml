@@ -1,0 +1,39 @@
+name: Plan provisional 16-island registration groups
+on:
+  push:
+    paths:
+      - '.github/workflows/prepare-direct-inventory-plan.yml'
+      - 'scripts/prepare-direct-inventory-plan.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: remaining-inventory-batches-unsigned
+          run-id: 47082258460
+          github-token: ${{ github.token }}
+          path: /tmp/batches
+      - uses: actions/download-artifact@v4
+        with:
+          name: wallet-batch-compatibility
+          run-id: 47086629917
+          github-token: ${{ github.token }}
+          path: /tmp/compat
+      - run: node scripts/prepare-direct-inventory-plan.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: direct-inventory-plan-unsigned
+          path: /tmp/direct-inventory-plan.json
+          if-no-files-found: error
