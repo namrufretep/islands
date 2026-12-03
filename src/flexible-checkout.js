@@ -15,7 +15,7 @@ export const flexibleAbi=parseAbi([
  'function verifierVersion() view returns (uint256)','function quoteNonces(address) view returns (uint256)',
  'function discountVerifier() view returns (address)',
  'function availableInPool(bytes32) view returns (uint256)','function entropyFee() view returns (uint256)',
- 'function pendingDrawForPayer(address) view returns (uint256)',
+ 'function pendingDrawForPayer(address) view returns (uint256)','function pendingDraws() view returns (uint256)','function admissionClosesAt() view returns (uint256)',
  'function editions(uint256) view returns (bytes32 metadataHash,bytes32 imageSha256)',
  'function mintWithStakingQuote((address payer,address recipient,address paymentToken,uint256 tokenId,uint256 basePrice,uint256 stakedKeys,uint256 stakeBlock,uint256 issuedAt,uint256 deadline,uint256 nonce,uint256 verifierVersion,bytes32 metadataHash),bytes,uint256)',
  'function requestRandomMintWithQuote((address payer,address recipient,address paymentToken,bytes32 region,uint256 basePrice,uint256 stakedKeys,uint256 stakeBlock,uint256 issuedAt,uint256 deadline,uint256 nonce,uint256 verifierVersion),bytes,uint256) payable returns (uint256)',
