@@ -7,6 +7,8 @@ on:
       - 'contracts/IslandsFlexible*'
       - 'test/IslandsFlexible*'
       - 'src/flexible-*'
+      - 'src/mint-regions.js'
+      - 'scripts/build-mainnet-release.mjs'
       - 'server/flexible-quote.js'
       - 'server/stake-verifier.js'
       - 'api/staking-quote.js'
