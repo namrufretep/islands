@@ -1,0 +1,48 @@
+name: Prepare exact unsigned live inventory pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/prepare-live-inventory-pilot.yml'
+      - 'scripts/prepare-live-inventory-pilot.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ISLANDS_BASE_RPC_A: https://mainnet.base.org
+      ISLANDS_BASE_RPC_B: https://base-rpc.publicnode.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: shared-mint-inventory-offline-review
+          run-id: 47067234548
+          github-token: ${{ github.token }}
+          path: /tmp/inventory
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-closed-reward-deployment
+          run-id: 47070425656
+          github-token: ${{ github.token }}
+          path: /tmp/deployment
+      - uses: actions/download-artifact@v4
+        with:
+          name: simulated-inventory-pilot-evidence
+          run-id: 47074504644
+          github-token: ${{ github.token }}
+          path: /tmp/sim
+      - run: node scripts/prepare-live-inventory-pilot.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-live-pilot-review
+          path: /tmp/live-pilot-review.json
+          if-no-files-found: error
