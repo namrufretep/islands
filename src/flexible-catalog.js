@@ -23,7 +23,7 @@ export async function readFlexibleAvailability(client,config,{editionIds,regions
  const block=await client.getBlock();
  const read=await assertRecoveryDeployment(client,config,block.number);
  const ids=[...new Set(editionIds)];
- if(ids.length>20000||regions.length>250)throw Error('Inventory scan exceeds limit');
+ if(ids.length>20000||regions.length>2000)throw Error('Inventory scan exceeds limit');
  const cr=(name,args=[])=>read(config.collection,flexibleAbi,name,args);
  const listed=new Set();
  for(let i=0;i<ids.length;i+=40){
@@ -34,7 +34,9 @@ export async function readFlexibleAvailability(client,config,{editionIds,regions
    if(offer[0]===true&&offer[1]===uri&&eq(edition[0],keccak256(stringToHex(uri))))listed.add(id);
   }
  }
- const counts=Object.fromEntries(await Promise.all([...new Set(regions)].map(async region=>[region,await cr('availableInPool',[keccak256(stringToHex(region))])])));
+ const counts=Object.create(null);
+ const unique=[...new Set(regions)];
+ for(let i=0;i<unique.length;i+=40){const chunk=unique.slice(i,i+40);const values=await client.multicall({contracts:chunk.map(region=>({address:config.collection,abi:flexibleAbi,functionName:'availableInPool',args:[keccak256(stringToHex(region))]})),allowFailure:false,blockNumber:block.number});chunk.forEach((region,j)=>{counts[region]=values[j];});}
  const [open,randomOpen,pending,admission,globalAvailable]=await Promise.all([cr('keyMintEnabled'),cr('randomMintEnabled'),cr('pendingDraws'),cr('admissionClosesAt'),cr('availableInPool',['0x'+'00'.repeat(32)])]);
  assertRegionalTotal(counts,globalAvailable);
  const admissible=open&&randomOpen&&pending<16n&&(pending===0n||block.timestamp<admission);
@@ -46,7 +48,7 @@ export function assertRegionalTotal(counts,globalAvailable){
  if(typeof globalAvailable!=='bigint'||Object.values(counts).some(n=>typeof n!=='bigint'||n<0n)||Object.values(counts).reduce((a,b)=>a+b,0n)!==globalAvailable)throw Error('Regional pools do not reconcile with global inventory');
 }
 export function validateRegionCatalog(c,total){
- if(c?.version!==1||c.total!==total||!Array.isArray(c.regions)||!c.regions.length||c.regions.length>250)throw Error('Invalid region catalog');
+ if(c?.version!==1||c.total!==total||!Array.isArray(c.regions)||!c.regions.length||c.regions.length>2000)throw Error('Invalid region catalog');
  const seen=new Set();let sum=0;
  for(const {label,preparedEditions} of c.regions){
   if(typeof label!=='string'||!label.trim()||label!==label.trim()||label.length>100||seen.has(label)||!Number.isSafeInteger(preparedEditions)||preparedEditions<2||preparedEditions%2!==0)throw Error('Invalid region entry');
