@@ -51,8 +51,8 @@ plan=json.loads(Path("public/launch/release-plan.json").read_text())
 pairs={}
 for e in plan["editions"]:
     island=int(e["artwork_id"].split("-")[0]); orientation=e["artwork_id"][-1]
-    row=pairs.setdefault(island,{"region":e["region"]})
-    assert row["region"]==e["region"] and orientation not in row
+    row=pairs.setdefault(island,{"region":e["mint_region"]})
+    assert row["region"]==e["mint_region"] and orientation not in row
     row[orientation]="0x"+e["image_sha256"]
 assert len(pairs)==504 and len(plan["editions"])==1008
 groups=list(sorted(pairs.items()))
