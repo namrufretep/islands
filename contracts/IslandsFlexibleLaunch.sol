@@ -8,7 +8,7 @@ contract IslandsFlexibleLaunch is IslandsFlexibleLaunchBase {
     constructor(){rewardPool=new IslandsFlexibleRewardPool(address(this),CREATOR);}
     function _settleProceeds(address from,uint256 tokenId,address paymentToken,uint256 price) internal override {
         uint256 amount=rewardPool.contribution(price);
-        _payExact(paymentToken,from,MINT_PROCEEDS_RECIPIENT,price-amount);
+        if(price!=amount)_payExact(paymentToken,from,MINT_PROCEEDS_RECIPIENT,price-amount);
         if(amount!=0)_payExact(paymentToken,from,address(rewardPool),amount);
         rewardPool.recordPurchase(tokenId,paymentToken,price);
     }
