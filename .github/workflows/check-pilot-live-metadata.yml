@@ -1,0 +1,68 @@
+name: Check pilot canonical live metadata
+on:
+  push:
+    paths:
+      - '.github/workflows/check-pilot-live-metadata.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: |
+          node scripts/build-app-assets.mjs
+          node scripts/build-nft-metadata.mjs
+          node scripts/build-mainnet-release.mjs
+      - name: Verify live canonical URLs against the first island pair
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const p=JSON.parse(readFileSync('public/launch/release-plan.json'));
+          const pair=p.editions.slice(0,2);
+          if(pair.length!==2||pair[0].island_id!==pair[1].island_id)throw Error('Pilot pair mismatch');
+          const origin='https://islands-kappa.vercel.app';
+          const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+          const read=async(url,max)=>{
+            if(new URL(url).origin!==origin)throw Error('Noncanonical origin');
+            const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(30000)});
+            if(!r.ok)throw Error('HTTP '+r.status+' '+url);
+            const bytes=Buffer.from(await r.arrayBuffer());
+            if(!bytes.length||bytes.length>max)throw Error('Unexpected response size');
+            return bytes;
+          };
+          const results=[];
+          for(const e of pair){
+            const entry={artwork:e.artwork_id,tokenId:e.token_id,island:e.island,metadataUri:e.metadata_uri};
+            try{
+              const m=await read(e.metadata_uri,1000000);
+              const meta=JSON.parse(m.toString());
+              entry.metadataSha256=sha(m);
+              entry.metadataMatches=entry.metadataSha256===e.metadata_sha256;
+              if(!entry.metadataMatches||meta.image!==e.image_url)throw Error('Live metadata does not match canonical release plan');
+              const img=await read(e.image_url,25000000);
+              entry.imageSha256=sha(img);
+              entry.imageMatches=entry.imageSha256===e.image_sha256;
+              if(!entry.imageMatches)throw Error('Live artwork hash differs');
+              entry.status='pass';
+            }catch(err){entry.status='blocked';entry.reason=String(err.message);}
+            results.push(entry);console.log(JSON.stringify(entry));
+          }
+          writeFileSync('/tmp/pilot-metadata-evidence.json',JSON.stringify({status:results.every(r=>r.status==='pass')?'pilot_metadata_verified':'blocked',scope:'first island pair only; not release approval',results},null,2));
+          if(results.some(r=>r.status!=='pass'))process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pilot-canonical-metadata-evidence
+          path: /tmp/pilot-metadata-evidence.json
+          if-no-files-found: warn
