@@ -32,7 +32,7 @@ function setup({live=false,ambiguous=false,reject=false}={}){
  case 'eth_getTransactionCount':result='0x47db';break;
  case 'eth_estimateGas':result='0x100';break;
  case 'eth_gasPrice':result='0x2';break;
- case 'eth_call':{const d=params[0].data,s=d.slice(2,10);const m={'8da5cb5b':owner,'2dc387b3':key,'66666aa9':pool,'7de1e536':contract,'02d05d3f':owner};result=m[s]?word(m[s]):s==='2077c7c7'?'0x':s==='279c806e'?'0x'+'0'.repeat(128):word('0');break;}
+ case 'eth_call':{const d=params[0].data,s=d.slice(2,10);if(s==='82ad56cb'){const raw=d.slice(10),w=n=>BigInt(n).toString(16).padStart(64,'0'),n=Number(BigInt('0x'+raw.slice(64,128)));assert.equal(params[0].to.toLowerCase(),'0xca11bde05977b3631167028862be2a173976ca11');const tuples=[];for(let i=0;i<n;i++){const start=128+2*Number(BigInt('0x'+raw.slice(128+i*64,192+i*64)));assert.equal(raw.slice(start,start+64),contract.slice(2).padStart(64,'0'));assert.equal(BigInt('0x'+raw.slice(start+64,start+128)),0n);assert.equal(BigInt('0x'+raw.slice(start+128,start+192)),96n);const sig=raw.slice(start+256,start+264);assert.ok(['279c806e','db8d6a89','3449a852'].includes(sig));const bytes=sig==='279c806e'?64:32;tuples.push(w(1)+w(64)+w(bytes)+'0'.repeat(bytes*2));}let offset=32*n;result='0x'+w(32)+w(n)+tuples.map(t=>{const a=w(offset);offset+=t.length/2;return a;}).join('')+tuples.join('');break;}const m={'8da5cb5b':owner,'2dc387b3':key,'66666aa9':pool,'7de1e536':contract,'02d05d3f':owner};result=m[s]?word(m[s]):s==='2077c7c7'?'0x':s==='279c806e'?'0x'+'0'.repeat(128):word('0');break;}
  default:throw Error('unexpected RPC '+method);
  }
  return {ok:true,json:async()=>({result})};
