@@ -1,0 +1,46 @@
+name: Prepare shared mint inventory review
+on:
+  push:
+    paths:
+      - '.github/workflows/prepare-mint-inventory-review.yml'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Rebuild artwork, NFT metadata and canonical release plan
+        run: |
+          node scripts/build-app-assets.mjs
+          node scripts/build-nft-metadata.mjs
+          node scripts/build-mainnet-release.mjs
+      - name: Prepare and validate shared inventory plan
+        run: |
+          mkdir -p /tmp/mint-review
+          node scripts/prepare-shared-inventory.mjs public/launch/release-plan.json /tmp/mint-review/shared-inventory.json
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const p=JSON.parse(readFileSync('/tmp/mint-review/shared-inventory.json','utf8'));
+          if(p.editions!==1008||p.discoveryExpected!==1008||p.destinationExpected!==1008||p.directOnly!==0||p.publicMintApproved!==false||p.collectionAddress!==null)throw Error('Unexpected shared inventory');
+          const entries=p.entries;
+          const pair=entries.slice(0,2);
+          if(pair[0].registration.args[0]!==pair[1].registration.args[0]||pair[0].registration.args[1]!==false||pair[1].registration.args[1]!==true)throw Error('First island pair invalid');
+          if(entries.some(e=>e.configuration.length!==3||!e.randomEligible))throw Error('Incomplete configuration');
+          const pilot={status:'offline_review_only_not_authorized',chainId:p.chainId,collectionAddress:null,publicMintApproved:false,releasePlanSha256:p.releasePlanSha256,sharedInventorySha256:createHash('sha256').update(readFileSync('/tmp/mint-review/shared-inventory.json')).digest('hex'),island:pair[0].registration.args[0],calls:pair.flatMap(e=>[e.registration,...e.configuration]),conditions:['Finalized independent closed-state verification','Independent review approval for pilot','Live canonical metadata and artwork hash verification','Read-only wallet batch capability check','Dual RPC unregistered status and gas check','Separate owner approval for exact live pilot']};
+          writeFileSync('/tmp/mint-review/pilot-review.json',JSON.stringify(pilot,null,2)+'\n');
+          console.log(JSON.stringify({islands:entries.length/2,editions:entries.length,ownerCalls:entries.length*4,pilotCalls:pilot.calls.length,regions:p.regionalExpected.map(r=>({label:r.label,count:r.count})),status:pilot.status}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-mint-inventory-offline-review
+          path: /tmp/mint-review/
+          if-no-files-found: error
