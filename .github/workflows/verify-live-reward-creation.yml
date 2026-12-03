@@ -76,7 +76,7 @@ jobs:
             if ! grep -q '^Error: Finalized head lag:' /tmp/reward-verify-attempt.log; then
               exit 1
             fi
-            echo "RPC returned an older finalized head; retrying read-only verification ($attempt/10)"
+            echo "RPC returned an older finalized head; retrying paced read-only verification ($attempt/10)"
             sleep 30
           done
           exit 1

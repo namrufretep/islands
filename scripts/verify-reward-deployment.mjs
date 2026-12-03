@@ -6,7 +6,7 @@ if(!output)throw Error('Usage: node scripts/verify-reward-deployment.mjs REVIEW.
 const manifestBytes=await readFile(manifestPath);
 const result=await verifyClosedRewardDeployment({
  clients:rewardClients(process.env.ISLANDS_BASE_RPC_A,process.env.ISLANDS_BASE_RPC_B),
- manifest:JSON.parse(manifestBytes.toString()),manifestBytes,manifestSha256,txHash,verifier
+ manifest:JSON.parse(manifestBytes.toString()),manifestBytes,manifestSha256,txHash,verifier,readDelayMs:750
 });
 await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(result,null,2));
