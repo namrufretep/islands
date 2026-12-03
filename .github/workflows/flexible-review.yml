@@ -33,8 +33,8 @@ jobs:
       - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
       - run: forge test --match-contract FlexibleLaunchTest --fuzz-runs 4096 -vvv
       - run: npm ci
-      - run: node --test src/flexible-*.test.js
       - run: npm run prebuild
+      - run: node --test src/flexible-*.test.js
       - name: Local-only actual inventory benchmark
         run: |
           set -euo pipefail
