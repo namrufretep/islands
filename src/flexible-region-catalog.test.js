@@ -8,8 +8,9 @@ test('every release-plan edition maps to exactly one canonical selectable region
  const plan=JSON.parse(readFileSync(new URL('../public/launch/release-plan.json',import.meta.url)));
  const catalog=JSON.parse(readFileSync(new URL('../public/launch/region-catalog.json',import.meta.url)));
  const regions=validateRegionCatalog(catalog,plan.editions.length);
+ assert.equal(regions.length,12);
  for(const r of regions){
-  assert.equal(r.preparedEditions,plan.editions.filter(e=>e.region===r.label).length);
+  assert.equal(r.preparedEditions,plan.editions.filter(e=>e.mint_region===r.label).length);
   assert.equal(normalizeSelection({mode:'regional',regionLabel:r.label}).region,keccak256(stringToHex(r.label)));
  }
  assert.equal(regions.reduce((n,r)=>n+r.preparedEditions,0),plan.editions.length);
