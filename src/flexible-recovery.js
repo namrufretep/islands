@@ -53,7 +53,7 @@ export function recoveryPlan(s,action,token,proof=[]){
  else if(action==='refund'&&s.refunds.some(a=>same(a.address,token)&&a.amount>0n)){functionName='withdrawRandomRefund';args=[token];event='RandomRefundWithdrawn';}
  else if(action==='recover'&&s.actions.recover&&proof.length===2&&proof.every(hash)){functionName='recoverRandomMint';args=[s.id,...proof];event='RandomnessReceived';}
  else throw Error('Recovery action unavailable');
- return {data:encodeFunctionData({abi:recoveryAbi,functionName,args}),event,id:s.id,token,amount:action==='refund'?s.refunds.find(a=>same(a.address,token)).amount:undefined};
+ return {data:encodeFunctionData({abi:recoveryAbi,functionName,args}),event,id:action==='refund'?undefined:s.id,token:action==='refund'?token:undefined,amount:action==='refund'?s.refunds.find(a=>same(a.address,token)).amount:undefined};
 }
 export async function readFlexibleRewards(client,config,account){
  const b=await client.getBlock(),read=await assertRecoveryDeployment(client,config,b.number),pr=(n,a=[])=>read(config.pool,flexibleRewardsAbi,n,a);
