@@ -1,0 +1,42 @@
+name: Simulate verified collection inventory pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/simulate-live-inventory-pilot.yml'
+      - 'scripts/simulate-live-inventory-pilot.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/download-artifact@v4
+        with:
+          name: shared-mint-inventory-offline-review
+          run-id: 47067234548
+          github-token: ${{ github.token }}
+          path: /tmp/inventory
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-closed-reward-deployment
+          run-id: 47070425656
+          github-token: ${{ github.token }}
+          path: /tmp/deployment
+      - name: Simulate eight owner calls on local fork only
+        run: |
+          anvil --host 127.0.0.1 --port 8545 --fork-url https://base-rpc.publicnode.com --fork-block-number 65482752 --chain-id 8453 >/tmp/anvil-pilot.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          python -u scripts/simulate-live-inventory-pilot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulated-inventory-pilot-evidence
+          path: /tmp/inventory-pilot-evidence.json
+          if-no-files-found: error
