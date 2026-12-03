@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {verifyRewardManifest,MANIFEST,CREATION,SOURCE,OWNER} from '../public/reward-creation/verify.js';
-import {prepareRewardCreation,requestRewardCreation,NONCE} from '../public/reward-creation/wallet.js';
+import {prepareRewardCreation,requestRewardCreation,NONCE,withDeadline,connectRewardWallet} from '../public/reward-creation/wallet.js';
 const candidate={status:'review_only_not_deployed',sourceCommit:SOURCE,chainId:8453,compiler:'0.8.24',optimizerRuns:1,viaIR:true,ownerApproval:false,publicMintApproved:false,rankingVerifier:null,creationTransactionData:null,collection:{creationTemplate:'0x1234',constructorArgumentBytes:32,runtimeBytes:1,initcodeTemplateBytes:2}};
 const raw=new TextEncoder().encode(JSON.stringify(candidate));
 const sha=async bytes=>bytes===raw?MANIFEST:CREATION;
@@ -27,4 +27,21 @@ test('nonce drift, wrong chain, and unknown wallet results fail closed',async()=
  await assert.rejects(requestRewardCreation({...f,wallet:broken,confirmed:true}),/disconnected/);
  assert.equal(f.lock.read().status,'wallet_request_pending');
  await assert.rejects(requestRewardCreation({...f,confirmed:true}),/Previous/);
+});
+
+test('connected creator skips unnecessary account permission prompt; no indefinite read-only wait',async()=>{
+ const calls=[];const progress=[];const f=fixture();
+ await connectRewardWallet(async x=>{calls.push(x.method);return f.wallet(x)},x=>progress.push(x));
+ assert.deepEqual(calls,['eth_accounts']);assert.match(progress[0],/Reading connected/);
+ await assert.rejects(withDeadline(()=>new Promise(()=>{}),'test read',10),/timed out/);
+});
+test('gas checks use both RPCs, not MetaMask estimation, and fail closed on an unavailable RPC',async()=>{
+ const f=fixture();const seen=[];
+ const wallet=async x=>{if(['eth_estimateGas','eth_gasPrice','eth_getBalance'].includes(x.method))throw Error('Wallet estimation unavailable');return f.wallet(x);};
+ const a=async x=>{seen.push('a:'+x.method);return f.wallet(x);};
+ const b=async x=>{seen.push('b:'+x.method);if(x.method==='eth_estimateGas')return '0x200';return f.wallet(x);};
+ const p=await prepareRewardCreation({...f,wallet,rpcs:[a,b]});
+ assert.equal(p.gas,512n);assert.ok(seen.includes('a:eth_estimateGas')&&seen.includes('b:eth_estimateGas'));
+ await assert.rejects(requestRewardCreation({...f,wallet,rpcs:[a,async x=>{if(x.method==='eth_estimateGas')throw Error('RPC offline');return b(x);}],confirmed:true}),/RPC offline/);
+ assert.ok(!f.calls.includes('eth_sendTransaction'));
 });
