@@ -6,7 +6,7 @@
   },
   "git": {
     "deploymentEnabled": {
-      "candidate/flexible-prices-payments-batch": true
+      "candidate/flexible-prices-payments-batch": false
     }
   }
 }
