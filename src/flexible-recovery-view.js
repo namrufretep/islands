@@ -39,8 +39,8 @@ export function mountFlexibleRecovery({root,rewards,config,getWallet,onConnect})
     if(old.data!==next.data||old.id!==next.id||old.amount!==next.amount)throw Error('Recovery status changed. Refresh.');
     return {...next,to:config.collection};
    },rs);
-   // Head-only methods do not bind draw ID in calldata. Leave them disabled until contract-level race review.
-   if(s.actions.allocate||s.actions.expire)rs.textContent+=' Queue advancement requires a reviewed head-safe operation.';
+   if(s.actions.allocate)addButton(ra,'Allocate original result',()=>act('allocate'));
+   if(s.actions.expire)addButton(ra,'Mark timed-out request refundable',()=>act('expire'));
    if(s.actions.ownClaim)addButton(ra,'Claim allocated island',()=>act('claim'));
    for(const a of s.refunds)if(a.amount>0n)addButton(ra,'Withdraw '+amount(a,a.amount),()=>act('refund',a.address));
    if(s.actions.recover){
