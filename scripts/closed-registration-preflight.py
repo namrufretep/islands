@@ -8,7 +8,7 @@ RUNTIME="de6dd487ee7bfe84578e8b3a387f67becde622b32dfefaead169db593053fd82"
 sha=lambda h:hashlib.sha256(bytes.fromhex(h.removeprefix("0x"))).hexdigest()
 def rpc(u,m,p=[]):
     assert m in {"eth_chainId","eth_getTransactionByHash","eth_getTransactionReceipt","eth_getBlockByNumber","eth_getCode","eth_call","eth_estimateGas","eth_getBalance","eth_gasPrice"}
-    req=urllib.request.Request(u,json.dumps({"jsonrpc":"2.0","id":1,"method":m,"params":p}).encode(),{"Content-Type":"application/json"})
+    req=urllib.request.Request(u,json.dumps({"jsonrpc":"2.0","id":1,"method":m,"params":p}).encode(),{"Content-Type":"application/json","Accept":"application/json","User-Agent":"ISLANDS-ReadOnly-Review/1.0"})
     with urllib.request.urlopen(req,timeout=35) as f:r=json.load(f)
     if "error" in r:raise RuntimeError(str(r["error"]))
     return r["result"]
@@ -27,6 +27,7 @@ for i,b in enumerate(bundle["batches"],1):
         assert int.from_bytes(row[:32],"big")==k and k>0 and k not in seen and all(any(row[t:t+32]) for t in (32,64,96))
         seen.add(k)
 assert len(bundle["batches"])==32 and len(seen)==504
+print("Registration payload SHA-256:",hashlib.sha256(p.read_bytes()).hexdigest(),flush=True)
 report={"sourceCommit":SOURCE,"registrationFileSha256":hashlib.sha256(p.read_bytes()).hexdigest(),"batches":32,"islands":504,"editions":1008,"transaction":TX,"observations":[],"transactionSent":False}
 for u in ["https://mainnet.base.org","https://base.publicnode.com"]:
     assert int(rpc(u,"eth_chainId"),16)==8453
