@@ -16,7 +16,7 @@ export function flexibleBrowserConfig(env={}){
   if(!c||c.chainId!==8453||c.reviewed!==true||!addr(c.collection)||!addr(c.pool)||same(c.collection,c.pool)||[c.collection,c.pool].some(a=>same(a,CREATOR_ADDRESS)||same(a,KEY_ADDRESS))||!hash(c.collectionCodeHash)||!hash(c.poolCodeHash)||!Array.isArray(c.assets)||c.assets.length<1||c.assets.length>3)return null;
   if(c.assets.some(a=>!addr(a.address)||same(a.address,c.collection)||same(a.address,c.pool)||!hash(a.codeHash)||a.reviewed!==true||!Number.isInteger(a.decimals)||a.decimals<0||a.decimals>36||typeof a.label!=='string'||!/^[A-Za-z0-9$._-]{1,16}$/.test(a.label)))return null;
   if(new Set(c.assets.map(a=>a.address.toLowerCase())).size!==c.assets.length||!c.assets.some(a=>same(a.address,KEY_ADDRESS)&&a.decimals===18&&a.label==='$KEY')||new Set(c.assets.map(a=>a.label.toLowerCase())).size!==c.assets.length)return null;
-  return c;
+  return {...c,transactions:env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED==='true'&&env.VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED==='true'};
  }catch{return null;}
 }
 export async function readFlexibleSnapshot(client,{config,account,selection,paymentToken}){
