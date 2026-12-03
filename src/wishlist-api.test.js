@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {privateKeyToAccount} from 'viem/accounts';
 import handler from '../api/wishlist.js';
+import moderation from '../api/wishlist-admin.js';
+import {moderationMessage} from './wishlist-moderation.js';
+import {CREATOR_ADDRESS} from './launch-config.js';
 import {CHALLENGE,SESSION,tokenHash} from '../server/wishlist-siwe.js';
 const host='islands-preview.vercel.app',other='islands-preview-other.vercel.app';
 const a=privateKeyToAccount('0x'+'01'.repeat(32)),b=privateKeyToAccount('0x'+'02'.repeat(32));
@@ -57,7 +60,49 @@ test('wishlist handler authenticates real signatures, rejects unauthorized write
  assert.equal((await call(payload,sc,other)).code,401);
  assert.equal((await call(payload,sc)).code,200);
  assert.equal((await call(payload,sc)).code,409);assert.equal(writes,1);
+ // Exchange a genuine second-wallet challenge while the first wallet session exists.
+ const nextChallenge=await call({auth:'challenge',wallet:b.address},sc);
+ assert.equal(nextChallenge.code,200);
+ const nextCookie=getCookie(nextChallenge,CHALLENGE);assert.ok(nextCookie);
+ const nextSig=await b.signMessage({message:nextChallenge.data.message});
+ const nextAuth=await call({auth:'verify',signature:nextSig},sc+'; '+nextCookie);
+ assert.equal(nextAuth.code,200);assert.equal(nextAuth.data.wallet,b.address.toLowerCase());
+ const nextSession=getCookie(nextAuth,SESSION);assert.ok(nextSession);assert.notEqual(nextSession,sc);
+ assert.equal((await call({auth:'status'},sc)).data.wallet,null);
+ assert.equal((await call({...payload,nonce:'c'.repeat(32)},sc)).code,401);
+ assert.equal((await call({...payload,nonce:'d'.repeat(32)},nextSession)).code,401);
+ assert.equal((await call({...payload,wallet:b.address,nonce:'e'.repeat(32)},nextSession)).code,200);
+ assert.equal(writes,2);
+ assert.equal((await call({auth:'logout'},nextSession)).code,200);
+ assert.equal((await call({auth:'status'},nextSession)).data.wallet,null);
+ assert.equal((await call({...payload,wallet:b.address,nonce:'f'.repeat(32)},nextSession)).code,401);
  assert.equal((await call({auth:'logout'},sc)).code,200);
  assert.equal((await call({...payload,nonce:'b'.repeat(32)},sc)).code,401);
  assert.equal((await call({auth:'status'},sc)).data.wallet,null);
+});
+
+test('noncreator cannot list, approve or reject by impersonation, even with a genuine signature',async t=>{
+ const env={ISLANDS_WISHLIST_ENABLED:'true',ISLANDS_WISHLIST_DB_URL:'https://db.example',ISLANDS_WISHLIST_SERVICE_KEY:'test-key',VERCEL_ENV:'preview',VERCEL_URL:host,ISLANDS_BASE_RPC_A:undefined};
+ const old=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
+ for(const [k,v] of Object.entries(env)){if(v===undefined)delete process.env[k];else process.env[k]=v;}
+ t.after(()=>{for(const [k,v] of Object.entries(old)){if(v===undefined)delete process.env[k];else process.env[k]=v;}});
+ let dbCalls=0;
+ t.mock.method(globalThis,'fetch',async()=>{dbCalls++;throw Error('Unauthorized request must not reach DB');});
+ const call=async(body,origin='https://'+host)=>{
+  const result={code:0,data:null};
+  const res={setHeader(){},status(n){result.code=n;return this;},json(v){result.data=v;return this;},end(){return this;}};
+  await moderation({method:'POST',headers:{host,origin,'content-type':'application/json'},body},res);
+  return result;
+ };
+ for(const [i,action] of ['list','approve','reject'].entries()){
+  const p={action,wallet:CREATOR_ADDRESS,nonce:String(i+1).repeat(32),issuedAt:Date.now(),key:action==='list'?'':'test-island'};
+  const signature=await b.signMessage({message:moderationMessage(p,host)});
+  assert.equal((await call({...p,wallet:b.address,signature})).code,400);
+  assert.equal((await call({...p,signature})).code,401);
+  assert.equal((await call({...p,signature},'https://evil.example')).code,400);
+ }
+ assert.equal(dbCalls,0);
+ process.env.ISLANDS_WISHLIST_ENABLED='false';
+ assert.equal((await call({})).code,503);
+ assert.equal(dbCalls,0);
 });
