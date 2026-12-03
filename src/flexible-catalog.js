@@ -35,18 +35,32 @@ export async function readFlexibleAvailability(client,config,{editionIds,regions
   }
  }
  const counts=Object.fromEntries(await Promise.all([...new Set(regions)].map(async region=>[region,await cr('availableInPool',[keccak256(stringToHex(region))])])));
- const [open,randomOpen]=await Promise.all([cr('keyMintEnabled'),cr('randomMintEnabled')]);
+ const [open,randomOpen,pending,admission]=await Promise.all([cr('keyMintEnabled'),cr('randomMintEnabled'),cr('pendingDraws'),cr('admissionClosesAt')]);
+ const admissible=open&&randomOpen&&pending<16n&&(pending===0n||block.timestamp<admission);
+ const requestable=Object.fromEntries(Object.entries(counts).map(([region,count])=>[region,admissible&&count>pending?count-pending:0n]));
  if(!eq((await client.getBlock({blockNumber:block.number})).hash,block.hash))throw Error('Inventory snapshot changed');
- return {listed,counts,open,randomOpen,block:block.number};
+ return {listed,counts,requestable,open,randomOpen,pending,block:block.number};
 }
-export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAvailability=()=>{}}={}){
+export function validateRegionCatalog(c,total){
+ if(c?.version!==1||c.total!==total||!Array.isArray(c.regions)||!c.regions.length||c.regions.length>250)throw Error('Invalid region catalog');
+ const seen=new Set();let sum=0;
+ for(const {label,preparedEditions} of c.regions){
+  if(typeof label!=='string'||!label.trim()||label!==label.trim()||label.length>100||seen.has(label)||!Number.isSafeInteger(preparedEditions)||preparedEditions<2||preparedEditions%2!==0)throw Error('Invalid region entry');
+  seen.add(label);sum+=preparedEditions;
+ }
+ if(sum!==total)throw Error('Region total mismatch');return c.regions;
+}
+export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAvailability=()=>{},onRegions=()=>{}}={}){
  if(!root||!config)return;
  const client=createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})});
  root.hidden=false;root.innerHTML='<h3>Current mint prices &amp; availability</h3><button type="button" class="outline">Refresh onchain prices</button><p role="status" aria-live="polite"></p>';
  const button=root.querySelector('button'),status=root.querySelector('[role=status]');
  button.onclick=async()=>{button.disabled=true;status.textContent='Checking Base…';onAvailability(null);
   try{const c=await readFlexibleCatalog(client,config);
-   const inventory=await readFlexibleAvailability(client,config,{editionIds,regions});
+   const response=await fetch('/launch/region-catalog.json',{cache:'no-store'});if(!response.ok)throw Error('Region catalog unavailable');
+   const canonical=validateRegionCatalog(await response.json(),editionIds.length);
+   onRegions(canonical);
+   const inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});
    onAvailability(inventory);
    status.textContent=(c.open?'Contract mint enabled':'Contract mint closed')+' · '+c.available+' editions in shared random inventory · '+(c.randomOpen?'random enabled':'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Base block '+c.block+'. Exact purchase and discount verified at checkout.';
   }catch(e){onAvailability(null);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
