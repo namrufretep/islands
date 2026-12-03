@@ -7,9 +7,9 @@ Missing or invalid VITE_ISLANDS_RELEASE_MODE means pre-launch. Atlas, index, gal
 Main app checkout and reward interfaces additionally require VITE_ISLANDS_RELEASE_MODE=live; all existing identity and feature checks remain. Owner tipping (including external CHEERS link in the tip menu) requires live mode and VITE_ISLANDS_OWNER_TIPS_ENABLED=true. Main app random mint recovery is separately opt-in via live mode and VITE_ISLANDS_RECOVERY_ENABLED=true; do not disable real users' recovery after a funded launch. No existing funded deployment has been verified. Recovery identity review remains required before enabling it. Trading and swapping remain disabled. Separate testnet and administrative deployment review pages are not production mint routes and are not covered by this main-app UI gate. UI configuration is not an onchain security boundary.
 
 ## Before publishing the free app
-- [ ] Verify latest Preview build and automated web checks.
+- [x] Verify latest Preview build and automated web checks (163b41556e76199e2cf498fb992acc443932cd89; successful Vercel and web checks).
 - [ ] Test disconnect, refresh, account change and session logout on a real device.
-- [ ] Verify native Farcaster SIWE cookie/session flow, request, moderation, vote, withdraw. Keep production Wishlist disabled until tested.
+- [x] Owner device test of native Farcaster sign-in, request, moderation, vote, withdrawal, zero-vote visibility and logout UI; second MetaMask wallet connected, creator UI absent, vote and withdrawal successful. Production enablement still requires environment review and session-revocation checks.
 - [ ] Resolve or clearly account for MetaMask domain warning (issue 318721); no warning overrides.
 - [ ] Review Production env scopes; no secrets in VITE_ variables; keep paid release mode unset.
 - [ ] Confirm actual deployed contract state and all mainnet payment gates; reconcile any earlier wallet deployment.
@@ -31,3 +31,6 @@ Corrected preview ac236a39b9ed787331608709f90ab80134b130af manually built. Owner
 
 ## Owner device evidence — 3 December 2026
 Owner confirmed separately signed Preview domain verified in Farcaster; Vercel exception enables public access to the exact Preview alias. Screenshots show native Farcaster launch, authenticated request, Creator approval, visible approved wish with one vote, successful withdrawal and logout. The old inner join hid approved wishes with zero votes, despite preserving the approved record. Replace the read RPC with `server/wishlist-schema-zero-votes.sql` after staging database checks; retest zero and re-vote. Logout UI confirmation does not by itself prove session revocation or account-switch behavior. Second-wallet test, production environment review, Blockaid clearance and paid-launch review remain pending. Remove the Preview exception when no longer needed.
+
+## Follow-up owner confirmation — 3 December 2026
+Owner reports SQL zero-vote migration executed successfully, approved island remains visible with zero votes, second MetaMask wallet connects without a warning, creator controls absent and voting/withdrawal successful. This is owner-reported UI evidence, not independent penetration testing, proof of direct endpoint authorization, or formal Blockaid clearance. Existing automated database moderation and authentication tests remain green. Session revocation across refresh/account switch and direct database permission checks remain to be verified. No production config or payment flags changed.
