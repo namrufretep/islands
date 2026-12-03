@@ -36,12 +36,13 @@ import {sdk} from '@farcaster/miniapp-sdk';
 import {mountIslandMatch} from './island-match-view.js';
 import {matchGeography} from './island-match-geography.js';
 let miniApp=false;
-// No collection has been deployed/released. Replace with verified chain state before release.
-const collectionReleased=false;
+// Unknown ownership is never treated as confirmed unminted on a configured deployment.
 const nativeMatchTest=new URLSearchParams(location.search).get('find')==='1';
 const release=releaseMode(nativeMatchTest?{}:import.meta.env);
 const keyCheckoutConfig=release.live?checkoutConfig(import.meta.env):null;
 const flexibleReviewConfig=release.live?flexibleBrowserConfig(import.meta.env):null;
+const collectionReleased=Boolean(flexibleReviewConfig||keyCheckoutConfig);
+let flexibleAvailability=null;
 const root=document.querySelector('#app');
 root.innerHTML=`<main><header><div class="header-identity"><div class="brand">◈ ISLANDS<small>COLLECT THE WORLD · V0.18</small></div><div id="atlasThemePicker" class="atlas-theme-picker" role="group" aria-label="App background color"></div><button id="faqShortcut" type="button" class="header-faq" data-page="faq" aria-label="Frequently asked questions" aria-current="false"><span aria-hidden="true">?</span> FAQ</button></div><div class="header-actions"><button id="adminPreview" class="outline">Administrator</button><button id="connect" class="outline">Connect wallet</button><div class="creator-actions"><details id="tipOwnerHeader" class="creator-apps tip-menu"><summary class="outline">Tip the owner</summary><ul aria-label="Choose a tipping method"><li><a class="tip-owner" href="https://cheers.up.railway.app/web/tip?to=namrufretep" target="_blank" rel="noopener noreferrer">CHEERS tipping</a></li><li><button type="button" data-owner-tip="KEY">Send $KEY</button></li><li><button type="button" data-owner-tip="ETH">Send ETH</button></li></ul></details><details id="creatorAppsHeader" class="creator-apps"><summary class="outline">More apps</summary><ul aria-label="More apps by @namrufretep"><li><a href="https://farcaster.xyz/miniapps/eXbFHHd5HjQC/binary-pixels" target="_blank" rel="noopener noreferrer" data-creator-app><strong>Binary Pixels</strong><span>9 × 9 generative pixel art</span></a></li><li><a href="https://farcaster.xyz/miniapps/HHINhvnbb5QQ/all-the-flags-alone" target="_blank" rel="noopener noreferrer" data-creator-app><strong>All The Flags Alone</strong><span>Hand-drawn flags from around the world</span></a></li></ul></details></div></div></header>
 <div id="status" role="status"></div><p id="releaseNotice" class="maplegend" hidden>Explore ISLANDS · Pre-launch. Minting, rewards, trading and tips are not open yet.</p>
@@ -223,7 +224,7 @@ function renderGallery(){
 $('gallerySearch').oninput=()=>{galleryPage=0;renderGallery()};$('galleryFilter').onchange=()=>{galleryPage=0;renderGallery()};renderGallery();
 function updateLeaderboards(){renderLeaderboards(buildLeaderboards(publishedEditions,confirmedCheersEvents,confirmedTradeEvents),$('leaderboardContent'),{mode:$('cheersRanking').value,onIsland:id=>openEdition(id,{fromIndex:true})});}
 $('cheersRanking').onchange=updateLeaderboards;updateLeaderboards();
-function renderMintVisual(mode){const v=$('mintVisual');v.dataset.visual=mode;const content={blind:'<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M22 45 L44 18 80 27 102 58 89 92 48 112 15 83Z" fill="#101d27" stroke="#315766"/><text x="60" y="82" fill="#8ccbd5" font-size="48" text-anchor="middle">?</text></svg><strong>THE UNKNOWN</strong><small>Your island is revealed after minting.</small>',regional:'<svg viewBox="0 0 120 130" aria-hidden="true"><g fill="none" stroke="#72b9c5" stroke-width=".8"><circle cx="60" cy="65" r="46" fill="#183541"/><ellipse cx="60" cy="65" rx="22" ry="46"/><ellipse cx="60" cy="65" rx="46" ry="15"/><path d="M60 19V111 M14 65H106 M23 38H97 M23 92H97"/></g><circle cx="37" cy="82" r="4" fill="#8de8eb"/><circle cx="37" cy="82" r="10" fill="none" stroke="#8de8eb"/></svg><strong>CHOOSE YOUR WATERS</strong><small id="regionInventory">South Atlantic · 0 available editions</small>',direct:'<svg viewBox="0 0 120 130" aria-hidden="true"><rect x="6" y="35" width="50" height="60" rx="2" fill="#152d39" stroke="#52727e" stroke-dasharray="3 3"/><path d="M31 51 l12 14 -12 14 -12 -14Z" fill="none" stroke="#8ddbea"/><rect x="64" y="35" width="50" height="60" rx="2" fill="#152d39" stroke="#52727e" stroke-dasharray="3 3"/><path d="M89 51 l12 14 -12 14 -12 -14Z" fill="none" stroke="#8ddbea"/><text x="31" y="27" fill="#badce2" text-anchor="middle" font-size="10">N</text><text x="89" y="27" fill="#badce2" text-anchor="middle" font-size="10">S</text></svg><strong>CHOOSE YOUR EDITION</strong><small>Direct mint · one North-Up or South-Up edition.</small>'};v.innerHTML=content[mode];if(mode==='regional')updateRegion();}function updateRegion(){const el=$('regionInventory');if(el)el.textContent=$('regionChoice').value+' · 0 available editions';} $('regionChoice').onchange=updateRegion;renderMintVisual('blind');
+function renderMintVisual(mode){const v=$('mintVisual');v.dataset.visual=mode;const content={blind:'<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M22 45 L44 18 80 27 102 58 89 92 48 112 15 83Z" fill="#101d27" stroke="#315766"/><text x="60" y="82" fill="#8ccbd5" font-size="48" text-anchor="middle">?</text></svg><strong>THE UNKNOWN</strong><small>Your island is revealed after minting.</small>',regional:'<svg viewBox="0 0 120 130" aria-hidden="true"><g fill="none" stroke="#72b9c5" stroke-width=".8"><circle cx="60" cy="65" r="46" fill="#183541"/><ellipse cx="60" cy="65" rx="22" ry="46"/><ellipse cx="60" cy="65" rx="46" ry="15"/><path d="M60 19V111 M14 65H106 M23 38H97 M23 92H97"/></g><circle cx="37" cy="82" r="4" fill="#8de8eb"/><circle cx="37" cy="82" r="10" fill="none" stroke="#8de8eb"/></svg><strong>CHOOSE YOUR WATERS</strong><small id="regionInventory">South Atlantic · 0 available editions</small>',direct:'<svg viewBox="0 0 120 130" aria-hidden="true"><rect x="6" y="35" width="50" height="60" rx="2" fill="#152d39" stroke="#52727e" stroke-dasharray="3 3"/><path d="M31 51 l12 14 -12 14 -12 -14Z" fill="none" stroke="#8ddbea"/><rect x="64" y="35" width="50" height="60" rx="2" fill="#152d39" stroke="#52727e" stroke-dasharray="3 3"/><path d="M89 51 l12 14 -12 14 -12 -14Z" fill="none" stroke="#8ddbea"/><text x="31" y="27" fill="#badce2" text-anchor="middle" font-size="10">N</text><text x="89" y="27" fill="#badce2" text-anchor="middle" font-size="10">S</text></svg><strong>CHOOSE YOUR EDITION</strong><small>Direct mint · one North-Up or South-Up edition.</small>'};v.innerHTML=content[mode];if(mode==='regional')updateRegion();}function updateRegion(){const el=$('regionInventory');if(el){const region=$('regionChoice').value;const n=flexibleAvailability?.counts[region];el.textContent=region+' · '+(n===undefined?(flexibleReviewConfig?'availability not verified':'0 available editions'):String(n)+' available editions');}} $('regionChoice').onchange=updateRegion;renderMintVisual('blind');
 const referencePrice=mode=>keyCheckoutConfig?MODE_KEY_PRICES[mode]:proposedKeyPrice(mode);
 // Candidate references are explicitly not active offers; legacy contract prices remain isolated.
 if(!keyCheckoutConfig){
@@ -244,7 +245,7 @@ const mintModes={blind:[Number(referencePrice('blind')/10n**18n),'Discover a ran
  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose an island and edition';select.append(placeholder);
  for(const edition of previewEditions){
   const state=editionStatus({artworkExists:true,collectionReleased,chain:findEdition(edition.id)?.chain});
-  if(state.mint!=='Not minted')continue;
+  if(flexibleReviewConfig?!flexibleAvailability?.listed.has(edition.id):state.mint!=='Not minted')continue;
   const option=document.createElement('option');option.value=edition.id;option.textContent=edition.name+' · '+edition.orientation+' · #'+edition.id;select.append(option);
  }
  select.value=mode==='direct'?(editionId||''):'';
@@ -254,10 +255,11 @@ function updateMintSelection(){
  const mode=document.querySelector('[data-mode].active')?.dataset.mode||'blind';
  const edition=mode==='direct'?findEdition($('destinationChoice').value):null;
  $('mintDescription').textContent=edition?edition.name+' · '+edition.orientation+' · #'+edition.id+' — Direct mint: review exact price.':mintModes[mode][1];
- $('mintAvailability').textContent='Minting has not opened yet. No payment will be requested.';
+ $('mintAvailability').textContent=flexibleReviewConfig?(flexibleAvailability?.open?'Review exact price and availability in the checkout panel.':'Live mint availability not verified or mint closed.'):'Minting has not opened yet. No payment will be requested.';
  if(typeof updateWalletPricing==='function')updateWalletPricing();
  $('mintCheckout').disabled=!keyCheckoutConfig||(mode==='direct'&&!edition);
  $('mintCheckout').textContent=keyCheckoutConfig?'Review KEY mint':'Mint not open yet';
+ if(flexibleReviewConfig)$('mintCheckout').hidden=true;
  const url=edition?mintEntryUrl('direct',edition.id,location.origin):mode==='direct'?null:mintEntryUrl(mode,null,location.origin);
  if(!$('discover').hidden)history.replaceState(null,'',url||location.origin+'/?mint=direct');
 }
@@ -535,7 +537,14 @@ mountRewardCountdown($('rewardCountdown'),{config:keyCheckoutConfig});
 mountRewardClaim($('rewardClaim'),{config:keyCheckoutConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),onConnect:()=>openWalletDialog()});
 mountKeyCheckout({button:$('mintCheckout'),config:keyCheckoutConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog(),onDraw:id=>{const input=$('recoveryDraw');if(input)input.value=String(id);}});
 mountFlexibleCheckoutReview({container:$('flexibleCheckoutReview'),config:flexibleReviewConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog()});
-mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig);
+mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig,{editionIds:previewEditions.map(e=>e.id),regions:[...$('regionChoice').options].map(o=>o.value),onAvailability:inventory=>{
+ flexibleAvailability=inventory;
+ const counter=document.querySelector('.mintinventory strong'),note=document.querySelector('.mintinventory small');
+ if(counter)counter.textContent=inventory?String(inventory.listed.size):'—';
+ if(note)note.textContent=inventory?'Verified direct offers · Base block '+inventory.block:'Checking onchain inventory';
+ const mode=document.querySelector('[data-mode].active')?.dataset.mode||'blind',choice=$('destinationChoice').value;
+ if(mode==='direct')selectMintMode(mode,choice);else if(mode==='regional')updateRegion();
+}});
 mountFlexibleRecovery({root:$('flexibleRecovery'),rewards:$('flexibleRewards'),config:flexibleReviewConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),onConnect:()=>openWalletDialog()});
 if(keyCheckoutConfig){$('mintCheckout').disabled=false;$('mintCheckout').textContent='Review KEY mint';}
 initFarcaster();
