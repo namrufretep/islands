@@ -1,0 +1,3 @@
+import {verifyRewardManifest} from './verify.js';
+const input=document.getElementById('manifest'),result=document.getElementById('result');
+input.addEventListener('change',async()=>{result.textContent='Checking exact file…';try{const file=input.files[0];if(!file||file.size>1000000)throw Error('Missing or oversized manifest');const verified=await verifyRewardManifest(new Uint8Array(await file.arrayBuffer()),async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join(''));result.textContent='PASS: exact reviewed reward creation, '+verified.dataBytes+' bytes. No wallet request sent.';}catch(e){result.textContent='BLOCKED: '+e.message;}});
