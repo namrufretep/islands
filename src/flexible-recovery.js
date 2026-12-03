@@ -10,7 +10,7 @@ export const recoveryAbi=parseAbi([
  'function getDraw(uint256) view returns ((uint256 id,uint64 sequence,uint64 expiresAt,address payer,address recipient,address paymentToken,bytes32 region,uint256 price,uint256 word,bool ready))',
  'function randomClaims(uint256) view returns (uint256 tokenId,address payer,address recipient,address paymentToken,uint256 price)',
  'function randomRefunds(address,address) view returns (uint256)','function entropyRequestStatus(uint256) view returns (uint8)',
- 'function allocateRandomMint() returns (uint256)','function expireRandomMint()','function claimRandomMint(uint256,address)','function withdrawRandomRefund(address)','function recoverRandomMint(uint256,bytes32,bytes32)',
+ 'function allocateRandomMint(uint256) returns (uint256)','function expireRandomMint(uint256)','function claimRandomMint(uint256,address)','function withdrawRandomRefund(address)','function recoverRandomMint(uint256,bytes32,bytes32)',
  'event RandomMintAllocated(uint256 indexed drawId,uint256 indexed tokenId)','event RandomMintExpired(uint256 indexed drawId,address indexed payer,address indexed paymentToken,uint256 refund)',
  'event RandomMintClaimed(uint256 indexed drawId,uint256 indexed tokenId)','event RandomRefundWithdrawn(address indexed payer,address indexed paymentToken,uint256 amount)','event RandomnessReceived(uint256 indexed drawId)'
 ]);
@@ -47,8 +47,8 @@ export async function readRecovery(client,config,account,input){
 }
 export function recoveryPlan(s,action,token,proof=[]){
  let functionName,args=[],event;
- if(action==='allocate'&&s.actions.allocate){functionName='allocateRandomMint';event='RandomMintAllocated';}
- else if(action==='expire'&&s.actions.expire){functionName='expireRandomMint';event='RandomMintExpired';}
+ if(action==='allocate'&&s.actions.allocate){functionName='allocateRandomMint';args=[s.id];event='RandomMintAllocated';}
+ else if(action==='expire'&&s.actions.expire){functionName='expireRandomMint';args=[s.id];event='RandomMintExpired';}
  else if(action==='claim'&&s.actions.ownClaim){functionName='claimRandomMint';args=[s.id,zeroAddress];event='RandomMintClaimed';}
  else if(action==='refund'&&s.refunds.some(a=>same(a.address,token)&&a.amount>0n)){functionName='withdrawRandomRefund';args=[token];event='RandomRefundWithdrawn';}
  else if(action==='recover'&&s.actions.recover&&proof.length===2&&proof.every(hash)){functionName='recoverRandomMint';args=[s.id,...proof];event='RandomnessReceived';}
