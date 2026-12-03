@@ -17,12 +17,20 @@ const target=18393;
 async function locate(c){
  eq(await c.getChainId(),8453,'Wrong chain');
  let lo=65490451n,hi=(await c.getBlock({blockTag:'latest'})).number;
+ let b,tx;
+ if(providedHash){
+  tx=await c.getTransaction({hash:providedHash});
+  assert(tx.from.toLowerCase()===owner&&tx.nonce===target&&tx.blockNumber!==null,'Provided hash is not the expected creator transaction');
+  hi=tx.blockNumber;b=await c.getBlock({blockNumber:hi});
+  eq(tx.blockHash,b.hash,'Provided hash is not canonical');
+ }else{
  const n=async b=>{await sleep(250);return c.getTransactionCount({address:owner,blockNumber:b});};
  assert(await n(lo)===target&&await n(hi)>target,'Nonce 18393 not yet observed');
  while(hi-lo>1n){const mid=(hi+lo)/2n;if(await n(mid)>target)hi=mid;else lo=mid;}
- const b=await c.getBlock({blockNumber:hi,includeTransactions:true});
- const tx=b.transactions.find(t=>t.from.toLowerCase()===owner&&t.nonce===target);
+ b=await c.getBlock({blockNumber:hi,includeTransactions:true});
+ tx=b.transactions.find(t=>t.from.toLowerCase()===owner&&t.nonce===target);
  assert(tx,'Nonce change not explained by direct outgoing transaction');
+ }
  const r=await c.getTransactionReceipt({hash:tx.hash});
  eq(r.status,'success','Receipt failed');eq(r.blockHash,b.hash,'Receipt block mismatch');
  eq(tx.value,0n,'Nonzero ETH transfer');eq(r.from,owner,'Receipt sender mismatch');
@@ -40,6 +48,8 @@ async function locate(c){
  const extraLogs=r.logs.filter(l=>l.address.toLowerCase()!==collection).map(l=>({address:l.address.toLowerCase(),topics:l.topics,data:l.data}));
  return {txHash:tx.hash,blockNumber:hi.toString(),blockHash:b.hash,from:tx.from.toLowerCase(),to:tx.to?.toLowerCase()??null,nonce:tx.nonce,value:tx.value.toString(),gasUsed:r.gasUsed.toString(),effectiveGasPrice:r.effectiveGasPrice.toString(),l1Fee:r.l1Fee?.toString()??null,transactionType:tx.type,authorizationList:tx.authorizationList??[],events:8,extraLogs};
 }
+const providedHash=process.env.ISLANDS_PILOT_TX_HASH;
+if(providedHash&&!/^0x[0-9a-f]{64}$/i.test(providedHash))throw Error('Invalid supplied transaction hash');
 const results=await Promise.all(clients.map(locate));
 eq(results[0],results[1],'Independent receipt disagreement');const mined=results[0];
 console.log(norm({status:'mined_exact_eight_events',...mined}));
@@ -59,6 +69,12 @@ async function stateAt(c,blockNumber){
 const minedState=await Promise.all(clients.map(c=>stateAt(c,BigInt(mined.blockNumber))));
 eq(minedState[0],minedState[1],'Mined state disagreement');
 console.log(norm({status:'mined_state_verified_not_finalized',...minedState[0],tokens:[1,2],mintFlags:false}));
+if(process.env.ISLANDS_MINED_ONLY==='1'){
+ const evidence={status:'closed_pilot_mined_verified_not_finalized',...mined,...minedState[0],collection,pool,tokens:[1,2],mintFlags:false};
+ await writeFile('/tmp/mined-inventory-pilot.json',norm(evidence)+'\n',{flag:'wx'});
+ console.log(norm(evidence));
+ process.exit(0);
+}
 const deadline=Date.now()+30*60*1000;
 let finalBlock;
 while(true){
