@@ -2,7 +2,7 @@ name: Flexible deployment preparation (unsigned)
 on:
   push:
     branches: [candidate/flexible-prices-payments-batch]
-    paths: ['contracts/IslandsFlexible*', 'scripts/prepare-flexible-deployment.py', '.github/workflows/flexible-deployment-preparation.yml']
+    paths: ['contracts/IslandsFlexible*', 'scripts/prepare-flexible-deployment.py', 'src/mint-regions.js', 'scripts/build-mainnet-release.mjs', '.github/workflows/flexible-deployment-preparation.yml']
   workflow_dispatch:
 permissions:
   contents: read
