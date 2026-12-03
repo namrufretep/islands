@@ -1,5 +1,5 @@
 import {OWNER,CREATION,verifyRewardManifest} from './verify.js';
-export const NONCE=18388n;
+export const NONCE=18392n;
 export const LOCK_KEY='islands-reward-creation:'+CREATION;
 const nonceHex='0x'+NONCE.toString(16);
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();

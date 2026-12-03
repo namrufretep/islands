@@ -45,3 +45,9 @@ test('gas checks use both RPCs, not MetaMask estimation, and fail closed on an u
  await assert.rejects(requestRewardCreation({...f,wallet,rpcs:[a,async x=>{if(x.method==='eth_estimateGas')throw Error('RPC offline');return b(x);}],confirmed:true}),/RPC offline/);
  assert.ok(!f.calls.includes('eth_sendTransaction'));
 });
+
+test('closed creation nonce is bound to the latest reviewed reconciliation',()=>{
+ assert.equal(NONCE,18392n);
+ const page=readFileSync(new URL('../public/reward-creation/index.html',import.meta.url),'utf8');
+ assert.match(page,/nonce 18392/);assert.match(page,/47058638902/);
+});
