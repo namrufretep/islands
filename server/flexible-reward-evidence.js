@@ -7,7 +7,7 @@ const ADDRESS=/^0x[0-9a-f]{40}$/i,HASH=/^0x[0-9a-f]{64}$/i;
 const addr=a=>{if(typeof a!=='string'||!ADDRESS.test(a))throw Error('Invalid address');return a.toLowerCase();};
 const hash=h=>{if(typeof h!=='string'||!HASH.test(h))throw Error('Invalid hash');return h.toLowerCase();};
 const transfer=parseAbiItem('event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)');
-const poolAbi=parseAbi(['function rounds(uint256) view returns (uint256 closeBlock,bool finalized,bytes32 evidenceHash)','function collection() view returns (address)','function creator() view returns (address)','function funds(uint256,address) view returns (uint256)','function knownToken(address) view returns (bool)','function tokens(uint256) view returns (address)','function countedToken(uint256) view returns (bool)','function paidPurchases() view returns (uint256)']);
+const poolAbi=parseAbi(['function rounds(uint256) view returns (uint256 closeBlock,bool finalized,bytes32 evidenceHash)','function collection() view returns (address)','function creator() view returns (address)','function roundPolicy(uint256) view returns (uint16,uint32,uint16[],uint256)','function funds(uint256,address) view returns (uint256)','function knownToken(address) view returns (bool)','function tokens(uint256) view returns (address)','function countedToken(uint256) view returns (bool)','function paidPurchases() view returns (uint256)']);
 const nftAbi=parseAbi(['function ownerOf(uint256) view returns (address)','function balanceOf(address) view returns (uint256)','function rewardPool() view returns (address)','function issuedCount() view returns (uint256)']);
 function canonicalLog(log){
  const {from,to,tokenId}=log.args??{};
@@ -42,6 +42,9 @@ export async function buildFlexibleRewardEvidence({clients,collection,pool,colle
   ]);
   if(addr(creator)!==CREATOR_ADDRESS.toLowerCase()||addr(col)!==collection||addr(actualPool)!==pool||!cc||!pc||keccak256(cc)!==collectionCodeHash||keccak256(pc)!==poolCodeHash||prior&&prior!=='0x')throw Error('Contract or start block not verified');
   const deployed=await c.getBytecode({address:collection,blockNumber:deploymentBlock});if(!deployed||keccak256(deployed)!==collectionCodeHash)throw Error('Wrong deployment block');
+  const [bps,target,shares,startPaid]=await c.readContract({address:pool,abi:poolAbi,functionName:'roundPolicy',args:[round],blockNumber:close});
+  if(bps>10000||target<1||target>100000||shares.length<1||shares.length>10||shares.some(x=>x<=0)||shares.reduce((a,b)=>a+b,0)!==10000||paid<startPaid+BigInt(target))throw Error('Invalid closed round policy');
+  const policy={bps,target,shares,startPaid:String(startPaid)};
   const funds={},historicalTokens=[];
   for(let i=0;i<3;i++){
    let token;try{token=addr(await c.readContract({address:pool,abi:poolAbi,functionName:'tokens',args:[BigInt(i)],blockNumber:close}));}catch(e){if(e.name!=='ContractFunctionExecutionError'||!String(e.shortMessage||e.message).includes('revert'))throw e;break;}
@@ -49,7 +52,7 @@ export async function buildFlexibleRewardEvidence({clients,collection,pool,colle
   }
   if(historicalTokens.length===0)throw Error('No recorded payment assets');
   for(const token of historicalTokens.sort()){funds[token]=(await c.readContract({address:pool,abi:poolAbi,functionName:'funds',args:[round,token],blockNumber:close})).toString();}
-  return {close:close.toString(),blockHash:hash(b.hash),funds,issued:issued.toString(),paid:paid.toString(),creator:addr(creator)};
+  return {close:close.toString(),blockHash:hash(b.hash),funds,policy,issued:issued.toString(),paid:paid.toString(),creator:addr(creator)};
  });
  const close=BigInt(state.close);if(close<deploymentBlock||close-deploymentBlock+1n>maxBlocks)throw Error('Scan exceeds configured range');
  const logs=[];
@@ -67,7 +70,7 @@ export async function buildFlexibleRewardEvidence({clients,collection,pool,colle
   if(typeof counted!=='boolean')throw Error('Invalid paid-token status');
   if(counted)paidIds.add(id);
  }
- if(BigInt(paidIds.size)!==BigInt(state.paid)||BigInt(state.paid)<round*100n)throw Error('Incomplete paid purchase history');
+ if(BigInt(paidIds.size)!==BigInt(state.paid)||BigInt(state.paid)<BigInt(state.policy.startPaid)+BigInt(state.policy.target))throw Error('Incomplete paid purchase history');
  const result=rankTransfers(logs,exclusions,paidIds);
  // Historical balances and ownerOf checks independently validate reconstructed ownership.
  for(const row of result.balances){
@@ -79,7 +82,8 @@ export async function buildFlexibleRewardEvidence({clients,collection,pool,colle
   if(actual!==owner)throw Error('Historical ownership mismatch');
  }
  if(await pair(clients,async c=>hash((await c.getBlock({blockNumber:close})).hash))!==state.blockHash)throw Error('Snapshot changed');
- const evidence={version:4,chainId:8453,collection,pool,collectionCodeHash,poolCodeHash,deploymentBlock:deploymentBlock.toString(),round:round.toString(),...state,exclusions,logs,paidTokenIds:[...paidIds],rewardBalances:result.rewardBalances,ranked:result.ranked.concat(Array(5-result.ranked.length).fill(ZERO)),balances:result.balances};
+ const ranked=result.rewardBalances.filter(x=>!exclusions.includes(x.address)).slice(0,state.policy.shares.length).map(x=>x.address);
+ const evidence={version:5,chainId:8453,collection,pool,collectionCodeHash,poolCodeHash,deploymentBlock:deploymentBlock.toString(),round:round.toString(),...state,exclusions,logs,paidTokenIds:[...paidIds],rewardBalances:result.rewardBalances,ranked:ranked.concat(Array(state.policy.shares.length-ranked.length).fill(ZERO)),balances:result.balances};
  const evidenceHash=keccak256(toHex(JSON.stringify(evidence)));
  if(allowFinalized){
   const finalState=await pair(clients,async c=>{const r=await c.readContract({address:pool,abi:poolAbi,functionName:'rounds',args:[round],blockNumber:commonTip});return {finalized:r[1],hash:hash(r[2])};});
