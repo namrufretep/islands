@@ -1,0 +1,24 @@
+name: Recover registration nonce read-only
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['scripts/recover-registration-nonce.py','.github/workflows/recover-registration-nonce.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: flexible-unsigned-deployment-review
+          run-id: 47143141861
+          github-token: ${{ github.token }}
+          path: unsigned-package
+      - run: python3 scripts/recover-registration-nonce.py
