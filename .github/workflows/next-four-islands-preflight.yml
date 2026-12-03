@@ -1,0 +1,53 @@
+name: Live preflight next four islands
+on:
+  push:
+    paths:
+      - '.github/workflows/next-four-islands-preflight.yml'
+      - 'scripts/next-four-islands-preflight.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ISLANDS_BASE_RPC_A: https://mainnet.base.org
+      ISLANDS_BASE_RPC_B: https://base-rpc.publicnode.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 82ba2740b01170904532fc0b1233b93e979c0752
+          path: original
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: |
+          npm ci --ignore-scripts
+          node scripts/build-app-assets.mjs
+          node scripts/build-nft-metadata.mjs
+          node scripts/build-mainnet-release.mjs
+        working-directory: original
+      - uses: actions/download-artifact@v4
+        with:
+          name: remaining-inventory-batches-unsigned
+          run-id: 47082258460
+          github-token: ${{ github.token }}
+          path: /tmp/batches
+      - uses: actions/download-artifact@v4
+        with:
+          name: mined-inventory-pilot
+          run-id: 47082095488
+          github-token: ${{ github.token }}
+          path: /tmp/mined
+      - run: node scripts/next-four-islands-preflight.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: next-island-group-unsigned-review
+          path: /tmp/next-island-group-review.json
+          if-no-files-found: error
