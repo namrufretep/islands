@@ -361,9 +361,9 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
         if(pendingDraws==0) admissionClosesAt=0;
     }
     // Anyone can advance the FIFO head. A recorded result cannot be cancelled even after the deadline.
-    function allocateRandomMint() external nonReentrant returns(uint256 tokenId) {
+    function allocateRandomMint(uint256 expectedDrawId) external nonReentrant returns(uint256 tokenId) {
         Draw memory d=draws[nextDraw];
-        if(!d.ready) revert RandomUnavailable();
+        if(expectedDrawId!=nextDraw || !d.ready) revert RandomUnavailable();
         tokenId=pools[d.region][d.word%pools[d.region].length];
         _removeEdition(tokenId);
         delete mintOffers[tokenId];
@@ -374,9 +374,9 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
     }
     // A public callback failure is recoverable and must never be treated as an unrevealed draw.
     // Queue advancement has no external calls; refund delivery cannot block other buyers.
-    function expireRandomMint() external nonReentrant {
+    function expireRandomMint(uint256 expectedDrawId) external nonReentrant {
         Draw memory d=draws[nextDraw];
-        if(d.id==0 || d.ready || block.timestamp<d.expiresAt) revert RandomDrawNotExpired();
+        if(expectedDrawId!=nextDraw || d.id==0 || d.ready || block.timestamp<d.expiresAt) revert RandomDrawNotExpired();
         if(entropyRequestStatus(d.id)!=1) revert RandomRecoveryRequired();
         randomRefunds[d.payer][d.paymentToken]+=d.price;
         _finishDraw(d);
