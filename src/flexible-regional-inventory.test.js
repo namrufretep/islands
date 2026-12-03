@@ -6,8 +6,9 @@ test('all regional choices match exact metadata labels and prepared edition coun
  const plan=JSON.parse(readFileSync(new URL('../public/launch/release-plan.json',import.meta.url)));
  const catalog=JSON.parse(readFileSync(new URL('../public/launch/region-catalog.json',import.meta.url)));
  const rows=validateRegionCatalog(catalog,plan.editions.length);
+ assert.equal(rows.length,12);
  const actual=new Map();
- for(const e of plan.editions)actual.set(e.region,(actual.get(e.region)||0)+1);
+ for(const e of plan.editions)actual.set(e.mint_region,(actual.get(e.mint_region)||0)+1);
  assert.equal(rows.length,actual.size);
  for(const r of rows)assert.equal(r.preparedEditions,actual.get(r.label));
  assertRegionalTotal(Object.fromEntries(rows.map(r=>[r.label,BigInt(r.preparedEditions)])),BigInt(plan.editions.length));
