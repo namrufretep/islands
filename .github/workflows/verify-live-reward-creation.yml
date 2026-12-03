@@ -1,0 +1,76 @@
+name: Verify live closed reward creation
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-live-reward-creation.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ISLANDS_BASE_RPC_A: https://mainnet.base.org
+      ISLANDS_BASE_RPC_B: https://base-rpc.publicnode.com
+      TX_HASH: '0xa5d662cb581a3f331a34de3774ee95a94555fd2b13a1290eae078d3b1b033f87'
+      MANIFEST_SHA: a83b1fb70bf904dc54800880814eb08916fd25b0f3eec27a4743a79e42d56e40
+      CREATOR: '0xfc5708cb64604dcf6f62de5d63a051ed577e10c1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: reward-candidate-unsigned-review
+          run-id: 47052417961
+          github-token: ${{ github.token }}
+          path: /tmp/review
+      - name: Validate exact pinned manifest
+        run: |
+          echo "$MANIFEST_SHA  /tmp/review/reward-candidate.json" | sha256sum -c -
+      - run: npm ci --ignore-scripts
+      - name: Check mined receipt and wait for both finalized heads (read only)
+        run: |
+          node --input-type=module <<'JS'
+          import {rewardClients} from './server/reward-evidence.js';
+          import {readFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          import {parseAbi} from 'viem';
+          const clients=rewardClients(process.env.ISLANDS_BASE_RPC_A,process.env.ISLANDS_BASE_RPC_B);
+          const hash=process.env.TX_HASH,creator=process.env.CREATOR;
+          const manifest=JSON.parse(await readFile('/tmp/review/reward-candidate.json','utf8'));
+          const expected=manifest.collection.creationTemplate.toLowerCase()+creator.slice(2).padStart(64,'0');
+          const abi=parseAbi(['function rewardPool() view returns (address)']);
+          const eq=(x,y)=>String(x).toLowerCase()===String(y).toLowerCase();
+          const receipts=await Promise.all(clients.map(async c=>{
+            if(await c.getChainId()!==8453)throw Error('wrong chain');
+            const t=await c.getTransaction({hash}),r=await c.getTransactionReceipt({hash});
+            if(t.to!==null||!eq(t.from,creator)||t.nonce!==18392||t.value!==0n||!eq(t.input,expected)||r.status!=='success'||!r.contractAddress||!eq(r.transactionHash,hash)||!eq(r.from,creator)||r.to!==null)throw Error('Receipt or creation transaction mismatch');
+            const b=await c.getBlock({blockNumber:r.blockNumber});
+            if(!eq(b.hash,r.blockHash))throw Error('Noncanonical receipt');
+            const pool=await c.readContract({address:r.contractAddress,abi,functionName:'rewardPool',blockNumber:r.blockNumber});
+            return {collection:r.contractAddress.toLowerCase(),pool:pool.toLowerCase(),block:r.blockNumber.toString(),blockHash:r.blockHash,creationSha256:createHash('sha256').update(Buffer.from(t.input.slice(2),'hex')).digest('hex')};
+          }));
+          if(JSON.stringify(receipts[0])!==JSON.stringify(receipts[1]))throw Error('RPC disagreement');
+          console.log(JSON.stringify({status:'mined_not_yet_finalized',...receipts[0]}));
+          const deadline=Date.now()+30*60*1000;
+          while(true){
+            const heads=await Promise.all(clients.map(c=>c.getBlock({blockTag:'finalized'})));
+            console.log(JSON.stringify({finalizedHeads:heads.map(b=>b.number.toString()),deploymentBlock:receipts[0].block}));
+            if(heads.every(b=>b.number>=BigInt(receipts[0].block)))break;
+            if(Date.now()>deadline)throw Error('Finality pending; do not activate minting');
+            await new Promise(resolve=>setTimeout(resolve,30000));
+          }
+          JS
+      - name: Full independent closed-state verification
+        run: |
+          node scripts/verify-reward-deployment.mjs /tmp/review/reward-candidate.json "$MANIFEST_SHA" "$TX_HASH" "$CREATOR" /tmp/verified-reward-deployment.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-closed-reward-deployment
+          path: /tmp/verified-reward-deployment.json
+          if-no-files-found: error
