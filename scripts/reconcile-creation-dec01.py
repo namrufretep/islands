@@ -45,20 +45,39 @@ def main():
     assert bounds[0]==bounds[1],"historical nonce disagreement"
     a,b=bounds[0]; assert 0<=b-a<=2000,"unexpected nonce range"
     print(json.dumps({"startBlock":start,"endBlock":end,"nonceStart":a,"nonceEnd":b,"directOutgoingExpected":b-a}),flush=True)
+    # Discover blocks with outgoing transactions by recursively splitting historical nonce
+    # ranges. This avoids explorer API availability and verifies exact nonce coverage.
     by_nonce={}
-    for page in range(1,101):
-        query=urllib.parse.urlencode({"module":"account","action":"txlist","address":ADDRESS,"startblock":start,"endblock":end,"page":page,"offset":100,"sort":"asc"})
-        response=request("https://base.blockscout.com/api?"+query)
-        rows=response.get("result")
-        if not isinstance(rows,list):raise RuntimeError("explorer returned non-list")
-        for t in rows:
-            if t.get("from","").lower()!=ADDRESS:continue
-            n=int(t["nonce"]); assert a<=n<b
-            if n in by_nonce:assert by_nonce[n]==t["hash"],"duplicate nonce"
-            by_nonce[n]=t["hash"]
-        if len(rows)<100:break
-    else:raise RuntimeError("pagination limit reached")
-    assert set(by_nonce)==set(range(a,b)),"incomplete explorer data; cannot conclude absence"
+    source=RPCS[0]
+    def visit(lo,hi,nlo,nhi):
+        if nhi==nlo:return
+        assert nhi>nlo and hi>lo,"nonmonotonic nonce history"
+        if hi-lo==1:
+            pair=[block(u,hi,True) for u in RPCS]
+            assert pair[0]["hash"]==pair[1]["hash"],"transaction block disagreement"
+            matches=[]
+            for b in pair:
+                matches.append({int(t["nonce"],16):t["hash"] for t in b["transactions"] if t.get("from","").lower()==ADDRESS})
+            assert matches[0]==matches[1],"sender transaction disagreement"
+            assert set(matches[0])==set(range(nlo,nhi)),"nonce change not explained by direct transactions"
+            assert not (set(matches[0]) & set(by_nonce)),"overlapping transaction nonce"
+            by_nonce.update(matches[0])
+            return
+        mid=(lo+hi)//2
+        nmid=nonce(source,mid)
+        assert nlo<=nmid<=nhi,"nonmonotonic historical nonce"
+        visit(lo,mid,nlo,nmid)
+        visit(mid,hi,nmid,nhi)
+    # Split the interval at block heights supplied in the owner export. These are
+    # optimization hints only; all intervening gaps are independently checked.
+    hints=[64669552,64669607,64669715,64669745,64677357]
+    cuts=sorted({start-1,end,*[x for h in hints for x in (h-1,h) if start-1<x<end]})
+    last=cuts[0]; nlast=a
+    for cut in cuts[1:]:
+        ncut=b if cut==end else nonce(source,cut)
+        visit(last,cut,nlast,ncut)
+        last,nlast=cut,ncut
+    assert set(by_nonce)==set(range(a,b)),"incomplete nonce coverage; cannot conclude absence"
     creations=[]
     for n,h in sorted(by_nonce.items()):
         ts=[rpc(u,"eth_getTransactionByHash",h) for u in RPCS]
