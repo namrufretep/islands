@@ -43,7 +43,7 @@ export function mountWishlist(parent,{getWallet,connect}){
    if(!data.items.length)list.append(el(doc,'p','No approved island wishes yet.'));
    for(const item of data.items){
     const row=el(doc,'div');row.className='panel';
-    row.append(el(doc,'strong',item.name+' · '+item.country),el(doc,'p',String(item.votes)+' wallet votes · '+(item.artwork_id?'Artwork exists':'Artwork not confirmed')));
+    row.append(el(doc,'strong',item.name+' · '+item.country),el(doc,'p',String(item.votes)+' wallet '+(Number(item.votes)===1?'vote':'votes')+' · '+(item.artwork_id?'Artwork exists':'Artwork not confirmed')));
     const vote=el(doc,'button','Vote'),remove=el(doc,'button','Withdraw vote');for(const b of [vote,remove]){b.type='button';b.className='outline';}
     vote.onclick=()=>write('vote',item.name,item.country);remove.onclick=()=>write('withdraw',item.name,item.country);
     row.append(vote,remove);list.append(row);

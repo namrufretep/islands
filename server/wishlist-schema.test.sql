@@ -21,6 +21,10 @@ begin
  exception when unique_violation then null; end;
  result:=public.islands_wishlist_write('withdraw',wallet_b,repeat('4',32),now_ms,k,'Example Island','Example Country');
  if (select votes from public.islands_wishlist_list())<>1 then raise exception 'Withdrawal failed'; end if;
+ result:=public.islands_wishlist_write('withdraw',wallet_a,repeat('5',32),now_ms,k,'Example Island','Example Country');
+ if (select count(*) from public.islands_wishlist_list())<>1 or (select votes from public.islands_wishlist_list()) is distinct from 0::bigint then raise exception 'Approved zero-vote wish must remain visible'; end if;
+ result:=public.islands_wishlist_write('vote',wallet_b,repeat('6',32),now_ms,k,'Example Island','Example Country');
+ if result<>'recorded' or (select votes from public.islands_wishlist_list()) is distinct from 1::bigint then raise exception 'Re-vote after zero failed'; end if;
  if has_function_privilege('anon','public.islands_wishlist_write(text,text,text,bigint,text,text,text)','execute') then raise exception 'Public write granted'; end if;
 end $$;
 rollback;
