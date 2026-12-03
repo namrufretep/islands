@@ -1,0 +1,14 @@
+name: Reconcile earlier ISLANDS creation (read only)
+on:
+  push:
+    branches: [audit/reconcile-creation-dec01]
+    paths: ['scripts/reconcile-creation-dec01.py', '.github/workflows/reconcile-creation-dec01.yml']
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/reconcile-creation-dec01.py
