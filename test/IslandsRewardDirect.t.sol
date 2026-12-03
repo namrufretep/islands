@@ -5,6 +5,20 @@ import {IslandsRewardLaunch} from "../contracts/IslandsRewardLaunch.sol";
 import {IslandsRewardLaunchBase} from "../contracts/IslandsRewardLaunchBase.sol";
 import {MintTestKey,MintRejectingReceiver,MintFeeKey,MintSenderFeeKey} from "./KeyMintMocks.sol";
 
+// Test-only ERC-1271 verifier: exact digest and signature binding, with invalid
+// magic and reverting branches. No private key or production configuration.
+contract RewardTest1271Verifier {
+    bytes32 immutable digest;
+    bytes32 immutable signatureHash;
+    uint8 immutable mode;
+    constructor(bytes32 d,bytes memory s,uint8 m) { digest=d;signatureHash=keccak256(s);mode=m; }
+    function isValidSignature(bytes32 d,bytes calldata s) external view returns(bytes4) {
+        if(mode==2) revert("Verifier unavailable");
+        if(mode==1 || d!=digest || keccak256(s)!=signatureHash) return 0xffffffff;
+        return 0x1626ba7e;
+    }
+}
+
 contract IslandsRewardDirectTest is Test {
     address constant CREATOR=address(bytes20(hex"fc5708cb64604dcf6f62de5d63a051ed577e10c1"));
     address constant KEY=address(bytes20(hex"b0ca1e094a1779018b194ac6151ece8d6f05db07"));
@@ -199,5 +213,55 @@ contract IslandsRewardDirectTest is Test {
         IslandsRewardLaunchBase.MintQuote memory q=quote();bytes memory sig=sign(q);
         vm.expectRevert("Incomplete mint payout");mint(q,sig,562500 ether);
         assertEq(nft.quoteNonces(alice),0);assertEq(key.balanceOf(CREATOR),0);
+    }
+
+    function testMalformedSignatureDoesNotChargeBuyerOrConsumeOffer() public {
+        enable();
+        IslandsRewardLaunchBase.MintQuote memory q=quote();
+        vm.expectRevert("Invalid staking proof");mint(q,hex"1234",562500 ether);
+        assertEq(key.balanceOf(alice),1000000 ether);
+        assertEq(nft.quoteNonces(alice),0);assertEq(nft.rewardPool().paidPurchases(),0);
+        (uint256 price,)=nft.mintOffers(1);assertEq(price,750000 ether);
+    }
+    function testERC1271VerifierChecksMagicDigestAndSignature() public {
+        enable();
+        bytes memory sig=hex"12345678";
+        for(uint8 mode=0;mode<3;mode++){
+            IslandsRewardLaunchBase.MintQuote memory q=quote();
+            q.verifierVersion=nft.verifierVersion()+1;
+            RewardTest1271Verifier verifier=new RewardTest1271Verifier(nft.quoteDigest(q),sig,mode);
+            vm.prank(CREATOR);nft.setDiscountVerifier(address(verifier));
+            if(mode==0){
+                vm.expectRevert("Invalid staking proof");mint(q,hex"12345679",562500 ether);
+                q.recipient=alice;
+                vm.expectRevert("Invalid staking proof");mint(q,sig,562500 ether);
+            } else {
+                vm.expectRevert("Invalid staking proof");mint(q,sig,562500 ether);
+            }
+            assertEq(nft.quoteNonces(alice),0);
+            assertEq(nft.rewardPool().paidPurchases(),0);
+            assertEq(key.balanceOf(alice),1000000 ether);
+        }
+        IslandsRewardLaunchBase.MintQuote memory valid=quote();
+        valid.verifierVersion=nft.verifierVersion()+1;
+        RewardTest1271Verifier good=new RewardTest1271Verifier(nft.quoteDigest(valid),sig,0);
+        vm.prank(CREATOR);nft.setDiscountVerifier(address(good));
+        mint(valid,sig,562500 ether);
+        assertEq(nft.ownerOf(1),bob);
+        assertEq(nft.rewardPool().paidPurchases(),1);
+    }
+    function testSecondPaymentLegFailureRollsBackFirstLeg() public {
+        enable();
+        uint256 price=750000 ether;
+        vm.prank(alice);key.approve(address(nft),price*85/100);
+        vm.expectRevert();vm.prank(alice);
+        nft.mintWithKey(1,price,keccak256(bytes(URI)),alice);
+        assertEq(key.balanceOf(alice),1000000 ether);
+        assertEq(key.balanceOf(CREATOR),0);
+        assertEq(key.balanceOf(address(nft.rewardPool())),0);
+        assertEq(key.allowance(alice,address(nft)),price*85/100);
+        assertEq(nft.rewardPool().paidPurchases(),0);
+        assertEq(nft.rewardPool().liabilities(),0);assertEq(nft.issuedCount(),0);
+        (uint256 offer,)=nft.mintOffers(1);assertEq(offer,price);
     }
 }

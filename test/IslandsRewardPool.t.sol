@@ -91,4 +91,40 @@ contract IslandsRewardPoolTest is Test {
         }
     }
     function testFuzzContribution(uint128 amount) public view { assertEq(pool.contribution(amount),uint256(amount)*15/100); }
+
+    function testLargeRoundAllocationsAndClaimsMatchIndependentReference() public {
+        uint256 price=type(uint256).max;
+        purchase(1,price);
+        for(uint256 i=2;i<=100;i++)purchase(i,1);
+        uint256 funds=(price/100)*15+((price%100)*15)/100;
+        assertEq(pool.liabilities(),funds);
+        finalize(ranked);
+        uint256[5] memory shares=[uint256(60),25,10,3,2];
+        uint256 allocated;
+        for(uint256 i=0;i<5;i++){
+            uint256 expected=(funds/100)*shares[i]+((funds%100)*shares[i])/100;
+            assertEq(pool.claimable(ranked[i]),expected);
+            allocated+=expected;
+            vm.prank(ranked[i]);pool.claim();
+            assertEq(key.balanceOf(ranked[i]),expected);
+        }
+        (uint256 carried,,,)=pool.rounds(2);
+        assertEq(carried,funds-allocated);
+        assertEq(pool.liabilities(),carried);
+        assertEq(key.balanceOf(address(pool)),carried);
+        assertLt(carried,5);
+    }
+    function testUnsolicitedBalancesDoNotBlockClaimsOrBecomeLiabilities() public {
+        closeRound();finalize(ranked);
+        uint256 donation=19 ether;
+        uint256 prior=7 ether;
+        key.mint(address(pool),donation);key.mint(ranked[0],prior);
+        uint256 entitlement=pool.claimable(ranked[0]);
+        uint256 beforeLiabilities=pool.liabilities();
+        vm.prank(ranked[0]);pool.claim();
+        assertEq(key.balanceOf(ranked[0]),prior+entitlement);
+        assertEq(pool.liabilities(),beforeLiabilities-entitlement);
+        assertEq(key.balanceOf(address(pool)),pool.liabilities()+donation);
+        assertEq(pool.claimable(ranked[0]),0);
+    }
 }
