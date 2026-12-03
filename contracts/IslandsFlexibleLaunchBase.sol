@@ -43,11 +43,11 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
     error ErrEditionUnavailable();
     error ErrDiscountPriceChanged();
 
-    uint256 public constant CHAIN_ID = 8453;
+    uint256 internal constant CHAIN_ID = 8453;
     struct PaymentConfig { bool enabled; uint128 discovery; uint128 expedition; uint128 destination; }
     mapping(address=>PaymentConfig) public payments;
     address[] public paymentTokens;
-    mapping(address=>bool) public knownPayment;
+    mapping(address=>bool) private knownPayment;
     event PaymentConfigured(address indexed token,bool enabled,uint128 discovery,uint128 expedition,uint128 destination,uint256 version);
     // At most three permanent token identities; prices/enable flags may change at any time.
     // Previously paid draws and refunds retain their original token and exact amount.
@@ -81,8 +81,8 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
     mapping(uint256=>bool) public reservedEdition;
     mapping(uint256=>Claim) public randomClaims;
     uint256 public constant RANDOM_TIMEOUT = 1 hours;
-    uint256 public constant REQUEST_WINDOW = 60 seconds;
-    uint256 public constant MAX_PENDING_DRAWS = 16;
+    uint256 internal constant REQUEST_WINDOW = 60 seconds;
+    uint256 internal constant MAX_PENDING_DRAWS = 16;
     mapping(uint256=>Draw) private draws;
     mapping(bytes32=>uint256) private sequenceDraw;
     mapping(address=>uint256) public pendingDrawForPayer;
@@ -316,7 +316,6 @@ abstract contract IslandsFlexibleLaunchBase is IslandsFlexibleCore, EIP712 {
     }
 
     function getDraw(uint256 id) external view returns(Draw memory) {return draws[id];}
-    function activeDraw() external view returns(Draw memory) {return draws[nextDraw];}
     function _sequenceKey(address source,address provider,uint64 sequence) private pure returns(bytes32) {
         return keccak256(abi.encode(source,provider,sequence));
     }
