@@ -6,11 +6,29 @@ const urls=['https://mainnet.base.org','https://base.publicnode.com'],zero='0'.r
 const addr=s=>'0x'+s.slice(-40).toLowerCase();
 const bytes=h=>{if(!/^0x(?:[a-f0-9]{2})+$/i.test(h))throw Error('Malformed hex');return Uint8Array.from(h.slice(2).match(/../g),v=>parseInt(v,16));};
 const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
+// Serialize read-only calls per provider and respect rate limits. Wallet sends never use this retry path.
+const queues=new Map(),lastCall=new Map(),sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function rpc(u,m,p=[]){
  if(!['eth_chainId','eth_getBlockByNumber','eth_getTransactionByHash','eth_getTransactionReceipt','eth_getCode','eth_call','eth_estimateGas','eth_gasPrice','eth_getBalance','eth_getTransactionCount'].includes(m))throw Error('Read-only RPC');
- const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:p}),signal:AbortSignal.timeout(25000)});
- if(!r.ok)throw Error('RPC unavailable: '+r.status);const j=await r.json();if(j.error||!Object.hasOwn(j,'result'))throw Error(j.error?.message||'Missing result');return j.result;
+ const task=(queues.get(u)||Promise.resolve()).catch(()=>{}).then(async()=>{
+  for(let attempt=0;attempt<5;attempt++){
+   const delay=350-(Date.now()-(lastCall.get(u)||0));if(delay>0)await sleep(delay);
+   lastCall.set(u,Date.now());
+   const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:p}),signal:AbortSignal.timeout(25000)});
+   if(r.status===429&&attempt<4){
+    const retry=r.headers?.get?.('retry-after'),seconds=retry?Number(retry):0;
+    await sleep(Math.min(15000,Math.max(1500*2**attempt,Number.isFinite(seconds)?seconds*1000:0)));
+    continue;
+   }
+   if(!r.ok)throw Error(new URL(u).hostname+' '+m+' unavailable: HTTP '+r.status);
+   const j=await r.json();if(j.error||!Object.hasOwn(j,'result'))throw Error(new URL(u).hostname+' '+m+': '+(j.error?.message||'Missing result'));return j.result;
+  }
+  throw Error('Read-only RPC retry limit reached');
+ });
+ queues.set(u,task);
+ try{return await task;}finally{if(queues.get(u)===task)queues.delete(u);}
 }
+
 const call=(u,a,s,b,args='')=>rpc(u,'eth_call',[{to:a,data:'0x'+s+args},b]);
 const pair=async f=>{const [a,b]=await Promise.all(urls.map(f));if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Independent RPC disagreement');return a;};
 // Multicall3 aggregate3((address,bool,bytes)[]): batch read-only calls at one pinned block.
