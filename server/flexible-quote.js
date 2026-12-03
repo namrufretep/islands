@@ -8,7 +8,7 @@ const uint=v=>{if(typeof v!=='string'||!/^\d{1,78}$/.test(v)||BigInt(v)>=2n**256
 const ZERO32='0x'+'00'.repeat(32);
 const serialize=x=>JSON.parse(JSON.stringify(x,(_,v)=>typeof v==='bigint'?v.toString():v));
 const canonical=v=>JSON.stringify(serialize(v)).toLowerCase();
-const poolAbi=parseAbi(['function collection() view returns (address)','function creator() view returns (address)','function contribution(uint256) pure returns (uint256)']);
+const poolAbi=parseAbi(['function collection() view returns (address)','function creator() view returns (address)','function contribution(uint256) view returns (uint256)']);
 const tokenAbi=parseAbi(['function decimals() view returns (uint8)']);
 export function normalizeFlexibleQuote(body){
  const payer=addr(body?.payer),recipient=addr(body?.recipient??payer),paymentToken=addr(body?.paymentToken);
@@ -39,7 +39,7 @@ export async function buildFlexibleQuote({clients,config,signer,request,stake,no
  const pr=(name,args=[])=>pair(c=>c.readContract({address:pool,abi:poolAbi,functionName:name,args,blockNumber}));
  const [owner,creator,key,actualPool,verifier,version,nonce,enabled,pc,po,share,decimals]=await Promise.all([
  read('owner'),read('CREATOR'),read('KEY'),read('rewardPool'),read('discountVerifier'),read('verifierVersion'),read('quoteNonces',[request.payer]),read('keyMintEnabled'),pr('collection'),pr('creator'),pr('contribution',[100n]),pair(c=>c.readContract({address:token,abi:tokenAbi,functionName:'decimals',blockNumber}))]);
- if(!same(owner,CREATOR_ADDRESS)||!same(creator,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||!same(actualPool,pool)||!same(pc,collection)||!same(po,CREATOR_ADDRESS)||share!==15n||!same(verifier,signer.address)||enabled!==true||decimals!==asset.decimals)throw Error('Collection, token or verifier not active');
+ if(!same(owner,CREATOR_ADDRESS)||!same(creator,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||!same(actualPool,pool)||!same(pc,collection)||!same(po,CREATOR_ADDRESS)||(typeof share!=='bigint'||share<0n||share>100n)||!same(verifier,signer.address)||enabled!==true||decimals!==asset.decimals)throw Error('Collection, token or verifier not active');
  const mode=FLEXIBLE_MODES[request.mode];
  const [basePrice,price]=await Promise.all([read('priceForStake',[token,mode,0n]),read('priceForStake',[token,mode,stake.stakedKeys])]);
  if(flexibleDiscountPrice(basePrice,stake.stakedKeys)!==price)throw Error('Discount mismatch');
