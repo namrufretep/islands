@@ -42,12 +42,13 @@ export async function buildFlexibleRewardEvidence({clients,collection,pool,colle
   ]);
   if(addr(creator)!==CREATOR_ADDRESS.toLowerCase()||addr(col)!==collection||addr(actualPool)!==pool||!cc||!pc||keccak256(cc)!==collectionCodeHash||keccak256(pc)!==poolCodeHash||prior&&prior!=='0x')throw Error('Contract or start block not verified');
   const deployed=await c.getBytecode({address:collection,blockNumber:deploymentBlock});if(!deployed||keccak256(deployed)!==collectionCodeHash)throw Error('Wrong deployment block');
-  const funds={};
+  const funds={},historicalTokens=[];
   for(let i=0;i<3;i++){
    let token;try{token=addr(await c.readContract({address:pool,abi:poolAbi,functionName:'tokens',args:[BigInt(i)],blockNumber:close}));}catch(e){if(e.name!=='ContractFunctionExecutionError'||!String(e.shortMessage||e.message).includes('revert'))throw e;break;}
-   if(!tokens.includes(token))throw Error('Unreviewed pool asset');
+   if(!tokens.includes(token)||historicalTokens.includes(token))throw Error('Unreviewed or duplicate pool asset');historicalTokens.push(token);
   }
-  for(const token of tokens){funds[token]=(await c.readContract({address:pool,abi:poolAbi,functionName:'funds',args:[round,token],blockNumber:close})).toString();}
+  if(historicalTokens.length===0)throw Error('No recorded payment assets');
+  for(const token of historicalTokens.sort()){funds[token]=(await c.readContract({address:pool,abi:poolAbi,functionName:'funds',args:[round,token],blockNumber:close})).toString();}
   return {close:close.toString(),blockHash:hash(b.hash),funds,issued:issued.toString(),paid:paid.toString(),creator:addr(creator)};
  });
  const close=BigInt(state.close);if(close<deploymentBlock||close-deploymentBlock+1n>maxBlocks)throw Error('Scan exceeds configured range');
