@@ -50,7 +50,7 @@ contract IslandsFlexibleRewardPool is ReentrancyGuard {
     function finalize(uint256 id,address[5] calldata ranked,bytes32 evidenceHash) external nonReentrant {
         if(!(msg.sender==creator)) revert ErrCreatorApprovalOnly();
         Round storage r=rounds[id];if(!(r.closeBlock!=0&&!r.finalized&&block.number>=r.closeBlock+256&&evidenceHash!=bytes32(0))) revert ErrRoundNotFinalizable();
-        bool empty;
+        bool empty=false;
         for(uint256 i;i<5;i++){
             address winner=ranked[i];if(winner==address(0)){empty=true;continue;}
             if(!(!empty&&winner!=creator&&winner!=collection&&winner!=address(this))) revert ErrIneligibleWinner();
@@ -60,7 +60,7 @@ contract IslandsFlexibleRewardPool is ReentrancyGuard {
         r.finalized=true;r.evidenceHash=evidenceHash;
         uint256[5] memory shares=[uint256(60),25,10,3,2];
         for(uint256 t;t<tokens.length;t++){
-            address token=tokens[t];uint256 amount=funds[id][token];uint256 allocated;
+            address token=tokens[t];uint256 amount=funds[id][token];uint256 allocated=0;
             for(uint256 i;i<5;i++){
                 if(ranked[i]==address(0))continue;
                 uint256 prize=Math.mulDiv(amount,shares[i],100);claimable[ranked[i]][token]+=prize;allocated+=prize;
