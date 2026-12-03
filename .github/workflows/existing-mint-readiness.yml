@@ -1,0 +1,55 @@
+name: Existing Base collection mint readiness (read only)
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['.github/workflows/existing-mint-readiness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Compare finalized state across independent public Base RPCs
+        shell: bash
+        run: |
+          set -euo pipefail
+          A=https://mainnet.base.org
+          B=https://base.publicnode.com
+          C=0x2121444f90756f6de90098d361294083522435a9
+          P=0x948eb460cd293ea453e945fcbb6239cea5020caf
+          block_a=$(cast block finalized --field number --rpc-url "$A")
+          block_b=$(cast block finalized --field number --rpc-url "$B")
+          block=$(( block_a < block_b ? block_a : block_b ))
+          echo "Common finalized block: $block"
+          read_same() {
+            local x y
+            x=$(cast "$@" --block "$block" --rpc-url "$A")
+            y=$(cast "$@" --block "$block" --rpc-url "$B")
+            [[ "$x" == "$y" ]] || { echo "RPC disagreement" >&2; return 1; }
+            printf '%s\n' "$x"
+          }
+          [[ "$(cast chain-id --rpc-url "$A")" == 8453 && "$(cast chain-id --rpc-url "$B")" == 8453 ]]
+          [[ "$(cast block "$block" --field hash --rpc-url "$A")" == "$(cast block "$block" --field hash --rpc-url "$B")" ]]
+          collection_hash=$(cast keccak "$(read_same code "$C")")
+          pool_hash=$(cast keccak "$(read_same code "$P")")
+          [[ "$collection_hash" == 0x2a168d1bef46e4e87ef18402802d722e2b83d6e336829e3f0432d39e40b1a5a9 ]]
+          [[ "$pool_hash" == 0xb7f98f94d0771543e5024a95d5a30f86a7301c387e7cc051ef8f22b31c0d0df4 ]]
+          echo "Owner: $(read_same call "$C" 'owner()(address)')"
+          echo "Reward pool: $(read_same call "$C" 'rewardPool()(address)')"
+          echo "Direct enabled: $(read_same call "$C" 'keyMintEnabled()(bool)')"
+          echo "Random enabled: $(read_same call "$C" 'randomMintEnabled()(bool)')"
+          echo "Issued: $(read_same call "$C" 'issuedCount()(uint256)')"
+          echo "Pending: $(read_same call "$C" 'pendingDraws()(uint256)')"
+          echo "Paid purchases: $(read_same call "$P" 'paidPurchases()(uint256)')"
+          echo "Direct price: $(read_same call "$C" 'DIRECT_PRICE()(uint256)')"
+          echo "Edition 1: $(read_same call "$C" 'mintOffers(uint256)(uint256,string)' 1)"
+          echo "Edition 2: $(read_same call "$C" 'mintOffers(uint256)(uint256,string)' 2)"
+          echo "Global random inventory: $(read_same call "$C" 'availableInPool(bytes32)(uint256)' 0x0000000000000000000000000000000000000000000000000000000000000000)"
+          echo "Discount verifier: $(read_same call "$C" 'discountVerifier()(address)')"
+          echo "Entropy: $(read_same call "$C" 'entropy()(address)')"
+          echo "Read-only; no payment activation, ownership change or broadcast."
