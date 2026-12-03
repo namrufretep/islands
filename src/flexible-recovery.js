@@ -14,7 +14,7 @@ export const recoveryAbi=parseAbi([
  'event RandomMintAllocated(uint256 indexed drawId,uint256 indexed tokenId)','event RandomMintExpired(uint256 indexed drawId,address indexed payer,address indexed paymentToken,uint256 refund)',
  'event RandomMintClaimed(uint256 indexed drawId,uint256 indexed tokenId)','event RandomRefundWithdrawn(address indexed payer,address indexed paymentToken,uint256 amount)','event RandomnessReceived(uint256 indexed drawId)'
 ]);
-export const flexibleRewardsAbi=parseAbi(['function collection() view returns (address)','function creator() view returns (address)','function paidPurchases() view returns (uint256)','function openRound() view returns (uint256)','function funds(uint256,address) view returns (uint256)','function claimable(address,address) view returns (uint256)','function claim(address)','event PrizeClaimed(address indexed winner,address indexed paymentToken,uint256 amount)']);
+export const flexibleRewardsAbi=parseAbi(['function collection() view returns (address)','function creator() view returns (address)','function paidPurchases() view returns (uint256)','function openRound() view returns (uint256)','function roundPolicy(uint256) view returns (uint16,uint32,uint16[],uint256)','function funds(uint256,address) view returns (uint256)','function claimable(address,address) view returns (uint256)','function claim(address)','event PrizeClaimed(address indexed winner,address indexed paymentToken,uint256 amount)']);
 const tokenAbi=parseAbi(['function decimals() view returns (uint8)']);
 export async function assertRecoveryDeployment(client,c,blockNumber){
  if(!c||await client.getChainId()!==8453)throw Error('Verified Base deployment required');
@@ -58,10 +58,11 @@ export function recoveryPlan(s,action,token,proof=[]){
 export async function readFlexibleRewards(client,config,account){
  const b=await client.getBlock(),read=await assertRecoveryDeployment(client,config,b.number),pr=(n,a=[])=>read(config.pool,flexibleRewardsAbi,n,a);
  const [paid,round]=await Promise.all([pr('paidPurchases'),pr('openRound')]);
- if(round!==paid/100n+1n)throw Error('Reward round mismatch');
+ const [bps,target,shares,startPaid]=await pr('roundPolicy',[round]);
+ if(target<1||paid<startPaid||paid-startPaid>=BigInt(target)||bps>10000||shares.length<1||shares.length>10||shares.reduce((a,b)=>a+b,0)!==10000)throw Error('Reward round mismatch');
  const assets=await Promise.all(config.assets.map(async a=>({...a,fund:await pr('funds',[round,a.address]),claimable:account&&isAddress(account)?await pr('claimable',[account,a.address]):0n})));
  if(!same((await client.getBlock({blockNumber:b.number})).hash,b.hash))throw Error('Base snapshot changed');
- return {paid,round,remaining:100n-paid%100n,assets};
+ return {paid,round,remaining:BigInt(target)-(paid-startPaid),target,bps,shares,assets};
 }
 // User-confirmed zero-value recovery/reward transactions share the checkout lock.
 export async function executeRecoveryAction({client,config,wallet,getWallet,storage,locks,prepare,onStatus=()=>{},onHash=()=>{}}){
