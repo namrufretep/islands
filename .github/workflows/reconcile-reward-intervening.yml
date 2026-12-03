@@ -1,0 +1,17 @@
+name: Reconcile intervening reward creation history
+on:
+  push:
+    paths:
+      - 'scripts/reconcile-reward-intervening.py'
+      - '.github/workflows/reconcile-reward-intervening.yml'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -u scripts/reconcile-reward-intervening.py
