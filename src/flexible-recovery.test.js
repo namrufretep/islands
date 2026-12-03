@@ -28,3 +28,8 @@ test('claim binds request ID and original recipient; recovery uses original proo
  const proof='0x'+'ab'.repeat(32);
  assert.deepEqual(decodeFunctionData({abi:recoveryAbi,data:recoveryPlan(s,'recover',undefined,[proof,proof]).data}).args,[5n,proof,proof]);
 });
+
+test('queue advancement calldata binds reviewed request ID',()=>{
+ const s={id:5n,actions:{allocate:true,expire:true},refunds:[]};
+ for(const a of ['allocate','expire'])assert.deepEqual(decodeFunctionData({abi:recoveryAbi,data:recoveryPlan(s,a).data}).args,[5n]);
+});
