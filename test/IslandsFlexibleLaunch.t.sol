@@ -118,11 +118,43 @@ contract FlexibleLaunchTest is Test {
   key.mint(address(pool),7500);alt.mint(address(pool),15000);
   for(uint256 i=1;i<=100;i++){bool odd=i%2==1;pool.recordPurchase(i,odd?KEY:address(alt),odd?1000:2000);}
   assertEq(pool.paidPurchases(),100);assertEq(pool.funds(1,KEY),7500);assertEq(pool.funds(1,address(alt)),15000);
-  address[5] memory winners=[ALICE,BOB,address(0),address(0),address(0)];
+  address[] memory winners=new address[](5);winners[0]=ALICE;winners[1]=BOB;
   vm.roll(1256);vm.prank(CREATOR);pool.finalize(1,winners,bytes32(uint256(1)));
   assertEq(pool.claimable(ALICE,KEY),4500);assertEq(pool.claimable(ALICE,address(alt)),9000);
   assertEq(pool.funds(2,KEY),1125);assertEq(pool.funds(2,address(alt)),2250);
   uint256 before=alt.balanceOf(ALICE);vm.prank(ALICE);pool.claim(address(alt));assertEq(alt.balanceOf(ALICE)-before,9000);assertEq(pool.claimable(ALICE,KEY),4500);
+ }
+ function testRewardPolicyChangesOnlyNextRoundAndPreservesLiabilities() public {
+  IslandsFlexibleRewardPool pool=new IslandsFlexibleRewardPool(address(this),CREATOR);
+  uint16[] memory shares=new uint16[](2);shares[0]=7000;shares[1]=3000;
+  vm.expectRevert();pool.configureNextRound(1,2500,2,shares);
+  vm.prank(CREATOR);pool.configureNextRound(1,2500,2,shares);
+  assertEq(pool.contribution(10000),1500);
+  key.mint(address(pool),155000);
+  for(uint256 i=1;i<=100;i++)pool.recordPurchase(i,KEY,10000);
+  assertEq(pool.openRound(),2);assertEq(pool.contribution(10000),2500);
+  pool.recordPurchase(101,KEY,10000);pool.recordPurchase(102,KEY,10000);
+  assertEq(pool.openRound(),3);assertEq(pool.funds(1,KEY),150000);assertEq(pool.funds(2,KEY),5000);
+  vm.roll(1256);address[] memory winners=new address[](5);winners[0]=ALICE;winners[1]=BOB;
+  vm.prank(CREATOR);pool.finalize(1,winners,bytes32(uint256(1)));
+  assertEq(pool.claimable(ALICE,KEY),90000);assertEq(pool.claimable(BOB,KEY),37500);
+  winners=new address[](2);winners[0]=ALICE;winners[1]=BOB;
+  vm.prank(CREATOR);pool.finalize(2,winners,bytes32(uint256(2)));
+  assertEq(pool.claimable(ALICE,KEY),93500);assertEq(pool.claimable(BOB,KEY),39000);
+  assertEq(pool.funds(3,KEY),22500);assertEq(pool.liabilities(KEY),155000);
+ }
+ function testRewardInvalidPolicyAndZeroContribution() public {
+  IslandsFlexibleRewardPool pool=new IslandsFlexibleRewardPool(address(this),CREATOR);
+  uint16[] memory shares=new uint16[](1);shares[0]=9999;
+  vm.prank(CREATOR);vm.expectRevert();pool.configureNextRound(1,0,1,shares);
+  shares[0]=10000;
+  vm.prank(CREATOR);vm.expectRevert();pool.configureNextRound(2,0,1,shares);
+  vm.prank(CREATOR);pool.configureNextRound(1,0,1,shares);
+  key.mint(address(pool),15000);
+  for(uint256 i=1;i<=100;i++)pool.recordPurchase(i,KEY,1000);
+  assertEq(pool.contribution(1000),0);
+  pool.recordPurchase(101,KEY,1000);assertEq(pool.openRound(),3);
+  assertEq(pool.funds(2,KEY),0);assertEq(pool.liabilities(KEY),15000);
  }
  function testFeeTokenCannotDebitOrConsumeEdition() public {
   setupInventory();MintFeeKey bad=new MintFeeKey();bad.mint(ALICE,100000);
