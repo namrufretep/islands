@@ -68,7 +68,18 @@ jobs:
           JS
       - name: Full independent closed-state verification
         run: |
-          node scripts/verify-reward-deployment.mjs /tmp/review/reward-candidate.json "$MANIFEST_SHA" "$TX_HASH" "$CREATOR" /tmp/verified-reward-deployment.json
+          set -o pipefail
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if node scripts/verify-reward-deployment.mjs /tmp/review/reward-candidate.json "$MANIFEST_SHA" "$TX_HASH" "$CREATOR" /tmp/verified-reward-deployment.json 2>&1 | tee /tmp/reward-verify-attempt.log; then
+              exit 0
+            fi
+            if ! grep -q '^Error: Finalized head lag:' /tmp/reward-verify-attempt.log; then
+              exit 1
+            fi
+            echo "RPC returned an older finalized head; retrying read-only verification ($attempt/10)"
+            sleep 30
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: verified-closed-reward-deployment

@@ -49,7 +49,15 @@ export async function verifyClosedRewardDeployment({clients,manifest,manifestSha
  const blockNumber=tips[0]<tips[1]?tips[0]:tips[1];
  const results=await Promise.all(clients.map(async c=>{
   const [tx,receipt,block]=await Promise.all([c.getTransaction({hash:txHash}),c.getTransactionReceipt({hash:txHash}),c.getBlock({blockNumber})]);
-  assert(tx.to===null&&addr(tx.from)===creator&&tx.value===0n&&hex(tx.input)===expectedInput&&receipt.status==='success'&&receipt.to===null&&addr(receipt.from)===creator&&hash(receipt.transactionHash)===txHash&&receipt.blockNumber<=blockNumber,'Unexpected or unfinalized creation transaction');
+  assert(tx.to===null,'Creation transaction has a recipient');
+  assert(addr(tx.from)===creator,'Creation sender mismatch');
+  assert(tx.value===0n,'Creation value is nonzero');
+  assert(hex(tx.input)===expectedInput,'Creation input mismatch');
+  assert(receipt.status==='success','Creation receipt failed');
+  assert(receipt.to===null,'Creation receipt has a recipient');
+  assert(addr(receipt.from)===creator,'Receipt sender mismatch');
+  assert(hash(receipt.transactionHash)===txHash,'Receipt hash mismatch');
+  assert(receipt.blockNumber<=blockNumber,'Finalized head lag: receipt '+receipt.blockNumber+' exceeds common finalized block '+blockNumber);
   const deploymentBlock=await c.getBlock({blockNumber:receipt.blockNumber});
   assert(hash(deploymentBlock.hash)===hash(receipt.blockHash),'Creation receipt is not canonical');
   const collection=addr(receipt.contractAddress);
