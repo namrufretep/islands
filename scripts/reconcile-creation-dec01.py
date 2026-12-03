@@ -1,5 +1,7 @@
 """Read-only reconciliation of direct creator-wallet contract creation around 1 Dec 2026."""
 import datetime as dt, hashlib, json, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 ADDRESS="0xfc5708cb64604dcf6f62de5d63a051ed577e10c1"
 RPCS=["https://mainnet.base.org","https://base-rpc.publicnode.com"]
 DIGESTS={"legacy":"6b585c041f7812695a738fa28f7d4eae5a1db29e034852b7a99446e3b11a3e68","reward":"8263e38a1d27ec99a0a365cfdaab7f8b0ab517770aa2d8e071093aa8b203fceb"}
@@ -49,6 +51,7 @@ def main():
     # ranges. This avoids explorer API availability and verifies exact nonce coverage.
     by_nonce={}
     source=RPCS[0]
+    lock=Lock()
     def visit(lo,hi,nlo,nhi):
         if nhi==nlo:return
         assert nhi>nlo and hi>lo,"nonmonotonic nonce history"
@@ -60,8 +63,9 @@ def main():
                 matches.append({int(t["nonce"],16):t["hash"] for t in b["transactions"] if t.get("from","").lower()==ADDRESS})
             assert matches[0]==matches[1],"sender transaction disagreement"
             assert set(matches[0])==set(range(nlo,nhi)),"nonce change not explained by direct transactions"
-            assert not (set(matches[0]) & set(by_nonce)),"overlapping transaction nonce"
-            by_nonce.update(matches[0])
+            with lock:
+                assert not (set(matches[0]) & set(by_nonce)),"overlapping transaction nonce"
+                by_nonce.update(matches[0])
             return
         mid=(lo+hi)//2
         nmid=nonce(source,mid)
@@ -70,13 +74,14 @@ def main():
         visit(mid,hi,nmid,nhi)
     # Split the interval at block heights supplied in the owner export. These are
     # optimization hints only; all intervening gaps are independently checked.
-    hints=[64669552,64669607,64669715,64669745,64677357]
+    hints=[64669552,64669607,64669715,64669743,64677358,64780898,64781127,64781211,64781427,64781516,64781693,64826436,64940671,64940704,64940829,64940856,65146532,65146725,65175468,65225021,65257892,65261816,65262498,65262530,65263952,65264173,65264540,65264563,65264989,65265072,65265164,65265240,65265401,65265550,65265698]
     cuts=sorted({start-1,end,*[x for h in hints for x in (h-1,h) if start-1<x<end]})
-    last=cuts[0]; nlast=a
-    for cut in cuts[1:]:
-        ncut=b if cut==end else nonce(source,cut)
-        visit(last,cut,nlast,ncut)
-        last,nlast=cut,ncut
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        counts=[a,*pool.map(lambda n:nonce(source,n),cuts[1:-1]),b]
+        tasks=[(lo,hi,nlo,nhi) for lo,hi,nlo,nhi in zip(cuts,cuts[1:],counts,counts[1:]) if nlo!=nhi]
+        assert all(x<=y for x,y in zip(counts,counts[1:])),"nonmonotonic partition"
+        print(json.dumps({"partitionsWithTransactions":len(tasks),"parallelWorkers":6}),flush=True)
+        for _ in pool.map(lambda args:visit(*args),tasks):pass
     assert set(by_nonce)==set(range(a,b)),"incomplete nonce coverage; cannot conclude absence"
     creations=[]
     for n,h in sorted(by_nonce.items()):
