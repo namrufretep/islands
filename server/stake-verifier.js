@@ -3,6 +3,8 @@ import {base} from 'viem/chains';
 import {privateKeyToAccount} from 'viem/accounts';
 import {CREATOR_ADDRESS,KEY_ADDRESS,MODE_KEY_PRICES,modePriceForStake,stakingQuoteTypedData,randomStakingQuoteTypedData} from '../src/launch-config.js';
 
+import {normalizeFlexibleQuote,buildFlexibleQuote} from './flexible-quote.js';
+
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const hash32=v=>typeof v==='string'&&isHex(v)&&size(v)===32;
 const address=v=>{if(typeof v!=='string'||!isAddress(v)||same(v,zeroAddress))throw Error('Invalid address');return getAddress(v);};
@@ -37,6 +39,7 @@ export function readConfig(env){
  return {contract,abi,codeHash:raw.codeHash,implementation,implementationCodeHash:raw.implementationCodeHash,rpcUrls:rpcUrls.map(x=>x.href)};
 }
 export function normalizeRequest(body){
+ if(body?.action==='flexible-quote')return {...normalizeFlexibleQuote({...body,action:'quote'}),action:'flexible-quote'};
  const payer=address(body?.payer);
  if(body.action==='preview')return {action:'preview',payer};
  if(body.action!=='quote'||!Object.hasOwn(MODE_KEY_PRICES,body.mode))throw Error('Invalid quote mode');
@@ -154,11 +157,32 @@ export async function buildQuote({clients,collection,collectionCodeHash,signer,r
  const signature=await signer.signTypedData(typed);
  return serialize({mode:request.mode,quote:typed.message,signature,price:modePriceForStake(request.mode,stake.stakedKeys),verifyingContract:collection,chainId:8453});
 }
+// Separate v2 configuration: no fallback to legacy collection or signing key.
+export function readFlexibleLiveConfig(env){
+ if(env.VERCEL_ENV!=='production'||env.ISLANDS_FLEXIBLE_QUOTE_ENABLED!=='true'||env.ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='true')throw Error('Flexible quotes are closed');
+ const raw=JSON.parse(env.ISLANDS_FLEXIBLE_DEPLOYMENT_JSON||'null');
+ if(!raw||raw.chainId!==8453||raw.reviewed!==true||!hash32(raw.collectionCodeHash)||!hash32(raw.poolCodeHash)||!Array.isArray(raw.assets)||raw.assets.length<1||raw.assets.length>3)throw Error('Unreviewed flexible deployment');
+ const collection=address(raw.collection),pool=address(raw.pool);
+ if(same(collection,pool)||same(collection,CREATOR_ADDRESS)||same(pool,CREATOR_ADDRESS)||same(collection,KEY_ADDRESS)||same(pool,KEY_ADDRESS))throw Error('Invalid candidate addresses');
+ const assets=raw.assets.map(a=>{
+  const token=address(a.address);
+  if(a.reviewed!==true||!hash32(a.codeHash)||!Number.isInteger(a.decimals)||a.decimals<0||a.decimals>36||same(token,collection)||same(token,pool))throw Error('Unreviewed payment asset');
+  return {address:token,codeHash:a.codeHash,decimals:a.decimals,reviewed:true};
+ });
+ if(new Set(assets.map(a=>a.address.toLowerCase())).size!==assets.length||!assets.some(a=>same(a.address,KEY_ADDRESS)&&a.decimals===18))throw Error('Invalid payment asset set');
+ if(!hash32(env.ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY))throw Error('Flexible signer not configured');
+ const signer=privateKeyToAccount(env.ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY);
+ if(same(signer.address,CREATOR_ADDRESS)||same(signer.address,collection)||same(signer.address,pool))throw Error('Use a restricted separate signer');
+ return {config:{collection,pool,collectionCodeHash:raw.collectionCodeHash,poolCodeHash:raw.poolCodeHash,assets},signer};
+}
 export async function evaluateRequest(body,env=process.env){
- const request=normalizeRequest(body),cfg=readConfig(env);
+ const request=normalizeRequest(body);
+ const flexible=request.action==='flexible-quote'?readFlexibleLiveConfig(env):null;
+ const cfg=readConfig(env);
  const clients=cfg.rpcUrls.map(url=>createPublicClient({chain:base,transport:http(url,{timeout:12000,retryCount:2,retryDelay:750})}));
  const marketIds=await loadStakeMarkets(request.payer,env);
  const stake=await verifiedStake(clients,cfg,request.payer,{marketIds});
+ if(flexible)return buildFlexibleQuote({clients,...flexible,request,stake});
  if(request.action==='preview')return serialize({verified:true,...stake,prices:Object.fromEntries(Object.keys(MODE_KEY_PRICES).map(mode=>[mode,modePriceForStake(mode,stake.stakedKeys)]))});
  // The signer is a separate, restricted service key, not the owner's wallet; never expose it.
  if(env.ISLANDS_STAKE_SIGNING_ENABLED!=='true'||!hash32(env.ISLANDS_STAKE_SIGNER_PRIVATE_KEY)||!env.ISLANDS_COLLECTION_ADDRESS||!hash32(env.ISLANDS_COLLECTION_CODE_HASH))throw Error('Quote signing not enabled');
