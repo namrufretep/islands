@@ -47,8 +47,11 @@ async function groupedReads(u,at,calldata){
 let bundle=null,checked=false,busy=false,reviewedBatch=null;
 const lockKey='islands:registration:8453:'+collection;
 const saved=()=>localStorage.getItem(lockKey);
+const recoveredKey=lockKey+':recovered';
+const recovered=()=>JSON.parse(localStorage.getItem(recoveredKey)||'null');
+const recoverable=()=>{try{const x=JSON.parse(saved()||'null');return Number.isInteger(x?.number)&&x.number>=1&&x.number<=32&&['awaiting-wallet','submitted','verified'].includes(x.state)&&BigInt(x.nonce)>=0n;}catch{return false;}};
 const official=()=>{if(window.location.origin!=='https://islands-kappa.vercel.app')throw Error('Use the official ISLANDS domain.');};
-function controls(){$('check').disabled=busy;$('file').disabled=busy;$('batch').disabled=busy||!bundle;$('simulate').disabled=busy||!bundle||!checked;$('register').disabled=busy||!reviewedBatch||reviewedBatch.number!==1||!$('consent').checked||Boolean(saved());$('receipt').disabled=busy||!saved();}
+function controls(){$('check').disabled=busy;$('file').disabled=busy;$('batch').disabled=busy||!bundle;$('simulate').disabled=busy||!bundle||!checked;$('register').disabled=busy||!reviewedBatch||!$('consent').checked||Boolean(saved());$('receipt').disabled=busy||!saved();$('recover').disabled=busy||!bundle||!recoverable()||!$('recoverConsent').checked;$('consentText').textContent=reviewedBatch?'I authorize batch '+reviewedBatch.number+' only ('+reviewedBatch.islands.length+' islands), with a permanent network fee. Choose ETH for gas in MetaMask. Independent review remains pending.':'I authorize only the reviewed batch. Choose ETH for gas in MetaMask.';$('register').textContent=reviewedBatch?'Register batch '+reviewedBatch.number+' in MetaMask':'Review and register selected batch in MetaMask';}
 async function verify(){
  const tips=await Promise.all(urls.map(async u=>{if(BigInt(await rpc(u,'eth_chainId'))!==8453n)throw Error('Wrong chain');return BigInt((await rpc(u,'eth_getBlockByNumber',['finalized',false])).number);}));
  const common=tips.reduce((a,b)=>a<b?a:b);if(common<block)throw Error('Deployment not finalized yet. Finalized tip: '+common+' / '+block);
@@ -66,11 +69,12 @@ async function verify(){
 }
 $('check').onclick=async()=>{if(busy)return;busy=true;checked=false;controls();$('status').textContent='Checking both Base RPCs…';try{await verify();checked=true;$('status').textContent='Finalized deployment verified. Mint flags closed. Shared inventory count checked; individual batches must be reviewed separately.';}catch(e){$('status').textContent=e.message;}finally{busy=false;controls();}};
 $('file').onchange=async()=>{bundle=null;reviewedBatch=null;controls();try{const f=$('file').files[0];if(!f||f.size>300000)throw Error('Select the original registration JSON or its unchanged TXT copy');const raw=await f.arrayBuffer();if(await sha(raw)!==packageHash)throw Error('Registration package digest mismatch');const data=JSON.parse(new TextDecoder().decode(raw));if(data.sourceCommit!=='239f013df8499a03fdfc32f6370aee867062363b'||data.chainId!==8453||data.collection!==null||data.batches.length!==32)throw Error('Unexpected package');const seen=new Set();for(const [i,b] of data.batches.entries()){const raw=b.calldata.slice(10),n=b.islands.length;if(b.number!==i+1||!b.calldata.startsWith('0x2077c7c7')||await sha(bytes(b.calldata))!==b.sha256||n<1||n>16||raw.length!==128+256*n||BigInt('0x'+raw.slice(0,64))!==32n||BigInt('0x'+raw.slice(64,128))!==BigInt(n))throw Error('Invalid batch');for(let j=0;j<n;j++){const row=raw.slice(128+j*256,128+(j+1)*256),id=b.islands[j];if(!Number.isSafeInteger(id)||id<1||seen.has(id)||BigInt('0x'+row.slice(0,64))!==BigInt(id)||[64,128,192].some(k=>row.slice(k,k+64)===zero))throw Error('Invalid island');seen.add(id);}}if(seen.size!==504)throw Error('Incomplete package');bundle=data;$('batch').replaceChildren(...data.batches.map(b=>{const o=document.createElement('option');o.value=b.number;o.textContent='Batch '+b.number+' · '+b.islands.length+' islands';return o;}));$('packageStatus').textContent='Exact package verified: 32 batches, 504 distinct islands.';}catch(e){$('packageStatus').textContent=e.message;}finally{controls();}};
-$('simulate').onclick=async()=>{if(busy||!bundle||!checked)return;reviewedBatch=null;busy=true;controls();$('batchStatus').textContent='Checking selected batch…';try{const {at}=await verify();const b=bundle.batches[Number($('batch').value)-1],data=b.calldata.slice(10);const expected=b.islands.flatMap((id,i)=>{const row=data.slice(128+i*256,128+(i+1)*256);return [0,1].map(s=>({id:BigInt(id)*2n-1n+BigInt(s),region:'0x'+row.slice(64,128),image:row.slice(128+s*64,192+s*64)}));});const states=await pair(async u=>{const result=[];for(let i=0;i<expected.length;i+=16){const chunk=expected.slice(i,i+16),reads=chunk.flatMap(e=>['279c806e','db8d6a89','3449a852'].map(sig=>'0x'+sig+word(e.id)));const values=await groupedReads(u,at,reads);for(const [j,e] of chunk.entries()){const [ed,region,eligible]=values.slice(j*3,j*3+3);if(!/^0x[0-9a-f]{128}$/i.test(ed))throw Error('Malformed edition result');if(ed.slice(2)===zero+zero&&region==='0x'+zero&&BigInt(eligible)===0n)result.push('empty');else if(ed.slice(2,66)!==zero&&ed.slice(66).toLowerCase()===e.image&&region.toLowerCase()===e.region&&BigInt(eligible)===1n)result.push('registered');else result.push('conflict');}}return result;});if(states.every(s=>s==='registered')){$('batchStatus').textContent='Batch '+b.number+' already registered. Do not send again.';return;}if(states.some(s=>s!=='empty'))throw Error('Partial or conflicting registration; stop.');const tx={from:owner,to:collection,data:b.calldata,value:'0x0'};const estimates=await Promise.all(urls.map(async u=>{if(await rpc(u,'eth_call',[tx,'latest'])!=='0x')throw Error('Unexpected simulation result');const gas=BigInt(await rpc(u,'eth_estimateGas',[tx])),price=BigInt(await rpc(u,'eth_gasPrice'));return gas*price;}));reviewedBatch=b;$('batchStatus').textContent='Batch '+b.number+' · '+b.islands.length+' islands / '+expected.length+' editions · all slots empty · both simulations passed. Execution fee (wei): '+estimates.map(String).join(' / ')+'; L1 fees additional. No transaction sent.';}catch(e){$('batchStatus').textContent=e.message;checked=false;}finally{busy=false;controls();}};
+$('simulate').onclick=async()=>{if(busy||!bundle||!checked)return;reviewedBatch=null;$('consent').checked=false;busy=true;controls();$('batchStatus').textContent='Checking selected batch…';try{const {at}=await verify();let b=bundle.batches[Number($('batch').value)-1];let {expected,states}=await batchStates(b,at);while(states.every(s=>s==='registered')){const complete=b.number;if(saved()){$('batchStatus').textContent='Batch '+complete+' already registered at finality. Reconcile previous registration below before continuing.';return;}if(complete===32){$('batchStatus').textContent='Batch 32 already registered at finality. No transaction sent.';return;}b=bundle.batches[complete];$('batch').value=String(b.number);({expected,states}=await batchStates(b,at));$('batchStatus').textContent='Skipped finalized batch '+complete+'. Checking batch '+b.number+'…';}if(states.some(s=>s!=='empty'))throw Error('Partial or conflicting registration; stop.');const tx={from:owner,to:collection,data:b.calldata,value:'0x0'};const estimates=await Promise.all(urls.map(async u=>{if(await rpc(u,'eth_call',[tx,'latest'])!=='0x')throw Error('Unexpected simulation result');const gas=BigInt(await rpc(u,'eth_estimateGas',[tx])),price=BigInt(await rpc(u,'eth_gasPrice'));return gas*price;}));reviewedBatch=b;$('batchStatus').textContent='Batch '+b.number+' · '+b.islands.length+' islands / '+expected.length+' editions · all slots empty · both simulations passed. Execution fee (wei): '+estimates.map(String).join(' / ')+'; L1 fees additional. No transaction sent.';}catch(e){$('batchStatus').textContent=e.message;checked=false;}finally{busy=false;controls();}};
 $('batch').onchange=()=>{reviewedBatch=null;$('consent').checked=false;controls();};
 $('consent').onchange=controls;
 function timeoutRead(provider,method){let timer;return Promise.race([Promise.resolve().then(()=>provider.request({method})),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(method+' timed out. Check wallet.')),10000);})]).finally(()=>clearTimeout(timer));}
 async function wallet(provider){if(!provider?.request)throw Error('Open in MetaMask browser');const [a,c]=await Promise.all([timeoutRead(provider,'eth_accounts'),timeoutRead(provider,'eth_chainId')]);if(a?.[0]?.toLowerCase()!==owner||BigInt(c)!==8453n)throw Error('Connect administrator wallet on Base first.');}
+async function batchStates(b,at){const data=b.calldata.slice(10);const expected=b.islands.flatMap((id,i)=>{const row=data.slice(128+i*256,128+(i+1)*256);return [0,1].map(s=>({id:BigInt(id)*2n-1n+BigInt(s),region:'0x'+row.slice(64,128),image:row.slice(128+s*64,192+s*64)}));});const states=await pair(async u=>{const result=[];for(let i=0;i<expected.length;i+=16){const chunk=expected.slice(i,i+16),reads=chunk.flatMap(e=>['279c806e','db8d6a89','3449a852'].map(sig=>'0x'+sig+word(e.id)));const values=await groupedReads(u,at,reads);for(const [j,e] of chunk.entries()){const [ed,region,eligible]=values.slice(j*3,j*3+3);if(!/^0x[0-9a-f]{128}$/i.test(ed))throw Error('Malformed edition result');if(ed.slice(2)===zero+zero&&region==='0x'+zero&&BigInt(eligible)===0n)result.push('empty');else if(ed.slice(2,66)!==zero&&ed.slice(66).toLowerCase()===e.image&&region.toLowerCase()===e.region&&BigInt(eligible)===1n)result.push('registered');else result.push('conflict');}}return result;});return {expected,states};}
 async function freshBatch(b){
  await verify();
  const tx={from:owner,to:collection,data:b.calldata,value:'0x0'};
@@ -82,10 +86,11 @@ async function freshBatch(b){
   return {nonce:BigInt(nonce).toString()};
  }));
  if(rows[0].nonce!==rows[1].nonce)throw Error('Nonce disagreement');
+ const prior=recovered();if(prior&&(prior.number!==b.number||prior.data!==b.calldata||BigInt(prior.nonce)!==BigInt(rows[0].nonce)))throw Error('Recovered nonce changed. Stop and reconcile wallet activity.');
  return {...tx,nonce:hex(rows[0].nonce)};
 }
 $('register').onclick=async()=>{
- if(busy||!reviewedBatch||reviewedBatch.number!==1||!$('consent').checked||saved())return;
+ if(busy||!reviewedBatch||!$('consent').checked||saved())return;
  const b=reviewedBatch;busy=true;controls();
  try{
   official();if(!navigator.locks?.request)throw Error('Safe browser locking unavailable. Do not bypass.');
@@ -97,14 +102,14 @@ $('register').onclick=async()=>{
    let hash;try{hash=await p.request({method:'eth_sendTransaction',params:[tx]});}catch(e){if(e?.code===4001){localStorage.removeItem(lockKey);throw Error('Rejected in wallet. No new request sent.');}throw Error('Submission uncertain. Check MetaMask history. Do not retry.');}
    if(!/^0x[0-9a-f]{64}$/i.test(hash))throw Error('Submission uncertain. Do not retry.');
    localStorage.setItem(lockKey,JSON.stringify({number:b.number,nonce:tx.nonce,data:b.calldata,hash,state:'submitted'}));
-   $('sendStatus').textContent='Submitted batch 1: '+hash+'. Verify receipt. Do not send twice.';
+   $('sendStatus').textContent='Submitted batch '+b.number+': '+hash+'. Verify receipt. Do not send twice.';
   });
  }catch(e){$('sendStatus').textContent=e.message;}finally{busy=false;reviewedBatch=null;$('consent').checked=false;controls();}
 };
 $('receipt').onclick=async()=>{
  if(busy)return;busy=true;controls();
  try{
-  const x=JSON.parse(saved()||'null');if(!x?.hash)throw Error('No recorded hash. Check wallet history; do not retry.');
+  const x=JSON.parse(saved()||'null');if(!x?.hash)throw Error('No recorded hash. Use Reconcile previous registration after checking wallet history. Do not retry.');if(!bundle||bundle.batches[x.number-1]?.calldata!==x.data)throw Error('Load exact registration package first.');
   const result=await pair(async u=>{
    if(BigInt(await rpc(u,'eth_chainId'))!==8453n)throw Error('Wrong chain');
    const [t,r,f]=await Promise.all([rpc(u,'eth_getTransactionByHash',[x.hash]),rpc(u,'eth_getTransactionReceipt',[x.hash]),rpc(u,'eth_getBlockByNumber',['finalized',false])]);
@@ -113,8 +118,54 @@ $('receipt').onclick=async()=>{
    if((await rpc(u,'eth_getBlockByNumber',[r.blockNumber,false])).hash!==r.blockHash)throw Error('Receipt block mismatch');
    return {block:r.blockNumber,blockHash:r.blockHash};
   });
-  localStorage.setItem(lockKey,JSON.stringify({...x,state:'verified',...result}));
-  await verify();$('sendStatus').textContent='Batch 1 receipt finalized. Shared inventory refreshed. Further batches require separate release.';
+  await navigator.locks.request(lockKey,{ifAvailable:true},async lock=>{if(!lock||JSON.stringify(x)!==saved())throw Error('Registration lock changed.');const {at}=await verify();const b=bundle.batches[x.number-1];const {states}=await batchStates(b,at);if(!states.every(v=>v==='registered'))throw Error('Receipt finalized but batch state does not match; stop.');archiveCompleted(x,{...result,at,method:'receipt-and-state'});});
  }catch(e){$('sendStatus').textContent=e.message;}finally{busy=false;controls();}
 };
+
+function archiveCompleted(x,evidence){
+ localStorage.setItem(lockKey+':completed:'+x.number,JSON.stringify({...x,...evidence,state:'verified'}));
+ localStorage.removeItem(recoveredKey);
+ localStorage.removeItem(lockKey);
+ reviewedBatch=null;$('consent').checked=false;checked=true;
+ if(x.number<32)$('batch').value=String(x.number+1);
+ $('sendStatus').textContent='Batch '+x.number+' verified on finalized Base state. '+(x.number<32?'Review batch '+(x.number+1)+' next.':'Last batch reached; check total inventory.')+' No new transaction sent.';
+}
+$('recoverConsent').onchange=controls;
+$('recover').onclick=async()=>{
+ if(busy||!bundle||!recoverable()||!$('recoverConsent').checked)return;
+ busy=true;reviewedBatch=null;$('consent').checked=false;controls();
+ $('recoverStatus').textContent='Checking original request, finality, wallet and all edition slots…';
+ try{
+  official();if(!navigator.locks?.request)throw Error('Safe browser locking unavailable.');
+  await navigator.locks.request(lockKey,{ifAvailable:true},async lock=>{
+   if(!lock||!recoverable())throw Error('Original request is not recoverable.');
+   const old=saved(),x=JSON.parse(old),b=bundle.batches[x.number-1];
+   if(!b||x.data!==b.calldata)throw Error('Original calldata does not match exact package.');
+   await wallet(window.ethereum);
+   const {at}=await verify();
+   const {states}=await batchStates(b,at);
+   if(states.length!==b.islands.length*2)throw Error('Unexpected edition count.');
+   if(states.every(s=>s==='registered')){
+    const counts=await pair(async u=>Promise.all(['latest','pending','finalized'].map(tag=>rpc(u,'eth_getTransactionCount',[owner,tag]))));
+    if(counts.some(n=>BigInt(n)!==BigInt(counts[0])))throw Error('Wallet nonce unsettled. Stop.');
+    await wallet(window.ethereum);
+    if(saved()!==old||!$('recoverConsent').checked)throw Error('Recovery consent or lock changed.');
+    archiveCompleted(x,{at,method:'finalized-state-only'});
+    $('recoverStatus').textContent='Batch '+b.number+' already registered and verified on both RPCs. Original wallet hash not required for inventory reconciliation. No transaction sent.';return;
+   }
+   if(x.hash||x.state!=='awaiting-wallet'||states.some(s=>s!=='empty'))throw Error('Known hash or conflicting batch state; stop.');
+   const tx=await freshBatch(b);
+   if(BigInt(tx.nonce)!==BigInt(x.nonce))throw Error('Nonce changed. Stop.');
+   const counts=await pair(async u=>Promise.all(['latest','pending','finalized'].map(tag=>rpc(u,'eth_getTransactionCount',[owner,tag]))));
+   if(counts.some(n=>BigInt(n)!==BigInt(x.nonce)))throw Error('Original nonce is no longer unused. Stop.');
+   await wallet(window.ethereum);
+   if(saved()!==old||!$('recoverConsent').checked)throw Error('Recovery consent or lock changed.');
+   localStorage.setItem(recoveredKey,JSON.stringify({...x,state:'recovered',recoveredAt:new Date().toISOString()}));
+   localStorage.removeItem(lockKey);
+   checked=true;
+   $('recoverStatus').textContent='Recovery complete. No transaction sent. Review the same batch again. A new request must use the original nonce. Stop on any wallet security warning.';
+  });
+ }catch(e){$('recoverStatus').textContent=e.message;}finally{busy=false;$('recoverConsent').checked=false;controls();}
+};
+
 controls();
