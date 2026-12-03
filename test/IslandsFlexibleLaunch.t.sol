@@ -99,4 +99,30 @@ contract FlexibleLaunchTest is Test {
   assertEq(pool.funds(2,KEY),1125);assertEq(pool.funds(2,address(alt)),2250);
   uint256 before=alt.balanceOf(ALICE);vm.prank(ALICE);pool.claim(address(alt));assertEq(alt.balanceOf(ALICE)-before,9000);assertEq(pool.claimable(ALICE,KEY),4500);
  }
+ function testFeeTokenCannotDebitOrConsumeEdition() public {
+  setupInventory();MintFeeKey bad=new MintFeeKey();bad.mint(ALICE,100000);
+  vm.prank(CREATOR);nft.configurePayment(address(bad),true,1000,2000,3000);
+  vm.prank(ALICE);bad.approve(address(nft),3000);
+  bytes32 h=metadataHash(1);
+  vm.prank(ALICE);vm.expectRevert();nft.mintWithToken(1,address(bad),3000,h,ALICE);
+  assertEq(bad.balanceOf(ALICE),100000);assertEq(bad.balanceOf(CREATOR),0);assertEq(nft.issuedCount(),0);assertEq(nft.availableInPool(bytes32(0)),4);assertEq(nft.rewardPool().paidPurchases(),0);
+ }
+ function testDisabledTokenCannotStartNewMint() public {
+  setupInventory();vm.prank(CREATOR);nft.configurePayment(address(alt),false,1000,2000,3000);
+  bytes32 h=metadataHash(1);
+  vm.prank(ALICE);vm.expectRevert();nft.mintWithToken(1,address(alt),3000,h,ALICE);
+  vm.prank(ALICE);vm.expectRevert();nft.requestRandomMint{value:FEE}(address(alt),REGION,BOB,2000);
+  assertEq(nft.issuedCount(),0);assertEq(nft.drawCount(),0);assertEq(alt.balanceOf(ALICE),10000000);
+ }
+ function testUnauthorizedBatchAndOwnershipStayIntact() public {
+  IslandsFlexibleLaunchBase.IslandBatch[] memory a=batch(1,1);
+  vm.prank(ALICE);vm.expectRevert();nft.registerIslandBatch(a);
+  vm.prank(ALICE);vm.expectRevert();nft.transferOwnership(ALICE);
+  assertEq(nft.owner(),CREATOR);assertEq(nft.MINT_PROCEEDS_RECIPIENT(),CREATOR);assertEq(nft.availableInPool(bytes32(0)),0);
+ }
+ function testFuzzFlexiblePriceBounds(uint128 amount,uint256 stake) public {
+  vm.assume(amount>=100);vm.prank(CREATOR);nft.configurePayment(KEY,true,amount,amount,amount);
+  uint256 expected=uint256(amount)*(stake>=50?7500:stake>=30?8000:stake>=15?8500:stake>=5?9000:stake>=1?9500:10000)/10000;
+  assertEq(nft.priceForStake(KEY,0,stake),expected);assertEq(nft.priceForStake(KEY,1,stake),expected);assertEq(nft.priceForStake(KEY,2,stake),expected);
+ }
 }

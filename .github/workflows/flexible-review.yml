@@ -1,0 +1,74 @@
+name: Flexible candidate focused review
+on:
+  push:
+    branches:
+      - candidate/flexible-prices-payments-batch
+    paths:
+      - 'contracts/IslandsFlexible*'
+      - 'test/IslandsFlexible*'
+      - 'src/flexible-*'
+      - 'scripts/benchmark-flexible-inventory.py'
+      - 'scripts/scope-reward-slither.py'
+      - '.github/workflows/flexible-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: forge test --match-contract FlexibleLaunchTest --fuzz-runs 4096 -vvv
+      - run: npm ci
+      - run: node --test src/flexible-checkout.test.js
+      - run: npm run prebuild
+      - name: Local-only actual inventory benchmark
+        run: |
+          set -euo pipefail
+          anvil --host 127.0.0.1 --port 8545 --chain-id 8453 --silent > /tmp/anvil-flex.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if cast chain-id --rpc-url http://127.0.0.1:8545; then break; fi
+            sleep 1
+          done
+          python3 scripts/benchmark-flexible-inventory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flexible-inventory-gas
+          path: security-reports/
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: python -m pip install slither-analyzer==0.11.6
+      - run: |
+          mkdir -p security-reports
+          python scripts/scope-reward-slither.py --self-test
+          slither . --json security-reports/unfiltered.json --fail-none
+          python scripts/scope-reward-slither.py security-reports/unfiltered.json security-reports/flexible-scope.json contracts/IslandsFlexibleLaunch.sol
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flexible-slither-scope
+          path: security-reports/

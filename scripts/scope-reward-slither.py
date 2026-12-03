@@ -73,10 +73,10 @@ def classify(root, scope, finding):
         return "unattributed"
     return "outside"
 
-def summarize(root, data):
+def summarize(root, data, entry=ENTRY):
     if data.get("success") is not True or not isinstance(data.get("results", {}).get("detectors"), list):
         raise ValueError("Incomplete Slither analysis")
-    scope = closure(root)
+    scope = closure(root, entry)
     groups = {"candidate": [], "unattributed": [], "outside": []}
     for finding in data["results"]["detectors"]:
         groups[classify(root, scope, finding)].append(finding)
@@ -84,7 +84,7 @@ def summarize(root, data):
               for name, items in groups.items()}
     active = groups["candidate"] + groups["unattributed"]
     blocking = [f for f in active if f.get("impact") not in NONBLOCKING]
-    result = {"scope": ENTRY, "import_closure": sorted(str(p) for p in scope),
+    result = {"scope": entry, "import_closure": sorted(str(p) for p in scope),
               "counts": counts, "blocking_findings": len(blocking),
               "status": "review_required" if blocking else "no_blocking_scoped_detector_findings",
               "deployment_approved": False, "findings": groups}
@@ -92,10 +92,11 @@ def summarize(root, data):
 
 def main():
     root = pathlib.Path(__file__).resolve().parents[1]
-    result = summarize(root, json.loads(pathlib.Path(sys.argv[1]).read_text()))
+    entry = sys.argv[3] if len(sys.argv) > 3 else ENTRY
+    result = summarize(root, json.loads(pathlib.Path(sys.argv[1]).read_text()), entry)
     pathlib.Path(sys.argv[2]).write_text(json.dumps(result, indent=2) + "\n")
     lines = ["## Reward candidate — independent scoped Slither run", "",
-             "Entry: " + ENTRY, "",
+             "Entry: " + entry, "",
              f"Transitive Solidity sources: {len(result['import_closure'])}",
              "Unfiltered analyzer output; unresolved attribution remains in the review scope.",
              "", "| Severity | Candidate | Unattributed (retained) | Outside |",
