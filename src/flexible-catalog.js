@@ -1,5 +1,6 @@
 import {createPublicClient,http,formatUnits,parseAbi,keccak256,stringToHex} from 'viem';
 import {base} from 'viem/chains';
+import {MINT_REGIONS} from './mint-regions.js';
 import {MAINNET_RPC,KEY_ADDRESS,canonicalTokenId} from './launch-config.js';
 import {FLEXIBLE_DEFAULT_KEY,FLEXIBLE_MODES,flexibleDiscountPrice,flexibleAbi} from './flexible-checkout.js';
 import {assertRecoveryDeployment} from './flexible-recovery.js';
@@ -65,6 +66,7 @@ export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAva
   try{const c=await readFlexibleCatalog(client,config);
    const response=await fetch('/launch/region-catalog.json',{cache:'no-store'});if(!response.ok)throw Error('Region catalog unavailable');
    const canonical=validateRegionCatalog(await response.json(),editionIds.length);
+   if(canonical.length!==MINT_REGIONS.length||canonical.some((r,i)=>r.label!==MINT_REGIONS[i]))throw Error('Unexpected expedition pool policy');
    onRegions(canonical);
    const inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});
    onAvailability(inventory);
