@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {keccak256,stringToHex,decodeFunctionData,verifyTypedData} from 'viem';
 import {privateKeyToAccount} from 'viem/accounts';
 import {normalizeFlexibleQuote,buildFlexibleQuote} from '../server/flexible-quote.js';
+import {normalizeRequest,readFlexibleLiveConfig,evaluateRequest} from '../server/stake-verifier.js';
 import {flexibleAbi,flexibleTypedData,encodeFlexibleMint} from './flexible-checkout.js';
 import {CREATOR_ADDRESS,KEY_ADDRESS} from './launch-config.js';
 const collection='0x'+'12'.repeat(20),pool='0x'+'34'.repeat(20),payer='0x'+'56'.repeat(20),token='0x'+'78'.repeat(20);
@@ -35,4 +36,26 @@ test('random quote retains selected payment asset',async()=>{
  const req=normalizeFlexibleQuote({action:'quote',payer,paymentToken:token,mode:'blind'});
  const p=await buildFlexibleQuote({...args,request:req,clients:[client(),client()]});
  assert.equal(p.quote.region,'0x'+'00'.repeat(32));assert.equal(p.price,'750000');
+});
+
+test('live v2 route stays closed by default, on preview, or without security approval',async()=>{
+ const body={action:'flexible-quote',payer,paymentToken:KEY_ADDRESS,mode:'direct',tokenId:'1'};
+ assert.equal(normalizeRequest(body).action,'flexible-quote');
+ assert.equal(normalizeRequest(body).paymentToken.toLowerCase(),KEY_ADDRESS);
+ assert.equal(normalizeRequest({...body,action:'quote'}).action,'quote');
+ assert.throws(()=>normalizeRequest({...body,paymentToken:undefined}));
+ for(const env of [{},{VERCEL_ENV:'preview',ISLANDS_FLEXIBLE_QUOTE_ENABLED:'true',ISLANDS_FLEXIBLE_SECURITY_APPROVED:'true'},{VERCEL_ENV:'production',ISLANDS_FLEXIBLE_QUOTE_ENABLED:'true'}]){
+  await assert.rejects(evaluateRequest(body,env),/closed/);
+ }
+});
+test('v2 configuration requires reviewed deployment, unique token set and dedicated signer',()=>{
+ const deployment={chainId:8453,reviewed:true,...config,assets:[{address:KEY_ADDRESS,codeHash,decimals:18,reviewed:true},...config.assets]};
+ const env={VERCEL_ENV:'production',ISLANDS_FLEXIBLE_QUOTE_ENABLED:'true',ISLANDS_FLEXIBLE_SECURITY_APPROVED:'true',ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify(deployment),ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY:'0x'+'00'.repeat(31)+'01'};
+ assert.equal(readFlexibleLiveConfig(env).signer.address,signer.address);
+ assert.equal(readFlexibleLiveConfig(env).config.assets.length,2);
+ assert.throws(()=>readFlexibleLiveConfig({...env,ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY:undefined,ISLANDS_STAKE_SIGNER_PRIVATE_KEY:env.ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY}),/not configured/);
+ for(const assets of [[],[deployment.assets[1]],[deployment.assets[0],deployment.assets[0]],[{...deployment.assets[0],reviewed:false}],[{...deployment.assets[0],decimals:6}],[{...deployment.assets[0],address:pool}]]){
+  assert.throws(()=>readFlexibleLiveConfig({...env,ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify({...deployment,assets})}));
+ }
+ assert.throws(()=>readFlexibleLiveConfig({...env,ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify({...deployment,reviewed:false})}));
 });
