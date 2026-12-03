@@ -7,14 +7,17 @@ const addr=s=>'0x'+s.slice(-40).toLowerCase();
 const bytes=h=>{if(!/^0x(?:[a-f0-9]{2})+$/i.test(h))throw Error('Malformed hex');return Uint8Array.from(h.slice(2).match(/../g),v=>parseInt(v,16));};
 const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 async function rpc(u,m,p=[]){
- if(!['eth_chainId','eth_getBlockByNumber','eth_getTransactionByHash','eth_getTransactionReceipt','eth_getCode','eth_call','eth_estimateGas','eth_gasPrice'].includes(m))throw Error('Read-only RPC');
+ if(!['eth_chainId','eth_getBlockByNumber','eth_getTransactionByHash','eth_getTransactionReceipt','eth_getCode','eth_call','eth_estimateGas','eth_gasPrice','eth_getBalance','eth_getTransactionCount'].includes(m))throw Error('Read-only RPC');
  const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:p}),signal:AbortSignal.timeout(25000)});
  if(!r.ok)throw Error('RPC unavailable: '+r.status);const j=await r.json();if(j.error||!Object.hasOwn(j,'result'))throw Error(j.error?.message||'Missing result');return j.result;
 }
 const call=(u,a,s,b,args='')=>rpc(u,'eth_call',[{to:a,data:'0x'+s+args},b]);
 const pair=async f=>{const [a,b]=await Promise.all(urls.map(f));if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Independent RPC disagreement');return a;};
-let bundle=null,checked=false,busy=false;
-function controls(){$('check').disabled=busy;$('file').disabled=busy;$('batch').disabled=busy||!bundle;$('simulate').disabled=busy||!bundle||!checked;}
+let bundle=null,checked=false,busy=false,reviewedBatch=null;
+const lockKey='islands:registration:8453:'+collection;
+const saved=()=>localStorage.getItem(lockKey);
+const official=()=>{if(window.location.origin!=='https://islands-kappa.vercel.app')throw Error('Use the official ISLANDS domain.');};
+function controls(){$('check').disabled=busy;$('file').disabled=busy;$('batch').disabled=busy||!bundle;$('simulate').disabled=busy||!bundle||!checked;$('register').disabled=busy||!reviewedBatch||reviewedBatch.number!==1||!$('consent').checked||Boolean(saved());$('receipt').disabled=busy||!saved();}
 async function verify(){
  const tips=await Promise.all(urls.map(async u=>{if(BigInt(await rpc(u,'eth_chainId'))!==8453n)throw Error('Wrong chain');return BigInt((await rpc(u,'eth_getBlockByNumber',['finalized',false])).number);}));
  const common=tips.reduce((a,b)=>a<b?a:b);if(common<block)throw Error('Deployment not finalized yet. Finalized tip: '+common+' / '+block);
@@ -31,6 +34,56 @@ async function verify(){
  return {at,hash:result.blockHash};
 }
 $('check').onclick=async()=>{if(busy)return;busy=true;checked=false;controls();$('status').textContent='Checking both Base RPCs…';try{await verify();checked=true;$('status').textContent='Finalized deployment verified. Mint flags closed. Shared inventory count checked; individual batches must be reviewed separately.';}catch(e){$('status').textContent=e.message;}finally{busy=false;controls();}};
-$('file').onchange=async()=>{bundle=null;controls();try{const f=$('file').files[0];if(!f||f.size>300000)throw Error('Select the original registration JSON or its unchanged TXT copy');const raw=await f.arrayBuffer();if(await sha(raw)!==packageHash)throw Error('Registration package digest mismatch');const data=JSON.parse(new TextDecoder().decode(raw));if(data.sourceCommit!=='239f013df8499a03fdfc32f6370aee867062363b'||data.chainId!==8453||data.collection!==null||data.batches.length!==32)throw Error('Unexpected package');const seen=new Set();for(const [i,b] of data.batches.entries()){const raw=b.calldata.slice(10),n=b.islands.length;if(b.number!==i+1||!b.calldata.startsWith('0x2077c7c7')||await sha(bytes(b.calldata))!==b.sha256||n<1||n>16||raw.length!==128+256*n||BigInt('0x'+raw.slice(0,64))!==32n||BigInt('0x'+raw.slice(64,128))!==BigInt(n))throw Error('Invalid batch');for(let j=0;j<n;j++){const row=raw.slice(128+j*256,128+(j+1)*256),id=b.islands[j];if(!Number.isSafeInteger(id)||id<1||seen.has(id)||BigInt('0x'+row.slice(0,64))!==BigInt(id)||[64,128,192].some(k=>row.slice(k,k+64)===zero))throw Error('Invalid island');seen.add(id);}}if(seen.size!==504)throw Error('Incomplete package');bundle=data;$('batch').replaceChildren(...data.batches.map(b=>{const o=document.createElement('option');o.value=b.number;o.textContent='Batch '+b.number+' · '+b.islands.length+' islands';return o;}));$('packageStatus').textContent='Exact package verified: 32 batches, 504 distinct islands.';}catch(e){$('packageStatus').textContent=e.message;}finally{controls();}};
-$('simulate').onclick=async()=>{if(busy||!bundle||!checked)return;busy=true;controls();$('batchStatus').textContent='Checking selected batch…';try{const {at}=await verify();const b=bundle.batches[Number($('batch').value)-1],data=b.calldata.slice(10);const expected=b.islands.flatMap((id,i)=>{const row=data.slice(128+i*256,128+(i+1)*256);return [0,1].map(s=>({id:BigInt(id)*2n-1n+BigInt(s),region:'0x'+row.slice(64,128),image:row.slice(128+s*64,192+s*64)}));});const states=await pair(async u=>{const result=[];for(let i=0;i<expected.length;i+=4){const rows=await Promise.all(expected.slice(i,i+4).map(async e=>{const ed=await call(u,collection,'279c806e',at,word(e.id));if(!/^0x[0-9a-f]{128}$/i.test(ed))throw Error('Malformed edition result');const [region,eligible]=await Promise.all([call(u,collection,'db8d6a89',at,word(e.id)),call(u,collection,'3449a852',at,word(e.id))]);if(ed.slice(2)===zero+zero&&region==='0x'+zero&&BigInt(eligible)===0n)return 'empty';if(ed.slice(2,66)!==zero&&ed.slice(66).toLowerCase()===e.image&&region.toLowerCase()===e.region&&BigInt(eligible)===1n)return 'registered';return 'conflict';}));result.push(...rows);}return result;});if(states.every(s=>s==='registered')){$('batchStatus').textContent='Batch '+b.number+' already registered. Do not send again.';return;}if(states.some(s=>s!=='empty'))throw Error('Partial or conflicting registration; stop.');const tx={from:owner,to:collection,data:b.calldata,value:'0x0'};const estimates=await Promise.all(urls.map(async u=>{if(await rpc(u,'eth_call',[tx,'latest'])!=='0x')throw Error('Unexpected simulation result');const gas=BigInt(await rpc(u,'eth_estimateGas',[tx])),price=BigInt(await rpc(u,'eth_gasPrice'));return gas*price;}));$('batchStatus').textContent='Batch '+b.number+' · '+b.islands.length+' islands / '+expected.length+' editions · all slots empty · both simulations passed. Execution fee (wei): '+estimates.map(String).join(' / ')+'; L1 fees additional. No transaction sent.';}catch(e){$('batchStatus').textContent=e.message;checked=false;}finally{busy=false;controls();}};
+$('file').onchange=async()=>{bundle=null;reviewedBatch=null;controls();try{const f=$('file').files[0];if(!f||f.size>300000)throw Error('Select the original registration JSON or its unchanged TXT copy');const raw=await f.arrayBuffer();if(await sha(raw)!==packageHash)throw Error('Registration package digest mismatch');const data=JSON.parse(new TextDecoder().decode(raw));if(data.sourceCommit!=='239f013df8499a03fdfc32f6370aee867062363b'||data.chainId!==8453||data.collection!==null||data.batches.length!==32)throw Error('Unexpected package');const seen=new Set();for(const [i,b] of data.batches.entries()){const raw=b.calldata.slice(10),n=b.islands.length;if(b.number!==i+1||!b.calldata.startsWith('0x2077c7c7')||await sha(bytes(b.calldata))!==b.sha256||n<1||n>16||raw.length!==128+256*n||BigInt('0x'+raw.slice(0,64))!==32n||BigInt('0x'+raw.slice(64,128))!==BigInt(n))throw Error('Invalid batch');for(let j=0;j<n;j++){const row=raw.slice(128+j*256,128+(j+1)*256),id=b.islands[j];if(!Number.isSafeInteger(id)||id<1||seen.has(id)||BigInt('0x'+row.slice(0,64))!==BigInt(id)||[64,128,192].some(k=>row.slice(k,k+64)===zero))throw Error('Invalid island');seen.add(id);}}if(seen.size!==504)throw Error('Incomplete package');bundle=data;$('batch').replaceChildren(...data.batches.map(b=>{const o=document.createElement('option');o.value=b.number;o.textContent='Batch '+b.number+' · '+b.islands.length+' islands';return o;}));$('packageStatus').textContent='Exact package verified: 32 batches, 504 distinct islands.';}catch(e){$('packageStatus').textContent=e.message;}finally{controls();}};
+$('simulate').onclick=async()=>{if(busy||!bundle||!checked)return;reviewedBatch=null;busy=true;controls();$('batchStatus').textContent='Checking selected batch…';try{const {at}=await verify();const b=bundle.batches[Number($('batch').value)-1],data=b.calldata.slice(10);const expected=b.islands.flatMap((id,i)=>{const row=data.slice(128+i*256,128+(i+1)*256);return [0,1].map(s=>({id:BigInt(id)*2n-1n+BigInt(s),region:'0x'+row.slice(64,128),image:row.slice(128+s*64,192+s*64)}));});const states=await pair(async u=>{const result=[];for(let i=0;i<expected.length;i+=4){const rows=await Promise.all(expected.slice(i,i+4).map(async e=>{const ed=await call(u,collection,'279c806e',at,word(e.id));if(!/^0x[0-9a-f]{128}$/i.test(ed))throw Error('Malformed edition result');const [region,eligible]=await Promise.all([call(u,collection,'db8d6a89',at,word(e.id)),call(u,collection,'3449a852',at,word(e.id))]);if(ed.slice(2)===zero+zero&&region==='0x'+zero&&BigInt(eligible)===0n)return 'empty';if(ed.slice(2,66)!==zero&&ed.slice(66).toLowerCase()===e.image&&region.toLowerCase()===e.region&&BigInt(eligible)===1n)return 'registered';return 'conflict';}));result.push(...rows);}return result;});if(states.every(s=>s==='registered')){$('batchStatus').textContent='Batch '+b.number+' already registered. Do not send again.';return;}if(states.some(s=>s!=='empty'))throw Error('Partial or conflicting registration; stop.');const tx={from:owner,to:collection,data:b.calldata,value:'0x0'};const estimates=await Promise.all(urls.map(async u=>{if(await rpc(u,'eth_call',[tx,'latest'])!=='0x')throw Error('Unexpected simulation result');const gas=BigInt(await rpc(u,'eth_estimateGas',[tx])),price=BigInt(await rpc(u,'eth_gasPrice'));return gas*price;}));reviewedBatch=b;$('batchStatus').textContent='Batch '+b.number+' · '+b.islands.length+' islands / '+expected.length+' editions · all slots empty · both simulations passed. Execution fee (wei): '+estimates.map(String).join(' / ')+'; L1 fees additional. No transaction sent.';}catch(e){$('batchStatus').textContent=e.message;checked=false;}finally{busy=false;controls();}};
+$('batch').onchange=()=>{reviewedBatch=null;$('consent').checked=false;controls();};
+$('consent').onchange=controls;
+function timeoutRead(provider,method){let timer;return Promise.race([Promise.resolve().then(()=>provider.request({method})),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(method+' timed out. Check wallet.')),10000);})]).finally(()=>clearTimeout(timer));}
+async function wallet(provider){if(!provider?.request)throw Error('Open in MetaMask browser');const [a,c]=await Promise.all([timeoutRead(provider,'eth_accounts'),timeoutRead(provider,'eth_chainId')]);if(a?.[0]?.toLowerCase()!==owner||BigInt(c)!==8453n)throw Error('Connect administrator wallet on Base first.');}
+async function freshBatch(b){
+ await verify();
+ const tx={from:owner,to:collection,data:b.calldata,value:'0x0'};
+ const rows=await Promise.all(urls.map(async u=>{
+  const [o,flags,nonce,pending,balance,gas,price]=await Promise.all([call(u,collection,'8da5cb5b','latest'),Promise.all(['59edce0d','6143fe33','7788338e','0b0f7743'].map(s=>call(u,collection,s,'latest'))),rpc(u,'eth_getTransactionCount',[owner,'latest']),rpc(u,'eth_getTransactionCount',[owner,'pending']),rpc(u,'eth_getBalance',[owner,'latest']),rpc(u,'eth_estimateGas',[tx]),rpc(u,'eth_gasPrice')]);
+  if(addr(o)!==owner||flags.some(x=>BigInt(x)!==0n)||BigInt(nonce)!==BigInt(pending))throw Error('Owner, closed state or pending transaction changed.');
+  if(await rpc(u,'eth_call',[tx,'latest'])!=='0x')throw Error('Simulation did not pass');
+  if(BigInt(balance)<=BigInt(gas)*BigInt(price))throw Error('Insufficient execution fee balance');
+  return {nonce:BigInt(nonce).toString()};
+ }));
+ if(rows[0].nonce!==rows[1].nonce)throw Error('Nonce disagreement');
+ return {...tx,nonce:hex(rows[0].nonce)};
+}
+$('register').onclick=async()=>{
+ if(busy||!reviewedBatch||reviewedBatch.number!==1||!$('consent').checked||saved())return;
+ const b=reviewedBatch;busy=true;controls();
+ try{
+  official();if(!navigator.locks?.request)throw Error('Safe browser locking unavailable. Do not bypass.');
+  await navigator.locks.request(lockKey,{ifAvailable:true},async lock=>{
+   if(!lock||saved())throw Error('Previous registration unresolved.');
+   const p=window.ethereum;await wallet(p);const tx=await freshBatch(b);await wallet(p);
+   if(!$('consent').checked||saved())throw Error('Consent or lock changed');
+   localStorage.setItem(lockKey,JSON.stringify({number:b.number,nonce:tx.nonce,data:b.calldata,state:'awaiting-wallet'}));
+   let hash;try{hash=await p.request({method:'eth_sendTransaction',params:[tx]});}catch(e){if(e?.code===4001){localStorage.removeItem(lockKey);throw Error('Rejected in wallet. No new request sent.');}throw Error('Submission uncertain. Check MetaMask history. Do not retry.');}
+   if(!/^0x[0-9a-f]{64}$/i.test(hash))throw Error('Submission uncertain. Do not retry.');
+   localStorage.setItem(lockKey,JSON.stringify({number:b.number,nonce:tx.nonce,data:b.calldata,hash,state:'submitted'}));
+   $('sendStatus').textContent='Submitted batch 1: '+hash+'. Verify receipt. Do not send twice.';
+  });
+ }catch(e){$('sendStatus').textContent=e.message;}finally{busy=false;reviewedBatch=null;$('consent').checked=false;controls();}
+};
+$('receipt').onclick=async()=>{
+ if(busy)return;busy=true;controls();
+ try{
+  const x=JSON.parse(saved()||'null');if(!x?.hash)throw Error('No recorded hash. Check wallet history; do not retry.');
+  const result=await pair(async u=>{
+   if(BigInt(await rpc(u,'eth_chainId'))!==8453n)throw Error('Wrong chain');
+   const [t,r,f]=await Promise.all([rpc(u,'eth_getTransactionByHash',[x.hash]),rpc(u,'eth_getTransactionReceipt',[x.hash]),rpc(u,'eth_getBlockByNumber',['finalized',false])]);
+   if(!t||!r||!f||BigInt(f.number)<BigInt(r.blockNumber))throw Error('Receipt not finalized yet');
+   if(t.hash.toLowerCase()!==x.hash.toLowerCase()||r.transactionHash.toLowerCase()!==x.hash.toLowerCase()||t.from.toLowerCase()!==owner||t.to.toLowerCase()!==collection||BigInt(t.value)!==0n||BigInt(t.nonce)!==BigInt(x.nonce)||t.input.toLowerCase()!==x.data.toLowerCase()||BigInt(r.status)!==1n)throw Error('Unexpected or failed registration receipt');
+   if((await rpc(u,'eth_getBlockByNumber',[r.blockNumber,false])).hash!==r.blockHash)throw Error('Receipt block mismatch');
+   return {block:r.blockNumber,blockHash:r.blockHash};
+  });
+  localStorage.setItem(lockKey,JSON.stringify({...x,state:'verified',...result}));
+  await verify();$('sendStatus').textContent='Batch 1 receipt finalized. Shared inventory refreshed. Further batches require separate release.';
+ }catch(e){$('sendStatus').textContent=e.message;}finally{busy=false;controls();}
+};
 controls();
