@@ -8,7 +8,7 @@ const addr=v=>typeof v==='string'&&isAddress(v)&&!same(v,zeroAddress);
 const hash=v=>typeof v==='string'&&/^0x[0-9a-f]{64}$/i.test(v)&&!/^0x0+$/.test(v);
 const uint=v=>{if(typeof v!=='string'||!/^\d{1,78}$/.test(v)||BigInt(v)>=2n**256n)throw Error('Invalid quote integer');return BigInt(v);};
 export const flexibleTokenAbi=parseAbi(['function decimals() view returns (uint8)','function balanceOf(address) view returns (uint256)','function allowance(address,address) view returns (uint256)','function approve(address,uint256) returns (bool)']);
-const poolAbi=parseAbi(['function collection() view returns (address)','function creator() view returns (address)','function contribution(uint256) pure returns (uint256)']);
+const poolAbi=parseAbi(['function collection() view returns (address)','function creator() view returns (address)','function contribution(uint256) view returns (uint256)']);
 export function flexibleBrowserConfig(env={}){
  if(env.VITE_ISLANDS_RELEASE_MODE!=='live'||env.VITE_ISLANDS_FLEXIBLE_REVIEW_ENABLED!=='true'||env.VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='true'||env.VITE_ISLANDS_KEY_CHECKOUT_ENABLED==='true')return null;
  try{
@@ -31,7 +31,7 @@ export async function readFlexibleSnapshot(client,{config,account,selection,paym
  }
  const [owner,creator,key,pool,enabled,pc,po,share,decimals,payment,verifier,version,nonce,balance,allowance,basePrice]=await Promise.all([
  cr('owner'),cr('CREATOR'),cr('KEY'),cr('rewardPool'),cr('keyMintEnabled'),pr('collection'),pr('creator'),pr('contribution',[100n]),tr('decimals'),cr('payments',[asset.address]),cr('discountVerifier'),cr('verifierVersion'),cr('quoteNonces',[account]),tr('balanceOf',[account]),tr('allowance',[account,config.collection]),cr('priceForStake',[asset.address,FLEXIBLE_MODES[selection.mode],0n])]);
- if(!same(owner,CREATOR_ADDRESS)||!same(creator,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||!same(pool,config.pool)||!same(pc,config.collection)||!same(po,CREATOR_ADDRESS)||share!==15n||decimals!==asset.decimals||payment[0]!==true||basePrice!==payment[FLEXIBLE_MODES[selection.mode]+1]||basePrice<100n||basePrice>=2n**128n)throw Error('Payment or reward configuration mismatch');
+ if(!same(owner,CREATOR_ADDRESS)||!same(creator,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||!same(pool,config.pool)||!same(pc,config.collection)||!same(po,CREATOR_ADDRESS)||(typeof share!=='bigint'||share<0n||share>100n)||decimals!==asset.decimals||payment[0]!==true||basePrice!==payment[FLEXIBLE_MODES[selection.mode]+1]||basePrice<100n||basePrice>=2n**128n)throw Error('Payment or reward configuration mismatch');
  if(enabled!==true)throw Error('Mint is closed');
  let metadataHash,fee=0n;
  if(selection.mode==='direct'){
