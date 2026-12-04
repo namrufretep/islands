@@ -29,3 +29,11 @@ test('failed pagination and conflicting types fail closed',async()=>{await asser
 test('stake batches use one multicall per provider, reject incomplete or malformed results',async()=>{let calls=0;const good=client(30n,{multicall:async({contracts,blockNumber,allowFailure,batchSize})=>{calls++;assert.equal(blockNumber,1000n);assert.equal(allowFailure,false);assert.equal(batchSize,0);assert.deepEqual(contracts.map(c=>c.args[0]),marketIds);return [[5n,0n,0n,0n,0n],[10n,0n,0n,0n,0n],[15n,0n,0n,0n,0n]];}});assert.equal((await verifiedStake([good,good],cfg,payer,{marketIds,now:1010n})).stakedKeys,30n);assert.equal(calls,2);await assert.rejects(readStakeBatch({multicall:async()=>[]},cfg,marketIds,payer,1000n));await assert.rejects(readStakeBatch({multicall:async()=>[[1n,2n,0n,0n,0n]]},cfg,[163n],payer,1000n));});
 
 test('quote signing rejects missing or changed collection runtime hash',async()=>{const clients=[client(),client()],stake=await verifiedStake(clients,cfg,payer,{marketIds,now:1010n});const request=normalizeRequest({action:'quote',payer,mode:'blind'});const args={clients,collection,signer,request,stake,now:1010n};await assert.rejects(buildQuote(args),/runtime hash required/);await assert.rejects(buildQuote({...args,collectionCodeHash:keccak256('0x6001')}),/runtime code mismatch/);});
+
+test('owner stake configuration pins the actual proxy and implementation without marking reviewed',async()=>{
+ const {OWNER_STAKE_PIN}=await import('./flexible-owner-release.js');
+ const own={...env,ISLANDS_STAKE_SOURCE_JSON:JSON.stringify(OWNER_STAKE_PIN)};
+ assert.throws(()=>readConfig(own));
+ assert.equal(readConfig(own,{ownerMode:true}).implementation.toLowerCase(),OWNER_STAKE_PIN.implementation);
+ for(const edit of [{reviewed:true},{implementation:contract},{codeHash:keccak256(code)},{tokenId:'163'}])assert.throws(()=>readConfig({...own,ISLANDS_STAKE_SOURCE_JSON:JSON.stringify({...OWNER_STAKE_PIN,...edit})},{ownerMode:true}));
+});
