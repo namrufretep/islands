@@ -1,0 +1,33 @@
+name: Deployed royalty verification
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['test/IslandsDeployedRoyalty.t.sol','.github/workflows/deployed-royalty.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  royalty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - name: Pinned actual deployed runtime, 4096 quotient and remainder trials
+        env:
+          ISLANDS_BASE_FORK_URL: https://base.publicnode.com
+        run: |
+          set -euo pipefail
+          forge test --match-contract '^IslandsDeployedRoyaltyTest$' --fuzz-runs 4096 -vvv | tee royalty.log
+          grep -E 'Suite result: ok\. 3 passed; 0 failed; 0 skipped;' royalty.log
+          grep -E 'testFuzzConstructedQuotientAndRemainder.*runs: 4096' royalty.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deployed-royalty-verification
+          path: royalty.log

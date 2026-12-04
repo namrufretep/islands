@@ -15,17 +15,19 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   return;
  }
  const select=container.querySelector('select'),full=container.querySelector('input'),button=container.querySelector('button'),status=container.querySelector('[role=status]');
+ const directOnly=config.ownerDirectOnly===true,canCheckout=config.transactions||config.checkoutTransactions;
+ if(directOnly){full.checked=true;full.disabled=true;}
  for(const a of config.assets){const option=document.createElement('option');option.value=a.address;option.textContent=a.label;select.append(option);}
  const submit=container.querySelector('[data-submit]'),txLink=container.querySelector('[data-tx]');
  let sequence=0,reviewed=null,busy=false;
  const invalidate=()=>{sequence++;reviewed=null;submit.hidden=true;status.textContent='Review a fresh price.';};
  const showHash=hash=>{txLink.href='https://basescan.org/tx/'+hash;txLink.hidden=false;};
- const lock=value=>{busy=value;button.disabled=select.disabled=full.disabled=submit.disabled=value;};
+ const lock=value=>{busy=value;button.disabled=select.disabled=submit.disabled=value;full.disabled=value||directOnly;};
  select.onchange=full.onchange=invalidate;
  button.onclick=async()=>{
   if(busy)return;invalidate();
   const wallet=getWallet();if(!wallet.provider||!wallet.address){onConnect?.();return;}
-  const ticket=++sequence,selectionInput=getSelection(),paymentToken=select.value,useFull=full.checked;
+  const ticket=++sequence,selectionInput=getSelection(),paymentToken=select.value,useFull=directOnly||full.checked;
   lock(true);status.textContent='Reading Base…';
   try{
    const selection=normalizeSelection(selectionInput);
@@ -40,7 +42,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
    const p=planFlexibleCheckout(s,signed);
    if(ticket!==sequence||getWallet().address?.toLowerCase()!==wallet.address.toLowerCase()||getWallet().provider!==wallet.provider||JSON.stringify(getSelection())!==JSON.stringify(selectionInput))throw Error('Selection or wallet changed. Review again.');
    status.textContent=flexibleReviewText(s,p,signed)+' Next step: '+({mint:'exact allowance already present; review mint',approve:'approve exact amount',reset:'reset previous nonmatching allowance to zero'}[p.action])+'.';
-   if(config.transactions){
+   if(canCheckout){
     const pending=localStorage.getItem(flexiblePendingKey(config.collection,wallet.address));
     if(pending){const record=JSON.parse(pending);if(/^0x[0-9a-f]{64}$/i.test(record.hash||''))showHash(record.hash);throw Error('Previous transaction unresolved. Check wallet and BaseScan before retrying.');}
     reviewed={wallet,selection,selectionInput,paymentToken,useFull,p,payload,reviewedAt:Date.now()};submit.textContent=({mint:'Confirm mint in wallet',approve:'Approve exact amount',reset:'Reset allowance to zero'}[p.action]);submit.hidden=false;
@@ -48,9 +50,9 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   }catch(e){if(ticket===sequence)status.textContent=e.shortMessage||e.message||'Checkout unavailable.';}
   finally{lock(false);}
  };
- if(config.transactions)container.querySelector('p').textContent='Review exact price, token and network fees. A separate wallet confirmation is required for every transaction.';
+ if(canCheckout)container.querySelector('p').textContent=directOnly?'Initial owner-operated release, no external audit. Destination only, full price in $KEY. Random mint and staking discounts remain closed. Confirm each transaction separately.':'Review exact price, token and network fees. A separate wallet confirmation is required for every transaction.';
  submit.onclick=async()=>{
-  if(busy||!reviewed||!config.transactions)return;
+  if(busy||!reviewed||!canCheckout)return;
   const r=reviewed;invalidate();lock(true);
   try{
    const context=()=>{if(Date.now()-r.reviewedAt>90000||select.value!==r.paymentToken||full.checked!==r.useFull||JSON.stringify(getSelection())!==JSON.stringify(r.selectionInput))throw Error('Selection or price review expired. Review again.');};

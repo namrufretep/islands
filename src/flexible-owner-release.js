@@ -1,5 +1,5 @@
 // Exact owner-operated read-only launch candidate, not an external audit.
-// No owner-mode path here authorizes transactions or signing of mint quotes.
+// Owner direct checkout is explicitly unaudited; quote signing and recovery stay closed.
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 export const OWNER_RELEASE_PIN=Object.freeze({
  chainId:8453,collection:'0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f',
@@ -18,4 +18,13 @@ export function ownerReadOnlyConfig(raw){
  const x=raw.assets[0];
  if(x?.reviewed!==false||!same(x.address,p.asset.address)||!same(x.codeHash,p.asset.codeHash)||x.decimals!==p.asset.decimals||x.label!==p.asset.label)return null;
  return {chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,authorization:'owner-operated-read-only',externalAudit:false,transactions:false};
+}
+
+export const OWNER_DIRECT_EVIDENCE='closed-47398288391/fork-47378830456/royalty-47409332010';
+export function ownerDirectConfig(raw){
+ const a=raw?.ownerAuthorization;
+ if(a?.stage!=='direct-only'||a.evidence!==OWNER_DIRECT_EVIDENCE)return null;
+ const c=ownerReadOnlyConfig({...raw,ownerAuthorization:{...a,stage:'read-only',evidence:OWNER_RELEASE_PIN.evidence}});
+ if(!c)return null;
+ return {...c,authorization:'owner-operated-direct-only',ownerDirectOnly:true,checkoutTransactions:true,transactions:false};
 }

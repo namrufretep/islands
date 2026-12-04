@@ -48,14 +48,17 @@ for(let i=0;i<slots.length;i+=16){
 const tiers=[0n,1n,5n,15n,30n,50n],prices=[];
 for(let mode=0;mode<3;mode++){const basePrice=payment[mode+1];const row=await pair(c=>c.multicall({contracts:tiers.map(n=>({address:collection,abi:flexibleAbi,functionName:'priceForStake',args:[key,mode,n]})),allowFailure:false,batchSize:0,blockNumber:at}));assert(row.every((p,i)=>p===flexibleDiscountPrice(basePrice,tiers[i])),'Discount mismatch');prices.push(row);}
 // Exercise the real browser snapshot path with the non-owner signer as a read-only
-// account. A closed contract must reject every mint mode before any plan is built.
+// account. Pin the browser-path rehearsal to the same common finalized block;
+// live latest-head availability is not demonstrated by this test. A closed contract
+// must reject every mint mode before any plan is built.
 const zeroRegion='0x'+'00'.repeat(32);
 const example=slots[0];
 const selections=[{mode:'blind',region:zeroRegion},{mode:'regional',region:keccak256(stringToHex('Europe'))},{mode:'direct',tokenId:example.id,editionId:example.editionId}];
 const closedChecks=[];
 for(const selection of selections){
  for(const [index,client] of clients.entries()){
-  let rejected=false;try{await readFlexibleSnapshot(client,{config,account:signer,selection,paymentToken:key});}catch(e){if(e.message!=='Mint is closed')throw e;rejected=true;}
+  const pinnedClient={getChainId:()=>client.getChainId(),getBlock:(args={})=>client.getBlock({...args,blockNumber:args.blockNumber??at}),getBytecode:args=>client.getBytecode(args),readContract:args=>client.readContract(args)};
+  let rejected=false;try{await readFlexibleSnapshot(pinnedClient,{config,account:signer,selection,paymentToken:key});}catch(e){if(e.message!=='Mint is closed')throw e;rejected=true;}
   assert(rejected,'Browser did not reject closed '+selection.mode);
   // No value or signed customer quote is used. Closed guard must revert before settlement.
   const unsigned=encodeFlexibleMint({mode:selection.mode,paymentToken:key,recipient:signer,price:payment[selection.mode==='blind'?1:selection.mode==='regional'?2:3],tokenId:selection.tokenId,metadataHash:selection.mode==='direct'?example.metadata:undefined,region:selection.region,entropyFee:0n});

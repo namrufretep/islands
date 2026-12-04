@@ -29,7 +29,8 @@ export function verifyFlexibleReceipt(receipt,s,p){
 }
 // Requires a user click; no silent submission. Persistent lock is retained for uncertain results.
 export async function executeFlexiblePlan({client,config,wallet,getWallet,selection,paymentToken,reviewed,payload,storage,locks,onStatus=()=>{},onHash=()=>{}}){
- if(!config?.transactions||!locks?.request||!storage)throw Error('Transaction mode or safe browser locking unavailable');
+ if(config?.ownerDirectOnly&&(selection?.mode!=='direct'||payload))throw Error('Initial release only permits full-price direct mint');
+ if(!(config?.transactions||config?.checkoutTransactions)||!locks?.request||!storage)throw Error('Transaction mode or safe browser locking unavailable');
  const key=flexiblePendingKey(config.collection,wallet.address);
  return locks.request(key,{ifAvailable:true},async lock=>{
   if(!lock||storage.getItem(key))throw Error('Previous transaction unresolved. Check wallet and BaseScan before retrying.');

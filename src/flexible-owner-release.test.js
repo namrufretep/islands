@@ -17,3 +17,17 @@ test('public stage, fake audit, altered runtime or additional currency rejected'
   assert.equal(ownerReadOnlyConfig(r),null);assert.equal(flexibleBrowserConfig({...env,VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify(r)}),null);
  }
 });
+
+test('direct-only owner authorization requires exact evidence and separate opt-in, never marks audit or recovery approved',async()=>{
+ const {OWNER_DIRECT_EVIDENCE}=await import('./flexible-owner-release.js');
+ const r={...raw,ownerAuthorization:{...raw.ownerAuthorization,stage:'direct-only',evidence:OWNER_DIRECT_EVIDENCE}};
+ const live={...env,VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify(r),VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED:'true'};
+ const c=flexibleBrowserConfig(live);assert.equal(c.authorization,'owner-operated-direct-only');assert.equal(c.checkoutTransactions,true);assert.equal(c.transactions,false);assert.equal(c.reviewed,false);assert.equal(c.externalAudit,false);assert.equal(c.assets[0].reviewed,false);
+ for(const [k,val] of [['VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED','false'],['VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED','false'],['VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED','true'],['VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED','true'],['VITE_ISLANDS_KEY_CHECKOUT_ENABLED','true']])assert.equal(flexibleBrowserConfig({...live,[k]:val}),null);
+ for(const changed of [{...r,reviewed:true},{...r,ownerAuthorization:{...r.ownerAuthorization,evidence:'bad'}},{...r,assets:[...r.assets,...r.assets]}])assert.equal(flexibleBrowserConfig({...live,VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify(changed)}),null);
+ const {readFlexibleSnapshot}=await import('./flexible-browser-checkout.js');
+ const {executeFlexiblePlan}=await import('./flexible-transactions.js');
+ await assert.rejects(readFlexibleSnapshot(null,{config:c,account:'0x0000000000000000000000000000000000000123',selection:{mode:'blind'},paymentToken:p.asset.address}),/Only Destination/);
+ await assert.rejects(executeFlexiblePlan({config:c,selection:{mode:'regional'}}),/full-price direct mint/);
+ await assert.rejects(executeFlexiblePlan({config:c,selection:{mode:'direct'},payload:{}}),/full-price direct mint/);
+});
