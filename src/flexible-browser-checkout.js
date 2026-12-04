@@ -16,8 +16,11 @@ export function flexibleBrowserConfig(env={}){
   const c=JSON.parse(env.VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON||'null');
   if(c?.ownerAuthorization){
    if(env.VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='false'||env.VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED!=='false'||env.VITE_ISLANDS_KEY_CHECKOUT_ENABLED!=='false')return null;
-   if(c.ownerAuthorization.stage==='all-modes')return env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED==='true'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED==='false'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED==='true'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_RECOVERY_ENABLED==='true'?ownerAllModesConfig(c):null;
-   if(env.VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED==='true'||env.VITE_ISLANDS_FLEXIBLE_OWNER_RECOVERY_ENABLED==='true')return null;
+   if(c.ownerAuthorization.stage==='all-modes'){
+    const owner=env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED==='true'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED==='false'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED==='true'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_RECOVERY_ENABLED==='true'?ownerAllModesConfig(c):null;
+    return owner?{...owner,ownerQuotes:env.VITE_ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED==='true'}:null;
+   }
+   if(env.VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED==='true'||env.VITE_ISLANDS_FLEXIBLE_OWNER_RECOVERY_ENABLED==='true'||env.VITE_ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED==='true')return null;
    if(c.ownerAuthorization.stage==='direct-only')return env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED==='true'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED==='true'?ownerDirectConfig(c):null;
    if(env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED!=='false'||env.VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED==='true')return null;
    return ownerReadOnlyConfig(c);
