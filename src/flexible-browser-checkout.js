@@ -33,7 +33,9 @@ export function flexibleBrowserConfig(env={}){
  }catch{return null;}
 }
 export async function readFlexibleSnapshot(client,{config,account,selection,paymentToken}){
- if(!addr(account)||same(account,CREATOR_ADDRESS)||same(account,config.collection)||same(account,config.pool)||!Object.hasOwn(FLEXIBLE_MODES,selection.mode))throw Error('Invalid purchase selection');
+ if(!addr(account))throw Error('Connect a valid purchase wallet');
+ if(same(account,CREATOR_ADDRESS))throw Error('The creator payout wallet cannot buy its own islands. Connect a different wallet to purchase.');
+ if(same(account,config.collection)||same(account,config.pool)||!Object.hasOwn(FLEXIBLE_MODES,selection.mode))throw Error('Invalid purchase selection');
  if(config.ownerDirectOnly&&selection.mode!=='direct')throw Error('Only Destination direct mint is enabled in the initial release');
  const asset=config.assets.find(a=>same(a.address,paymentToken));if(!asset)throw Error('Unknown payment asset');
  if(await client.getChainId()!==8453)throw Error('Wrong chain');
