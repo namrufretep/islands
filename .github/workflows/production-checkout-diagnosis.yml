@@ -22,6 +22,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
+          import {parseAst} from 'rollup/parseAst';
           import {flexibleBrowserConfig} from './src/flexible-browser-checkout.js';
           const origin='https://islands-kappa.vercel.app';
           async function get(path){
@@ -33,11 +34,26 @@ jobs:
           const js=(await Promise.all(scripts.map(get))).join('\n');
           const expected={VITE_ISLANDS_RELEASE_MODE:'live',VITE_ISLANDS_FLEXIBLE_REVIEW_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED:'false',VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED:'false',VITE_ISLANDS_KEY_CHECKOUT_ENABLED:'false',VITE_ISLANDS_RECOVERY_ENABLED:'false',VITE_ISLANDS_OWNER_TIPS_ENABLED:'false'};
           const cfg='VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON',env={};
-          for(const k of [...Object.keys(expected),cfg]){
-            const pattern=new RegExp('(?:["\u0027]?)'+k+'(?:["\u0027]?)\\s*:\\s*("(?:\\\\.|[^"\\\\])*")','g');
-            const matches=[...js.matchAll(pattern)].map(m=>m[1]);
-            if(matches.length){try{env[k]=JSON.parse(matches[0]);}catch{}}
+          const keys=new Set([...Object.keys(expected),cfg]),found=[];
+          function walk(node){
+            if(!node||typeof node!=='object')return;
+            if(Array.isArray(node)){for(const n of node)walk(n);return;}
+            if(node.type==='ObjectExpression'){
+              const candidate={};
+              for(const p of node.properties){
+                if(p.type!=='Property')continue;
+                const k=p.key?.name??p.key?.value;
+                if(!keys.has(k))continue;
+                if(p.value?.type==='Literal'&&typeof p.value.value==='string')candidate[k]=p.value.value;
+                if(p.value?.type==='TemplateLiteral'&&p.value.expressions.length===0)candidate[k]=p.value.quasis[0].value.cooked;
+              }
+              if(Object.keys(candidate).length)found.push(candidate);
+            }
+            for(const v of Object.values(node))if(v&&typeof v==='object')walk(v);
           }
+          for(const script of scripts)walk(parseAst(await get(script)));
+          found.sort((a,b)=>Object.keys(b).length-Object.keys(a).length);
+          if(found.length)Object.assign(env,found[0]);
           const state=Object.fromEntries(Object.entries(expected).map(([k,v])=>[k,env[k]===undefined?'missing_or_inlined':env[k]===v?'matches':'different']));
           let jsonStatus='missing_or_inlined';if(env[cfg]!==undefined){try{const x=JSON.parse(env[cfg]);jsonStatus=x?.ownerAuthorization?.stage==='direct-only'?'direct-only':'wrong_stage';}catch{jsonStatus='invalid_json';}}
           const config=flexibleBrowserConfig(env);
