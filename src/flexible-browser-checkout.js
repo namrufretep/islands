@@ -2,6 +2,7 @@ import {isAddress,zeroAddress,keccak256,stringToHex,parseAbi,encodeFunctionData,
 import {CREATOR_ADDRESS,KEY_ADDRESS} from './launch-config.js';
 import {flexibleAbi,FLEXIBLE_MODES,flexibleTypedData,flexibleDiscountPrice,encodeFlexibleMint} from './flexible-checkout.js';
 import {allowanceAction} from './key-checkout.js';
+import {ownerReadOnlyConfig} from './flexible-owner-release.js';
 
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const addr=v=>typeof v==='string'&&isAddress(v)&&!same(v,zeroAddress);
@@ -10,9 +11,14 @@ const uint=v=>{if(typeof v!=='string'||!/^\d{1,78}$/.test(v)||BigInt(v)>=2n**256
 export const flexibleTokenAbi=parseAbi(['function decimals() view returns (uint8)','function balanceOf(address) view returns (uint256)','function allowance(address,address) view returns (uint256)','function approve(address,uint256) returns (bool)']);
 const poolAbi=parseAbi(['function collection() view returns (address)','function creator() view returns (address)','function contribution(uint256) view returns (uint256)']);
 export function flexibleBrowserConfig(env={}){
- if(env.VITE_ISLANDS_RELEASE_MODE!=='live'||env.VITE_ISLANDS_FLEXIBLE_REVIEW_ENABLED!=='true'||env.VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='true'||env.VITE_ISLANDS_KEY_CHECKOUT_ENABLED==='true')return null;
+ if(env.VITE_ISLANDS_RELEASE_MODE!=='live'||env.VITE_ISLANDS_FLEXIBLE_REVIEW_ENABLED!=='true'||env.VITE_ISLANDS_KEY_CHECKOUT_ENABLED==='true')return null;
  try{
   const c=JSON.parse(env.VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON||'null');
+  if(c?.ownerAuthorization){
+   if(env.VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='false'||env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED!=='false'||env.VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED!=='false')return null;
+   return ownerReadOnlyConfig(c);
+  }
+  if(env.VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='true')return null;
   if(!c||c.chainId!==8453||c.reviewed!==true||!addr(c.collection)||!addr(c.pool)||same(c.collection,c.pool)||[c.collection,c.pool].some(a=>same(a,CREATOR_ADDRESS)||same(a,KEY_ADDRESS))||!hash(c.collectionCodeHash)||!hash(c.poolCodeHash)||!Array.isArray(c.assets)||c.assets.length<1||c.assets.length>3)return null;
   if(c.assets.some(a=>!addr(a.address)||same(a.address,c.collection)||same(a.address,c.pool)||!hash(a.codeHash)||a.reviewed!==true||!Number.isInteger(a.decimals)||a.decimals<0||a.decimals>36||typeof a.label!=='string'||!/^[A-Za-z0-9$._-]{1,16}$/.test(a.label)))return null;
   if(new Set(c.assets.map(a=>a.address.toLowerCase())).size!==c.assets.length||!c.assets.some(a=>same(a.address,KEY_ADDRESS)&&a.decimals===18&&a.label==='$KEY')||new Set(c.assets.map(a=>a.label.toLowerCase())).size!==c.assets.length)return null;

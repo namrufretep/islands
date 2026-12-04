@@ -1,0 +1,21 @@
+// Exact owner-operated read-only launch candidate, not an external audit.
+// No owner-mode path here authorizes transactions or signing of mint quotes.
+const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
+export const OWNER_RELEASE_PIN=Object.freeze({
+ chainId:8453,collection:'0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f',
+ pool:'0x0f9cc51fe4d2196be5be4268a2f9bef55c3cc3ab',
+ collectionCodeHash:'0xfd899dc024f83edb8a568f9ae85fa9202bf7a5fa8789837d4a7892c715265b45',
+ poolCodeHash:'0xca9b18fa660d9f8ac46b39f683ed3a0b7ca92bfa56a9c23f6014fba719795c05',
+ asset:Object.freeze({address:'0xb0ca1e094a1779018b194ac6151ece8d6f05db07',codeHash:'0xba51b1b04be09239826773340c718adef2daa97c73c1f4b6d358a8e0ce69190d',decimals:18,label:'$KEY'}),
+ signer:'0x74276eeeb92f1bc63f3ae7289e4041c61ba781b4',
+ evidence:'closed-47368149354/fork-47378830456'
+});
+export function ownerReadOnlyConfig(raw){
+ const p=OWNER_RELEASE_PIN,a=raw?.ownerAuthorization;
+ if(!raw||raw.chainId!==p.chainId||raw.reviewed!==false||a?.mode!=='owner-operated-v1'||a.stage!=='read-only'||a.externalAudit!==false||a.evidence!==p.evidence)return null;
+ if(!['collection','pool','collectionCodeHash','poolCodeHash'].every(k=>same(raw[k],p[k])))return null;
+ if(!Array.isArray(raw.assets)||raw.assets.length!==1)return null;
+ const x=raw.assets[0];
+ if(x?.reviewed!==false||!same(x.address,p.asset.address)||!same(x.codeHash,p.asset.codeHash)||x.decimals!==p.asset.decimals||x.label!==p.asset.label)return null;
+ return {chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,authorization:'owner-operated-read-only',externalAudit:false,transactions:false};
+}

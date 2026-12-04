@@ -10,6 +10,10 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
  const client=createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})});
  container.hidden=false;
  container.innerHTML='<h3>Flexible mint · checkout review</h3><p>Read-only review. No wallet approval or payment will be requested.</p><label>Payment asset <select aria-label="Payment asset"></select></label><label><input type="checkbox"> Use full price instead of a staking quote</label><button type="button" class="outline">Review exact price</button><button type="button" class="primary" data-submit hidden>Confirm in wallet</button><a data-tx hidden target="_blank" rel="noopener noreferrer">View Base transaction</a><p role="status" aria-live="polite"></p>';
+ if(config.authorization==='owner-operated-read-only'){
+  container.innerHTML='<h3>Flexible mint · production verification</h3><p>Owner-operated release preparation. No external audit. Mint and discount signing are not enabled. The live catalog below reads the verified deployed contract; no payments or wallet approvals are requested.</p>';
+  return;
+ }
  const select=container.querySelector('select'),full=container.querySelector('input'),button=container.querySelector('button'),status=container.querySelector('[role=status]');
  for(const a of config.assets){const option=document.createElement('option');option.value=a.address;option.textContent=a.label;select.append(option);}
  const submit=container.querySelector('[data-submit]'),txLink=container.querySelector('[data-tx]');
