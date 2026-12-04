@@ -1,14 +1,16 @@
 """Read-only registration nonce recovery. Never signs or sends transactions."""
-import json,urllib.request,time,hashlib,pathlib,concurrent.futures
+import json,urllib.request,time,hashlib,pathlib,concurrent.futures,subprocess
 OWNER="0xfc5708cb64604dcf6f62de5d63a051ed577e10c1"
 COLLECTION="0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f"
-NONCE=18395
-START=65648544
+POOL="0x0f9cc51fe4d2196be5be4268a2f9bef55c3cc3ab"
+KEY="0xb0ca1e094a1779018b194ac6151ece8d6f05db07"
+RUNTIME="de6dd487ee7bfe84578e8b3a387f67becde622b32dfefaead169db593053fd82"
+KEY_RUNTIME="de24eafdaa96bf9450651033c1382046da9d0b9c22df304cc01a0ff495b804fb"
 raw=pathlib.Path("unsigned-package/registration-batches.json").read_bytes()
 assert hashlib.sha256(raw).hexdigest()=="80311fc05c10faa8075dabb0604ae82bd7a34c299c18c542f7f6dadec3a0a21a"
-data=json.loads(raw)["batches"][25]["calldata"].lower()
+
 def rpc(u,m,p=[]):
-    assert m in {"eth_chainId","eth_getTransactionCount","eth_getBlockByNumber","eth_getTransactionReceipt","eth_call","eth_getBalance","eth_estimateGas","eth_gasPrice","eth_getLogs"}
+    assert m in {"eth_chainId","eth_getTransactionCount","eth_getBlockByNumber","eth_getTransactionReceipt","eth_call","eth_getBalance","eth_estimateGas","eth_gasPrice","eth_getLogs","eth_getCode"}
     for attempt in range(4):
         time.sleep(.35)
         req=urllib.request.Request(u,json.dumps({"jsonrpc":"2.0","id":1,"method":m,"params":p}).encode(),{"Content-Type":"application/json","Accept":"application/json","User-Agent":"ISLANDS-ReadOnly-Review/1.0"})
@@ -70,6 +72,37 @@ def check(u):
     result["closedState"]={}
     for name,selector in [("owner","8da5cb5b"),("keyMintEnabled","59edce0d"),("randomMintEnabled","6143fe33"),("pendingDraws","7788338e"),("issuedCount","0b0f7743")]:
         result["closedState"][name]=rpc(u,"eth_call",[{"to":COLLECTION,"data":"0x"+selector},"latest"])
+    # Read actual deployed configuration, without signing or submitting anything.
+    at=hex(tips["finalized"])
+    def cast(*args):
+        return subprocess.check_output(["cast",*args],text=True).strip().lower()
+    def read(address,s,args=""):
+        return rpc(u,"eth_call",[{"to":address,"data":cast("sig",s)+args},at])
+    def address(v):
+        assert len(v)==66
+        return "0x"+v[-40:]
+    def number(v):return int(v,16)
+    code={}
+    for label,addr in [("collection",COLLECTION),("pool",POOL),("key",KEY)]:
+        runtime=rpc(u,"eth_getCode",[addr,at]);assert runtime!="0x"
+        code[label]={"address":addr,"sha256":hashlib.sha256(bytes.fromhex(runtime[2:])).hexdigest(),"keccak256":cast("keccak",runtime)}
+    assert code["collection"]["sha256"]==RUNTIME
+    assert code["key"]["sha256"]==KEY_RUNTIME
+    assert address(read(COLLECTION,"owner()"))==OWNER and address(read(COLLECTION,"CREATOR()"))==OWNER
+    assert address(read(COLLECTION,"KEY()"))==KEY and address(read(COLLECTION,"rewardPool()"))==POOL
+    assert address(read(POOL,"collection()"))==COLLECTION and address(read(POOL,"creator()"))==OWNER
+    decimals=number(read(KEY,"decimals()"));assert decimals==18
+    payment=read(COLLECTION,"payments(address)",KEY[2:].rjust(64,"0"))[2:]
+    assert len(payment)==256
+    enabled,discovery,expedition,destination=[int(payment[i:i+64],16) for i in range(0,256,64)]
+    assert enabled in [0,1]
+    roundid=number(read(POOL,"openRound()"))
+    policy=read(POOL,"roundPolicy(uint256)",w(roundid))[2:]
+    bps,target,off,startpaid=[int(policy[i:i+64],16) for i in range(0,256,64)]
+    assert off==128
+    n=int(policy[off*2:off*2+64],16);assert 1<=n<=10
+    shares=[int(policy[off*2+64+i*64:off*2+128+i*64],16) for i in range(n)]
+    result["liveConfig"]={"code":code,"keyDecimals":decimals,"payment":{"enabled":bool(enabled),"pricesAtoms":[str(discovery),str(expedition),str(destination)]},"reward":{"round":roundid,"contributionBps":bps,"target":target,"sharesBps":shares,"startPaid":startpaid,"paidPurchases":number(read(POOL,"paidPurchases()"))},"discountVerifier":address(read(COLLECTION,"discountVerifier()")),"entropy":address(read(COLLECTION,"entropy()")),"entropyProvider":address(read(COLLECTION,"entropyProvider()")),"entropyCallbackGas":number(read(COLLECTION,"entropyCallbackGas()"))}
     print(json.dumps(result),flush=True)
     return result
 report=[]
@@ -80,3 +113,11 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
         except Exception as e:print(json.dumps({"rpc":u,"error":str(e)}),flush=True)
 print(json.dumps({"report":report,"transactionSent":False},indent=2),flush=True)
 assert len(report)==2
+
+assert report[0]["liveConfig"]==report[1]["liveConfig"],"Independent configuration disagreement"
+cfg=report[0]["liveConfig"]
+candidate={"chainId":8453,"collection":COLLECTION,"pool":POOL,"collectionCodeHash":cfg["code"]["collection"]["keccak256"],"poolCodeHash":cfg["code"]["pool"]["keccak256"],"assets":[{"address":KEY,"codeHash":cfg["code"]["key"]["keccak256"],"decimals":18,"label":"$KEY","reviewed":False}],"reviewed":False}
+pathlib.Path("closed-live-mint-review.json").write_text(json.dumps({"configCandidate":candidate,"observations":report,"securityApproved":False,"transactionsEnabled":False,"transactionSent":False},indent=2)+"\n")
+print("Draft configuration written; NOT approved, NOT activated.",flush=True)
+assert all(x["latest"]["matches"]==1008 and x["latest"]["empty"]==0 and not x["latest"]["conflicts"] and x["latest"]["available"]==1008 for x in report),"Latest inventory incomplete"
+assert all(x["finalized"]["matches"]==1008 and x["finalized"]["available"]==1008 and not x["finalized"]["conflicts"] for x in report),"Finalized inventory incomplete"
