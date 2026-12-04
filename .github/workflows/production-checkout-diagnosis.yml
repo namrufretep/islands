@@ -1,0 +1,45 @@
+name: Production checkout diagnosis
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['.github/workflows/production-checkout-diagnosis.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Inspect public compiled checkout config without printing values or secrets
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {flexibleBrowserConfig} from './src/flexible-browser-checkout.js';
+          const origin='https://islands-kappa.vercel.app';
+          async function get(path){
+            const r=await fetch(new URL(path,origin),{cache:'no-store',signal:AbortSignal.timeout(25000)});
+            assert(r.ok,'HTTP '+r.status);assert.equal(new URL(r.url).origin,origin);return r.text();
+          }
+          const html=await get('/');const scripts=[...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+\.js(?:\?[^"']*)?)["']/gi)].map(m=>m[1]);
+          assert(scripts.length,'No script assets');
+          const js=(await Promise.all(scripts.map(get))).join('\n');
+          const expected={VITE_ISLANDS_RELEASE_MODE:'live',VITE_ISLANDS_FLEXIBLE_REVIEW_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED:'false',VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED:'false',VITE_ISLANDS_KEY_CHECKOUT_ENABLED:'false',VITE_ISLANDS_RECOVERY_ENABLED:'false',VITE_ISLANDS_OWNER_TIPS_ENABLED:'false'};
+          const cfg='VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON',env={};
+          for(const k of [...Object.keys(expected),cfg]){
+            const pattern=new RegExp('(?:["\u0027]?)'+k+'(?:["\u0027]?)\\s*:\\s*("(?:\\\\.|[^"\\\\])*")','g');
+            const matches=[...js.matchAll(pattern)].map(m=>m[1]);
+            if(matches.length){try{env[k]=JSON.parse(matches[0]);}catch{}}
+          }
+          const state=Object.fromEntries(Object.entries(expected).map(([k,v])=>[k,env[k]===undefined?'missing_or_inlined':env[k]===v?'matches':'different']));
+          let jsonStatus='missing_or_inlined';if(env[cfg]!==undefined){try{const x=JSON.parse(env[cfg]);jsonStatus=x?.ownerAuthorization?.stage==='direct-only'?'direct-only':'wrong_stage';}catch{jsonStatus='invalid_json';}}
+          const config=flexibleBrowserConfig(env);
+          console.log('PUBLIC_CONFIG_DIAGNOSIS '+JSON.stringify({scripts,flags:state,jsonStatus,checkout:config?.authorization??'not_resolved',hasDirectCode:js.includes('owner-operated-direct-only')}));
+          JS
