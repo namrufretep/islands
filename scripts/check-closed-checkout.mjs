@@ -1,7 +1,7 @@
 // Closed production checkout preflight. Read-only RPC and HTTPS GET only.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {createPublicClient,http,parseAbi,keccak256,stringToHex,encodeFunctionData,zeroAddress} from 'viem';
+import {createPublicClient,http,parseAbi,keccak256,stringToHex,encodeFunctionData} from 'viem';
 import {base} from 'viem/chains';
 import {flexibleAbi,flexibleDiscountPrice,encodeFlexibleMint} from '../src/flexible-checkout.js';
 import {flexibleBrowserConfig,readFlexibleSnapshot} from '../src/flexible-browser-checkout.js';
@@ -43,13 +43,35 @@ for(let i=0;i<slots.length;i+=16){
  const values=await pair(c=>c.multicall({contracts:calls,allowFailure:false,batchSize:0,blockNumber:at}));
  for(const [j,x] of chunk.entries()){const [offer,edition,region,eligible]=values.slice(j*4,j*4+4);assert(offer[0]&&offer[1]===x.uri&&same(edition[0],x.metadata)&&same(edition[1],x.image)&&same(region,x.region)&&eligible,'Canonical offer mismatch: '+x.editionId);}
  if(i%128===0)console.log('Canonical offers checked: '+Math.min(i+16,1008));
+ await new Promise(resolve=>setTimeout(resolve,350));
 }
 const tiers=[0n,1n,5n,15n,30n,50n],prices=[];
 for(let mode=0;mode<3;mode++){const basePrice=payment[mode+1];const row=await pair(c=>c.multicall({contracts:tiers.map(n=>({address:collection,abi:flexibleAbi,functionName:'priceForStake',args:[key,mode,n]})),allowFailure:false,batchSize:0,blockNumber:at}));assert(row.every((p,i)=>p===flexibleDiscountPrice(basePrice,tiers[i])),'Discount mismatch');prices.push(row);}
+// Exercise the real browser snapshot path with the non-owner signer as a read-only
+// account. A closed contract must reject every mint mode before any plan is built.
+const zeroRegion='0x'+'00'.repeat(32);
+const example=slots[0];
+const selections=[{mode:'blind',region:zeroRegion},{mode:'regional',region:keccak256(stringToHex('Europe'))},{mode:'direct',tokenId:example.id,editionId:example.editionId}];
+const closedChecks=[];
+for(const selection of selections){
+ for(const [index,client] of clients.entries()){
+  let rejected=false;try{await readFlexibleSnapshot(client,{config,account:signer,selection,paymentToken:key});}catch(e){if(e.message!=='Mint is closed')throw e;rejected=true;}
+  assert(rejected,'Browser did not reject closed '+selection.mode);
+  // No value or signed customer quote is used. Closed guard must revert before settlement.
+  const unsigned=encodeFlexibleMint({mode:selection.mode,paymentToken:key,recipient:signer,price:payment[selection.mode==='blind'?1:selection.mode==='regional'?2:3],tokenId:selection.tokenId,metadataHash:selection.mode==='direct'?example.metadata:undefined,region:selection.region,entropyFee:0n});
+  let reverted=false;try{await client.call({account:signer,to:collection,data:unsigned.data,value:0n,blockNumber:at});}catch(e){
+   let cause=e;while(cause){if(cause.name==='ExecutionRevertedError'||cause.name==='ContractFunctionRevertedError'||(typeof cause.details==='string'&&/execution reverted/i.test(cause.details))){reverted=true;break;}cause=cause.cause;}
+   if(!reverted)throw e;
+  }
+  assert(reverted,'Closed contract did not revert '+selection.mode);
+  closedChecks.push({mode:selection.mode,rpc:index+1,browser:'Mint is closed',unsignedCall:'reverted'});
+ }
+}
+console.log('CLOSED_MINT_GUARDS '+stringify(closedChecks));
 const previewEnv={VITE_ISLANDS_RELEASE_MODE:'live',VITE_ISLANDS_FLEXIBLE_REVIEW_ENABLED:'false',VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED:'false',VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED:'false',VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED:'false',VITE_ISLANDS_KEY_CHECKOUT_ENABLED:'false',VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:stringify(config)};
 const serverEnv={ISLANDS_FLEXIBLE_QUOTE_ENABLED:'false',ISLANDS_FLEXIBLE_SECURITY_APPROVED:'false',ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:stringify(config),ISLANDS_STAKE_SOURCE_JSON:stringify(source)};
 assert(flexibleBrowserConfig(previewEnv)===null,'Browser gate not closed');let refused=false;try{readFlexibleLiveConfig({...serverEnv,VERCEL_ENV:'production'});}catch(e){refused=e.message==='Flexible quotes are closed';}assert(refused,'Server gate not closed');
 assert(same(await pair(async c=>(await c.getBlock({blockNumber:at})).hash),blockHash),'Snapshot reorganized');
-const report={status:'closed_checkout_readiness_only',block:at,blockHash,signerReceipt:receipt,signer,config,source,available:total,canonicalOffersChecked:slots.length,regions:expectedRegions,prices,entropyFeeWei:fee,previewEnv,serverEnv,securityApproved:false,transactionsEnabled:false,transactionSent:false,limitations:['No live paid mint or signed customer quote exercised.','Independent source, proxy, security and recovery review remains outstanding.','Draft environment values are deliberately disabled. No secret is included.']};
+const report={status:'closed_checkout_readiness_only',block:at,blockHash,signerReceipt:receipt,signer,config,source,available:total,canonicalOffersChecked:slots.length,closedChecks,regions:expectedRegions,prices,entropyFeeWei:fee,previewEnv,serverEnv,securityApproved:false,transactionsEnabled:false,transactionSent:false,limitations:['No live paid mint or signed customer quote exercised.','Independent source, proxy, security and recovery review remains outstanding.','Draft environment values are deliberately disabled. No secret is included.']};
 writeFileSync('closed-checkout-readiness.json',JSON.stringify(report,(_,v)=>typeof v==='bigint'?v.toString():v,2)+'\n');
-console.log('CLOSED_CHECKOUT_REPORT '+stringify({block:at,signer,version,available:total,canonicalOffersChecked:slots.length,regions:expectedRegions,prices,entropyFeeWei:fee,securityApproved:false,transactionSent:false}));
+console.log('CLOSED_CHECKOUT_REPORT '+stringify({block:at,signer,version,available:total,canonicalOffersChecked:slots.length,closedChecks,regions:expectedRegions,prices,entropyFeeWei:fee,securityApproved:false,transactionSent:false}));
