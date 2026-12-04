@@ -57,13 +57,13 @@ export function validateRegionCatalog(c,total){
  }
  if(sum!==total)throw Error('Region total mismatch');return c.regions;
 }
-export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAvailability=()=>{},onRegions=()=>{}}={}){
+export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAvailability=()=>{},onRegions=()=>{},onPrices=()=>{}}={}){
  if(!root||!config)return;
  const client=createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})});
  root.hidden=false;root.innerHTML='<h3>Current mint prices &amp; availability</h3><button type="button" class="outline">Refresh onchain prices</button><p role="status" aria-live="polite"></p>';
  const button=root.querySelector('button'),status=root.querySelector('[role=status]');
  button.onclick=async()=>{button.disabled=true;status.textContent='Checking Base…';onAvailability(null);
-  try{const c=await readFlexibleCatalog(client,config);
+  try{const c=await readFlexibleCatalog(client,config);onPrices(c.assets);
    const response=await fetch('/launch/region-catalog.json',{cache:'no-store'});if(!response.ok)throw Error('Region catalog unavailable');
    const canonical=validateRegionCatalog(await response.json(),editionIds.length);
    if(canonical.length!==MINT_REGIONS.length||canonical.some((r,i)=>r.label!==MINT_REGIONS[i]))throw Error('Unexpected expedition pool policy');
@@ -71,7 +71,7 @@ export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAva
    const inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});
    onAvailability(inventory);
    status.textContent=(inventory.open?'Contract mint enabled':'Contract mint closed')+' · '+inventory.globalAvailable+' editions in shared random inventory · '+(inventory.randomOpen?'random enabled':'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Inventory block '+inventory.block+' · Price block '+c.block+'. Exact purchase and discount verified at checkout.';
-  }catch(e){onAvailability(null);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
+  }catch(e){onAvailability(null);onPrices([]);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
   finally{button.disabled=false;}
  };void button.onclick();
 }
