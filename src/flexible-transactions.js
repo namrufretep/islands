@@ -30,6 +30,7 @@ export function verifyFlexibleReceipt(receipt,s,p){
 // Requires a user click; no silent submission. Persistent lock is retained for uncertain results.
 export async function executeFlexiblePlan({client,config,wallet,getWallet,selection,paymentToken,reviewed,payload,storage,locks,onStatus=()=>{},onHash=()=>{}}){
  if(config?.ownerDirectOnly&&(selection?.mode!=='direct'||payload))throw Error('Initial release only permits full-price direct mint');
+ if(config?.ownerAllModes&&payload)throw Error('Signed quotes are not enabled in the staged owner checkout');
  if(!(config?.transactions||config?.checkoutTransactions)||!locks?.request||!storage)throw Error('Transaction mode or safe browser locking unavailable');
  const key=flexiblePendingKey(config.collection,wallet.address);
  return locks.request(key,{ifAvailable:true},async lock=>{
