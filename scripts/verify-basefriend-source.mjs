@@ -45,14 +45,26 @@ const after=await Promise.all(clients.map(c=>c.getBlock({blockNumber:stake.stake
 if(after.some(b=>b.hash!==stake.stakeBlockHash))throw Error('Stake snapshot reorganized');
 const collection='0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f';
 const launchAbi=parseAbi(['function entropy() view returns(address)','function entropyProvider() view returns(address)','function entropyCallbackGas() view returns(uint32)','function discountVerifier() view returns(address)','function keyMintEnabled() view returns(bool)','function randomMintEnabled() view returns(bool)','function priceForStake(address,uint8,uint256) view returns(uint256)']);
+console.log('STAKE_CATEGORY_OBSERVATIONS '+JSON.stringify({block:String(stake.stakeBlock),markets:stake.marketsChecked,total:String(stake.stakedKeys),breakdown:Object.fromEntries(Object.entries(breakdown).map(([k,v])=>[k,{markets:v.markets,staked:String(v.staked)}]))}));
+const pythTx='0xcc764a0ffe12c85b037a35c9f76f0f03e824127b99f856203cf2487333415b83';
+const pythPayload='0x17ee8eab0000000000000000000000006e7d74fa7d5c90fef9f0512987605a6d546181bb00000000000000000000000052deaa1c84233f7bb8c8a45baede41091c616506000000000000000000000000000000000000000000000000000000000007a120';
+const receipts=await Promise.all(clients.map(async c=>{
+ const [tx,rc,fin]=await Promise.all([c.getTransaction({hash:pythTx}),c.getTransactionReceipt({hash:pythTx}),c.getBlock({blockTag:'finalized'})]);
+ if(tx.from.toLowerCase()!==payer||tx.to?.toLowerCase()!==collection||tx.nonce!==18431||tx.input.toLowerCase()!==pythPayload||tx.value!==0n||rc.status!=='success'||tx.blockHash!==rc.blockHash||(await c.getBlock({blockNumber:rc.blockNumber})).hash!==rc.blockHash)throw Error('Pyth transaction identity mismatch');
+ return {block:String(rc.blockNumber),blockHash:rc.blockHash,finalizedTip:String(fin.number),finalized:fin.number>=rc.blockNumber};
+}));
+console.log('PYTH_RECEIPTS '+JSON.stringify(receipts));
+if(receipts[0].blockHash!==receipts[1].blockHash)throw Error('Receipt block disagreement');
 const finalHeights=await Promise.all(clients.map(async c=>(await c.getBlock({blockTag:'finalized'})).number));
 const finalBlock=finalHeights.reduce((a,b)=>a<b?a:b);
+if(receipts.some(r=>!r.finalized))throw Error('Pyth receipt included; finality pending on at least one RPC');
 const {flexibleDiscountPrice}=await import('../src/flexible-checkout.js');
 const keyToken='0xb0ca1e094a1779018b194ac6151ece8d6f05db07';
 const actual=await Promise.all(clients.map(async c=>{
  const read=(functionName,args=[])=>c.readContract({address:collection,abi:launchAbi,functionName,args,blockNumber:finalBlock});
  const [entropy,provider,gas,verifier,open,random]=await Promise.all(['entropy','entropyProvider','entropyCallbackGas','discountVerifier','keyMintEnabled','randomMintEnabled'].map(n=>read(n)));
- if(entropy.toLowerCase()!=='0x6e7d74fa7d5c90fef9f0512987605a6d546181bb'||provider.toLowerCase()!=='0x52deaa1c84233f7bb8c8a45baede41091c616506'||Number(gas)!==500000||open||random)throw Error('Pyth finality or closed-state mismatch');
+ console.log('PYTH_STATE '+JSON.stringify({block:String(finalBlock),entropy,provider,gas:String(gas),verifier,open,random}));
+ if(entropy.toLowerCase()!=='0x6e7d74fa7d5c90fef9f0512987605a6d546181bb'||provider.toLowerCase()!=='0x52deaa1c84233f7bb8c8a45baede41091c616506'||Number(gas)!==500000||open||random)throw Error(receipts.some(r=>!r.finalized)?'Pyth receipt included but finality pending':'Unexpected finalized Pyth or closed-mint state');
  const prices=[];
  for(const mode of [0,1,2]){
   const basePrice=await read('priceForStake',[keyToken,mode,0n]);
