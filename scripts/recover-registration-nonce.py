@@ -6,7 +6,7 @@ NONCE=18395
 START=65648544
 raw=pathlib.Path("unsigned-package/registration-batches.json").read_bytes()
 assert hashlib.sha256(raw).hexdigest()=="80311fc05c10faa8075dabb0604ae82bd7a34c299c18c542f7f6dadec3a0a21a"
-data=json.loads(raw)["batches"][0]["calldata"].lower()
+data=json.loads(raw)["batches"][25]["calldata"].lower()
 def rpc(u,m,p=[]):
     assert m in {"eth_chainId","eth_getTransactionCount","eth_getBlockByNumber","eth_getTransactionReceipt","eth_call","eth_getBalance","eth_estimateGas","eth_gasPrice","eth_getLogs"}
     for attempt in range(4):
@@ -25,21 +25,9 @@ def check(u):
     nonce={t:int(rpc(u,"eth_getTransactionCount",[OWNER,t]),16) for t in ["latest","pending","finalized"]}
     print(json.dumps({"rpc":u,"tips":tips,"nonce":nonce}),flush=True)
     result={"rpc":u,"tips":tips,"nonce":nonce}
-    if nonce["latest"]>NONCE:
-        lo,hi=START,tips["latest"]
-        while lo<hi:
-            mid=(lo+hi)//2
-            n=int(rpc(u,"eth_getTransactionCount",[OWNER,hex(mid)]),16)
-            if n>NONCE:hi=mid
-            else:lo=mid+1
-        b=rpc(u,"eth_getBlockByNumber",[hex(lo),True])
-        matches=[t for t in b["transactions"] if t["from"].lower()==OWNER and int(t["nonce"],16)==NONCE]
-        assert len(matches)==1
-        t=matches[0];r=rpc(u,"eth_getTransactionReceipt",[t["hash"]])
-        result["transaction"]={"hash":t["hash"],"block":lo,"blockHash":b["hash"],"finalized":lo<=tips["finalized"],"matchesBatch1":t["to"] is not None and t["to"].lower()==COLLECTION and t["input"].lower()==data and int(t["value"],16)==0,"status":int(r["status"],16)}
     # Reconcile exact registered editions at a common finalized snapshot; no writes.
-    at=hex(tips["finalized"])
-    batch=json.loads(raw)["batches"][0]
+    at=hex(tips["latest"])
+    batch=json.loads(raw)["batches"][25]
     payload=data[10:]
     expected=[]
     for i,island in enumerate(batch["islands"]):
@@ -71,9 +59,10 @@ def check(u):
         vals=grouped([sig+w(tid) for tid,_,_ in chunk for sig in ["279c806e","db8d6a89","3449a852","b67c56d5"][:3]])
         for j,(tid,region,image) in enumerate(chunk):
             ed,reg,eligible=vals[3*j:3*j+3]
-            confirmed.append({"tokenId":tid,"metadataHash":"0x"+ed[:64],"imageMatch":ed[64:]==image,"regionMatch":"0x"+reg==region,"eligible":int(eligible,16)==1})
-    result["batch1"]={"finalizedBlock":tips["finalized"],"editions":confirmed,"exactImageRegionEligibilityMatches":sum(x["imageMatch"] and x["regionMatch"] and x["eligible"] and int(x["metadataHash"],16)!=0 for x in confirmed)}
-    print(json.dumps({"rpc":u,"batch1":result["batch1"]}),flush=True)
+            confirmed.append({"tokenId":tid,"empty":int(ed,16)==0 and int(reg,16)==0 and int(eligible,16)==0,"metadataHash":"0x"+ed[:64],"imageMatch":ed[64:]==image,"regionMatch":"0x"+reg==region,"eligible":int(eligible,16)==1})
+    result["batch26"]={"checkedLatestBlock":tips["latest"],"editions":confirmed,"exactImageRegionEligibilityMatches":sum(x["imageMatch"] and x["regionMatch"] and x["eligible"] and int(x["metadataHash"],16)!=0 for x in confirmed)}
+    print(json.dumps({"rpc":u,"batch26":result["batch26"]}),flush=True)
+    result["batch26"]["emptySlots"]=sum(x["empty"] for x in confirmed)
     # Query latest state without sending or clearing anything.
     result["balanceWei"]=int(rpc(u,"eth_getBalance",[OWNER,"latest"]),16)
     result["gasPriceWei"]=int(rpc(u,"eth_gasPrice"),16)
