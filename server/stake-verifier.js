@@ -170,8 +170,9 @@ export function readFlexibleLiveConfig(env){
   return {address:token,codeHash:a.codeHash,decimals:a.decimals,reviewed:true};
  });
  if(new Set(assets.map(a=>a.address.toLowerCase())).size!==assets.length||!assets.some(a=>same(a.address,KEY_ADDRESS)&&a.decimals===18))throw Error('Invalid payment asset set');
- if(!hash32(env.ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY))throw Error('Flexible signer not configured');
- const signer=privateKeyToAccount(env.ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY);
+ const signerRaw=env.ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY?.trim();
+ if(typeof signerRaw!=='string'||! /^(?:0x)?[0-9a-f]{64}$/i.test(signerRaw))throw Error('Flexible signer not configured');
+ const signer=privateKeyToAccount('0x'+signerRaw.replace(/^0x/i,''));
  if(same(signer.address,CREATOR_ADDRESS)||same(signer.address,collection)||same(signer.address,pool))throw Error('Use a restricted separate signer');
  return {config:{collection,pool,collectionCodeHash:raw.collectionCodeHash,poolCodeHash:raw.poolCodeHash,assets},signer};
 }

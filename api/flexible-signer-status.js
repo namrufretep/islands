@@ -4,9 +4,12 @@ export const EXPECTED_SIGNER=getAddress('0x74276eeeb92f1bc63f3ae7289e4041c61ba78
 export function signerStatus(env,expected=EXPECTED_SIGNER){
  if(env.VERCEL_ENV!=='production')return {ready:false,reason:'production_only'};
  const value=env.ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY;
- if(typeof value!=='string'||!/^0x[0-9a-f]{64}$/i.test(value))return {ready:false,reason:'missing_or_invalid_secret'};
+ if(typeof value!=='string'||!value.trim())return {ready:false,reason:'missing_secret'};
+ const trimmed=value.trim();
+ if(!/^(?:0x)?[0-9a-f]{64}$/i.test(trimmed))return {ready:false,reason:'invalid_secret_format'};
+ const normalized='0x'+trimmed.replace(/^0x/i,'');
  try{
-  const derived=privateKeyToAccount(value).address;
+  const derived=privateKeyToAccount(normalized).address;
   if(derived.toLowerCase()!==expected.toLowerCase())return {ready:false,reason:'address_mismatch'};
   return {ready:true,signer:derived,scope:'public_identity_only',mintActivation:false};
  }catch{return {ready:false,reason:'invalid_secret'};}
