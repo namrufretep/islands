@@ -24,4 +24,4 @@ jobs:
         run: |
           set -euo pipefail
           forge test --match-contract FlexibleProductionForkTest -vvvv | tee /tmp/flexible-production-fork.log
-          grep -E 'Suite result: ok\. 5 passed; 0 failed; 0 skipped;' /tmp/flexible-production-fork.log
+          grep -E 'Suite result: ok\. 6 passed; 0 failed; 0 skipped;' /tmp/flexible-production-fork.log
