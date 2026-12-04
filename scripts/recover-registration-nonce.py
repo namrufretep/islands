@@ -1,5 +1,5 @@
 """Read-only registration nonce recovery. Never signs or sends transactions."""
-import json,urllib.request,time,hashlib,pathlib
+import json,urllib.request,time,hashlib,pathlib,concurrent.futures
 OWNER="0xfc5708cb64604dcf6f62de5d63a051ed577e10c1"
 COLLECTION="0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f"
 NONCE=18395
@@ -73,8 +73,10 @@ def check(u):
     print(json.dumps(result),flush=True)
     return result
 report=[]
-for u in ["https://mainnet.base.org","https://base.publicnode.com"]:
-    try:report.append(check(u))
-    except Exception as e:print(json.dumps({"rpc":u,"error":str(e)}),flush=True)
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
+    futures={executor.submit(check,u):u for u in ["https://mainnet.base.org","https://base.publicnode.com"]}
+    for future,u in futures.items():
+        try:report.append(future.result())
+        except Exception as e:print(json.dumps({"rpc":u,"error":str(e)}),flush=True)
 print(json.dumps({"report":report,"transactionSent":False},indent=2),flush=True)
 assert len(report)==2
