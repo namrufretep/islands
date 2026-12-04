@@ -14,8 +14,15 @@ async function rpc(u,m,p=[]){
   for(let attempt=0;attempt<5;attempt++){
    const delay=350-(Date.now()-(lastCall.get(u)||0));if(delay>0)await sleep(delay);
    lastCall.set(u,Date.now());
-   const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:p}),signal:AbortSignal.timeout(25000)});
-   if(r.status===429&&attempt<4){
+   let r;
+   try{r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:p}),signal:AbortSignal.timeout(35000)});}
+   catch(e){
+    if(attempt===4)throw Error(new URL(u).hostname+' '+m+' network timeout or connection failure. No transaction sent by this check.');
+    $('status').textContent='Connection interrupted on '+new URL(u).hostname+'; retrying read-only check ('+(attempt+2)+'/5)…';
+    await sleep(Math.min(8000,1000*2**attempt));continue;
+   }
+   if([408,429,500,502,503,504].includes(r.status)&&attempt<4){
+    $('status').textContent='RPC temporarily unavailable ('+r.status+'); retrying read-only check…';
     const retry=r.headers?.get?.('retry-after'),seconds=retry?Number(retry):0;
     await sleep(Math.min(15000,Math.max(1500*2**attempt,Number.isFinite(seconds)?seconds*1000:0)));
     continue;
