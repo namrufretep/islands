@@ -47,7 +47,10 @@ contract FlexibleProductionForkTest is Test {
   assertEq(pool.paidPurchases(),1);assertEq(pool.liabilities(KEY),150000 ether);assertEq(nft.availableInPool(bytes32(0)),1007);
  }
  function testActualDiscountSignatureWithLocalTestSignerOnly() public {
-  uint256 secret=0xBEEF;address localSigner=vm.addr(secret);assertEq(localSigner.code.length,0);vm.prank(OWNER);nft.setDiscountVerifier(localSigner);assertEq(nft.discountVerifier(),localSigner);
+  // Deterministic local-only test signer. Avoid existing deployed or delegated accounts.
+  uint256 secret;address localSigner;
+  for(uint256 i=0;i<16;i++){secret=uint256(keccak256(abi.encode('ISLANDS local fork signature rehearsal only',i)))%0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364140+1;localSigner=vm.addr(secret);if(localSigner.code.length==0&&localSigner!=OWNER&&localSigner!=SIGNER&&localSigner!=BUYER)break;}
+  assertEq(localSigner.code.length,0);vm.prank(OWNER);nft.setDiscountVerifier(localSigner);assertEq(nft.discountVerifier(),localSigner);
   uint256 id=nft.poolTokenAt(bytes32(0),0);(bytes32 metadata,)=nft.editions(id);
   IslandsFlexibleLaunchBase.MintQuote memory q=IslandsFlexibleLaunchBase.MintQuote(BUYER,BUYER,KEY,id,1000000 ether,50,block.number-1,block.timestamp,block.timestamp+60,nft.quoteNonces(BUYER),nft.verifierVersion(),metadata);
   bytes32 digest=nft.quoteDigest(q);
