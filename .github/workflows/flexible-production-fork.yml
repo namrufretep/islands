@@ -23,5 +23,5 @@ jobs:
           ISLANDS_BASE_FORK_URL: https://base.publicnode.com
         run: |
           set -euo pipefail
-          forge test --match-contract FlexibleProductionForkTest -vv | tee /tmp/flexible-production-fork.log
+          forge test --match-contract FlexibleProductionForkTest -vvvv | tee /tmp/flexible-production-fork.log
           grep -E '5 passed, 0 failed, 0 skipped' /tmp/flexible-production-fork.log

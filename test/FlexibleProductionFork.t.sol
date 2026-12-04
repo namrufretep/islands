@@ -47,10 +47,13 @@ contract FlexibleProductionForkTest is Test {
   assertEq(pool.paidPurchases(),1);assertEq(pool.liabilities(KEY),150000 ether);assertEq(nft.availableInPool(bytes32(0)),1007);
  }
  function testActualDiscountSignatureWithLocalTestSignerOnly() public {
-  uint256 secret=0xBEEF;vm.prank(OWNER);nft.setDiscountVerifier(vm.addr(secret));
+  uint256 secret=0xBEEF;address localSigner=vm.addr(secret);assertEq(localSigner.code.length,0);vm.prank(OWNER);nft.setDiscountVerifier(localSigner);assertEq(nft.discountVerifier(),localSigner);
   uint256 id=nft.poolTokenAt(bytes32(0),0);(bytes32 metadata,)=nft.editions(id);
   IslandsFlexibleLaunchBase.MintQuote memory q=IslandsFlexibleLaunchBase.MintQuote(BUYER,BUYER,KEY,id,1000000 ether,50,block.number-1,block.timestamp,block.timestamp+60,nft.quoteNonces(BUYER),nft.verifierVersion(),metadata);
-  (uint8 v,bytes32 r,bytes32 s)=vm.sign(secret,nft.quoteDigest(q));bytes memory signature=abi.encodePacked(r,s,v);
+  bytes32 digest=nft.quoteDigest(q);
+  (uint8 v,bytes32 r,bytes32 s)=vm.sign(secret,digest);bytes memory signature=abi.encodePacked(r,s,v);
+  assertEq(ecrecover(digest,v,r,s),localSigner,'Local signature recovery failed');
+  assertEq(nft.quoteDigest(q),digest,'Quote digest changed');
   uint256 a=key.balanceOf(OWNER);uint256 b=key.balanceOf(POOL);
   vm.startPrank(BUYER);key.approve(COLLECTION,750000 ether);nft.mintWithStakingQuote(q,signature,750000 ether);
   vm.expectRevert();nft.mintWithStakingQuote(q,signature,750000 ether);vm.stopPrank();
@@ -79,7 +82,9 @@ contract FlexibleProductionForkTest is Test {
   uint256 id=request(REGION,600000 ether);
   IslandsFlexibleLaunchBase.Draw memory draw=nft.getDraw(id);
   // Real Pyth request above; local impersonation below is NOT a real oracle callback.
-  vm.prank(nft.entropy());nft._entropyCallback(draw.sequence,nft.entropyProvider(),bytes32(uint256(123)));
+  address entropy=nft.entropy();address provider=nft.entropyProvider();
+  vm.prank(entropy);nft._entropyCallback(draw.sequence,provider,bytes32(uint256(123)));
+  assertTrue(nft.getDraw(id).ready);
   uint256 tokenId=nft.allocateRandomMint(id);assertEq(nft.editionRegion(tokenId),REGION);
   vm.prank(BUYER);nft.claimRandomMint(id,address(0));
   assertEq(nft.ownerOf(tokenId),BUYER);assertEq(nft.availableInPool(REGION),beforeRegion-1);
