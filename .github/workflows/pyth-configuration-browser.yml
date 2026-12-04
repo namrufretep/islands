@@ -1,0 +1,19 @@
+name: Pyth configuration browser review
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['public/flexible-pyth/**','scripts/test-pyth-configuration-ui.mjs','.github/workflows/pyth-configuration-browser.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: node --test scripts/test-pyth-configuration-ui.mjs
