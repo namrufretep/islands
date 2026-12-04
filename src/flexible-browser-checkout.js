@@ -2,7 +2,7 @@ import {isAddress,zeroAddress,keccak256,stringToHex,parseAbi,encodeFunctionData,
 import {CREATOR_ADDRESS,KEY_ADDRESS} from './launch-config.js';
 import {flexibleAbi,FLEXIBLE_MODES,flexibleTypedData,flexibleDiscountPrice,encodeFlexibleMint} from './flexible-checkout.js';
 import {allowanceAction} from './key-checkout.js';
-import {ownerReadOnlyConfig} from './flexible-owner-release.js';
+import {ownerReadOnlyConfig,ownerDirectConfig} from './flexible-owner-release.js';
 
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const addr=v=>typeof v==='string'&&isAddress(v)&&!same(v,zeroAddress);
@@ -15,7 +15,9 @@ export function flexibleBrowserConfig(env={}){
  try{
   const c=JSON.parse(env.VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON||'null');
   if(c?.ownerAuthorization){
-   if(env.VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='false'||env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED!=='false'||env.VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED!=='false')return null;
+   if(env.VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='false'||env.VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED!=='false'||env.VITE_ISLANDS_KEY_CHECKOUT_ENABLED!=='false')return null;
+   if(c.ownerAuthorization.stage==='direct-only')return env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED==='true'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED==='true'?ownerDirectConfig(c):null;
+   if(env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED!=='false'||env.VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED==='true')return null;
    return ownerReadOnlyConfig(c);
   }
   if(env.VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='true')return null;
@@ -27,6 +29,7 @@ export function flexibleBrowserConfig(env={}){
 }
 export async function readFlexibleSnapshot(client,{config,account,selection,paymentToken}){
  if(!addr(account)||same(account,CREATOR_ADDRESS)||same(account,config.collection)||same(account,config.pool)||!Object.hasOwn(FLEXIBLE_MODES,selection.mode))throw Error('Invalid purchase selection');
+ if(config.ownerDirectOnly&&selection.mode!=='direct')throw Error('Only Destination direct mint is enabled in the initial release');
  const asset=config.assets.find(a=>same(a.address,paymentToken));if(!asset)throw Error('Unknown payment asset');
  if(await client.getChainId()!==8453)throw Error('Wrong chain');
  const block=await client.getBlock();if(typeof block.number!=='bigint'||!hash(block.hash))throw Error('Invalid Base block');
@@ -39,6 +42,7 @@ export async function readFlexibleSnapshot(client,{config,account,selection,paym
  cr('owner'),cr('CREATOR'),cr('KEY'),cr('rewardPool'),cr('keyMintEnabled'),pr('collection'),pr('creator'),pr('contribution',[100n]),tr('decimals'),cr('payments',[asset.address]),cr('discountVerifier'),cr('verifierVersion'),cr('quoteNonces',[account]),tr('balanceOf',[account]),tr('allowance',[account,config.collection]),cr('priceForStake',[asset.address,FLEXIBLE_MODES[selection.mode],0n])]);
  if(!same(owner,CREATOR_ADDRESS)||!same(creator,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||!same(pool,config.pool)||!same(pc,config.collection)||!same(po,CREATOR_ADDRESS)||(typeof share!=='bigint'||share<0n||share>100n)||decimals!==asset.decimals||payment[0]!==true||basePrice!==payment[FLEXIBLE_MODES[selection.mode]+1]||basePrice<100n||basePrice>=2n**128n)throw Error('Payment or reward configuration mismatch');
  if(enabled!==true)throw Error('Mint is closed');
+ if(config.ownerDirectOnly&&(await cr('randomMintEnabled')!==false||await cr('pendingDraws')!==0n||share!==15n))throw Error('Direct-only launch policy changed');
  let metadataHash,fee=0n;
  if(selection.mode==='direct'){
   const [offer,edition]=await Promise.all([cr('mintOffers',[selection.tokenId]),cr('editions',[selection.tokenId])]);
