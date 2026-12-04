@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {decodeFunctionData,encodeEventTopics,encodeAbiParameters,zeroAddress} from 'viem';
+import {OWNER_RELEASE_PIN as p,OWNER_DIRECT_EVIDENCE,ownerAllModesConfig} from './flexible-owner-release.js';
+import {CREATOR_ADDRESS} from './launch-config.js';
+import {creatorMintAbi,creatorMintAllowed,creatorMintPlan,verifyCreatorMintReceipt} from './creator-mint.js';
+const config=ownerAllModesConfig({chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,ownerAuthorization:{mode:'owner-operated-v1',stage:'all-modes',externalAudit:false,evidence:OWNER_DIRECT_EVIDENCE}});
+test('creator mint binds canonical edition and only issues to pinned owner with zero value',()=>{
+ assert.equal(creatorMintAllowed(config,CREATOR_ADDRESS),true);
+ assert.equal(creatorMintAllowed(config,p.signer),false);
+ assert.equal(creatorMintAllowed({...config,collection:p.pool},CREATOR_ADDRESS),false);
+ assert.equal(creatorMintAllowed({...config,ownerAllModes:false},CREATOR_ADDRESS),false);
+ assert.throws(()=>creatorMintPlan(config,p.signer,'000001-N'),/owner wallet/);
+ assert.throws(()=>creatorMintPlan(config,CREATOR_ADDRESS,'000000-S'));
+ for(const [id,n] of [['000001-N',1n],['000001-S',2n]]){
+  const plan=creatorMintPlan(config,CREATOR_ADDRESS,id);
+  assert.equal(plan.value,0n);assert.equal(plan.to,p.collection);
+  const d=decodeFunctionData({abi:creatorMintAbi,data:plan.data});assert.equal(d.functionName,'issue');
+  assert.equal(d.args[0].toLowerCase(),CREATOR_ADDRESS);assert.equal(d.args[1],n);assert.equal(d.args[2],'https://islands-kappa.vercel.app/nft/'+id+'.json');
+ }
+});
+test('unpaid mint receipt must contain matching ERC721 transfer and no PaidMint event',()=>{
+ const plan=creatorMintPlan(config,CREATOR_ADDRESS,'000001-N');
+ const transfer={address:p.collection,topics:encodeEventTopics({abi:creatorMintAbi,eventName:'Transfer',args:{from:zeroAddress,to:CREATOR_ADDRESS,tokenId:1n}}),data:'0x'};
+ const receipt={status:'success',from:CREATOR_ADDRESS,to:p.collection,logs:[transfer]};
+ assert.doesNotThrow(()=>verifyCreatorMintReceipt(receipt,plan));
+ assert.throws(()=>verifyCreatorMintReceipt({...receipt,logs:[]},plan));
+ assert.throws(()=>verifyCreatorMintReceipt({...receipt,from:p.signer},plan));
+ assert.throws(()=>verifyCreatorMintReceipt(receipt,{...plan,tokenId:2n}));
+ const paid={address:p.collection,topics:encodeEventTopics({abi:creatorMintAbi,eventName:'PaidMint',args:{tokenId:1n,payer:CREATOR_ADDRESS,recipient:CREATOR_ADDRESS}}),data:encodeAbiParameters([{type:'address'},{type:'uint256'},{type:'address'}],[p.asset.address,1n,CREATOR_ADDRESS])};
+ assert.throws(()=>verifyCreatorMintReceipt({...receipt,logs:[transfer,paid]},plan));
+});
