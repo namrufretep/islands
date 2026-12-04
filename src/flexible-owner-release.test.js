@@ -31,3 +31,20 @@ test('direct-only owner authorization requires exact evidence and separate opt-i
  await assert.rejects(executeFlexiblePlan({config:c,selection:{mode:'regional'}}),/full-price direct mint/);
  await assert.rejects(executeFlexiblePlan({config:c,selection:{mode:'direct'},payload:{}}),/full-price direct mint/);
 });
+
+test('all-mode owner checkout requires separate opt-ins and recovery, does not claim independent approval',async()=>{
+ const {OWNER_DIRECT_EVIDENCE}=await import('./flexible-owner-release.js');
+ const r={...raw,ownerAuthorization:{...raw.ownerAuthorization,stage:'all-modes',evidence:OWNER_DIRECT_EVIDENCE}};
+ const full={...env,VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify(r),VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED:'false',VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_OWNER_RECOVERY_ENABLED:'true'};
+ const c=flexibleBrowserConfig(full);assert.equal(c.authorization,'owner-operated-all-modes');assert.equal(c.checkoutTransactions,true);assert.equal(c.recoveryTransactions,true);assert.equal(c.transactions,false);assert.equal(c.reviewed,false);assert.equal(c.externalAudit,false);
+ for(const [k,val] of [['VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED','false'],['VITE_ISLANDS_FLEXIBLE_OWNER_RECOVERY_ENABLED','false'],['VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED','true'],['VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED','false'],['VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED','true']])assert.equal(flexibleBrowserConfig({...full,[k]:val}),null);
+ const {executeFlexiblePlan}=await import('./flexible-transactions.js');await assert.rejects(executeFlexiblePlan({config:c,selection:{mode:'blind'},payload:{}}),/Signed quotes/);
+});
+
+test('discount opt-in is separate and cannot enable direct-only or read-only signing',async()=>{
+ const {OWNER_DIRECT_EVIDENCE}=await import('./flexible-owner-release.js');
+ const full={...env,VITE_ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify({...raw,ownerAuthorization:{...raw.ownerAuthorization,stage:'all-modes',evidence:OWNER_DIRECT_EVIDENCE}}),VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED:'false',VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_OWNER_RECOVERY_ENABLED:'true'};
+ assert.equal(flexibleBrowserConfig(full).ownerQuotes,false);
+ assert.equal(flexibleBrowserConfig({...full,VITE_ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED:'true'}).ownerQuotes,true);
+ assert.equal(flexibleBrowserConfig({...env,VITE_ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED:'true'}),null);
+});

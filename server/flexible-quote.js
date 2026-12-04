@@ -1,6 +1,7 @@
 import {isAddress,getAddress,keccak256,stringToHex,parseAbi,zeroAddress} from 'viem';
 import {CREATOR_ADDRESS,KEY_ADDRESS,canonicalTokenId} from '../src/launch-config.js';
 import {FLEXIBLE_MODES,flexibleAbi,flexibleTypedData,flexibleDiscountPrice} from '../src/flexible-checkout.js';
+import {OWNER_RELEASE_PIN} from '../src/flexible-owner-release.js';
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const hash=v=>typeof v==='string'&&/^0x[0-9a-f]{64}$/i.test(v)&&!/^0x0+$/.test(v);
 const addr=v=>{if(typeof v!=='string'||!isAddress(v)||same(v,zeroAddress))throw Error('Invalid address');return getAddress(v);};
@@ -25,7 +26,9 @@ export async function buildFlexibleQuote({clients,config,signer,request,stake,no
  const collection=addr(config.collection),pool=addr(config.pool),token=addr(request.paymentToken);
  if(!Array.isArray(clients)||clients.length!==2||clients[0]===clients[1]||!hash(config.collectionCodeHash)||!hash(config.poolCodeHash)||same(collection,pool)||same(signer.address,CREATOR_ADDRESS)||same(request.recipient,collection)||same(request.recipient,pool))throw Error('Unverified deployment');
  const asset=config.assets?.find(a=>same(a.address,token));
- if(!asset||asset.reviewed!==true||!hash(asset.codeHash)||!Number.isInteger(asset.decimals)||asset.decimals<0||asset.decimals>36)throw Error('Payment token not reviewed');
+ const p=OWNER_RELEASE_PIN;
+ const ownerAsset=config.ownerQuotes===true&&config.authorization==='owner-operated-all-modes'&&config.externalAudit===false&&config.reviewed===false&&config.assets?.length===1&&same(collection,p.collection)&&same(pool,p.pool)&&same(config.collectionCodeHash,p.collectionCodeHash)&&same(config.poolCodeHash,p.poolCodeHash)&&same(signer.address,p.signer)&&same(token,p.asset.address)&&asset?.reviewed===false&&same(asset.codeHash,p.asset.codeHash)&&asset.decimals===18;
+ if(!asset||(!ownerAsset&&asset.reviewed!==true)||!hash(asset.codeHash)||!Number.isInteger(asset.decimals)||asset.decimals<0||asset.decimals>36)throw Error('Payment token not reviewed');
  if(typeof stake.stakeBlock!=='bigint'||stake.stakeBlock<1n||!hash(stake.stakeBlockHash)||typeof stake.stakedKeys!=='bigint'||stake.stakedKeys<0n||stake.stakedKeys>=2n**256n)throw Error('Verified stake required');
  const blockNumber=stake.stakeBlock;
  const pair=async fn=>{const values=await Promise.all(clients.map(fn));if(canonical(values[0])!==canonical(values[1]))throw Error('RPC disagreement');return values[0];};
@@ -40,6 +43,7 @@ export async function buildFlexibleQuote({clients,config,signer,request,stake,no
  const [owner,creator,key,actualPool,verifier,version,nonce,enabled,pc,po,share,decimals]=await Promise.all([
  read('owner'),read('CREATOR'),read('KEY'),read('rewardPool'),read('discountVerifier'),read('verifierVersion'),read('quoteNonces',[request.payer]),read('keyMintEnabled'),pr('collection'),pr('creator'),pr('contribution',[100n]),pair(c=>c.readContract({address:token,abi:tokenAbi,functionName:'decimals',blockNumber}))]);
  if(!same(owner,CREATOR_ADDRESS)||!same(creator,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||!same(actualPool,pool)||!same(pc,collection)||!same(po,CREATOR_ADDRESS)||(typeof share!=='bigint'||share<0n||share>100n)||!same(verifier,signer.address)||enabled!==true||decimals!==asset.decimals)throw Error('Collection, token or verifier not active');
+ if(ownerAsset&&share!==15n)throw Error('Owner launch reward policy changed');
  const mode=FLEXIBLE_MODES[request.mode];
  const [basePrice,price]=await Promise.all([read('priceForStake',[token,mode,0n]),read('priceForStake',[token,mode,stake.stakedKeys])]);
  if(flexibleDiscountPrice(basePrice,stake.stakedKeys)!==price)throw Error('Discount mismatch');

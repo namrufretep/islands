@@ -17,7 +17,7 @@ export function mountFlexibleRecovery({root,rewards,config,getWallet,onConnect})
  function wallet(){const w=getWallet();if(!w.provider||!w.address){onConnect?.();throw Error('Connect wallet first');}return w;}
  function amount(a,n){return formatUnits(n,a.decimals)+' '+a.label;}
  async function send(w,prepare,status){
-  if(busy||!config.transactions)return;busy=true;invalidate();
+  if(busy||!(config.transactions||config.recoveryTransactions))return;busy=true;invalidate();
   try{
    const h=await executeRecoveryAction({client,config,wallet:w,getWallet,storage:localStorage,locks:navigator.locks,prepare,onStatus:t=>status.textContent=t,onHash:h=>status.textContent='Submitted: '+h});
    status.textContent='Confirmed on Base. Refresh the status. ';const a=document.createElement('a');a.href='https://basescan.org/tx/'+h;a.target='_blank';a.rel='noopener noreferrer';a.textContent='View transaction';status.append(a);
@@ -32,7 +32,7 @@ export function mountFlexibleRecovery({root,rewards,config,getWallet,onConnect})
    const asset=config.assets.find(a=>same(a.address,s.draw?.paymentToken));
    rs.textContent=s.actions.own?'Request #'+s.id+' · '+amount(asset,s.draw.price)+' · '+(s.draw.ready?'original randomness received':s.status===3?'callback failed — recover original proof':s.status===null?'oracle status unavailable':'waiting for randomness')+(s.id!==s.head?' · waiting for earlier requests':''):s.actions.ownClaim?'Island #'+s.claim[0]+' allocated; ready to claim.':'No active request or allocated claim found.';
    for(const a of s.refunds)if(a.amount>0n)rs.textContent+=' Refund available: '+amount(a,a.amount)+'.';
-   if(!config.transactions)return;
+   if(!(config.transactions||config.recoveryTransactions))return;
    const act=(action,token,proof=[])=>send(w,async()=>{
     const fresh=await readRecovery(client,config,w.address,s.id>0n?String(s.id):'');
     const old=recoveryPlan(s,action,token,proof),next=recoveryPlan(fresh,action,token,proof);
@@ -58,7 +58,7 @@ export function mountFlexibleRecovery({root,rewards,config,getWallet,onConnect})
    ps.textContent='Round '+s.round+' · '+s.paid+' paid artworks · '+s.remaining+' until next reward round · '+s.target+' purchases per round · '+s.bps/100+'% reward contribution · '+s.shares.length+' winners.';
    for(const a of s.assets){
     const line=document.createElement('p');line.textContent=a.label+' pool: '+amount(a,a.fund)+' · Your claimable reward: '+amount(a,a.claimable);pa.append(line);
-    if(config.transactions&&w.provider&&a.claimable>0n)addButton(pa,'Claim '+amount(a,a.claimable),()=>send(w,async()=>{
+    if((config.transactions||config.recoveryTransactions)&&w.provider&&a.claimable>0n)addButton(pa,'Claim '+amount(a,a.claimable),()=>send(w,async()=>{
      const fresh=await readFlexibleRewards(client,config,w.address),b=fresh.assets.find(x=>same(x.address,a.address));
      if(b?.claimable!==a.claimable)throw Error('Reward changed. Refresh.');
      return {to:config.pool,data:encodeFunctionData({abi:flexibleRewardsAbi,functionName:'claim',args:[a.address]}),event:'PrizeClaimed',token:a.address,amount:a.claimable};

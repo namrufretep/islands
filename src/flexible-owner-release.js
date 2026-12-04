@@ -28,3 +28,18 @@ export function ownerDirectConfig(raw){
  if(!c)return null;
  return {...c,authorization:'owner-operated-direct-only',ownerDirectOnly:true,checkoutTransactions:true,transactions:false};
 }
+
+// All-mode checkout is staged, never implicitly enabled by direct-only settings.
+export function ownerAllModesConfig(raw){
+ const a=raw?.ownerAuthorization;
+ if(a?.stage!=='all-modes'||a.evidence!==OWNER_DIRECT_EVIDENCE)return null;
+ const c=ownerDirectConfig({...raw,ownerAuthorization:{...a,stage:'direct-only'}});
+ if(!c)return null;
+ return {...c,authorization:'owner-operated-all-modes',ownerDirectOnly:false,ownerAllModes:true,recoveryTransactions:true,checkoutTransactions:true,transactions:false};
+}
+
+export const OWNER_STAKE_PIN=Object.freeze({chainId:8453,scope:'all-basefriend-markets',unit:'whole-staked-basefriend-keys',reviewed:false,contract:'0x2df05c3238f5d1edf8c03ff78698ff41b84f3997',codeHash:'0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6',implementation:'0xcdf2dfae4459128dc6115c811783ad0a9a8dd83c',implementationCodeHash:'0xd1439b87c276e4d1876a7c52d085d672b70b633e2177183a27af729ec460c3ff'});
+export function ownerStakeSourceMatches(raw){
+ const p=OWNER_STAKE_PIN;
+ return !!raw&&!Object.hasOwn(raw,'creator')&&!Object.hasOwn(raw,'tokenId')&&Object.entries(p).every(([k,val])=>typeof val==='string'?same(raw[k],val):raw[k]===val);
+}

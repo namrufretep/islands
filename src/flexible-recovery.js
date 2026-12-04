@@ -66,13 +66,14 @@ export async function readFlexibleRewards(client,config,account){
 }
 // User-confirmed zero-value recovery/reward transactions share the checkout lock.
 export async function executeRecoveryAction({client,config,wallet,getWallet,storage,locks,prepare,onStatus=()=>{},onHash=()=>{}}){
- if(!config?.transactions||!locks?.request||!storage)throw Error('Recovery transactions disabled or safe locking unavailable');
+ if(!(config?.transactions||config?.recoveryTransactions)||!locks?.request||!storage)throw Error('Recovery transactions disabled or safe locking unavailable');
  const key=flexiblePendingKey(config.collection,wallet.address);
  return locks.request(key,{ifAvailable:true},async lock=>{
   if(!lock||storage.getItem(key))throw Error('Previous transaction unresolved. Check wallet.');
   await assertFlexibleWallet(wallet,getWallet);
   const p=await prepare();
   if(!same(p.to,config.collection)&&!same(p.to,config.pool))throw Error('Unexpected transaction target');
+  if(!config.transactions&&config.recoveryTransactions&&!(same(p.to,config.collection)&&['RandomMintAllocated','RandomMintExpired','RandomMintClaimed','RandomRefundWithdrawn','RandomnessReceived'].includes(p.event)||same(p.to,config.pool)&&p.event==='PrizeClaimed'))throw Error('Recovery-only transaction not allowed');
   const tx={account:wallet.address,to:p.to,data:p.data,value:0n};
   await client.call(tx);
   const [gas,gasPrice,balance]=await Promise.all([client.estimateGas(tx),client.getGasPrice(),client.getBalance({address:wallet.address})]);
