@@ -4,6 +4,7 @@ import {privateKeyToAccount} from 'viem/accounts';
 import {CREATOR_ADDRESS,KEY_ADDRESS,MODE_KEY_PRICES,modePriceForStake,stakingQuoteTypedData,randomStakingQuoteTypedData} from '../src/launch-config.js';
 
 import {normalizeFlexibleQuote,buildFlexibleQuote} from './flexible-quote.js';
+import {ownerAllModesConfig,ownerStakeSourceMatches,OWNER_RELEASE_PIN} from '../src/flexible-owner-release.js';
 
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const hash32=v=>typeof v==='string'&&isHex(v)&&size(v)===32;
@@ -22,9 +23,9 @@ const collectionAbi=parseAbi([
 ]);
 // Deployment operator pins an independently reviewed onchain getter for all BaseFriend markets.
 // No arbitrary calldata, selector, market, count, block, or price is supplied by the browser.
-export function readConfig(env){
+export function readConfig(env,{ownerMode=false}={}){
  const raw=JSON.parse(env.ISLANDS_STAKE_SOURCE_JSON||'null');
- if(!raw||raw.chainId!==8453||raw.scope!=='all-basefriend-markets'||raw.reviewed!==true||!hash32(raw.codeHash))throw Error('Stake source not configured');
+ if(!raw||raw.chainId!==8453||raw.scope!=='all-basefriend-markets'||(ownerMode?!ownerStakeSourceMatches(raw):raw.reviewed!==true)||!hash32(raw.codeHash))throw Error('Stake source not configured');
  const contract=address(raw.contract);
  if(!same(contract,BASEFRIEND_MARKET))throw Error('Wrong BaseFriend contract');
  // The official BaseFriend configuration declares this exact stakePosition function.
@@ -159,8 +160,19 @@ export async function buildQuote({clients,collection,collectionCodeHash,signer,r
 }
 // Separate v2 configuration: no fallback to legacy collection or signing key.
 export function readFlexibleLiveConfig(env){
- if(env.VERCEL_ENV!=='production'||env.ISLANDS_FLEXIBLE_QUOTE_ENABLED!=='true'||env.ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='true')throw Error('Flexible quotes are closed');
+ if(env.VERCEL_ENV!=='production'||env.ISLANDS_FLEXIBLE_QUOTE_ENABLED!=='true')throw Error('Flexible quotes are closed');
+ const ownerMode=env.ISLANDS_FLEXIBLE_SECURITY_APPROVED==='false'&&env.ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED==='true';
+ if(env.ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='true'&&!ownerMode)throw Error('Flexible quotes are closed');
  const raw=JSON.parse(env.ISLANDS_FLEXIBLE_DEPLOYMENT_JSON||'null');
+ if(ownerMode){
+  const c=ownerAllModesConfig(raw);if(!c)throw Error('Pinned owner deployment required');
+  readConfig(env,{ownerMode:true});
+  const secret=env.ISLANDS_FLEXIBLE_SIGNER_PRIVATE_KEY?.trim();
+  if(typeof secret!=='string'||!/^(?:0x)?[0-9a-f]{64}$/i.test(secret))throw Error('Flexible signer not configured');
+  const signer=privateKeyToAccount('0x'+secret.replace(/^0x/i,''));
+  if(!same(signer.address,OWNER_RELEASE_PIN.signer))throw Error('Pinned signer required');
+  return {config:{...c,ownerQuotes:true},signer};
+ }
  if(!raw||raw.chainId!==8453||raw.reviewed!==true||!hash32(raw.collectionCodeHash)||!hash32(raw.poolCodeHash)||!Array.isArray(raw.assets)||raw.assets.length<1||raw.assets.length>3)throw Error('Unreviewed flexible deployment');
  const collection=address(raw.collection),pool=address(raw.pool);
  if(same(collection,pool)||same(collection,CREATOR_ADDRESS)||same(pool,CREATOR_ADDRESS)||same(collection,KEY_ADDRESS)||same(pool,KEY_ADDRESS))throw Error('Invalid candidate addresses');
@@ -179,7 +191,7 @@ export function readFlexibleLiveConfig(env){
 export async function evaluateRequest(body,env=process.env){
  const request=normalizeRequest(body);
  const flexible=request.action==='flexible-quote'?readFlexibleLiveConfig(env):null;
- const cfg=readConfig(env);
+ const cfg=readConfig(env,{ownerMode:flexible?.config?.ownerQuotes===true});
  const clients=cfg.rpcUrls.map(url=>createPublicClient({chain:base,transport:http(url,{timeout:12000,retryCount:2,retryDelay:750})}));
  const marketIds=await loadStakeMarkets(request.payer,env);
  const stake=await verifiedStake(clients,cfg,request.payer,{marketIds});
