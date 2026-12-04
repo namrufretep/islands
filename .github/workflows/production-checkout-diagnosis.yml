@@ -64,7 +64,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
-          import {createPublicClient,http,keccak256,parseAbi} from 'viem';
+          import {createPublicClient,http,keccak256,parseAbi,encodeFunctionData} from 'viem';
           import {base} from 'viem/chains';
           import {OWNER_RELEASE_PIN as p,OWNER_STAKE_PIN as stake} from './src/flexible-owner-release.js';
           import {flexibleAbi} from './src/flexible-checkout.js';
@@ -85,5 +85,32 @@ jobs:
           assert.equal(await pair(async c=>(await c.getBlock({blockNumber})).hash),hash);
           const response=await fetch('https://islands-kappa.vercel.app/api/flexible-signer-status',{cache:'no-store',signal:AbortSignal.timeout(20000)});
           assert(response.ok);const identity=await response.json();assert(identity.ready===true&&identity.signer.toLowerCase()===p.signer);
+          const adminAbi=parseAbi(['function setRandomMintEnabled(bool)','function setKeyMintEnabled(bool)']);
+          for(const functionName of ['setRandomMintEnabled','setKeyMintEnabled']){
+            const data=encodeFunctionData({abi:adminAbi,functionName,args:[true]});
+            const tx={account:owner,to:p.collection,data,value:0n};
+            await Promise.all(clients.map(c=>c.call({...tx,blockNumber})));
+            const gas=await Promise.all(clients.map(c=>c.estimateGas(tx)));
+            assert(gas.every(g=>g>0n),'Activation simulation failed');
+            console.log('OWNER_ACTIVATION_SIMULATION '+enc({functionName,gas,transactionSent:false}));
+          }
           console.log('ALL_MODE_CLOSED_PREFLIGHT '+enc({blockNumber,open,random,pending,total,fee,share,payment,signerReady:true,transactionSent:false}));
+          JS
+      - name: Verify the new live read-only owner staking preview
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {OWNER_RELEASE_PIN as p} from './src/flexible-owner-release.js';
+          import {flexibleDiscountPrice} from './src/flexible-checkout.js';
+          const payer='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1';
+          const response=await fetch('https://islands-kappa.vercel.app/api/staking-quote',{method:'POST',headers:{'content-type':'application/json'},cache:'no-store',signal:AbortSignal.timeout(90000),body:JSON.stringify({action:'preview',payer})});
+          assert(response.ok,'Production staking preview returned HTTP '+response.status);
+          const d=await response.json();
+          assert(d.verified===true&&d.previewOnly===true&&d.chainId===8453&&d.collection.toLowerCase()===p.collection&&d.paymentToken.toLowerCase()===p.asset.address&&d.open===false&&d.randomOpen===false&&!d.signature&&!d.quote);
+          const keys=BigInt(d.stakedKeys);
+          for(const [mode,full] of Object.entries({blind:350000n,regional:600000n,direct:1000000n})){
+            assert.equal(BigInt(d.basePrices[mode]),full*10n**18n);
+            assert.equal(BigInt(d.prices[mode]),flexibleDiscountPrice(full*10n**18n,keys));
+          }
+          console.log('LIVE_STAKE_PREVIEW_OK '+JSON.stringify({keys:String(keys),prices:d.prices,basePrices:d.basePrices,stakeBlock:d.stakeBlock,marketsChecked:d.marketsChecked,signatureIssued:false}));
           JS
