@@ -17,3 +17,11 @@
 .page #islandMatch .im-result .primary{background:#c5d5c5!important;color:#16332f!important;border-color:#c5d5c5!important}
 .page #islandMatch .im-island-symbol{max-width:170px}
 .page #islandMatch .im-result button{white-space:normal;overflow-wrap:anywhere}
+
+/* Match consent must not inherit full-width padded text-field styling. */
+.page #islandMatch .im-controls{grid-template-columns:minmax(0,1fr);min-width:0}
+.page #islandMatch .im-controls>*{min-width:0;max-width:100%}
+.page #islandMatch .im-consent{display:grid!important;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;min-width:0;width:100%}
+.page #islandMatch .im-consent input[type=checkbox]{width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;padding:0!important;margin:3px 0 0!important;justify-self:start;appearance:auto;accent-color:#16332f}
+.page #islandMatch .im-consent span{display:block;min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:clamp(13px,3.8vw,16px)!important;line-height:1.5!important}
+.page #islandMatch .im-manual input[type=file],.page #islandMatch .im-manual textarea{min-width:0;max-width:100%}
