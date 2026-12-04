@@ -40,6 +40,25 @@ contract FlexibleProductionForkTest is Test {
   nft.mintWithToken(id,KEY,price,keccak256(bytes(uri)),BUYER);vm.stopPrank();
   assertEq(nft.ownerOf(id),BUYER);assertEq(key.allowance(BUYER,COLLECTION),0);
  }
+ function testCreatorIssueDoesNotCountAsPaidMint() public {
+  uint256 id=nft.poolTokenAt(bytes32(0),0);
+  bytes32 region=nft.editionRegion(id);
+  uint256 regionBefore=nft.availableInPool(region);
+  uint256 ownerBalance=key.balanceOf(OWNER);
+  uint256 poolBalance=key.balanceOf(POOL);
+  uint256 liabilities=pool.liabilities(KEY);
+  uint256 issued=nft.issuedCount();
+  (bool listed,string memory uri)=nft.mintOffers(id);assertTrue(listed);
+  vm.prank(BUYER);vm.expectRevert();nft.issue(OWNER,id,uri);
+  vm.prank(OWNER);nft.issue(OWNER,id,uri);
+  assertEq(nft.ownerOf(id),OWNER);assertEq(nft.tokenURI(id),uri);
+  assertEq(nft.issuedCount(),issued+1);assertEq(nft.availableInPool(bytes32(0)),1007);
+  assertEq(nft.availableInPool(region),regionBefore-1);
+  assertEq(pool.paidPurchases(),0);assertEq(pool.openRound(),1);
+  assertEq(key.balanceOf(OWNER),ownerBalance);assertEq(key.balanceOf(POOL),poolBalance);
+  assertEq(pool.liabilities(KEY),liabilities);assertFalse(pool.countedToken(id));
+  (bool stillListed,)=nft.mintOffers(id);assertFalse(stillListed);
+ }
  function testActualDestinationAndExactReward() public {
   uint256 a=key.balanceOf(OWNER);uint256 b=key.balanceOf(POOL);
   uint256 id=nft.poolTokenAt(bytes32(0),0);buy(id,1000000 ether);
