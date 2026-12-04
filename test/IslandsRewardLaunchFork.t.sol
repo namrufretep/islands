@@ -11,7 +11,7 @@ contract IslandsRewardLaunchForkTest is Test {
     function testRealKEYPaymentOnLocalBaseFork() public {
         string memory url=vm.envOr("ISLANDS_BASE_FORK_URL",string(""));
         if(bytes(url).length==0){vm.skip(true);return;}
-        vm.createSelectFork(url);
+        vm.createSelectFork(url, 66037533);
         assertEq(block.chainid,8453);
         address creator=address(bytes20(hex"fc5708cb64604dcf6f62de5d63a051ed577e10c1"));
         IERC20 key=IERC20(address(bytes20(hex"b0ca1e094a1779018b194ac6151ece8d6f05db07")));
@@ -39,7 +39,7 @@ contract IslandsRewardLaunchForkTest is Test {
     function testRealPythRequestAndStatusOnLocalBaseFork() public {
         string memory url=vm.envOr("ISLANDS_BASE_FORK_URL",string(""));
         if(bytes(url).length==0){vm.skip(true);return;}
-        vm.createSelectFork(url);
+        vm.createSelectFork(url, 66037533);
         address source=address(bytes20(hex"6e7d74fa7d5c90fef9f0512987605a6d546181bb"));
         address provider=address(bytes20(hex"52deaa1c84233f7bb8c8a45baede41091c616506"));
         address creator=address(bytes20(hex"fc5708cb64604dcf6f62de5d63a051ed577e10c1"));
@@ -76,7 +76,7 @@ contract IslandsRewardLaunchForkTest is Test {
     function testRealKEYCompleteRewardRoundOnLocalBaseFork() public {
         string memory url=vm.envOr("ISLANDS_BASE_FORK_URL",string(""));
         if(bytes(url).length==0){vm.skip(true);return;}
-        vm.createSelectFork(url);
+        vm.createSelectFork(url, 66037533);
         assertEq(block.chainid,8453);
         address creator=address(bytes20(hex"fc5708cb64604dcf6f62de5d63a051ed577e10c1"));
         IERC20 key=IERC20(address(bytes20(hex"b0ca1e094a1779018b194ac6151ece8d6f05db07")));
