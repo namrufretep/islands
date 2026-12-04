@@ -14,7 +14,9 @@ contract IslandsDeployedRoyaltyTest is Test {
  uint256 constant AT=66037533;
  IDeployedRoyalty constant nft=IDeployedRoyalty(COLLECTION);
  function setUp() public {
-  vm.createSelectFork(vm.envString("ISLANDS_BASE_FORK_URL"),AT);
+  string memory url=vm.envOr("ISLANDS_BASE_FORK_URL",string(""));
+  if(bytes(url).length==0){vm.skip(true);return;}
+  vm.createSelectFork(url,AT);
   assertEq(block.chainid,8453);
   assertEq(COLLECTION.codehash,hex"fd899dc024f83edb8a568f9ae85fa9202bf7a5fa8789837d4a7892c715265b45");
  }
