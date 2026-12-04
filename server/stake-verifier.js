@@ -5,6 +5,7 @@ import {CREATOR_ADDRESS,KEY_ADDRESS,MODE_KEY_PRICES,modePriceForStake,stakingQuo
 
 import {normalizeFlexibleQuote,buildFlexibleQuote} from './flexible-quote.js';
 import {ownerAllModesConfig,ownerStakeSourceMatches,OWNER_RELEASE_PIN} from '../src/flexible-owner-release.js';
+import {flexibleAbi,flexibleDiscountPrice,FLEXIBLE_MODES} from '../src/flexible-checkout.js';
 
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const hash32=v=>typeof v==='string'&&isHex(v)&&size(v)===32;
@@ -188,14 +189,42 @@ export function readFlexibleLiveConfig(env){
  if(same(signer.address,CREATOR_ADDRESS)||same(signer.address,collection)||same(signer.address,pool))throw Error('Use a restricted separate signer');
  return {config:{collection,pool,collectionCodeHash:raw.collectionCodeHash,poolCodeHash:raw.poolCodeHash,assets},signer};
 }
+// A read-only preview is valid even while minting is closed. No signer or quote is used.
+export function readOwnerPreviewConfig(env){
+ if(env.VERCEL_ENV!=='production'||env.ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='false'||env.ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED!=='true')return null;
+ const config=ownerAllModesConfig(JSON.parse(env.ISLANDS_FLEXIBLE_DEPLOYMENT_JSON||'null'));
+ if(!config)throw Error('Owner preview configuration invalid');
+ return config;
+}
+export async function buildOwnerStakePreview(clients,config,stake){
+ const blockNumber=stake.stakeBlock,asset=config.assets[0];
+ const pair=async fn=>{const [a,b]=await Promise.all(clients.map(fn));if(JSON.stringify(serialize(a)).toLowerCase()!==JSON.stringify(serialize(b)).toLowerCase())throw Error('RPC disagreement');return a;};
+ if(clients.length!==2||clients[0]===clients[1]||await pair(c=>c.getChainId())!==8453)throw Error('Two Base RPCs required');
+ for(const [address,expected] of [[config.collection,config.collectionCodeHash],[config.pool,config.poolCodeHash],[asset.address,asset.codeHash]]){
+  const code=await pair(c=>c.getBytecode({address,blockNumber}));if(!code||code==='0x'||!same(keccak256(code),expected))throw Error('Runtime hash mismatch');
+ }
+ const read=(functionName,args=[])=>pair(c=>c.readContract({address:config.collection,abi:flexibleAbi,functionName,args,blockNumber}));
+ const [owner,pool,key,payment,open,randomOpen]=await Promise.all([read('owner'),read('rewardPool'),read('KEY'),read('payments',[asset.address]),read('keyMintEnabled'),read('randomMintEnabled')]);
+ if(!same(owner,CREATOR_ADDRESS)||!same(pool,config.pool)||!same(key,asset.address)||payment[0]!==true)throw Error('Unexpected collection state');
+ const prices={},basePrices={};
+ for(const [mode,index] of Object.entries(FLEXIBLE_MODES)){
+  const [base,price]=await Promise.all([read('priceForStake',[asset.address,index,0n]),read('priceForStake',[asset.address,index,stake.stakedKeys])]);
+  if(base!==payment[index+1]||base<100n||price!==flexibleDiscountPrice(base,stake.stakedKeys))throw Error('Price mismatch');
+  prices[mode]=price;basePrices[mode]=base;
+ }
+ if(!same(await pair(async c=>(await c.getBlock({blockNumber})).hash),stake.stakeBlockHash))throw Error('Stake snapshot reorganized');
+ return serialize({verified:true,...stake,prices,basePrices,paymentToken:asset.address,chainId:8453,collection:config.collection,previewOnly:true,open,randomOpen});
+}
 export async function evaluateRequest(body,env=process.env){
  const request=normalizeRequest(body);
  const flexible=request.action==='flexible-quote'?readFlexibleLiveConfig(env):null;
- const cfg=readConfig(env,{ownerMode:flexible?.config?.ownerQuotes===true});
+ const ownerPreview=request.action==='preview'?readOwnerPreviewConfig(env):null;
+ const cfg=readConfig(env,{ownerMode:flexible?.config?.ownerQuotes===true||!!ownerPreview});
  const clients=cfg.rpcUrls.map(url=>createPublicClient({chain:base,transport:http(url,{timeout:12000,retryCount:2,retryDelay:750})}));
  const marketIds=await loadStakeMarkets(request.payer,env);
  const stake=await verifiedStake(clients,cfg,request.payer,{marketIds});
  if(flexible)return buildFlexibleQuote({clients,...flexible,request,stake});
+ if(ownerPreview)return buildOwnerStakePreview(clients,ownerPreview,stake);
  if(request.action==='preview')return serialize({verified:true,...stake,prices:Object.fromEntries(Object.keys(MODE_KEY_PRICES).map(mode=>[mode,modePriceForStake(mode,stake.stakedKeys)]))});
  // The signer is a separate, restricted service key, not the owner's wallet; never expose it.
  if(env.ISLANDS_STAKE_SIGNING_ENABLED!=='true'||!hash32(env.ISLANDS_STAKE_SIGNER_PRIVATE_KEY)||!env.ISLANDS_COLLECTION_ADDRESS||!hash32(env.ISLANDS_COLLECTION_CODE_HASH))throw Error('Quote signing not enabled');

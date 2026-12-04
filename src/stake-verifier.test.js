@@ -37,3 +37,11 @@ test('owner stake configuration pins the actual proxy and implementation without
  assert.equal(readConfig(own,{ownerMode:true}).implementation.toLowerCase(),OWNER_STAKE_PIN.implementation);
  for(const edit of [{reviewed:true},{implementation:contract},{codeHash:keccak256(code)},{tokenId:'163'}])assert.throws(()=>readConfig({...own,ISLANDS_STAKE_SOURCE_JSON:JSON.stringify({...OWNER_STAKE_PIN,...edit})},{ownerMode:true}));
 });
+
+test('owner preview reads pinned deployment even when closed without signer and rejects wrong deployment',async()=>{
+ const {readOwnerPreviewConfig}=await import('../server/stake-verifier.js');
+ const {OWNER_RELEASE_PIN:p,OWNER_DIRECT_EVIDENCE}=await import('./flexible-owner-release.js');
+ const raw={chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,ownerAuthorization:{mode:'owner-operated-v1',stage:'all-modes',externalAudit:false,evidence:OWNER_DIRECT_EVIDENCE}};
+ const env={VERCEL_ENV:'production',ISLANDS_FLEXIBLE_SECURITY_APPROVED:'false',ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED:'true',ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify(raw)};
+ assert.equal(readOwnerPreviewConfig(env).authorization,'owner-operated-all-modes');assert.equal(readOwnerPreviewConfig({...env,VERCEL_ENV:'preview'}),null);assert.throws(()=>readOwnerPreviewConfig({...env,ISLANDS_FLEXIBLE_DEPLOYMENT_JSON:JSON.stringify({...raw,collection:p.pool})}));
+});
