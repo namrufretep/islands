@@ -15,7 +15,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   return;
  }
  const select=container.querySelector('select'),full=container.querySelector('input'),button=container.querySelector('button'),status=container.querySelector('[role=status]');
- const directOnly=config.ownerDirectOnly===true,fullOnly=directOnly||config.ownerAllModes===true,canCheckout=config.transactions||config.checkoutTransactions;
+ const directOnly=config.ownerDirectOnly===true,fullOnly=directOnly||(config.ownerAllModes===true&&!config.ownerQuotes),canCheckout=config.transactions||config.checkoutTransactions;
  if(fullOnly){full.checked=true;full.disabled=true;}
  for(const a of config.assets){const option=document.createElement('option');option.value=a.address;option.textContent=a.label;select.append(option);}
  const submit=container.querySelector('[data-submit]'),txLink=container.querySelector('[data-tx]');
@@ -54,7 +54,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   }catch(e){if(ticket===sequence)status.textContent=e.shortMessage||e.message||'Checkout unavailable.';}
   finally{lock(false);}
  };
- if(canCheckout)container.querySelector('p').textContent=directOnly?'Initial owner-operated release, no external audit. Destination only, full price in $KEY. Random mint and staking discounts remain closed. Confirm each transaction separately.':config.ownerAllModes?'Owner-operated release, no external audit. All three modes use full price in $KEY until verified discounts are enabled. Random requests require allocation and claim; recovery is available. Confirm each transaction separately.':'Review exact price, token and network fees. A separate wallet confirmation is required for every transaction.';
+ if(canCheckout)container.querySelector('p').textContent=directOnly?'Initial owner-operated release, no external audit. Destination only, full price in $KEY. Random mint and staking discounts remain closed. Confirm each transaction separately.':config.ownerAllModes?(config.ownerQuotes?'Owner-operated release, no external audit. All three modes support verified staking quotes or explicitly selected full price in $KEY.':'Owner-operated release, no external audit. All three modes use full price in $KEY until verified discounts are enabled.')+' Random requests require allocation and claim; recovery is available. Confirm each transaction separately.':'Review exact price, token and network fees. A separate wallet confirmation is required for every transaction.';
  submit.onclick=async()=>{
   if(busy||!reviewed||!canCheckout)return;
   const r=reviewed;invalidate();lock(true);
