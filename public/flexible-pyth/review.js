@@ -67,15 +67,18 @@ async function configAt(at){
  });
 }
 async function inspect(){
- const f=await verify(),l=await verify('latest');
+ $('status').textContent='Checking finalized Base inventory on both RPCs…';
+ const f=await verify();$('status').textContent='Checking latest Base inventory…';const l=await verify('latest');
  if(f.n!==1008||l.n!==1008)throw Error('Full inventory not confirmed.');
+ $('status').textContent='Checking Pyth configuration and live fee…';
  const final=await configAt(f.at),latest=await configAt(l.at);
  $('state').textContent=final.configured?'Pyth configured and finalized.':latest.configured?'Pyth configured; finality pending.':'Pyth not configured. Mint remains closed.';
  $('fee').textContent=latest.fee+' wei per random request (variable)';
  return {final,latest};
 }
-async function fresh(){
- const {final,latest}=await inspect();if(final.configured||latest.configured)throw Error('Already configured; do not send again.');
+async function fresh(snapshot){
+ const {final,latest}=snapshot||await inspect();if(final.configured||latest.configured)throw Error('Already configured; do not send again.');
+ $('status').textContent='Simulating configuration on both Base RPCs…';
  const tx={from:owner,to:collection,data:payload,value:'0x0'};
  const rows=await Promise.all(urls.map(async u=>{
   const [n,p,b,g,gp,o,flags]=await Promise.all([rpc(u,'eth_getTransactionCount',[owner,'latest']),rpc(u,'eth_getTransactionCount',[owner,'pending']),rpc(u,'eth_getBalance',[owner,'latest']),rpc(u,'eth_estimateGas',[tx]),rpc(u,'eth_gasPrice'),call(u,collection,'8da5cb5b','latest'),Promise.all(['59edce0d','6143fe33','7788338e','0b0f7743',selectors.entropy,selectors.provider,selectors.gas].map(v=>call(u,collection,v,'latest')))]);
@@ -87,13 +90,14 @@ async function fresh(){
  $('estimate').textContent='Execution estimate: '+rows.map(v=>v.fee).join(' / ')+' wei; L1 fee additional.';
  return {...tx,nonce:hex(rows[0].nonce)};
 }
-$('check').onclick=async()=>{if(busy)return;busy=true;reviewed=false;$('consent').checked=false;controls();try{official();const x=await inspect();if(x.latest.configured){$('status').textContent='Already configured. Do not send again.';return;}if(saved())throw Error('Previous request unresolved; verify configuration first. Do not retry.');if(localStorage.getItem(registrationKey))throw Error('Outstanding registration request. Reconcile it first.');await fresh();reviewed=true;$('status').textContent='Both simulations passed. No transaction sent.';}catch(e){$('status').textContent=e.message;}finally{busy=false;controls();}};
+$('check').onclick=async()=>{if(busy)return;busy=true;reviewed=false;$('consent').checked=false;controls();try{official();const x=await inspect();if(x.latest.configured){$('status').textContent='Already configured. Do not send again.';return;}if(saved())throw Error('Previous request unresolved; verify configuration first. Do not retry.');if(localStorage.getItem(registrationKey))throw Error('Outstanding registration request. Reconcile it first.');await fresh(x);reviewed=true;$('status').textContent='Both simulations passed. No transaction sent.';}catch(e){$('status').textContent=e.message;}finally{busy=false;controls();}};
 $('consent').onchange=controls;
 $('send').onclick=async()=>{if(busy||!reviewed||!$('consent').checked||saved())return;busy=true;controls();try{official();if(!navigator.locks?.request)throw Error('Safe browser locking unavailable.');await navigator.locks.request(registrationKey,{ifAvailable:true},async lock=>{
  if(!lock||saved()||localStorage.getItem(registrationKey))throw Error('Previous registration or configuration unresolved.');
- const p=window.ethereum;await wallet(p);const tx=await fresh();await wallet(p);
+ $('status').textContent='Checking connected MetaMask wallet…';const p=window.ethereum;await wallet(p);const tx=await fresh();await wallet(p);
  if(!$('consent').checked||saved())throw Error('Consent or lock changed.');
  localStorage.setItem(lockKey,JSON.stringify({nonce:tx.nonce,data:payload,state:'awaiting-wallet'}));
+ $('status').textContent='MetaMask request opened. Confirm once in your wallet, or reject. Do not retry if uncertain.';
  let hash;try{hash=await p.request({method:'eth_sendTransaction',params:[tx]});}catch(e){if(e?.code===4001){localStorage.removeItem(lockKey);throw Error('Rejected in wallet.');}throw Error('Submission uncertain. Do not retry.');}
  if(!/^0x[0-9a-f]{64}$/i.test(hash))throw Error('Submission uncertain. Do not retry.');
  localStorage.setItem(lockKey,JSON.stringify({nonce:tx.nonce,data:payload,hash,state:'submitted'}));$('status').textContent='Submitted: '+hash+'. Verify configuration.';
@@ -101,4 +105,4 @@ $('send').onclick=async()=>{if(busy||!reviewed||!$('consent').checked||saved())r
 $('receipt').onclick=async()=>{if(busy)return;busy=true;reviewed=false;$('consent').checked=false;controls();try{official();const x=await inspect(),record=JSON.parse(saved()||'null');if(!x.latest.configured)throw Error('Configuration not observed yet. Do not retry an unresolved request.');if(record?.hash){await pair(async u=>{const [t,r]=await Promise.all([rpc(u,'eth_getTransactionByHash',[record.hash]),rpc(u,'eth_getTransactionReceipt',[record.hash])]);if(!t||!r||t.hash.toLowerCase()!==record.hash.toLowerCase()||r.transactionHash.toLowerCase()!==record.hash.toLowerCase()||t.from.toLowerCase()!==owner||t.to?.toLowerCase()!==collection||t.input.toLowerCase()!==payload||BigInt(t.value)!==0n||BigInt(t.nonce)!==BigInt(record.nonce)||BigInt(r.status)!==1n||t.blockHash!==r.blockHash||(await rpc(u,'eth_getBlockByNumber',[r.blockNumber,false])).hash!==r.blockHash)throw Error('Receipt identity mismatch. Stop.');return {block:r.blockNumber,hash:r.blockHash};});}
  $('status').textContent=x.final.configured?'Configuration finalized on both RPCs. Mint remains closed.':'Configuration included on both RPCs. Finality pending. Mint remains closed.';
  }catch(e){$('status').textContent=e.message;}finally{busy=false;controls();}};
-controls();
+try{controls();$('status').textContent='Ready. Start with the check button; no wallet transaction is sent by this check.';}catch(e){$('check').disabled=true;$('send').disabled=true;$('receipt').disabled=true;$('status').textContent='Browser storage unavailable. Open the official page in MetaMask browser. '+e.message;}
