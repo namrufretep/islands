@@ -25,17 +25,6 @@ def check(u):
     nonce={t:int(rpc(u,"eth_getTransactionCount",[OWNER,t]),16) for t in ["latest","pending","finalized"]}
     print(json.dumps({"rpc":u,"tips":tips,"nonce":nonce}),flush=True)
     result={"rpc":u,"tips":tips,"nonce":nonce}
-    # Reconcile exact registered editions at a common finalized snapshot; no writes.
-    at=hex(tips["latest"])
-    batch=json.loads(raw)["batches"][25]
-    payload=data[10:]
-    expected=[]
-    for i,island in enumerate(batch["islands"]):
-        row=payload[128+i*256:128+(i+1)*256]
-        assert int(row[:64],16)==island
-        for orient in [0,1]:
-            tid=2*island-1+orient
-            expected.append((tid,"0x"+row[64:128],row[128+orient*64:192+orient*64]))
     def w(n):return format(n,"064x")
     def grouped(calls):
         tuples=[]
@@ -53,27 +42,34 @@ def check(u):
             n=read(start+64);v=response[2*(start+96):2*(start+96+n)];assert len(v)==n*2
             values.append(v)
         return values
-    confirmed=[]
-    for i in range(0,len(expected),8):
-        chunk=expected[i:i+8]
-        vals=grouped([sig+w(tid) for tid,_,_ in chunk for sig in ["279c806e","db8d6a89","3449a852","b67c56d5"][:3]])
-        for j,(tid,region,image) in enumerate(chunk):
-            ed,reg,eligible=vals[3*j:3*j+3]
-            confirmed.append({"tokenId":tid,"empty":int(ed,16)==0 and int(reg,16)==0 and int(eligible,16)==0,"metadataHash":"0x"+ed[:64],"imageMatch":ed[64:]==image,"regionMatch":"0x"+reg==region,"eligible":int(eligible,16)==1})
-    result["batch26"]={"checkedLatestBlock":tips["latest"],"editions":confirmed,"exactImageRegionEligibilityMatches":sum(x["imageMatch"] and x["regionMatch"] and x["eligible"] and int(x["metadataHash"],16)!=0 for x in confirmed)}
-    print(json.dumps({"rpc":u,"batch26":result["batch26"]}),flush=True)
-    result["batch26"]["emptySlots"]=sum(x["empty"] for x in confirmed)
-    # Query latest state without sending or clearing anything.
-    result["balanceWei"]=int(rpc(u,"eth_getBalance",[OWNER,"latest"]),16)
-    result["gasPriceWei"]=int(rpc(u,"eth_gasPrice"),16)
-    result["contractState"]={}
-    for name,selector in [("owner","8da5cb5b"),("keyMintEnabled","59edce0d"),("randomMintEnabled","6143fe33"),("pendingDraws","7788338e"),("issuedCount","0b0f7743"),("available","6987de20"+"0"*64)]:
-        try:result["contractState"][name]=rpc(u,"eth_call",[{"to":COLLECTION,"data":"0x"+selector},"latest"])
-        except Exception as e:result["contractState"][name]={"error":str(e)}
-    tx={"from":OWNER,"to":COLLECTION,"data":data,"value":"0x0"}
-    for m,p in [("eth_call",[tx,"latest"]),("eth_estimateGas",[tx])]:
-        try:result[m]=rpc(u,m,p)
-        except Exception as e:result[m]={"error":str(e)}
+    package=json.loads(raw)
+    for tag in ["latest","finalized"]:
+        at=hex(tips[tag])
+        expected=[]
+        for batch in package["batches"]:
+            payload=batch["calldata"][10:]
+            for i,island in enumerate(batch["islands"]):
+                row=payload[128+i*256:128+(i+1)*256]
+                assert int(row[:64],16)==island
+                for orient in [0,1]:
+                    expected.append((batch["number"],2*island-1+orient,"0x"+row[64:128],row[128+orient*64:192+orient*64]))
+        assert len(expected)==1008
+        matches=0;empty=0;conflicts=[];bybatch={}
+        for i in range(0,len(expected),16):
+            chunk=expected[i:i+16]
+            vals=grouped([sig+w(tid) for _,tid,_,_ in chunk for sig in ["279c806e","db8d6a89","3449a852"]])
+            for j,(batch,tid,region,image) in enumerate(chunk):
+                ed,reg,eligible=vals[3*j:3*j+3]
+                if int(ed[:64],16)!=0 and ed[64:]==image and "0x"+reg==region and int(eligible,16)==1:
+                    matches+=1;bybatch[batch]=bybatch.get(batch,0)+1
+                elif int(ed,16)==0 and int(reg,16)==0 and int(eligible,16)==0:empty+=1
+                else:conflicts.append(tid)
+        available=int(rpc(u,"eth_call",[{"to":COLLECTION,"data":"0x6987de20"+"0"*64},at]),16)
+        result[tag]={"block":tips[tag],"matches":matches,"empty":empty,"conflicts":conflicts,"available":available,"byBatch":bybatch}
+        print(json.dumps({"rpc":u,"tag":tag,**result[tag]}),flush=True)
+    result["closedState"]={}
+    for name,selector in [("owner","8da5cb5b"),("keyMintEnabled","59edce0d"),("randomMintEnabled","6143fe33"),("pendingDraws","7788338e"),("issuedCount","0b0f7743")]:
+        result["closedState"][name]=rpc(u,"eth_call",[{"to":COLLECTION,"data":"0x"+selector},"latest"])
     print(json.dumps(result),flush=True)
     return result
 report=[]
