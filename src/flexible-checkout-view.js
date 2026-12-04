@@ -15,19 +15,23 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   return;
  }
  const select=container.querySelector('select'),full=container.querySelector('input'),button=container.querySelector('button'),status=container.querySelector('[role=status]');
- const directOnly=config.ownerDirectOnly===true,canCheckout=config.transactions||config.checkoutTransactions;
- if(directOnly){full.checked=true;full.disabled=true;}
+ const directOnly=config.ownerDirectOnly===true,fullOnly=directOnly||config.ownerAllModes===true,canCheckout=config.transactions||config.checkoutTransactions;
+ if(fullOnly){full.checked=true;full.disabled=true;}
  for(const a of config.assets){const option=document.createElement('option');option.value=a.address;option.textContent=a.label;select.append(option);}
  const submit=container.querySelector('[data-submit]'),txLink=container.querySelector('[data-tx]');
  let sequence=0,reviewed=null,busy=false;
  const invalidate=()=>{sequence++;reviewed=null;submit.hidden=true;status.textContent='Review a fresh price.';};
  const showHash=hash=>{txLink.href='https://basescan.org/tx/'+hash;txLink.hidden=false;};
- const lock=value=>{busy=value;button.disabled=select.disabled=submit.disabled=value;full.disabled=value||directOnly;};
+ const lock=value=>{busy=value;button.disabled=select.disabled=submit.disabled=value;full.disabled=value||fullOnly;};
  select.onchange=full.onchange=invalidate;
  button.onclick=async()=>{
   if(busy)return;invalidate();
+  const selectionPreview=getSelection();
+  if(directOnly&&selectionPreview.mode!=='direct'){status.textContent='Random mint is not enabled yet. You can explore all modes.';return;}
+  if(selectionPreview.mode==='direct'&&!selectionPreview.editionId){status.textContent='Choose an island and orientation first.';return;}
+  if(selectionPreview.mode==='regional'&&!selectionPreview.regionLabel){status.textContent='Choose a region first.';return;}
   const wallet=getWallet();if(!wallet.provider||!wallet.address){onConnect?.();return;}
-  const ticket=++sequence,selectionInput=getSelection(),paymentToken=select.value,useFull=directOnly||full.checked;
+  const ticket=++sequence,selectionInput=getSelection(),paymentToken=select.value,useFull=fullOnly||full.checked;
   lock(true);status.textContent='Reading Base…';
   try{
    const selection=normalizeSelection(selectionInput);
@@ -50,7 +54,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   }catch(e){if(ticket===sequence)status.textContent=e.shortMessage||e.message||'Checkout unavailable.';}
   finally{lock(false);}
  };
- if(canCheckout)container.querySelector('p').textContent=directOnly?'Initial owner-operated release, no external audit. Destination only, full price in $KEY. Random mint and staking discounts remain closed. Confirm each transaction separately.':'Review exact price, token and network fees. A separate wallet confirmation is required for every transaction.';
+ if(canCheckout)container.querySelector('p').textContent=directOnly?'Initial owner-operated release, no external audit. Destination only, full price in $KEY. Random mint and staking discounts remain closed. Confirm each transaction separately.':config.ownerAllModes?'Owner-operated release, no external audit. All three modes use full price in $KEY until verified discounts are enabled. Random requests require allocation and claim; recovery is available. Confirm each transaction separately.':'Review exact price, token and network fees. A separate wallet confirmation is required for every transaction.';
  submit.onclick=async()=>{
   if(busy||!reviewed||!canCheckout)return;
   const r=reviewed;invalidate();lock(true);
