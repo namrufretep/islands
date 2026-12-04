@@ -20,6 +20,36 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Verify published Production page and sample NFT metadata
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin='https://islands-kappa.vercel.app';
+          async function get(path){
+            const r=await fetch(new URL(path,origin),{cache:'no-store',signal:AbortSignal.timeout(25000)});
+            assert(r.ok,'HTTP '+r.status+' '+path);
+            assert.equal(new URL(r.url).origin,origin,'Unexpected redirect');
+            return r;
+          }
+          const page=await get('/');
+          assert.match(page.headers.get('content-type')||'',/text\/html/i);
+          const html=await page.text();
+          assert.match(html,/<html[\s>]/i);
+          const js=html.match(/<script\b[^>]*\bsrc=["']([^"']+\.js(?:\?[^"']*)?)["']/i);
+          assert(js,'Missing script asset');
+          const asset=await get(js[1]);
+          assert((await asset.text()).length>1000,'Empty application bundle');
+          for(const id of ['000001-N','000001-S']){
+            const m=await (await get('/nft/'+id+'.json')).json();
+            assert(typeof m.name==='string'&&m.name.length>0&&typeof m.image==='string'&&m.image.length>0,'Invalid metadata '+id);
+          }
+          const identity=await (await get('/api/flexible-signer-status')).json();
+          assert.equal(identity.ready,true);
+          assert.equal(identity.signer.toLowerCase(),'0x74276eeeb92f1bc63f3ae7289e4041c61ba781b4');
+          assert.equal(identity.mintActivation,false);
+          assert.equal(identity.scope,'public_identity_only');
+          console.log('PRODUCTION_HTTP_OK root, app bundle, both sample editions, pinned signer public status. No payment or signing.');
+          JS
       - uses: actions/download-artifact@v4
         with:
           name: flexible-unsigned-deployment-review
