@@ -97,7 +97,7 @@ async function fresh(snapshot){
  const rows=await Promise.all(urls.map(async u=>{
   const [n,p,b,g,gp,o,flags]=await Promise.all([rpc(u,'eth_getTransactionCount',[owner,'latest']),rpc(u,'eth_getTransactionCount',[owner,'pending']),rpc(u,'eth_getBalance',[owner,'latest']),rpc(u,'eth_estimateGas',[tx]),rpc(u,'eth_gasPrice'),call(u,collection,'8da5cb5b','latest'),Promise.all(['59edce0d','6143fe33','7788338e','0b0f7743',verifierSelector,versionSelector].map(v=>call(u,collection,v,'latest')))]);
   if(BigInt(n)!==BigInt(p)||addr(o)!==owner||flags.some(v=>BigInt(v)!==0n)||BigInt(b)<=BigInt(g)*BigInt(gp))throw Error('Wallet or closed state changed; stop.');
-  const [e,p,g]=await Promise.all([call(u,collection,selectors.entropy,'latest'),call(u,collection,selectors.provider,'latest'),call(u,collection,selectors.gas,'latest')]);if(addr(e)!==pyth||addr(p)!==provider||BigInt(g)!==gasLimit)throw Error('Pyth configuration changed.');
+  const [entropyNow,providerNow,callbackGasNow]=await Promise.all([call(u,collection,selectors.entropy,'latest'),call(u,collection,selectors.provider,'latest'),call(u,collection,selectors.gas,'latest')]);if(addr(entropyNow)!==pyth||addr(providerNow)!==provider||BigInt(callbackGasNow)!==gasLimit)throw Error('Pyth configuration changed.');
   if(await rpc(u,'eth_call',[tx,'latest'])!=='0x')throw Error('Simulation failed.');
   return {nonce:BigInt(n).toString(),fee:(BigInt(g)*BigInt(gp)).toString()};
  }));
