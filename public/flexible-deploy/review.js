@@ -65,16 +65,40 @@ $('review').onclick=async()=>{
  try{reviewed=await preflight();}catch(e){$('result').textContent='Check failed: '+e.message;}
  finally{$('review').disabled=!creation;updateDeploy();}
 };
+// Read-only wallet checks never send or sign transactions. A timed-out consent
+// prompt may still exist in MetaMask; do not open a second prompt until it settles.
+let connectRequest=null;
+function walletRead(provider,method,timeout=8000){
+ let timer;
+ return Promise.race([Promise.resolve().then(()=>provider.request({method})),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(method+' did not respond. Check MetaMask for an open request, then return and retry the read-only check.')),timeout);})]).finally(()=>clearTimeout(timer));
+}
+function ensurePageOrigin(){
+ if(window.location.origin!=='https://islands-kappa.vercel.app')throw Error('Open the official ISLANDS domain directly. Do not connect on another origin.');
+}
 $('wallet').onclick=async()=>{
- const provider=window.ethereum;$('wallet').disabled=true;
+ if($('wallet').disabled)return;
+ $('wallet').disabled=true;
+ $('walletStatus').textContent='Checking existing wallet connection…';
  try{
-  if(!provider?.request)throw Error('Open this page in the MetaMask browser');
-  const accounts=await provider.request({method:'eth_requestAccounts'});
-  const chain=await provider.request({method:'eth_chainId'});
-  if(accounts?.[0]?.toLowerCase()!==owner)throw Error('Select the administrator wallet');
-  if(BigInt(chain)!==8453n)throw Error('Select Base in your wallet and check again');
+  ensurePageOrigin();
+  const provider=window.ethereum;
+  if(!provider?.request)throw Error('No wallet provider found. Open this page in the MetaMask browser.');
+  let accounts=await walletRead(provider,'eth_accounts');
+  if(!accounts?.length){
+   if(!connectRequest){
+    $('walletStatus').textContent='Please approve only the connection prompt in MetaMask. No signature or transaction.';
+    const request=Promise.resolve().then(()=>provider.request({method:'eth_requestAccounts'}));
+    connectRequest=request;
+    request.then(()=>{if(connectRequest===request)connectRequest=null;},()=>{if(connectRequest===request)connectRequest=null;});
+   }else $('walletStatus').textContent='An earlier connection request is still open. Check MetaMask.';
+   let timer;
+   try{accounts=await Promise.race([connectRequest,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Connection request still pending. Check MetaMask for its prompt. You can retry the read-only check, but no second connection prompt will be opened.')),15000);})]);}finally{clearTimeout(timer);}
+  }
+  if(accounts?.[0]?.toLowerCase()!==owner)throw Error('Select the administrator wallet.');
+  const chain=await walletRead(provider,'eth_chainId');
+  if(BigInt(chain)!==8453n)throw Error('Select Base in your wallet and check again.');
   $('walletStatus').textContent='Administrator wallet on Base verified. No signing or transaction requested.';
- }catch(e){$('walletStatus').textContent=e.message;}finally{$('wallet').disabled=false;}
+ }catch(e){$('walletStatus').textContent=e?.code===4001?'Connection rejected. No transaction sent.':e?.code===-32002?'MetaMask already has a pending connection request. Open the wallet and resolve it before retrying.':String(e?.message||e);}finally{$('wallet').disabled=false;$('wallet').textContent='Check wallet connection again';}
 };
 
 function showHash(hash){
@@ -83,7 +107,8 @@ function showHash(hash){
  $('verifyReceipt').disabled=false;
 }
 async function assertWallet(provider){
- const [accounts,chain]=await Promise.all([provider.request({method:'eth_accounts'}),provider.request({method:'eth_chainId'})]);
+ ensurePageOrigin();
+ const [accounts,chain]=await Promise.all([walletRead(provider,'eth_accounts'),walletRead(provider,'eth_chainId')]);
  if(accounts?.[0]?.toLowerCase()!==owner||BigInt(chain)!==8453n)throw Error('Select the administrator wallet on Base');
 }
 $('deploy').onclick=async()=>{
