@@ -28,3 +28,12 @@ export function ownerDirectConfig(raw){
  if(!c)return null;
  return {...c,authorization:'owner-operated-direct-only',ownerDirectOnly:true,checkoutTransactions:true,transactions:false};
 }
+
+// All-mode checkout is staged, never implicitly enabled by direct-only settings.
+export function ownerAllModesConfig(raw){
+ const a=raw?.ownerAuthorization;
+ if(a?.stage!=='all-modes'||a.evidence!==OWNER_DIRECT_EVIDENCE)return null;
+ const c=ownerDirectConfig({...raw,ownerAuthorization:{...a,stage:'direct-only'}});
+ if(!c)return null;
+ return {...c,authorization:'owner-operated-all-modes',ownerDirectOnly:false,ownerAllModes:true,recoveryTransactions:true,checkoutTransactions:true,transactions:false};
+}
