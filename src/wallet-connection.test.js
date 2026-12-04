@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {resolveFarcasterProvider,requestWalletAccounts,farcasterLaunchUrl,walletError} from './wallet-connection.js';
+import {resolveFarcasterProvider,requestWalletAccounts,farcasterLaunchUrl,walletError,walletReconnectPreference} from './wallet-connection.js';
 const provider={request:async()=>['0x'+'12'.repeat(20)]};
 const sdk=options=>({isInMiniApp:async()=>true,actions:{ready:()=>new Promise(()=>{})},wallet:{getEthereumProvider:async()=>provider},...options});
 test('Farcaster wallet connection does not wait for a hanging splash ready call',async()=>{
@@ -38,4 +38,20 @@ test('authorized wallet reuses eth_accounts without opening native connection sh
  assert.deepEqual(await requestWalletAccounts(p),[account]);assert.deepEqual(calls,['eth_accounts']);
  const q={request:async({method})=>method==='eth_accounts'?[]:[account]};
  assert.deepEqual(await requestWalletAccounts(q),[account]);
+});
+
+test('manual disconnect survives page reload and explicit reconnect restores opt-in',()=>{
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const first=walletReconnectPreference(storage);assert.equal(first.allowed(),true);first.set(false);
+ const next=walletReconnectPreference(storage);assert.equal(next.allowed(),false);next.set(true);
+ assert.equal(walletReconnectPreference(storage).allowed(),true);
+ const denied=walletReconnectPreference({getItem(){throw Error()},setItem(){throw Error()}});
+ denied.set(false);assert.equal(denied.allowed(),false);
+});
+test('explicit account switch requests wallet permission before reading selected account',async()=>{
+ const calls=[],account='0x'+'cd'.repeat(20);
+ const p={request:async({method,params})=>{calls.push(method);if(method==='wallet_requestPermissions'){assert.deepEqual(params,[{eth_accounts:{}}]);return [];}return [account];}};
+ assert.deepEqual(await requestWalletAccounts(p,{choose:true}),[account]);assert.deepEqual(calls,['wallet_requestPermissions','eth_accounts']);
+ await assert.rejects(requestWalletAccounts({request:async()=>{throw {code:4200};}},{choose:true}),/Change the account in your wallet/);
+ await assert.rejects(requestWalletAccounts({request:async()=>{throw {code:4001};}},{choose:true}),e=>e.code===4001);
 });

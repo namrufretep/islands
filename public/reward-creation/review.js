@@ -1,0 +1,21 @@
+import {verifyRewardManifest} from './verify.js';
+import {NONCE,LOCK_KEY,prepareRewardCreation,requestRewardCreation,withDeadline,connectRewardWallet} from './wallet.js?v=3';
+const $=id=>document.getElementById(id);
+const input=$('manifest'),result=$('result'),connect=$('connect'),send=$('send'),confirm=$('confirm'),walletStatus=$('walletStatus'),sendStatus=$('sendStatus');
+let raw=null,checked=false,busy=false;
+const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+const lock={read:()=>localStorage.getItem(LOCK_KEY),write:v=>localStorage.setItem(LOCK_KEY,JSON.stringify(v)),clear:()=>localStorage.removeItem(LOCK_KEY)};
+const update=()=>{connect.disabled=busy||!raw;confirm.disabled=busy||!checked;send.disabled=busy||!checked||!confirm.checked;input.disabled=busy;};
+const invalidate=()=>{checked=false;confirm.checked=false;update();};
+const provider=()=>{if(!window.ethereum?.request)throw Error('Open this page in the MetaMask in-app browser.');return window.ethereum;};
+const rpc=url=>async ({method,params=[]})=>withDeadline(async()=>{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(!r.ok)throw Error('Public RPC unavailable: '+new URL(url).hostname);const j=await r.json();if(j.error||j.result==null)throw Error('Public RPC check failed: '+new URL(url).hostname+' '+method);return j.result;},new URL(url).hostname+' '+method,15000);
+const rpcs=['https://mainnet.base.org','https://base-rpc.publicnode.com'].map(rpc);
+const wallet=x=>x.method==='eth_sendTransaction'?provider().request(x):withDeadline(()=>provider().request(x),'MetaMask '+x.method);
+const args=(progress)=>({raw,sha,wallet,rpcs,lock,progress});
+const formatEth=n=>{const s=n.toString().padStart(19,'0');return s.slice(0,-18)+'.'+s.slice(-18);};
+input.addEventListener('change',async()=>{raw=null;invalidate();result.textContent='Checking exact file…';try{const file=input.files[0];if(!file||file.size>1000000)throw Error('Missing or oversized manifest');const bytes=new Uint8Array(await file.arrayBuffer());const verified=await verifyRewardManifest(bytes,sha);raw=bytes;result.textContent='PASS: exact reviewed reward creation, '+verified.dataBytes+' bytes.';}catch(e){result.textContent='BLOCKED: '+e.message;}update();});
+connect.addEventListener('click',async()=>{if(busy||!raw)return;busy=true;invalidate();walletStatus.textContent='Checking wallet, two RPCs and estimated fees…';try{if(lock.read())throw Error('Previous attempt recorded. Check wallet history; do not retry.');await connectRewardWallet(x=>provider().request(x),s=>walletStatus.textContent=s);const p=await prepareRewardCreation(args(s=>walletStatus.textContent=s));walletStatus.textContent='PASS · Creator wallet · Base · nonce '+NONCE+'\nEstimated gas units: '+p.gas+'\nExecution fee estimate: '+formatEth(p.gas*p.price)+' ETH\nBalance: '+formatEth(p.balance)+' ETH\nL1 data fee and wallet maximum fee are additional. Review the wallet prompt.';checked=true;}catch(e){walletStatus.textContent='BLOCKED: '+e.message;}finally{busy=false;update();}});
+confirm.addEventListener('change',update);
+send.addEventListener('click',async()=>{if(busy||!checked||!confirm.checked)return;busy=true;update();sendStatus.textContent='Rechecking exact candidate and wallet before the single wallet request…';try{const hash=await requestRewardCreation({...args(s=>sendStatus.textContent=s),confirmed:confirm.checked});sendStatus.textContent='Submitted (not yet verified): '+hash+'\nCopy this hash. Do not retry or activate minting.';const link=document.createElement('a');link.href='https://basescan.org/tx/'+hash;link.textContent='Open transaction on BaseScan';link.target='_blank';link.rel='noopener noreferrer';sendStatus.after(link);}catch(e){sendStatus.textContent='STOP: '+e.message+'\nIf the wallet result is unclear, check activity before retrying.';}finally{busy=false;invalidate();}});
+if(window.ethereum?.on){for(const event of ['accountsChanged','chainChanged'])window.ethereum.on(event,()=>{invalidate();walletStatus.textContent='Wallet/network changed. Recheck before proceeding.';});}
+update();

@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {buildGroupRequest,DIGEST} from '../public/inventory-group-review/group-core.js';
+const group=JSON.parse(readFileSync(new URL('../public/inventory-group-review/group.json',import.meta.url)));const sha=async b=>createHash('sha256').update(b).digest('hex');
+test('exact independently reviewed 32 calls only',async()=>{const r=await buildGroupRequest(group,sha);assert.equal(r.params[0].calls.length,32);assert.equal(r.params[0].atomicRequired,true);assert.equal(group.digest,DIGEST);await assert.rejects(buildGroupRequest({...group,calls:group.calls.slice(1)},sha));});

@@ -3,5 +3,10 @@
     "api/island-match-card.js": {
       "includeFiles": "public/data/*.json"
     }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "candidate/flexible-prices-payments-batch": false
+    }
   }
 }

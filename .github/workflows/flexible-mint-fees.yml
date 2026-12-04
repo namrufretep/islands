@@ -1,0 +1,38 @@
+name: Flexible mint fee benchmark
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['scripts/benchmark-flexible-mint-fees.py','.github/workflows/flexible-mint-fees.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - uses: actions/download-artifact@v4
+        with:
+          name: flexible-unsigned-deployment-review
+          run-id: 47143141861
+          github-token: ${{ github.token }}
+          path: unsigned-package
+      - run: forge build
+      - run: |
+          anvil --chain-id 8453 --host 127.0.0.1 --port 8545 > /tmp/anvil.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
+          python3 scripts/benchmark-flexible-mint-fees.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flexible-mint-fees
+          path: security-reports/flexible-mint-fees.json

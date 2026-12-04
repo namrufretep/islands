@@ -1,0 +1,80 @@
+name: Verify deployed flexible contracts
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['.github/workflows/verify-flexible-contracts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 239f013df8499a03fdfc32f6370aee867062363b
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: forge build
+      - name: Reproduce reviewed bytecode and prepare only public contract sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          a=json.loads(pathlib.Path("out/IslandsFlexibleLaunch.sol/IslandsFlexibleLaunch.json").read_text())
+          raw=bytes.fromhex(a["bytecode"]["object"].removeprefix("0x"))
+          assert hashlib.sha256(raw).hexdigest()=="90d7e7be5a0a1e71ecf2c834c47c6a7f1ed6f96dafa285aa5aa4284c26646391","Original creation digest mismatch"
+          print("Exact original creation SHA256 matched",len(raw),"bytes",flush=True)
+          PY
+          forge verify-contract --chain 8453 --verifier sourcify --show-standard-json-input 0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f contracts/IslandsFlexibleLaunch.sol:IslandsFlexibleLaunch > verification/collection-input.json
+          forge verify-contract --chain 8453 --verifier sourcify --show-standard-json-input 0x0f9cc51fe4d2196be5be4268a2f9bef55c3cc3ab contracts/IslandsFlexibleRewardPool.sol:IslandsFlexibleRewardPool > verification/pool-input.json
+      - name: Submit source verification to Sourcify v2
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,urllib.request,urllib.error,time
+          base="https://sourcify.dev/server/v2"
+          tx="0x658f5b77c7b5281b2b84c3c97b5d0232f7e8380659fbc6646ced915e35198e8a"
+          contracts=[("collection","0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f","contracts/IslandsFlexibleLaunch.sol:IslandsFlexibleLaunch"),("pool","0x0f9cc51fe4d2196be5be4268a2f9bef55c3cc3ab","contracts/IslandsFlexibleRewardPool.sol:IslandsFlexibleRewardPool")]
+          def request(url,body=None):
+              req=urllib.request.Request(url,data=json.dumps(body).encode() if body is not None else None,headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"ISLANDS-Source-Verification/1.0"})
+              try:
+                  with urllib.request.urlopen(req,timeout=40) as r:return r.status,json.load(r)
+              except urllib.error.HTTPError as e:
+                  try:return e.code,json.loads(e.read())
+                  except Exception:return e.code,{"error":"HTTP error"}
+          jobs=[];report=[]
+          for name,addr,target in contracts:
+              source=json.loads(pathlib.Path(f"verification/{name}-input.json").read_text())
+              assert source["language"]=="Solidity" and source["settings"]["optimizer"]["enabled"] and source["settings"]["optimizer"]["runs"]==1 and source["settings"]["viaIR"] is True
+              assert target.split(":")[0] in source["sources"]
+              assert all(k.startswith(("contracts/","lib/openzeppelin-contracts/","@openzeppelin/contracts/")) and k.endswith(".sol") and "content" in v for k,v in source["sources"].items()),"Unexpected source outside public contract scope"
+              payload={"stdJsonInput":source,"compilerVersion":"0.8.24+commit.e11b9ed9","contractIdentifier":target,"creationTransactionHash":tx}
+              status,result=request(f"{base}/verify/8453/{addr}",payload)
+              print(name,"submit",status,json.dumps(result),flush=True)
+              report.append({"name":name,"address":addr,"submitStatus":status,"submit":result})
+              if result.get("verificationId"):jobs.append((name,result["verificationId"]))
+          for name,job in jobs:
+              for i in range(24):
+                  status,result=request(f"{base}/verify/{job}")
+                  print(name,"job",status,json.dumps(result),flush=True)
+                  if result.get("isJobCompleted") or result.get("completed") or status>=400:break
+                  time.sleep(5)
+              report.append({"name":name,"job":job,"status":status,"result":result})
+          for name,addr,target in contracts:
+              status,result=request(f"{base}/contract/8453/{addr}?fields=match,creationMatch,runtimeMatch")
+              print(name,"lookup",status,json.dumps(result),flush=True)
+              report.append({"name":name,"lookupStatus":status,"lookup":result})
+          pathlib.Path("verification/results.json").write_text(json.dumps(report,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flexible-source-verification
+          path: verification/

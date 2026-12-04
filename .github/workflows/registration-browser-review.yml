@@ -1,0 +1,30 @@
+name: Registration browser review
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['public/flexible-register/**','scripts/test-registration-ui.mjs','.github/workflows/registration-browser-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: flexible-unsigned-deployment-review
+          run-id: 47143141861
+          github-token: ${{ github.token }}
+          path: unsigned-package
+      - run: node --check public/flexible-register/review.js
+      - run: ISLANDS_LIVE_CHECK=1 node --test scripts/test-registration-ui.mjs

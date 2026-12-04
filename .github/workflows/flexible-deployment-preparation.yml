@@ -1,0 +1,32 @@
+name: Flexible deployment preparation (unsigned)
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['contracts/IslandsFlexible*', 'scripts/prepare-flexible-deployment.py', 'src/mint-regions.js', 'scripts/build-mainnet-release.mjs', '.github/workflows/flexible-deployment-preparation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run prebuild
+      - run: forge build
+      - run: python3 scripts/prepare-flexible-deployment.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flexible-unsigned-deployment-review
+          path: security-reports/flexible-unsigned/

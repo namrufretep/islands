@@ -6,6 +6,7 @@ on:
       - 'test/**'
       - 'foundry.toml'
       - 'scripts/summarize-slither.py'
+      - 'scripts/scope-reward-slither.py'
       - '.github/workflows/free-security-checks.yml'
   pull_request:
     paths:
@@ -13,6 +14,7 @@ on:
       - 'test/**'
       - 'foundry.toml'
       - 'scripts/summarize-slither.py'
+      - 'scripts/scope-reward-slither.py'
       - '.github/workflows/free-security-checks.yml'
   workflow_dispatch:
 permissions:
@@ -44,6 +46,16 @@ jobs:
       - name: Review severity gate
         if: always()
         run: python scripts/summarize-slither.py security-reports/slither.json
+      - name: Run separate unfiltered candidate analysis
+        if: always()
+        shell: bash
+        run: |
+          python scripts/scope-reward-slither.py --self-test
+          mkdir -p security-reports
+          slither . --json security-reports/slither-unfiltered.json --fail-none 2>&1 | tee security-reports/slither-unfiltered.log
+      - name: Reward candidate dependency-scope severity gate
+        if: always()
+        run: python scripts/scope-reward-slither.py security-reports/slither-unfiltered.json security-reports/reward-slither-scope.json
       - name: Save security reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -69,7 +81,8 @@ jobs:
           mkdir -p security-reports
           forge --version | tee security-reports/forge-version.txt
           git rev-parse HEAD > security-reports/source-commit.txt
-          forge test --match-contract 'Islands(Launch|RandomMint)Test' --match-test 'testFuzz' --fuzz-runs 4096 -vvv 2>&1 | tee security-reports/fuzz.log
+          forge test --match-contract 'Islands(Launch|RandomMint|RewardDirect|RewardRandomMint|RewardPool)Test' --match-test 'testFuzz' --fuzz-runs 4096 -vvv 2>&1 | tee security-reports/fuzz.log
+          grep -q 'testFuzzContribution' security-reports/fuzz.log
           grep -q 'testFuzzCanonicalSlotsDoNotCollide' security-reports/fuzz.log
           grep -q 'testFuzzMaximumDiscount' security-reports/fuzz.log
           grep -q 'testFuzzTwoDrawsPreserveUniqueSlotsAndEscrow' security-reports/fuzz.log

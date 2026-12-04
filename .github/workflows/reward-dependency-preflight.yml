@@ -1,0 +1,28 @@
+name: Reward launch dependency preflight
+on:
+  push:
+    paths:
+      - 'scripts/reward-dependency-preflight.mjs'
+      - '.github/workflows/reward-dependency-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Observe live dependencies via two RPCs
+        run: node scripts/reward-dependency-preflight.mjs
+      - name: Verify BaseFriend stake getter and index
+        run: node scripts/verify-basefriend-source.mjs
+        env:
+          BASEFRIEND_APP_API_KEY: ${{ secrets.BASEFRIEND_APP_API_KEY }}

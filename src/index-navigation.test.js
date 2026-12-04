@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {indexLetters,islandInitial,selectIndexRows,revealIndexArtwork} from './index-navigation.js';
+import {indexLetters,islandInitial,selectIndexRows,revealIndexArtwork,foldIslandSearch} from './index-navigation.js';
 import {editionStatus} from './edition-status.js';
 import {editionUrl} from './sharing.js';
 
@@ -50,4 +50,14 @@ test('existing artwork stays first in A–Z, Z–A, country and initial filters'
 test('verified administrator session can preview concealed index artwork',()=>{
  assert.equal(revealIndexArtwork({fromIndex:true,mint:'Not minted',administrator:true}),true);
  assert.equal(revealIndexArtwork({fromIndex:true,mint:'Not minted',administrator:false}),false);
+});
+
+test('shared search handles accents and Nordic letters across gallery, map and index',()=>{
+ for(const [name,query] of [['Bouvetøya','bouvetoya'],['Réunion','reunion'],['Hokkaidō','hokkaido'],['Île de la Cité','ile de la cite'],['Læsø','laeso']])assert.ok(foldIslandSearch(name).includes(foldIslandSearch(query)));
+});
+test('index evaluates artwork availability once per matching record',()=>{
+ const rows=[['A','Japan'],['B','Japan'],['C','Canada']];
+ let calls=0;
+ const r=selectIndexRows(rows,{query:'japan',status:'Exists'},row=>{calls++;return row[0]==='B'});
+ assert.equal(calls,2);assert.deepEqual(r,[rows[1]]);
 });

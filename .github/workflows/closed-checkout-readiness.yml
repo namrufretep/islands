@@ -1,0 +1,33 @@
+name: Closed checkout readiness
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['scripts/check-closed-checkout.mjs','.github/workflows/closed-checkout-readiness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: flexible-unsigned-deployment-review
+          run-id: 47143141861
+          github-token: ${{ github.token }}
+          path: unsigned-package
+      - run: node scripts/check-closed-checkout.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: closed-checkout-readiness
+          path: closed-checkout-readiness.json

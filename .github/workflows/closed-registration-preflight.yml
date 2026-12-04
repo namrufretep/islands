@@ -1,0 +1,32 @@
+name: Closed registration preflight
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['scripts/closed-registration-preflight.py', '.github/workflows/closed-registration-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/download-artifact@v4
+        with:
+          name: flexible-unsigned-deployment-review
+          run-id: 47143141861
+          github-token: ${{ github.token }}
+          path: unsigned-package
+      - run: python3 scripts/closed-registration-preflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: closed-registration-preflight
+          path: registration-preflight.json

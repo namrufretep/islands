@@ -1,0 +1,20 @@
+name: Restricted signer provisioning tests
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['scripts/provision-flexible-signer.mjs','scripts/provision-flexible-signer.test.mjs','.github/workflows/signer-provisioning.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node --test scripts/provision-flexible-signer.test.mjs
