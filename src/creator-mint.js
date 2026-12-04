@@ -1,0 +1,60 @@
+import {parseAbi,keccak256,stringToHex,zeroAddress,encodeFunctionData,decodeEventLog,formatUnits} from 'viem';
+import {CREATOR_ADDRESS,canonicalTokenId} from './launch-config.js';
+import {OWNER_RELEASE_PIN as pin} from './flexible-owner-release.js';
+import {assertRecoveryDeployment} from './flexible-recovery.js';
+import {assertFlexibleWallet,flexiblePendingKey} from './flexible-transactions.js';
+const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
+const hash=h=>typeof h==='string'&&/^0x[0-9a-f]{64}$/i.test(h);
+export const creatorMintAbi=parseAbi(['function owner() view returns(address)','function mintOffers(uint256) view returns(bool,string)','function editions(uint256) view returns(bytes32,bytes32)','function pendingDraws() view returns(uint256)','function reservedEdition(uint256) view returns(bool)','function issue(address,uint256,string)','function ownerOf(uint256) view returns(address)','event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)','event PaidMint(uint256 indexed tokenId,address indexed payer,address indexed recipient,address paymentToken,uint256 price,address payout)']);
+export function creatorMintAllowed(config,account){
+ return config?.authorization==='owner-operated-all-modes'&&config.ownerAllModes===true&&same(account,CREATOR_ADDRESS)&&same(config.collection,pin.collection)&&same(config.pool,pin.pool)&&same(config.collectionCodeHash,pin.collectionCodeHash)&&same(config.poolCodeHash,pin.poolCodeHash)&&config.assets?.length===1&&same(config.assets[0].address,pin.asset.address)&&same(config.assets[0].codeHash,pin.asset.codeHash);
+}
+export function creatorMintPlan(config,account,editionId){
+ if(!creatorMintAllowed(config,account))throw Error('Creator mint requires the collection owner wallet');
+ if(typeof editionId!=='string'||!/^\d{6}-[NS]$/.test(editionId))throw Error('Choose an island and orientation first');
+ const tokenId=BigInt(canonicalTokenId(editionId)),uri='https://islands-kappa.vercel.app/nft/'+editionId+'.json';
+ return {to:pin.collection,account:CREATOR_ADDRESS,tokenId,editionId,uri,value:0n,data:encodeFunctionData({abi:creatorMintAbi,functionName:'issue',args:[CREATOR_ADDRESS,tokenId,uri]})};
+}
+export async function reviewCreatorMint(client,config,account,editionId){
+ const p=creatorMintPlan(config,account,editionId),block=await client.getBlock();
+ const read=await assertRecoveryDeployment(client,config,block.number);
+ const cr=(name,args=[])=>read(p.to,creatorMintAbi,name,args);
+ const [owner,offer,edition,pending,reserved]=await Promise.all([cr('owner'),cr('mintOffers',[p.tokenId]),cr('editions',[p.tokenId]),cr('pendingDraws'),cr('reservedEdition',[p.tokenId])]);
+ if(!same(owner,account)||!offer[0]||offer[1]!==p.uri||!same(edition[0],keccak256(stringToHex(p.uri)))||!hash(edition[1])||edition[1]===('0x'+'00'.repeat(32)))throw Error('Edition unavailable or metadata changed');
+ if(pending!==0n||reserved!==false)throw Error('Wait for pending random requests to settle; creator issuance must not change their inventory');
+ if(!same((await client.getBlock({blockNumber:block.number})).hash,block.hash))throw Error('Base snapshot changed');
+ const tx={account:p.account,to:p.to,data:p.data,value:0n};
+ await client.call(tx);
+ const [gas,gasPrice,balance]=await Promise.all([client.estimateGas(tx),client.getGasPrice(),client.getBalance({address:p.account})]);
+ if(balance<=gas*gasPrice)throw Error('Insufficient ETH for estimated execution gas');
+ return {...p,estimatedGasCost:gas*gasPrice,reviewedAt:Date.now()};
+}
+export function verifyCreatorMintReceipt(receipt,p){
+ if(receipt.status!=='success'||!same(receipt.from,p.account)||!same(receipt.to,p.to))throw Error('Creator mint receipt mismatch');
+ const events=receipt.logs.filter(l=>same(l.address,p.to)).flatMap(l=>{try{return [decodeEventLog({abi:creatorMintAbi,data:l.data,topics:l.topics})];}catch{return [];}});
+ if(!events.some(e=>e.eventName==='Transfer'&&same(e.args.from,zeroAddress)&&same(e.args.to,p.account)&&e.args.tokenId===p.tokenId)||events.some(e=>e.eventName==='PaidMint'))throw Error('Expected unpaid creator issuance not confirmed');
+}
+export async function executeCreatorMint({client,config,wallet,getWallet,reviewed,getEdition,storage,locks,onStatus=()=>{},onHash=()=>{}}){
+ if(!creatorMintAllowed(config,wallet.address)||!locks?.request||!storage)throw Error('Creator mint or safe browser locking unavailable');
+ const key=flexiblePendingKey(config.collection,wallet.address);
+ const check=()=>{if(Date.now()-reviewed.reviewedAt>90000||getEdition()!==reviewed.editionId)throw Error('Selection or review expired');};
+ return locks.request(key,{ifAvailable:true},async lock=>{
+  if(!lock||storage.getItem(key))throw Error('Previous transaction unresolved. Check wallet and BaseScan.');
+  check();await assertFlexibleWallet(wallet,getWallet);
+  const p=await reviewCreatorMint(client,config,wallet.address,reviewed.editionId);
+  if(p.data!==reviewed.data||!same(p.to,reviewed.to))throw Error('Creator mint changed');
+  onStatus('Gas estimate '+formatUnits(p.estimatedGasCost,18)+' ETH; L1 fees additional. Confirm in wallet. No KEY payment.');
+  check();await assertFlexibleWallet(wallet,getWallet);check();
+  storage.setItem(key,JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:'0',action:'creator-mint'}));
+  let h;try{h=await wallet.provider.request({method:'eth_sendTransaction',params:[{from:p.account,to:p.to,data:p.data,value:'0x0'}]});}catch(e){if(Number(e?.code)===4001)storage.removeItem(key);throw e;}
+  if(!hash(h))throw Error('Unknown submission. Do not retry.');
+  storage.setItem(key,JSON.stringify({state:'submitted',hash:h,to:p.to,dataHash:keccak256(p.data),value:'0',action:'creator-mint'}));onHash(h);
+  const receipt=await client.waitForTransactionReceipt({hash:h,confirmations:2,timeout:60000}),actual=await client.getTransaction({hash:h});
+  if(!same(receipt.transactionHash,h)||!same(actual.hash,h)||!same(actual.from,p.account)||!same(actual.to,p.to)||actual.input!==p.data||actual.value!==0n)throw Error('Transaction identity mismatch');
+  if(receipt.status==='reverted'){storage.removeItem(key);throw Error('Creator mint reverted');}
+  verifyCreatorMintReceipt(receipt,p);
+  const owner=await client.readContract({address:p.to,abi:creatorMintAbi,functionName:'ownerOf',args:[p.tokenId],blockNumber:receipt.blockNumber});
+  if(!same(owner,p.account))throw Error('NFT ownership not confirmed');
+  storage.removeItem(key);return {hash:h,tokenId:p.tokenId};
+ });
+}
