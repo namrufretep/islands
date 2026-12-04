@@ -75,7 +75,7 @@ async function configAt(at){
  return pair(async u=>{
   const [e,p,g,v,version,signerCode]=await Promise.all([call(u,collection,selectors.entropy,at),call(u,collection,selectors.provider,at),call(u,collection,selectors.gas,at),call(u,collection,verifierSelector,at),call(u,collection,versionSelector,at),rpc(u,'eth_getCode',[signer,at])]);
   if(addr(e)!==pyth||addr(p)!==provider||BigInt(g)!==gasLimit||signerCode!=='0x')throw Error('Pyth or signer identity mismatch.');
-  const configured=addr(v)===signer&&BigInt(version)===1n,empty=BigInt(v)===0n&&BigInt(version)===0n;
+  const configured=addr(v)===signer&&BigInt(version)===2n,empty=BigInt(v)===0n&&BigInt(version)===1n;
   if(!configured&&!empty)throw Error('Unexpected existing verifier or version; stop.');
   return {configured};
  });
@@ -96,7 +96,7 @@ async function fresh(snapshot){
  const tx={from:owner,to:collection,data:payload,value:'0x0'};
  const rows=await Promise.all(urls.map(async u=>{
   const [n,p,b,g,gp,o,flags]=await Promise.all([rpc(u,'eth_getTransactionCount',[owner,'latest']),rpc(u,'eth_getTransactionCount',[owner,'pending']),rpc(u,'eth_getBalance',[owner,'latest']),rpc(u,'eth_estimateGas',[tx]),rpc(u,'eth_gasPrice'),call(u,collection,'8da5cb5b','latest'),Promise.all(['59edce0d','6143fe33','7788338e','0b0f7743',verifierSelector,versionSelector].map(v=>call(u,collection,v,'latest')))]);
-  if(BigInt(n)!==BigInt(p)||addr(o)!==owner||flags.some(v=>BigInt(v)!==0n)||BigInt(b)<=BigInt(g)*BigInt(gp))throw Error('Wallet or closed state changed; stop.');
+  if(BigInt(n)!==BigInt(p)||addr(o)!==owner||flags.slice(0,-1).some(v=>BigInt(v)!==0n)||BigInt(flags.at(-1))!==1n||BigInt(b)<=BigInt(g)*BigInt(gp))throw Error('Wallet or closed state changed; stop.');
   const [entropyNow,providerNow,callbackGasNow]=await Promise.all([call(u,collection,selectors.entropy,'latest'),call(u,collection,selectors.provider,'latest'),call(u,collection,selectors.gas,'latest')]);if(addr(entropyNow)!==pyth||addr(providerNow)!==provider||BigInt(callbackGasNow)!==gasLimit)throw Error('Pyth configuration changed.');
   if(await rpc(u,'eth_call',[tx,'latest'])!=='0x')throw Error('Simulation failed.');
   return {nonce:BigInt(n).toString(),fee:(BigInt(g)*BigInt(gp)).toString()};
