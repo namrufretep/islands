@@ -1,0 +1,10 @@
+{
+  "chainId": 8453,
+  "scope": "all-basefriend-markets",
+  "unit": "whole-staked-basefriend-keys",
+  "reviewed": false,
+  "contract": "0x2df05c3238f5d1edf8c03ff78698ff41b84f3997",
+  "codeHash": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+  "implementation": "0xcdf2dfae4459128dc6115c811783ad0a9a8dd83c",
+  "implementationCodeHash": "0xd1439b87c276e4d1876a7c52d085d672b70b633e2177183a27af729ec460c3ff"
+}
