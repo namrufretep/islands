@@ -1,7 +1,7 @@
 // Read-only UI permission. Published artwork files are not private storage.
 export const administratorWallet='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1';
 const same=(a,b)=>typeof a==='string'&&a.toLowerCase()===b.toLowerCase();
-export function createAdminPreview({verify,origin,onChange=()=>{},now=Date.now,nonce=()=>crypto.randomUUID(),schedule=setTimeout,cancel=clearTimeout}){
+export function createAdminPreview({verify,verifyTyped,origin,onChange=()=>{},now=Date.now,nonce=()=>crypto.randomUUID(),schedule=setTimeout,cancel=clearTimeout}){
  let provider=null,account=null,active=false,busy=false,expires=0,revision=0,timer=null;
  const state=()=>({eligible:same(account,administratorWallet),active:active&&now()<expires,busy});
  const notify=()=>onChange(state());
@@ -16,8 +16,9 @@ export function createAdminPreview({verify,origin,onChange=()=>{},now=Date.now,n
   provider=next;account=accounts[0]||null;revoke();
   provider?.on?.('accountsChanged',accountsChanged);provider?.on?.('disconnect',disconnected);provider?.on?.('chainChanged',chainChanged);
  }
- async function enter(){
+ async function enter({typed=false}={}){
   if(!provider||!state().eligible||busy)throw Error('Connect the administrator wallet first.');
+  if(typed&&typeof verifyTyped!=='function')throw Error('Typed signature verification unavailable.');
   revoke();busy=true;notify();const token=revision,p=provider;
   try{
    const accounts=await p.request({method:'eth_accounts'});
@@ -25,9 +26,19 @@ export function createAdminPreview({verify,origin,onChange=()=>{},now=Date.now,n
    const issued=now(),expiry=issued+30*60*1000;
    const message=`${new URL(origin).host} requests a read-only ISLANDS administrator preview.\n\nWallet: ${administratorWallet}\nURI: ${origin}\nPurpose: View unreleased artwork. No transaction, token approval or transfer.\nNonce: ${nonce()}\nIssued At: ${new Date(issued).toISOString()}\nExpiration Time: ${new Date(expiry).toISOString()}`;
    const hex='0x'+Array.from(new TextEncoder().encode(message),b=>b.toString(16).padStart(2,'0')).join('');
-   const signature=await p.request({method:'personal_sign',params:[hex,accounts[0]]});
-   if(token!==revision)throw Error('Administrator verification cancelled.');
-   if(!await verify({address:administratorWallet,message,signature}))throw Error('Wallet signature could not be verified.');
+   let signature,verified;
+   if(typed){
+    const data={domain:{name:'ISLANDS Administrator Preview',version:'1',chainId:8453},primaryType:'AdministratorPreview',types:{AdministratorPreview:[{name:'wallet',type:'address'},{name:'origin',type:'string'},{name:'statement',type:'string'}]},message:{wallet:administratorWallet,origin,statement:message}};
+    const signingData={...data,types:{EIP712Domain:[{name:'name',type:'string'},{name:'version',type:'string'},{name:'chainId',type:'uint256'}],...data.types}};
+    try{signature=await p.request({method:'eth_signTypedData_v4',params:[accounts[0],JSON.stringify(signingData)]});}catch(e){throw Error('Base typed signature request failed: '+(e.message||e.code||'unknown error'),{cause:e});}
+    if(token!==revision)throw Error('Administrator verification cancelled.');
+    verified=await verifyTyped({...data,address:administratorWallet,signature});
+   }else{
+    try{signature=await p.request({method:'personal_sign',params:[hex,accounts[0]]});}catch(e){throw Error('Wallet message signature failed: '+(e.message||e.code||'unknown error'),{cause:e});}
+    if(token!==revision)throw Error('Administrator verification cancelled.');
+    verified=await verify({address:administratorWallet,message,signature});
+   }
+   if(!verified)throw Error('Wallet signature could not be verified.');
    const current=await p.request({method:'eth_accounts'});
    if(token!==revision||!same(current?.[0],administratorWallet)||now()>=expiry)throw Error('Wallet changed or verification expired.');
    active=true;expires=expiry;timer=schedule(revoke,Math.max(0,expiry-now()));
