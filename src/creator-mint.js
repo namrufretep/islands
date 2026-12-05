@@ -47,7 +47,11 @@ export async function executeCreatorMint({client,config,wallet,getWallet,reviewe
   if(p.data!==reviewed.data||!same(p.to,reviewed.to))throw Error('Creator mint changed');
   onStatus('Gas estimate '+formatUnits(p.estimatedGasCost,18)+' ETH; L1 fees additional. Confirm in wallet. No KEY payment.');
   check();await assertFlexibleWallet(wallet,getWallet);check();
-  storage.setItem(key,JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:'0',action:'creator-mint'}));
+  const checkpoint=await client.getBlock({blockTag:'finalized'});
+  const [finalNonce,latestNonce,pendingNonce]=await Promise.all([client.getTransactionCount({address:p.account,blockNumber:checkpoint.number}),client.getTransactionCount({address:p.account,blockTag:'latest'}),client.getTransactionCount({address:p.account,blockTag:'pending'})]);
+  if(!Number.isSafeInteger(finalNonce)||finalNonce!==latestNonce||latestNonce!==pendingNonce||!hash(checkpoint.hash))throw Error('Wallet has unsettled activity. No transaction requested.');
+  check();await assertFlexibleWallet(wallet,getWallet);check();
+  storage.setItem(key,JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:'0',action:'creator-mint',editionId:p.editionId,checkpoint:{block:String(checkpoint.number),hash:checkpoint.hash,nonce:finalNonce},createdAt:Date.now()}));
   onStatus('Step 3/4: waiting for wallet confirmation.');
   let h;try{h=await wallet.provider.request({method:'eth_sendTransaction',params:[{chainId:'0x2105',from:p.account,to:p.to,data:p.data,value:'0x0'}]});}catch(e){if(Number(e?.code)===4001){storage.removeItem(key);throw Error('Wallet confirmation cancelled.');}throw Error('Wallet submission returned an error; submission status unknown ('+(e?.code??'no code')+'): '+(e.shortMessage||e.message),{cause:e});}
   if(!hash(h))throw Error('Unknown submission. Do not retry.');
@@ -142,5 +146,45 @@ export async function recoverConfirmedCreatorLock({clients,config,wallet,getWall
   if(results[0].status!==results[1].status||!same(results[0].blockHash,results[1].blockHash)||results[0].tokenId!==results[1].tokenId)throw Error('Base providers disagree. Keep the pending record.');
   await assertFlexibleWallet(wallet,getWallet);if(storage.getItem(key)!==raw)throw Error('Pending record changed.');storage.removeItem(key);
   return results[0].status==='success'?'Previous Creator Mint confirmed · NFT #'+results[0].tokenId+'. Local lock cleared.':'Previous Creator Mint reverted on Base. Local lock cleared. Review again before signing.';
+ });
+}
+
+// Hashless recovery is restricted to the exact canonical owner issuance intent.
+// A legacy record has no timestamp/nonce, so use the pinned historical checkpoint
+// and require an explicit wallet-side check; no assumption that a missing hash alone proves failure.
+export function identifyHashlessCreatorIntent(config,account,raw,editionIds){
+ if(!isCreatorPendingRecord(config,account,raw))return null;
+ const r=JSON.parse(raw);if(r.state!=='unknown'||r.hash||!Array.isArray(editionIds)||editionIds.length>20000)return null;
+ const ids=r.editionId?[r.editionId]:editionIds;
+ for(const id of ids){if(!editionIds.includes(id))continue;let p;try{p=creatorMintPlan(config,account,id);}catch{continue;}if(!same(keccak256(p.data),r.dataHash))continue;
+  let checkpoint=legacyCheckpoint;
+  if(r.checkpoint){const c=r.checkpoint;if(typeof c.block!=='string'||!/^\d{1,20}$/.test(c.block)||!hash(c.hash)||!Number.isSafeInteger(c.nonce)||c.nonce<0)return null;checkpoint={block:BigInt(c.block),hash:c.hash,nonce:c.nonce};}
+  else if(r.editionId||r.createdAt)return null;
+  return {plan:p,checkpoint};
+ }
+ return null;
+}
+export async function recoverHashlessCreatorLock({clients,config,wallet,getWallet,storage,locks,acknowledged,editionIds}){
+ if(acknowledged!==true||!locks?.request||!storage||clients?.length!==2||clients[0]===clients[1])throw Error('Confirm no pending wallet request and use two independent Base connections.');
+ const key=flexiblePendingKey(config.collection,wallet.address);
+ return locks.request(key,{ifAvailable:true},async lock=>{
+  const raw=storage.getItem(key),intent=identifyHashlessCreatorIntent(config,wallet.address,raw,editionIds);
+  if(!lock||!intent)throw Error('Unrecognized pending record. No lock cleared.');
+  const {plan:p,checkpoint}=intent;await assertFlexibleWallet(wallet,getWallet);
+  const results=await Promise.all(clients.map(async client=>{
+   const [prior,finalized,priorNonce,latestNonce,pendingNonce]=await Promise.all([client.getBlock({blockNumber:checkpoint.block}),client.getBlock({blockTag:'finalized'}),client.getTransactionCount({address:p.account,blockNumber:checkpoint.block}),client.getTransactionCount({address:p.account,blockTag:'latest'}),client.getTransactionCount({address:p.account,blockTag:'pending'})]);
+   if(!same(prior.hash,checkpoint.hash)||finalized.number<checkpoint.block||[priorNonce,latestNonce,pendingNonce].some(n=>n!==checkpoint.nonce))throw Error('Wallet activity differs from checkpoint. No lock cleared.');
+   const read=await assertRecoveryDeployment(client,config,finalized.number),cr=(name,args=[])=>read(p.to,creatorMintAbi,name,args);
+   const [owner,offer,edition,finalNonce]=await Promise.all([cr('owner'),cr('mintOffers',[p.tokenId]),cr('editions',[p.tokenId]),client.getTransactionCount({address:p.account,blockNumber:finalized.number})]);
+   if(!same(owner,p.account)||offer[0]!==true||offer[1]!==p.uri||!same(edition[0],keccak256(stringToHex(p.uri)))||finalNonce!==checkpoint.nonce)throw Error('Edition or wallet state changed. No lock cleared.');
+   if(!same((await client.getBlock({blockNumber:finalized.number})).hash,finalized.hash))throw Error('Base snapshot changed. No lock cleared.');
+   // Recheck the latest and pending nonce after the other reads.
+   const nonces=await Promise.all(['latest','pending'].map(blockTag=>client.getTransactionCount({address:p.account,blockTag})));
+   if(nonces.some(n=>n!==checkpoint.nonce))throw Error('New wallet activity detected. No lock cleared.');
+   return true;
+  }));
+  if(!results.every(Boolean))throw Error('Recovery proof unavailable.');
+  await assertFlexibleWallet(wallet,getWallet);if(storage.getItem(key)!==raw)throw Error('Pending record changed.');storage.removeItem(key);
+  return 'Edition #'+p.editionId+' remains available; no nonce change or pending transaction visible on either Base RPC. Local lock cleared. Review again before signing.';
  });
 }

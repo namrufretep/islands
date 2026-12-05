@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {decodeFunctionData,encodeEventTopics,encodeAbiParameters,zeroAddress,keccak256} from 'viem';
 import {OWNER_RELEASE_PIN as p,OWNER_DIRECT_EVIDENCE,ownerAllModesConfig} from './flexible-owner-release.js';
 import {CREATOR_ADDRESS} from './launch-config.js';
-import {creatorMintAbi,creatorMintAllowed,creatorMintPlan,verifyCreatorMintReceipt,legacyCreatorRecoveryRecord,isCreatorPendingRecord,matchCreatorPendingTransaction} from './creator-mint.js';
+import {creatorMintAbi,creatorMintAllowed,creatorMintPlan,verifyCreatorMintReceipt,legacyCreatorRecoveryRecord,isCreatorPendingRecord,matchCreatorPendingTransaction,identifyHashlessCreatorIntent} from './creator-mint.js';
 const config=ownerAllModesConfig({chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,ownerAuthorization:{mode:'owner-operated-v1',stage:'all-modes',externalAudit:false,evidence:OWNER_DIRECT_EVIDENCE}});
 test('creator mint binds canonical edition and only issues to pinned owner with zero value',()=>{
  assert.equal(creatorMintAllowed(config,CREATOR_ADDRESS),true);
@@ -53,4 +53,19 @@ test('creator recovery matches only the exact pending transaction and canonical 
  assert.throws(()=>matchCreatorPendingTransaction(config,CREATOR_ADDRESS,raw,h,{...tx,from:other}));
  assert.throws(()=>matchCreatorPendingTransaction(config,CREATOR_ADDRESS,JSON.stringify({...JSON.parse(raw),state:'submitted',hash:other}),h,tx));
  assert.equal(isCreatorPendingRecord(config,CREATOR_ADDRESS,JSON.stringify({...JSON.parse(raw),action:'mint'})),false);
+});
+
+test('hashless recovery identifies any exact known edition without accepting other actions or hash-bearing records',()=>{
+ const id='000076-N',plan=creatorMintPlan(config,CREATOR_ADDRESS,id),ids=['000001-S',id];
+ const record={state:'unknown',to:plan.to,dataHash:keccak256(plan.data),value:'0',action:'creator-mint'};
+ const identify=(r,list=ids,account=CREATOR_ADDRESS)=>identifyHashlessCreatorIntent(config,account,JSON.stringify(r),list);
+ assert.equal(identify(record).plan.editionId,id);
+ assert.equal(identify(record,['000001-S']),null);
+ assert.equal(identify({...record,action:'mint'}),null);
+ assert.equal(identify({...record,hash:'0x'+'ab'.repeat(32)}),null);
+ assert.equal(identify(record,ids,p.signer),null);
+ const checkpoint={block:'66189300',hash:'0x'+'ab'.repeat(32),nonce:18438};
+ assert.equal(identify({...record,editionId:id,checkpoint}).checkpoint.nonce,18438);
+ assert.equal(identify({...record,editionId:'000001-S',checkpoint}),null);
+ assert.equal(identify({...record,editionId:id,checkpoint:{...checkpoint,nonce:-1}}),null);
 });
