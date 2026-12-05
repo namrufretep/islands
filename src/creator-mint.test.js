@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {decodeFunctionData,encodeEventTopics,encodeAbiParameters,zeroAddress,keccak256} from 'viem';
 import {OWNER_RELEASE_PIN as p,OWNER_DIRECT_EVIDENCE,ownerAllModesConfig} from './flexible-owner-release.js';
 import {CREATOR_ADDRESS} from './launch-config.js';
-import {creatorMintAbi,creatorMintAllowed,creatorMintPlan,verifyCreatorMintReceipt,legacyCreatorRecoveryRecord} from './creator-mint.js';
+import {creatorMintAbi,creatorMintAllowed,creatorMintPlan,verifyCreatorMintReceipt,legacyCreatorRecoveryRecord,isCreatorPendingRecord,matchCreatorPendingTransaction} from './creator-mint.js';
 const config=ownerAllModesConfig({chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,ownerAuthorization:{mode:'owner-operated-v1',stage:'all-modes',externalAudit:false,evidence:OWNER_DIRECT_EVIDENCE}});
 test('creator mint binds canonical edition and only issues to pinned owner with zero value',()=>{
  assert.equal(creatorMintAllowed(config,CREATOR_ADDRESS),true);
@@ -41,4 +41,16 @@ test('legacy recovery only matches the original no-hash creator submission',()=>
  assert.equal(check({...record,action:'mint'}),false);
  assert.equal(check({...record,dataHash:keccak256(creatorMintPlan(config,CREATOR_ADDRESS,'000001-N').data)}),false);
  assert.equal(check(record,p.signer),false);
+});
+
+test('creator recovery matches only the exact pending transaction and canonical issuance',()=>{
+ const p=creatorMintPlan(config,CREATOR_ADDRESS,'000001-N'),h='0x'+'ab'.repeat(32),other='0x'+'cd'.repeat(32);
+ const raw=JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:'0',action:'creator-mint'});
+ const tx={hash:h,from:CREATOR_ADDRESS,to:p.to,input:p.data,value:0n};
+ assert.equal(isCreatorPendingRecord(config,CREATOR_ADDRESS,raw),true);
+ assert.equal(matchCreatorPendingTransaction(config,CREATOR_ADDRESS,raw,h,tx).tokenId,1n);
+ assert.throws(()=>matchCreatorPendingTransaction(config,CREATOR_ADDRESS,raw,h,{...tx,input:creatorMintPlan(config,CREATOR_ADDRESS,'000001-S').data}));
+ assert.throws(()=>matchCreatorPendingTransaction(config,CREATOR_ADDRESS,raw,h,{...tx,from:other}));
+ assert.throws(()=>matchCreatorPendingTransaction(config,CREATOR_ADDRESS,JSON.stringify({...JSON.parse(raw),state:'submitted',hash:other}),h,tx));
+ assert.equal(isCreatorPendingRecord(config,CREATOR_ADDRESS,JSON.stringify({...JSON.parse(raw),action:'mint'})),false);
 });

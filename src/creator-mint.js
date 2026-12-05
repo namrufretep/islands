@@ -1,4 +1,4 @@
-import {parseAbi,keccak256,stringToHex,zeroAddress,encodeFunctionData,decodeEventLog,formatUnits} from 'viem';
+import {parseAbi,keccak256,stringToHex,zeroAddress,encodeFunctionData,decodeEventLog,formatUnits,decodeFunctionData} from 'viem';
 import {CREATOR_ADDRESS,canonicalTokenId} from './launch-config.js';
 import {OWNER_RELEASE_PIN as pin} from './flexible-owner-release.js';
 import {assertRecoveryDeployment} from './flexible-recovery.js';
@@ -106,5 +106,41 @@ export async function recoverLegacyCreatorLock({clients,config,wallet,getWallet,
   if(storage.getItem(key)!==raw)throw Error('Pending record changed');
   storage.removeItem(key);
   return 'Verified old attempt did not mint an NFT and no newer nonce is visible. Local lock cleared. Review again before signing.';
+ });
+}
+
+// Resolve only a creator issuance record using an exact finalized transaction.
+// A missing hash alone is not evidence that an earlier submission failed.
+export function isCreatorPendingRecord(config,account,raw){
+ if(!creatorMintAllowed(config,account)||!raw)return false;
+ try{const r=JSON.parse(raw);return ['unknown','submitted'].includes(r.state)&&r.action==='creator-mint'&&same(r.to,config.collection)&&hash(r.dataHash)&&r.value==='0'&&(r.state==='submitted'?hash(r.hash):!r.hash);}catch{return false;}
+}
+export function matchCreatorPendingTransaction(config,account,raw,transactionHash,tx){
+ if(!isCreatorPendingRecord(config,account,raw)||!hash(transactionHash))throw Error('No matching creator mint record.');
+ const r=JSON.parse(raw);
+ if((r.hash&&!same(r.hash,transactionHash))||!same(tx.hash,transactionHash)||!same(tx.from,account)||!same(tx.to,r.to)||tx.value!==0n||!same(keccak256(tx.input),r.dataHash))throw Error('Transaction does not match the unresolved creator mint.');
+ const decoded=decodeFunctionData({abi:creatorMintAbi,data:tx.input});
+ if(decoded.functionName!=='issue'||!same(decoded.args[0],account))throw Error('Transaction is not owner issuance.');
+ const uri=decoded.args[2],id=typeof uri==='string'?uri.match(/^https:\/\/islands-kappa\.vercel\.app\/nft\/(\d{6}-[NS])\.json$/)?.[1]:null;
+ const p=creatorMintPlan(config,account,id);if(p.data!==tx.input||p.tokenId!==decoded.args[1])throw Error('Noncanonical creator transaction.');return p;
+}
+export async function recoverConfirmedCreatorLock({clients,config,wallet,getWallet,storage,locks,transactionHash}){
+ if(!locks?.request||!storage||clients?.length!==2||clients[0]===clients[1]||!hash(transactionHash))throw Error('Enter the complete BaseScan transaction hash.');
+ const key=flexiblePendingKey(config.collection,wallet.address);
+ return locks.request(key,{ifAvailable:true},async lock=>{
+  const raw=storage.getItem(key);if(!lock||!isCreatorPendingRecord(config,wallet.address,raw))throw Error('No matching unresolved creator mint.');
+  await assertFlexibleWallet(wallet,getWallet);
+  const results=await Promise.all(clients.map(async c=>{
+   const [tx,receipt,finalized]=await Promise.all([c.getTransaction({hash:transactionHash}),c.getTransactionReceipt({hash:transactionHash}),c.getBlock({blockTag:'finalized'})]);
+   const p=matchCreatorPendingTransaction(config,wallet.address,raw,transactionHash,tx);
+   if(!same(receipt.transactionHash,transactionHash)||!same(receipt.from,p.account)||!same(receipt.to,p.to)||tx.blockNumber!==receipt.blockNumber||!same(tx.blockHash,receipt.blockHash)||receipt.blockNumber>finalized.number)throw Error('Transaction is not finalized or receipt identity differs.');
+   const block=await c.getBlock({blockNumber:receipt.blockNumber});if(!same(block.hash,receipt.blockHash))throw Error('Receipt block mismatch.');
+   await assertRecoveryDeployment(c,config,finalized.number);
+   if(receipt.status==='success')verifyCreatorMintReceipt(receipt,p);else if(receipt.status!=='reverted')throw Error('Unknown receipt status.');
+   return {status:receipt.status,blockHash:receipt.blockHash,tokenId:p.tokenId};
+  }));
+  if(results[0].status!==results[1].status||!same(results[0].blockHash,results[1].blockHash)||results[0].tokenId!==results[1].tokenId)throw Error('Base providers disagree. Keep the pending record.');
+  await assertFlexibleWallet(wallet,getWallet);if(storage.getItem(key)!==raw)throw Error('Pending record changed.');storage.removeItem(key);
+  return results[0].status==='success'?'Previous Creator Mint confirmed · NFT #'+results[0].tokenId+'. Local lock cleared.':'Previous Creator Mint reverted on Base. Local lock cleared. Review again before signing.';
  });
 }
