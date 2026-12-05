@@ -80,7 +80,7 @@ export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAva
    const inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});
    onAvailability(inventory);
    status.textContent=(inventory.open?'Contract mint enabled':'Contract mint closed')+' · '+inventory.globalAvailable+' editions in shared random inventory · '+(inventory.randomOpen?'random enabled':'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Inventory block '+inventory.block+' · Price block '+c.block+'. Exact purchase and discount verified at checkout.';
-  }catch(e){onAvailability(null);onPrices([]);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
+  }catch(e){onAvailability(null,e);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
   finally{button.disabled=false;}
  };void button.onclick();
 }
