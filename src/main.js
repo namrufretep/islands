@@ -19,7 +19,7 @@ import {mountAtlasThemePicker} from './atlas-theme.js';
 import {discount} from './pricing.js';
 import {formatUnits} from 'viem';
 import {flexibleDiscountPrice} from './flexible-checkout.js';
-import {MODE_KEY_PRICES,modePriceForStake} from './launch-config.js';
+import {MODE_KEY_PRICES,modePriceForStake,canonicalTokenId} from './launch-config.js';
 import {editionUrl,xShareUrl,farcasterShareUrl,farcasterShareOptions} from './sharing.js';
 import {createArtworkViewer} from './image-viewer.js';
 import {editionStatus} from './edition-status.js';
@@ -579,6 +579,11 @@ mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig,{editionIds:previ
  updateRegion();
 },onAvailability:inventory=>{
  flexibleAvailability=inventory;
+ if(inventory?.ownership instanceof Map){
+  publishedEditions.splice(0,publishedEditions.length,...previewEditions.filter(e=>inventory.ownership.has(e.id)).map(e=>({...e,status:'Collected',chain:{verified:true,minted:true,ownedBy:inventory.ownership.get(e.id),block:String(inventory.block)}})));
+  for(const e of previewEditions){if(inventory.listed.has(e.id))e.chain={verified:true,minted:false,block:String(inventory.block)};else delete e.chain;}
+  renderGallery();renderAtlas();renderIndex();updateLeaderboards();
+ }
  document.dispatchEvent(new CustomEvent('islands-mint-availability-changed'));
  for(const option of $('regionChoice').options){const n=inventory?.counts[option.value],ready=inventory?.requestable[option.value];option.textContent=option.value+(n===undefined?' · checking':' · '+String(n)+' in pool');option.disabled=inventory? n===0n : false;}
  const regional=$('regionChoice');if(regional.selectedOptions[0]?.disabled){const first=[...regional.options].find(o=>!o.disabled);if(first)regional.value=first.value;else regional.selectedIndex=-1;}
@@ -698,6 +703,13 @@ function openEdition(id,options={}){
 
 function acquisitionButtons(state,edition){
  const box=document.createElement('div');box.className='artwork-actions acquisition-actions';
+ if(flexibleReviewConfig&&hasVerifiedMint(edition)){
+  const tokenId=canonicalTokenId(edition.id),address=flexibleReviewConfig.collection;
+  for(const [label,href] of [['View on OpenSea','https://opensea.io/item/base/'+address+'/'+tokenId],['View on BaseScan','https://basescan.org/nft/'+address+'/'+tokenId]]){
+   const link=document.createElement('a');link.className='artwork-link';link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label+' ↗';box.append(link);
+  }
+ }
+
  for(const action of islandActions(state)){
   const button=document.createElement('button');button.type='button';button.className=action==='buy'?'primary':'outline';
   if(action==='buy'){button.textContent='Buy · 750,000 $KEY';button.onclick=()=>openMint('direct',edition.id);}
