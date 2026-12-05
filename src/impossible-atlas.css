@@ -432,3 +432,6 @@ body header .header-faq{display:inline-flex;align-items:center;gap:7px;margin-to
 .page .mintmode b{font-size:clamp(8px,2.1vw,11px)!important}
 .page .mintmode span{font-size:clamp(11px,3vw,16px)!important;align-self:stretch;width:100%;display:grid;place-items:center}
 .page .mintmode strong{font-size:clamp(10px,2.75vw,15px)!important;line-height:1.35;align-self:end}
+
+/* Keep wallet dialog controls accessible when errors wrap on mobile. */
+.wallet-dialog-heading{position:sticky;top:0;background:var(--atlas-panel,#ff634f);z-index:1;padding-bottom:8px}
