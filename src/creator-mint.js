@@ -62,3 +62,49 @@ export async function executeCreatorMint({client,config,wallet,getWallet,reviewe
   storage.removeItem(key);return {hash:h,tokenId:p.tokenId};
  });
 }
+
+// Recovery for the single legacy no-hash submission observed after the user's
+// 000001-S attempt. Never clear a submitted/hash-bearing or unrelated record.
+// Both independent RPCs confirmed this finalized checkpoint after the attempt.
+// Require the exact same unconsumed owner nonce and unissued edition again.
+const legacyCheckpoint=Object.freeze({block:66189300n,hash:'0x2d48834f0af3c66e578f340c1629b622125ee89c813c28f9bd2ae478aa35878e',nonce:18438,editionId:'000001-S'});
+export function legacyCreatorRecoveryRecord(config,account,raw){
+ if(!creatorMintAllowed(config,account)||!raw)return false;
+ try{
+  const r=JSON.parse(raw),p=creatorMintPlan(config,account,legacyCheckpoint.editionId);
+  return r.state==='unknown'&&!r.hash&&r.action==='creator-mint'&&same(r.to,p.to)&&same(r.dataHash,keccak256(p.data))&&r.value==='0';
+ }catch{return false;}
+}
+export async function recoverLegacyCreatorLock({clients,config,wallet,getWallet,storage,locks,acknowledged}){
+ if(acknowledged!==true||!locks?.request||!storage||clients?.length!==2||clients[0]===clients[1])throw Error('Explicit recovery consent and two independent Base connections required');
+ const key=flexiblePendingKey(config.collection,wallet.address);
+ return locks.request(key,{ifAvailable:true},async lock=>{
+  const raw=storage.getItem(key);
+  if(!lock||!legacyCreatorRecoveryRecord(config,wallet.address,raw))throw Error('This is not the verified legacy creator attempt. Do not retry.');
+  await assertFlexibleWallet(wallet,getWallet);
+  const p=creatorMintPlan(config,wallet.address,legacyCheckpoint.editionId);
+  const results=await Promise.all(clients.map(async client=>{
+   const historical=await client.getBlock({blockNumber:legacyCheckpoint.block});
+   if(!same(historical.hash,legacyCheckpoint.hash))throw Error('Prior finalized checkpoint not verified');
+   const block=await client.getBlock({blockTag:'finalized'});
+   if(block.number<legacyCheckpoint.block)throw Error('Base provider is behind');
+   const read=await assertRecoveryDeployment(client,config,block.number);
+   const [owner,offer,issued,finalNonce,latestNonce,pendingNonce]=await Promise.all([
+    read(p.to,creatorMintAbi,'owner'),read(p.to,creatorMintAbi,'mintOffers',[p.tokenId]),
+    read(p.to,parseAbi(['function issuedCount() view returns(uint256)']),'issuedCount'),
+    client.getTransactionCount({address:p.account,blockNumber:block.number}),
+    client.getTransactionCount({address:p.account,blockTag:'latest'}),
+    client.getTransactionCount({address:p.account,blockTag:'pending'})
+   ]);
+   if(!same(owner,p.account)||offer[0]!==true||offer[1]!==p.uri||issued!==0n||
+      [finalNonce,latestNonce,pendingNonce].some(n=>n!==legacyCheckpoint.nonce))throw Error('Wallet nonce or edition state changed. Keep lock; inspect transaction history.');
+   if(!same((await client.getBlock({blockNumber:block.number})).hash,block.hash))throw Error('Base snapshot changed');
+   return true;
+  }));
+  if(!results.every(Boolean))throw Error('Recovery proof unavailable');
+  await assertFlexibleWallet(wallet,getWallet);
+  if(storage.getItem(key)!==raw)throw Error('Pending record changed');
+  storage.removeItem(key);
+  return 'Verified old attempt did not mint an NFT and no newer nonce is visible. Local lock cleared. Review again before signing.';
+ });
+}

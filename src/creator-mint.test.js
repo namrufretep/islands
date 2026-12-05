@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {decodeFunctionData,encodeEventTopics,encodeAbiParameters,zeroAddress} from 'viem';
+import {decodeFunctionData,encodeEventTopics,encodeAbiParameters,zeroAddress,keccak256} from 'viem';
 import {OWNER_RELEASE_PIN as p,OWNER_DIRECT_EVIDENCE,ownerAllModesConfig} from './flexible-owner-release.js';
 import {CREATOR_ADDRESS} from './launch-config.js';
-import {creatorMintAbi,creatorMintAllowed,creatorMintPlan,verifyCreatorMintReceipt} from './creator-mint.js';
+import {creatorMintAbi,creatorMintAllowed,creatorMintPlan,verifyCreatorMintReceipt,legacyCreatorRecoveryRecord} from './creator-mint.js';
 const config=ownerAllModesConfig({chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,ownerAuthorization:{mode:'owner-operated-v1',stage:'all-modes',externalAudit:false,evidence:OWNER_DIRECT_EVIDENCE}});
 test('creator mint binds canonical edition and only issues to pinned owner with zero value',()=>{
  assert.equal(creatorMintAllowed(config,CREATOR_ADDRESS),true);
@@ -29,4 +29,16 @@ test('unpaid mint receipt must contain matching ERC721 transfer and no PaidMint 
  assert.throws(()=>verifyCreatorMintReceipt(receipt,{...plan,tokenId:2n}));
  const paid={address:p.collection,topics:encodeEventTopics({abi:creatorMintAbi,eventName:'PaidMint',args:{tokenId:1n,payer:CREATOR_ADDRESS,recipient:CREATOR_ADDRESS}}),data:encodeAbiParameters([{type:'address'},{type:'uint256'},{type:'address'}],[p.asset.address,1n,CREATOR_ADDRESS])};
  assert.throws(()=>verifyCreatorMintReceipt({...receipt,logs:[transfer,paid]},plan));
+});
+
+test('legacy recovery only matches the original no-hash creator submission',()=>{
+ const plan=creatorMintPlan(config,CREATOR_ADDRESS,'000001-S');
+ const record={state:'unknown',to:plan.to,dataHash:keccak256(plan.data),value:'0',action:'creator-mint'};
+ const check=(r,account=CREATOR_ADDRESS)=>legacyCreatorRecoveryRecord(config,account,JSON.stringify(r));
+ assert.equal(check(record),true);
+ assert.equal(check({...record,hash:'0x'+'ab'.repeat(32)}),false);
+ assert.equal(check({...record,state:'submitted'}),false);
+ assert.equal(check({...record,action:'mint'}),false);
+ assert.equal(check({...record,dataHash:keccak256(creatorMintPlan(config,CREATOR_ADDRESS,'000001-N').data)}),false);
+ assert.equal(check(record,p.signer),false);
 });
