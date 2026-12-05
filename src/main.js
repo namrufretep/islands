@@ -190,7 +190,7 @@ function renderGallery(){
   const empty=document.createElement('article');empty.className='galleryempty';
   if(!inventory.length&&!administrator){
    const counts=inventoryCounts(previewEditions,publishedEditions);
-   const p=document.createElement('p');p.textContent='No confirmed mints yet. '+counts.prepared.islands.toLocaleString('en-US')+' islands and '+counts.prepared.editions.toLocaleString('en-US')+' artworks are prepared. The gallery reveals collected editions after minting.';
+   const p=document.createElement('p');p.textContent=(flexibleReviewConfig&&!flexibleAvailability?'Onchain mint status is being checked. ':'No confirmed mints yet. ')+counts.prepared.islands.toLocaleString('en-US')+' islands and '+counts.prepared.editions.toLocaleString('en-US')+' artworks are prepared. The gallery reveals collected editions after minting.';
    empty.append(p);
    for(const [page,label] of [['atlas','Explore World Atlas'],['index','Browse Island Index']]){
     const button=document.createElement('button');button.type='button';button.className='outline';button.textContent=label;button.onclick=()=>show(page);empty.append(button);
@@ -483,10 +483,10 @@ function updateWalletPricing(){
  const snap=verifiedMintPreview?.account===connectedAddress?verifiedMintPreview:null;
  const note=$('mintDiscountNote');
  const fullPrice=flexiblePrices?.[mode]??snap?.basePrices[mode];
- if(fullPrice!==undefined)$('modePrice').textContent=keyDisplay(fullPrice);
+ $('modePrice').textContent=fullPrice===undefined?'Live price unavailable':keyDisplay(fullPrice);
  for(const button of document.querySelectorAll('[data-mode]')){
   const amount=flexiblePrices?.[button.dataset.mode]??snap?.basePrices[button.dataset.mode];
-  if(amount!==undefined)button.querySelector('strong').textContent=keyDisplay(amount);
+  button.querySelector('strong').textContent=amount===undefined?'Check live price':keyDisplay(amount);
  }
  for(const button of document.querySelectorAll('[data-direct-price]'))button.textContent=directBuyLabel();
  const consistent=snap&&(!flexiblePrices||Object.keys(mintModeLabels).every(k=>flexiblePrices[k]===snap.basePrices[k]));
@@ -587,6 +587,7 @@ mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig,{editionIds:previ
  updateRegion();
 },onAvailability:(inventory,error)=>{
  flexibleAvailability=inventory;
+ if(!inventory)renderGallery();
  if(inventory?.ownership instanceof Map){
   publishedEditions.splice(0,publishedEditions.length,...previewEditions.filter(e=>inventory.ownership.has(e.id)).map(e=>({...e,status:'Collected',chain:{verified:true,minted:true,ownedBy:inventory.ownership.get(e.id),block:String(inventory.block)}})));
   for(const e of previewEditions){if(inventory.listed.has(e.id))e.chain={verified:true,minted:false,block:String(inventory.block)};else delete e.chain;}
