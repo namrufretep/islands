@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {encodeEventTopics,encodeAbiParameters,parseAbi,keccak256,encodeFunctionData} from 'viem';
 import {flexibleAbi} from './flexible-checkout.js';
-import {assertSamePlan,assertFlexibleWallet,verifyFlexibleReceipt,executeFlexiblePlan,flexiblePendingKey,verifyApprovalRecovery} from './flexible-transactions.js';
+import {assertSamePlan,assertFlexibleWallet,verifyFlexibleReceipt,executeFlexiblePlan,flexiblePendingKey,verifyApprovalRecovery,checkConfirmedApproval} from './flexible-transactions.js';
 import {CREATOR_ADDRESS,KEY_ADDRESS} from './launch-config.js';
 const account='0x'+'56'.repeat(20),collection='0x'+'12'.repeat(20),asset={address:KEY_ADDRESS},txHash='0x'+'ab'.repeat(32);
 const s={account,collection,asset,selection:{mode:'direct',tokenId:1n}},p={action:'mint',to:collection,price:350000n,value:0n,data:'0x1234'};
@@ -32,3 +32,17 @@ test('wallet changes, wrong network and unresolved submissions fail closed',asyn
 });
 
 test('approval recovery verifies exact transaction, spender and amount, never unlocks a mint',()=>{const data=encodeFunctionData({abi:parseAbi(['function approve(address,uint256) returns(bool)']),functionName:'approve',args:[collection,350000n]});const record={state:'submitted',hash:txHash,to:KEY_ADDRESS,dataHash:keccak256(data),value:'0',action:'approve'};const receipt={transactionHash:txHash,from:account,to:KEY_ADDRESS,status:'success'},actual={hash:txHash,from:account,to:KEY_ADDRESS,input:data,value:0n};const args={receipt,actual,record,account,collection,assets:[asset],txHash};assert.equal(verifyApprovalRecovery(args),350000n);assert.throws(()=>verifyApprovalRecovery({...args,record:{...record,action:'mint'}}));assert.throws(()=>verifyApprovalRecovery({...args,collection:CREATOR_ADDRESS}));assert.throws(()=>verifyApprovalRecovery({...args,actual:{...actual,value:1n}}));});
+
+test('approval recovery needs two matching confirmed Base snapshots, not L1 finality',async()=>{
+ const data=encodeFunctionData({abi:parseAbi(['function approve(address,uint256) returns(bool)']),functionName:'approve',args:[collection,350000n]});
+ const record={state:'submitted',hash:txHash,to:KEY_ADDRESS,dataHash:keccak256(data),value:'0',action:'approve'},blockHash='0x'+'11'.repeat(32),snapshotHash='0x'+'22'.repeat(32);
+ const receipt={transactionHash:txHash,from:account,to:KEY_ADDRESS,status:'success',blockNumber:100n,blockHash},actual={hash:txHash,from:account,to:KEY_ADDRESS,input:data,value:0n,blockNumber:100n,blockHash};
+ const mk=({head=101n,allowance=350000n,tipHash=snapshotHash,txBlockHash=blockHash}={})=>({getBlock:async({blockTag,blockNumber})=>{assert.notEqual(blockTag,'finalized');const number=blockNumber??head;return {number,hash:number===100n?txBlockHash:tipHash};},getTransactionReceipt:async()=>receipt,getTransaction:async()=>actual,readContract:async()=>allowance});
+ const args={config:{collection,assets:[asset]},record,account,verifyDeployment:async()=>{}};
+ assert.equal(await checkConfirmedApproval({...args,clients:[mk(),mk()]}),350000n);
+ await assert.rejects(checkConfirmedApproval({...args,clients:[mk(),mk({head:100n})]}),/two Base confirmations/);
+ await assert.rejects(checkConfirmedApproval({...args,clients:[mk(),mk({allowance:1n})]}),/allowance/);
+ await assert.rejects(checkConfirmedApproval({...args,clients:[mk(),mk({tipHash:'0x'+'33'.repeat(32)})]}),/disagree/);
+ await assert.rejects(checkConfirmedApproval({...args,clients:[mk(),mk({txBlockHash:'0x'+'44'.repeat(32)})]}),/block mismatch/);
+ await assert.rejects(checkConfirmedApproval({...args,record:{...record,action:'mint'},clients:[mk(),mk()]}),/approval/);
+});

@@ -78,17 +78,34 @@ export async function recoverSubmittedApproval({clients,config,wallet,getWallet,
  return locks.request(key,{ifAvailable:true},async lock=>{
   if(!lock)throw Error('Transaction check already running');await assertFlexibleWallet(wallet,getWallet);
   const raw=storage.getItem(key),record=JSON.parse(raw||'null');if(!record||!['approve','reset'].includes(record.action)||!hash(record.hash))throw Error('No submitted approval with a known transaction hash. Check wallet history; do not retry an uncertain payment.');
-  const results=await Promise.all(clients.map(async c=>{
-   const final=await c.getBlock({blockTag:'finalized'});await assertRecoveryDeployment(c,config,final.number);
-   const [receipt,actual]=await Promise.all([c.getTransactionReceipt({hash:record.hash}),c.getTransaction({hash:record.hash})]);
-   const amount=verifyApprovalRecovery({receipt,actual,record,account:wallet.address,collection:config.collection,assets:config.assets,txHash:record.hash});
-   if(receipt.blockNumber>final.number||!same((await c.getBlock({blockNumber:receipt.blockNumber})).hash,receipt.blockHash))throw Error('Approval not yet finalized on Base');
-   const allowance=await c.readContract({address:record.to,abi:flexibleTokenAbi,functionName:'allowance',args:[wallet.address,config.collection],blockNumber:final.number});
-   if(allowance!==amount)throw Error('Current allowance differs from original approval; check wallet history');
-   if(!same((await c.getBlock({blockNumber:final.number})).hash,final.hash))throw Error('Base snapshot changed');return {amount,blockHash:receipt.blockHash};
-  }));
-  if(results.some(r=>r.amount!==results[0].amount||!same(r.blockHash,results[0].blockHash)))throw Error('Base RPCs disagree');
+  // Approvals alone may resume at two confirmations; paid mint locks are never cleared here.
+  const amount=await checkConfirmedApproval({clients,config,record,account:wallet.address});
+
   await assertFlexibleWallet(wallet,getWallet);if(storage.getItem(key)!==raw)throw Error('Pending record changed');
-  storage.removeItem(key);return results[0].amount;
+  storage.removeItem(key);return amount;
  });
+}
+
+export async function checkConfirmedApproval({clients,config,record,account,verifyDeployment=assertRecoveryDeployment}){
+ if(clients.length<2||new Set(clients).size<2)throw Error('Two Base RPCs required');
+ const heads=await Promise.all(clients.map(c=>c.getBlock({blockTag:'latest'})));
+ if(heads.some(b=>typeof b.number!=='bigint'||!hash(b.hash)))throw Error('Base head unavailable');
+ const height=heads.reduce((n,b)=>b.number<n?b.number:n,heads[0].number);
+ const results=await Promise.all(clients.map(async c=>{
+  const snapshot=await c.getBlock({blockNumber:height});
+  if(snapshot.number!==height||!hash(snapshot.hash))throw Error('Base snapshot unavailable');
+  await verifyDeployment(c,config,height);
+  const [receipt,actual]=await Promise.all([c.getTransactionReceipt({hash:record.hash}),c.getTransaction({hash:record.hash})]);
+  const amount=verifyApprovalRecovery({receipt,actual,record,account,collection:config.collection,assets:config.assets,txHash:record.hash});
+  if(typeof receipt.blockNumber!=='bigint'||!hash(receipt.blockHash)||height<receipt.blockNumber+1n)throw Error('Waiting for two Base confirmations');
+  if(actual.blockNumber!==receipt.blockNumber||!same(actual.blockHash,receipt.blockHash)||!same((await c.getBlock({blockNumber:receipt.blockNumber})).hash,receipt.blockHash))throw Error('Approval block mismatch');
+  const allowance=await c.readContract({address:record.to,abi:flexibleTokenAbi,functionName:'allowance',args:[account,config.collection],blockNumber:height});
+  if(allowance!==amount)throw Error('Current allowance differs from original approval; check wallet history');
+  const latestAllowance=await c.readContract({address:record.to,abi:flexibleTokenAbi,functionName:'allowance',args:[account,config.collection]});
+  if(latestAllowance!==amount)throw Error('Current allowance changed; check wallet history');
+  if(!same((await c.getBlock({blockNumber:height})).hash,snapshot.hash)||!same((await c.getBlock({blockNumber:receipt.blockNumber})).hash,receipt.blockHash))throw Error('Base snapshot changed');
+  return {amount,blockHash:receipt.blockHash,snapshotHash:snapshot.hash};
+ }));
+ if(results.some(r=>r.amount!==results[0].amount||!same(r.blockHash,results[0].blockHash)||!same(r.snapshotHash,results[0].snapshotHash)))throw Error('Base RPCs disagree');
+ return results[0].amount;
 }

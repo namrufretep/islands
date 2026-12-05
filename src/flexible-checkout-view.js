@@ -24,7 +24,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
  for(const a of config.assets){const option=document.createElement('option');option.value=a.address;option.textContent=a.label;select.append(option);}
  const submit=container.querySelector('[data-submit]'),txLink=container.querySelector('[data-tx]');
  const recover=container.querySelector('[data-recover-approval]');
- let sequence=0,reviewed=null,busy=false;
+ let sequence=0,reviewed=null,busy=false,approvalCheckAt=0;
  function pendingRecord(){try{const a=getWallet().address;return a?JSON.parse(localStorage.getItem(flexiblePendingKey(config.collection,a))||'null'):null;}catch{return null;}}
  const invalidate=()=>{sequence++;reviewed=null;submit.hidden=true;status.textContent='';};
  const refresh=()=>{
@@ -33,7 +33,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   const missing=s.mode==='direct'&&!s.editionId||s.mode==='regional'&&!s.regionLabel;
   const record=pendingRecord();recover.hidden=!record||!['approve','reset'].includes(record.action)||!/^0x[0-9a-f]{64}$/i.test(record.hash||'');recover.disabled=busy;
   button.disabled=busy||!!closed||!!missing||!canCheckout||!!record;
-  button.textContent=record?'Previous transaction unresolved':closed?(a?'Mint not open yet':'Checking availability…'):missing?(s.mode==='direct'?'Choose an island':'Choose a region'):'Review mint';
+  button.textContent=record?(recover.hidden?'Previous transaction unresolved':'Checking previous approval…'):closed?(a?'Mint not open yet':'Checking availability…'):missing?(s.mode==='direct'?'Choose an island':'Choose a region'):'Review mint';
  };
  const changed=()=>{invalidate();refresh();const account=getWallet().address;try{const raw=account?localStorage.getItem(flexiblePendingKey(config.collection,account)):null;const pending=raw?JSON.parse(raw):null;if(/^0x[0-9a-f]{64}$/i.test(pending?.hash||''))showHash(pending.hash);}catch{}};
  document.addEventListener('islands-mint-selection-changed',changed);
@@ -73,7 +73,9 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   finally{lock(false);}
  };
  container.querySelector('[data-release-note]').textContent=canCheckout&&(config.ownerAllModes||config.ownerDirectOnly)?'Not externally audited. Confirm each transaction in your wallet.':'Confirm each transaction in your wallet.';
- recover.onclick=async()=>{if(busy)return;invalidate();lock(true);try{const wallet=getWallet();await recoverSubmittedApproval({clients:receiptClients,config,wallet,getWallet,storage:localStorage,locks:navigator.locks});status.textContent='Token approval verified. No mint payment made by this approval. Press Review mint to continue.';}catch(e){status.textContent=e.shortMessage||e.message;}finally{lock(false);}};
+ async function verifyApproval(){if(busy||recover.hidden)return;approvalCheckAt=Date.now();invalidate();lock(true);const wallet=getWallet();status.textContent='Checking approval on two Base RPCs. No new transaction.';try{await recoverSubmittedApproval({clients:receiptClients,config,wallet,getWallet,storage:localStorage,locks:navigator.locks});if(getWallet().address?.toLowerCase()===wallet.address.toLowerCase()&&getWallet().provider===wallet.provider)status.textContent='Step 1 complete: token approval verified. Press Review mint to continue. No new approval needed if the price is unchanged.';}catch(e){if(getWallet().address?.toLowerCase()===wallet.address.toLowerCase()&&getWallet().provider===wallet.provider)status.textContent=(e.shortMessage||e.message)+' · Automatic recheck while this page is open. Do not approve again.';}finally{lock(false);}}
+ recover.onclick=verifyApproval;
+ setInterval(()=>{if(!document.hidden&&!container.closest('.page')?.hidden&&!busy&&!recover.hidden&&Date.now()-approvalCheckAt>=15000)void verifyApproval();},5000);
  changed();
  submit.onclick=async()=>{
   if(busy||!reviewed||!canCheckout)return;
