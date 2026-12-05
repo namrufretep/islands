@@ -710,7 +710,7 @@ function openEdition(id,options={}){
 
 function acquisitionButtons(state,edition){
  const box=document.createElement('div');box.className='artwork-actions acquisition-actions';
- if(flexibleReviewConfig&&hasVerifiedMint(edition)){
+ if(typeof flexibleReviewConfig!=='undefined'&&flexibleReviewConfig&&hasVerifiedMint(edition)){
   const tokenId=canonicalTokenId(edition.id),address=flexibleReviewConfig.collection;
   for(const [label,href] of [['View on OpenSea','https://opensea.io/item/base/'+address+'/'+tokenId],['View on BaseScan','https://basescan.org/nft/'+address+'/'+tokenId]]){
    const link=document.createElement('a');link.className='artwork-link';link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label+' ↗';box.append(link);
