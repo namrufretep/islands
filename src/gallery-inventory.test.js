@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {galleryInventory,inventoryCounts} from './gallery-inventory.js';
+import {galleryInventory,inventoryCounts,ownedEditions} from './gallery-inventory.js';
 test('public gallery contains only confirmed minted editions, never unreleased placeholders',()=>{
  const previews=[{id:'000001-N',status:'Preview'}];
  const published=[{id:'000002-N',status:'Collected'}, {id:'000003-N',chain:{verified:false,minted:true}},{id:'000004-N',chain:{verified:true,minted:false}},{id:'000005-N',chain:{verified:true,minted:true}}];
@@ -26,3 +26,5 @@ test('prepared island and artwork counts do not imply issuance; verified mints c
  assert.deepEqual(inventoryCounts(previews,published),{prepared:{islands:2,editions:3},minted:{islands:1,editions:1}});
  assert.deepEqual(inventoryCounts(previews,[]).minted,{islands:0,editions:0});
 });
+
+test('My Islands uses verified current owner, not original minter or draft labels',()=>{const a='0x'+'ab'.repeat(20),b='0x'+'cd'.repeat(20);const e=(id,owner,verified=true)=>({id,islandId:id,chain:{verified,minted:true,ownedBy:owner,mintedBy:a}});const items=[e('1',b),e('2',a),e('3',a,false)];assert.deepEqual(ownedEditions(items,a.toUpperCase().replace('0X','0x')).map(x=>x.id),['2']);assert.deepEqual(ownedEditions(items,b).map(x=>x.id),['1']);assert.deepEqual(ownedEditions(items,''),[]);});

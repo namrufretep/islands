@@ -19,7 +19,7 @@ export function mountFlexibleRecovery({root,rewards,config,getWallet,onConnect})
  async function send(w,prepare,status){
   if(busy||!(config.transactions||config.recoveryTransactions))return;busy=true;invalidate();
   try{
-   const h=await executeRecoveryAction({client,config,wallet:w,getWallet,storage:localStorage,locks:navigator.locks,prepare,onStatus:t=>status.textContent=t,onHash:h=>status.textContent='Submitted: '+h});
+   const h=await executeRecoveryAction({client,config,wallet:w,getWallet,storage:localStorage,locks:navigator.locks,prepare,onStatus:t=>status.textContent=t,onHash:h=>status.textContent='Submitted: '+h});if(action==='claim')document.dispatchEvent(new Event('islands-mint-confirmed'));
    status.textContent='Confirmed on Base. Refresh the status. ';const a=document.createElement('a');a.href='https://basescan.org/tx/'+h;a.target='_blank';a.rel='noopener noreferrer';a.textContent='View transaction';status.append(a);
   }catch(e){status.textContent=e.shortMessage||e.message||'Transaction not confirmed';}finally{busy=false;}
  }

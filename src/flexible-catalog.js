@@ -1,5 +1,6 @@
 import {createPublicClient,http,fallback,formatUnits,parseAbi,keccak256,stringToHex} from 'viem';
 import {base} from 'viem/chains';
+import {readMintProvenance} from './mint-provenance.js';
 import {MINT_REGIONS} from './mint-regions.js';
 import {MAINNET_RPC,KEY_ADDRESS,canonicalTokenId} from './launch-config.js';
 import {FLEXIBLE_DEFAULT_KEY,FLEXIBLE_MODES,flexibleDiscountPrice,flexibleAbi} from './flexible-checkout.js';
@@ -66,7 +67,7 @@ export function validateRegionCatalog(c,total){
  }
  if(sum!==total)throw Error('Region total mismatch');return c.regions;
 }
-export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAvailability=()=>{},onRegions=()=>{},onPrices=()=>{}}={}){
+export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAvailability=()=>{},onRegions=()=>{},onPrices=()=>{},onProvenance=()=>{}}={}){
  if(!root||!config)return;
  const client=createPublicClient({chain:base,transport:fallback([http(MAINNET_RPC,{retryCount:0,timeout:10000}),http('https://base.publicnode.com',{retryCount:0,timeout:10000})],{retryCount:1})});
  root.innerHTML='<h3>Current mint prices &amp; availability</h3><button type="button" class="outline">Refresh onchain prices</button><p role="status" aria-live="polite"></p>';
@@ -79,6 +80,7 @@ export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAva
    onRegions(canonical);
    const inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});
    onAvailability(inventory);
+   void readMintProvenance(client,config,inventory).then(minters=>onProvenance(inventory,minters)).catch(()=>{});
    status.textContent=(inventory.open?'Contract mint enabled':'Contract mint closed')+' · '+inventory.globalAvailable+' editions in shared random inventory · '+(inventory.randomOpen?'random enabled':'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Inventory block '+inventory.block+' · Price block '+c.block+'. Exact purchase and discount verified at checkout.';
   }catch(e){onAvailability(null,e);if(!pricesRead)onPrices([]);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
   finally{button.disabled=false;}

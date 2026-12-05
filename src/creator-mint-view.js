@@ -31,7 +31,7 @@ export function mountCreatorMint({root,config,getWallet,getSelection,editionIds=
  send.onclick=async()=>{
   if(busy||!checked)return;const {p,wallet}=checked;checked=null;send.hidden=true;busy=true;review.disabled=true;
   try{const result=await executeCreatorMint({client,config,wallet,getWallet,reviewed:p,getEdition,storage:localStorage,locks:navigator.locks,onStatus:t=>status.textContent=t,onHash:h=>{link.href='https://basescan.org/tx/'+h;link.hidden=false;}});
-   status.textContent='Creator Mint confirmed · NFT #'+result.tokenId+' · no paid purchase counted.';
+   status.textContent='Creator Mint confirmed · NFT #'+result.tokenId+' · no paid purchase counted.';document.dispatchEvent(new Event('islands-mint-confirmed'));
   }catch(e){status.textContent=(e.shortMessage||e.message)+' Check wallet and transaction history before retrying.';}
   finally{busy=false;review.disabled=!getEdition();updateRecovery();}
  };

@@ -76,7 +76,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
    const context=()=>{if(Date.now()-r.reviewedAt>90000||select.value!==r.paymentToken||full.checked!==r.useFull||JSON.stringify(getSelection())!==JSON.stringify(r.selectionInput))throw Error('Selection or price review expired. Review again.');};
    context();
    const result=await executeFlexiblePlan({client,config,wallet:r.wallet,getWallet:()=>{context();return getWallet();},selection:r.selection,paymentToken:r.paymentToken,reviewed:r.p,payload:r.payload,storage:localStorage,locks:navigator.locks,onStatus:message=>{status.textContent=message;},onHash:showHash});
-   status.textContent=result.kind==='mint'?'Mint confirmed · NFT #'+result.tokenId:result.kind==='draw'?'Random request #'+result.drawId+' confirmed; allocation is not yet a mint.':'Allowance confirmed. Review a new quote before minting.';
+   status.textContent=result.kind==='mint'?'Mint confirmed · NFT #'+result.tokenId:result.kind==='draw'?'Random request #'+result.drawId+' confirmed; allocation is not yet a mint.':'Allowance confirmed. Review a new quote before minting.';if(result.kind==='mint')document.dispatchEvent(new Event('islands-mint-confirmed'));
   }catch(e){status.textContent=(e.shortMessage||e.message||'Transaction not confirmed.')+' Check your wallet before retrying.';}
   finally{lock(false);}
  };

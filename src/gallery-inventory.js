@@ -10,3 +10,5 @@ export function inventoryCounts(previews,published){
  const count=editions=>({editions:new Set(editions.map(e=>e.id)).size,islands:new Set(editions.map(e=>e.islandId)).size});
  return {prepared:count(previews),minted:count(published.filter(hasVerifiedMint))};
 }
+
+export function ownedEditions(published,account){if(!/^0x[0-9a-f]{40}$/i.test(account||''))return [];return galleryInventory(published,[]).filter(e=>e.chain.ownedBy?.toLowerCase()===account.toLowerCase());}
