@@ -423,3 +423,12 @@ body header .header-faq{display:inline-flex;align-items:center;gap:7px;margin-to
 .header-faq span{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;text-decoration:none;font-size:13px}
 .header-faq[aria-current="page"]{font-weight:900!important;text-decoration-thickness:2px}
 .header-faq:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Keep the three mint tiles within narrow Farcaster/iOS viewports. */
+.page .mintmodes{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;min-width:0;gap:clamp(4px,1.8vw,8px)}
+.page .mintmode{min-width:0;max-width:100%;box-sizing:border-box;padding:8px 4px;grid-template-rows:auto auto 1fr auto;align-content:stretch}
+.page .mintmode svg{width:100%;min-width:0;max-width:100%;height:auto;aspect-ratio:120/130}
+.page .mintmode b,.page .mintmode span,.page .mintmode strong{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;text-align:center}
+.page .mintmode b{font-size:clamp(8px,2.1vw,11px)!important}
+.page .mintmode span{font-size:clamp(11px,3vw,16px)!important;align-self:stretch;width:100%;display:grid;place-items:center}
+.page .mintmode strong{font-size:clamp(10px,2.75vw,15px)!important;line-height:1.35;align-self:end}
