@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {encodeEventTopics,encodeAbiParameters,parseAbi,keccak256} from 'viem';
+import {encodeEventTopics,encodeAbiParameters,parseAbi,keccak256,encodeFunctionData} from 'viem';
 import {flexibleAbi} from './flexible-checkout.js';
-import {assertSamePlan,assertFlexibleWallet,verifyFlexibleReceipt,executeFlexiblePlan,flexiblePendingKey} from './flexible-transactions.js';
+import {assertSamePlan,assertFlexibleWallet,verifyFlexibleReceipt,executeFlexiblePlan,flexiblePendingKey,verifyApprovalRecovery} from './flexible-transactions.js';
 import {CREATOR_ADDRESS,KEY_ADDRESS} from './launch-config.js';
 const account='0x'+'56'.repeat(20),collection='0x'+'12'.repeat(20),asset={address:KEY_ADDRESS},txHash='0x'+'ab'.repeat(32);
 const s={account,collection,asset,selection:{mode:'direct',tokenId:1n}},p={action:'mint',to:collection,price:350000n,value:0n,data:'0x1234'};
@@ -30,3 +30,5 @@ test('wallet changes, wrong network and unresolved submissions fail closed',asyn
  await assert.rejects(executeFlexiblePlan({...args,locks:{request:async(key,options,fn)=>fn(null)}}),/unresolved/);
  assert.equal(flexiblePendingKey(collection,account),'islands:flexible-pending:8453:'+collection+':'+account);
 });
+
+test('approval recovery verifies exact transaction, spender and amount, never unlocks a mint',()=>{const data=encodeFunctionData({abi:parseAbi(['function approve(address,uint256) returns(bool)']),functionName:'approve',args:[collection,350000n]});const record={state:'submitted',hash:txHash,to:KEY_ADDRESS,dataHash:keccak256(data),value:'0',action:'approve'};const receipt={transactionHash:txHash,from:account,to:KEY_ADDRESS,status:'success'},actual={hash:txHash,from:account,to:KEY_ADDRESS,input:data,value:0n};const args={receipt,actual,record,account,collection,assets:[asset],txHash};assert.equal(verifyApprovalRecovery(args),350000n);assert.throws(()=>verifyApprovalRecovery({...args,record:{...record,action:'mint'}}));assert.throws(()=>verifyApprovalRecovery({...args,collection:CREATOR_ADDRESS}));assert.throws(()=>verifyApprovalRecovery({...args,actual:{...actual,value:1n}}));});

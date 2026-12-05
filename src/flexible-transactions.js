@@ -1,4 +1,5 @@
-import {decodeFunctionResult,decodeEventLog,parseAbi,keccak256,formatUnits,toHex} from 'viem';
+import {decodeFunctionResult,decodeEventLog,decodeFunctionData,parseAbi,keccak256,formatUnits,toHex} from 'viem';
+import {assertRecoveryDeployment} from './flexible-recovery.js';
 import {flexibleAbi} from './flexible-checkout.js';
 import {readFlexibleSnapshot,validateFlexibleBrowserQuote,planFlexibleCheckout,flexibleTokenAbi} from './flexible-browser-checkout.js';
 
@@ -28,7 +29,7 @@ export function verifyFlexibleReceipt(receipt,s,p){
  if(!e)throw Error('Expected random request event missing');return {kind:'draw',drawId:e.args.drawId};
 }
 // Requires a user click; no silent submission. Persistent lock is retained for uncertain results.
-export async function executeFlexiblePlan({client,config,wallet,getWallet,selection,paymentToken,reviewed,payload,storage,locks,onStatus=()=>{},onHash=()=>{}}){
+export async function executeFlexiblePlan({client,receiptClients=[client],config,wallet,getWallet,selection,paymentToken,reviewed,payload,storage,locks,onStatus=()=>{},onHash=()=>{}}){
  if(config?.ownerDirectOnly&&(selection?.mode!=='direct'||payload))throw Error('Initial release only permits full-price direct mint');
  if(config?.ownerAllModes&&!config.ownerQuotes&&payload)throw Error('Signed quotes are not enabled in the staged owner checkout');
  if(!(config?.transactions||config?.checkoutTransactions)||!locks?.request||!storage)throw Error('Transaction mode or safe browser locking unavailable');
@@ -40,7 +41,8 @@ export async function executeFlexiblePlan({client,config,wallet,getWallet,select
   const signed=payload?await validateFlexibleBrowserQuote(payload,s):null,p=planFlexibleCheckout(s,signed);
   assertSamePlan(reviewed,p);
   const tx={account:s.account,to:p.to,data:p.data,value:p.value};
-  const simulation=await client.call(tx);
+  onStatus('Simulating '+p.action+' on Base. No transaction sent yet.');
+  let simulation;try{simulation=await client.call(tx);}catch(e){throw Error('Preflight failed; no wallet transaction requested: '+(e.shortMessage||e.message),{cause:e});}
   if(p.action!=='mint'&&(!simulation.data||decodeFunctionResult({abi:flexibleTokenAbi,functionName:'approve',data:simulation.data})!==true))throw Error('Token approval simulation failed');
   const [gas,gasPrice,balance]=await Promise.all([client.estimateGas(tx),client.getGasPrice(),client.getBalance({address:s.account})]);
   if(balance<=p.value+gas*gasPrice)throw Error('Insufficient ETH for estimated execution and randomness fee; L1 fees may be additional');
@@ -49,12 +51,11 @@ export async function executeFlexiblePlan({client,config,wallet,getWallet,select
   storage.setItem(key,JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:String(p.value),action:p.action}));
   let txHash;
   try{txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[{chainId:'0x2105',from:s.account,to:p.to,data:p.data,value:toHex(p.value)}]});}
-  catch(e){if(Number(e?.code)===4001)storage.removeItem(key);throw e;}
+  catch(e){if(Number(e?.code)===4001){storage.removeItem(key);throw Error('Wallet confirmation cancelled.');}throw Error('Wallet submission status unknown ('+(e?.code??'no code')+'): '+(e.shortMessage||e.message),{cause:e});}
   if(!hash(txHash))throw Error('Unknown wallet submission. Do not retry.');
   storage.setItem(key,JSON.stringify({state:'submitted',hash:txHash,to:p.to,dataHash:keccak256(p.data),value:String(p.value),action:p.action}));
   onHash(txHash);onStatus('Submitted on Base; awaiting receipt.');
-  const receipt=await client.waitForTransactionReceipt({hash:txHash,confirmations:2,timeout:60000});
-  const actual=await client.getTransaction({hash:txHash});
+  let receipt,actual;try{({receipt,actual}=await Promise.any(receiptClients.map(async c=>({receipt:await c.waitForTransactionReceipt({hash:txHash,confirmations:2,timeout:60000}),actual:await c.getTransaction({hash:txHash})}))));}catch(e){throw Error('Transaction submitted; receipt lookup incomplete. Do not send again.',{cause:e});}
   if(!same(receipt.transactionHash,txHash)||!same(actual.hash,txHash)||!same(actual.from,s.account)||!same(actual.to,p.to)||!same(actual.input,p.data)||actual.value!==p.value)throw Error('Transaction mismatch. Do not retry.');
   if(receipt.status==='reverted'){storage.removeItem(key);throw Error('Transaction reverted. No mint confirmed.');}
   const result=verifyFlexibleReceipt(receipt,s,p);
@@ -63,5 +64,31 @@ export async function executeFlexiblePlan({client,config,wallet,getWallet,select
    if(allowance!==(p.action==='reset'?0n:p.price))throw Error('Allowance not as expected. Check wallet.');
   }
   storage.removeItem(key);return {...result,hash:txHash};
+ });
+}
+
+export function verifyApprovalRecovery({receipt,actual,record,account,collection,assets,txHash}){
+ if(!['approve','reset'].includes(record?.action)||!hash(txHash)||!same(record.hash,txHash)||record.state!=='submitted'||record.value!=='0'||!assets.some(a=>same(a.address,record.to)))throw Error('No matching submitted token approval');
+ if(!same(receipt.transactionHash,txHash)||!same(actual.hash,txHash)||!same(actual.from,account)||!same(receipt.from,account)||!same(actual.to,record.to)||!same(receipt.to,record.to)||actual.value!==0n||!same(keccak256(actual.input),record.dataHash)||receipt.status!=='success')throw Error('Approval transaction does not match local record');
+ const decoded=decodeFunctionData({abi:flexibleTokenAbi,data:actual.input});if(decoded.functionName!=='approve'||!same(decoded.args[0],collection)||(record.action==='reset'?decoded.args[1]!==0n:decoded.args[1]<=0n))throw Error('Unexpected approval target or amount');return decoded.args[1];
+}
+export async function recoverSubmittedApproval({clients,config,wallet,getWallet,storage,locks}){
+ if(!(config?.transactions||config?.checkoutTransactions)||!locks?.request||!storage||clients.length<2)throw Error('Approval recovery unavailable');
+ const key=flexiblePendingKey(config.collection,wallet.address);
+ return locks.request(key,{ifAvailable:true},async lock=>{
+  if(!lock)throw Error('Transaction check already running');await assertFlexibleWallet(wallet,getWallet);
+  const raw=storage.getItem(key),record=JSON.parse(raw||'null');if(!record||!['approve','reset'].includes(record.action)||!hash(record.hash))throw Error('No submitted approval with a known transaction hash. Check wallet history; do not retry an uncertain payment.');
+  const results=await Promise.all(clients.map(async c=>{
+   const final=await c.getBlock({blockTag:'finalized'});await assertRecoveryDeployment(c,config,final.number);
+   const [receipt,actual]=await Promise.all([c.getTransactionReceipt({hash:record.hash}),c.getTransaction({hash:record.hash})]);
+   const amount=verifyApprovalRecovery({receipt,actual,record,account:wallet.address,collection:config.collection,assets:config.assets,txHash:record.hash});
+   if(receipt.blockNumber>final.number||!same((await c.getBlock({blockNumber:receipt.blockNumber})).hash,receipt.blockHash))throw Error('Approval not yet finalized on Base');
+   const allowance=await c.readContract({address:record.to,abi:flexibleTokenAbi,functionName:'allowance',args:[wallet.address,config.collection],blockNumber:final.number});
+   if(allowance!==amount)throw Error('Current allowance differs from original approval; check wallet history');
+   if(!same((await c.getBlock({blockNumber:final.number})).hash,final.hash))throw Error('Base snapshot changed');return {amount,blockHash:receipt.blockHash};
+  }));
+  if(results.some(r=>r.amount!==results[0].amount||!same(r.blockHash,results[0].blockHash)))throw Error('Base RPCs disagree');
+  await assertFlexibleWallet(wallet,getWallet);if(storage.getItem(key)!==raw)throw Error('Pending record changed');
+  storage.removeItem(key);return results[0].amount;
  });
 }
