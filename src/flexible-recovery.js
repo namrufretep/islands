@@ -81,7 +81,7 @@ export async function executeRecoveryAction({client,config,wallet,getWallet,stor
   onStatus('Estimated execution gas '+formatUnits(gas*gasPrice,18)+' ETH; L1 fees extra. Confirm in wallet.');
   await assertFlexibleWallet(wallet,getWallet);
   storage.setItem(key,JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:'0',action:p.event}));
-  let h;try{h=await wallet.provider.request({method:'eth_sendTransaction',params:[{from:wallet.address,to:p.to,data:p.data,value:toHex(0n)}]});}catch(e){if(Number(e?.code)===4001)storage.removeItem(key);throw e;}
+  let h;try{h=await wallet.provider.request({method:'eth_sendTransaction',params:[{chainId:'0x2105',from:wallet.address,to:p.to,data:p.data,value:toHex(0n)}]});}catch(e){if(Number(e?.code)===4001)storage.removeItem(key);throw e;}
   if(!hash(h))throw Error('Unknown submission; do not retry');
   storage.setItem(key,JSON.stringify({state:'submitted',hash:h,to:p.to,dataHash:keccak256(p.data),value:'0',action:p.event}));onHash(h);
   const receipt=await client.waitForTransactionReceipt({hash:h,confirmations:2,timeout:60000}),actual=await client.getTransaction({hash:h});
