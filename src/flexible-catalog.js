@@ -60,7 +60,7 @@ export function validateRegionCatalog(c,total){
 export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAvailability=()=>{},onRegions=()=>{},onPrices=()=>{}}={}){
  if(!root||!config)return;
  const client=createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})});
- root.hidden=false;root.innerHTML='<h3>Current mint prices &amp; availability</h3><button type="button" class="outline">Refresh onchain prices</button><p role="status" aria-live="polite"></p>';
+ root.innerHTML='<h3>Current mint prices &amp; availability</h3><button type="button" class="outline">Refresh onchain prices</button><p role="status" aria-live="polite"></p>';
  const button=root.querySelector('button'),status=root.querySelector('[role=status]');
  button.onclick=async()=>{button.disabled=true;status.textContent='Checking Base…';onAvailability(null);
   try{const c=await readFlexibleCatalog(client,config);onPrices(c.assets);
