@@ -48,7 +48,7 @@ export async function executeFlexiblePlan({client,config,wallet,getWallet,select
   await assertFlexibleWallet(wallet,getWallet);
   storage.setItem(key,JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:String(p.value),action:p.action}));
   let txHash;
-  try{txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[{from:s.account,to:p.to,data:p.data,value:toHex(p.value)}]});}
+  try{txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[{chainId:'0x2105',from:s.account,to:p.to,data:p.data,value:toHex(p.value)}]});}
   catch(e){if(Number(e?.code)===4001)storage.removeItem(key);throw e;}
   if(!hash(txHash))throw Error('Unknown wallet submission. Do not retry.');
   storage.setItem(key,JSON.stringify({state:'submitted',hash:txHash,to:p.to,dataHash:keccak256(p.data),value:String(p.value),action:p.action}));
