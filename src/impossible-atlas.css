@@ -435,3 +435,15 @@ body header .header-faq{display:inline-flex;align-items:center;gap:7px;margin-to
 
 /* Keep wallet dialog controls accessible when errors wrap on mobile. */
 .wallet-dialog-heading{position:sticky;top:0;background:var(--atlas-panel,#ff634f);z-index:1;padding-bottom:8px}
+
+/* Gallery and personal collection: keep every control within its card. */
+.page .gallerygrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+.page .galleryedition{min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+.page .galleryedition .artwork-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:100%;min-width:0}
+.page .galleryedition .artwork-actions a,.page .galleryedition button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:clamp(11px,3vw,15px)!important}
+.page .galleryedition .edition-record{grid-template-columns:minmax(0,1fr);gap:3px;font-size:12px!important}
+.page .galleryedition .edition-record dd{margin-bottom:5px}
+.page .galleryedition h2{font-size:clamp(16px,5vw,25px)!important;overflow-wrap:anywhere}
+.page .galleryedition .gallerytip{grid-template-columns:minmax(0,1fr);max-width:100%;min-width:0}
+.page .galleryedition .gallerytip .tokens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.page .galleryedition .gallerytip .tokens button{width:100%;min-width:0;padding:5px 2px!important}

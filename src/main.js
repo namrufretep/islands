@@ -234,7 +234,7 @@ function renderGallery(){
   const actions=document.createElement('div');actions.className='artwork-actions';
   const view=document.createElement('a');view.className='artwork-link';view.href=editionUrl(e.id,location.origin,{fromIndex:true});view.textContent='View island';view.onclick=event=>{event.preventDefault();openEdition(e.id,{fromIndex:true})};
   actions.append(view);card.append(actions,acquisitionButtons(state,e));
-  if(['Collected','On Sale'].includes(e.status)){const tip=document.createElement('div');tip.className='gallerytip';tip.innerHTML='<strong>🥂 Cheers to your Island</strong><small>100% to the verified current owner</small><div class="tokens"><button disabled>250 CHEERS</button><button disabled>500 CHEERS</button></div><small>Payments not active yet.</small>';card.append(tip)}
+  // Artwork tipping is postponed until payments are implemented.
   grid.append(card);
  }
  if(pages>1){
