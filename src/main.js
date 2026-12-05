@@ -257,8 +257,8 @@ const mintModes={blind:[Number(referencePrice('blind')/10n**18n),'Discover a ran
  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose an island and edition';select.append(placeholder);
  for(const edition of previewEditions){
   const state=editionStatus({artworkExists:true,collectionReleased,chain:findEdition(edition.id)?.chain});
-  if(flexibleReviewConfig?!flexibleAvailability?.listed.has(edition.id):state.mint!=='Not minted')continue;
-  const option=document.createElement('option');option.value=edition.id;option.textContent=edition.name+' · '+edition.orientation+' · #'+edition.id;select.append(option);
+  if(flexibleReviewConfig?(flexibleAvailability?!flexibleAvailability.listed.has(edition.id):state.mint==='Minted'):state.mint!=='Not minted')continue;
+  const option=document.createElement('option');option.value=edition.id;option.textContent=edition.name+' · '+edition.orientation+' · #'+edition.id+(flexibleReviewConfig&&!flexibleAvailability?' · verify availability':'');select.append(option);
  }
  select.value=mode==='direct'?(editionId||''):'';
  updateMintSelection();
@@ -267,7 +267,7 @@ function updateMintSelection(){
  const mode=document.querySelector('[data-mode].active')?.dataset.mode||'blind';
  const edition=mode==='direct'?findEdition($('destinationChoice').value):null;
  $('mintDescription').textContent=edition?edition.name+' · '+edition.orientation+' · #'+edition.id+' — Direct mint: review exact price.':mintModes[mode][1];
- $('mintAvailability').textContent=flexibleReviewConfig?(flexibleAvailability?.open?'Review your mint below.':flexibleAvailability?'Contract mint is closed. No payment will be requested.':'Checking live mint availability.'):'Minting has not opened yet. No payment will be requested.';
+ $('mintAvailability').textContent=flexibleReviewConfig?(flexibleAvailability?.open?'Review your mint below.':flexibleAvailability?'Contract mint is closed. No payment will be requested.':'Availability is being checked. You can select an island now; its availability must be verified before minting.'):'Minting has not opened yet. No payment will be requested.';
  if(typeof updateWalletPricing==='function')updateWalletPricing();
  $('mintCheckout').disabled=!keyCheckoutConfig||(mode==='direct'&&!edition);
  $('mintCheckout').textContent=keyCheckoutConfig?'Review KEY mint':'Mint not open yet';
@@ -589,7 +589,7 @@ mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig,{editionIds:previ
  if(inventory?.ownership instanceof Map){
   publishedEditions.splice(0,publishedEditions.length,...previewEditions.filter(e=>inventory.ownership.has(e.id)).map(e=>({...e,status:'Collected',chain:{verified:true,minted:true,ownedBy:inventory.ownership.get(e.id),block:String(inventory.block)}})));
   for(const e of previewEditions){if(inventory.listed.has(e.id))e.chain={verified:true,minted:false,block:String(inventory.block)};else delete e.chain;}
-  renderGallery();renderAtlas();renderIndex();updateLeaderboards();
+  for(const render of [renderGallery,renderAtlas,renderIndex,updateLeaderboards]){try{render();}catch(error){console.error('Inventory view refresh failed',error);}}
  }
  document.dispatchEvent(new CustomEvent('islands-mint-availability-changed'));
  for(const option of $('regionChoice').options){const n=inventory?.counts[option.value],ready=inventory?.requestable[option.value];option.textContent=option.value+(n===undefined?' · checking':' · '+String(n)+' in pool');option.disabled=inventory? n===0n : false;}

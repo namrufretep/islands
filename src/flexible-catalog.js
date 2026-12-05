@@ -7,7 +7,7 @@ import {assertRecoveryDeployment} from './flexible-recovery.js';
 const eq=(a,b)=>a?.toLowerCase()===b?.toLowerCase();
 export function proposedKeyPrice(mode,keys=0){return flexibleDiscountPrice(FLEXIBLE_DEFAULT_KEY[mode],BigInt(keys));}
 export async function readFlexibleCatalog(client,config){
- const block=await client.getBlock();
+ const block=await client.getBlock({blockTag:'finalized'});
  const read=await assertRecoveryDeployment(client,config,block.number);
  const cr=(name,args=[])=>read(config.collection,flexibleAbi,name,args);
  const [open,randomOpen,available]=await Promise.all([cr('keyMintEnabled'),cr('randomMintEnabled'),cr('availableInPool',['0x'+'00'.repeat(32)])]);
@@ -21,7 +21,7 @@ export async function readFlexibleCatalog(client,config){
 }
 // Every offered edition must be in the actual collection and match its canonical URI.
 export async function readFlexibleAvailability(client,config,{editionIds,regions}){
- const block=await client.getBlock();
+ const block=await client.getBlock({blockTag:'finalized'});
  const read=await assertRecoveryDeployment(client,config,block.number);
  const ids=[...new Set(editionIds)];
  if(ids.length>20000||regions.length>2000)throw Error('Inventory scan exceeds limit');
@@ -68,19 +68,22 @@ export function validateRegionCatalog(c,total){
 }
 export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAvailability=()=>{},onRegions=()=>{},onPrices=()=>{}}={}){
  if(!root||!config)return;
- const client=createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})});
+ const clients=[MAINNET_RPC,'https://base.publicnode.com'].map(url=>createPublicClient({chain:base,transport:http(url,{retryCount:1,timeout:15000})}));
+ let busy=false;
  root.innerHTML='<h3>Current mint prices &amp; availability</h3><button type="button" class="outline">Refresh onchain prices</button><p role="status" aria-live="polite"></p>';
  const button=root.querySelector('button'),status=root.querySelector('[role=status]');
- button.onclick=async()=>{button.disabled=true;status.textContent='Checking Base…';onAvailability(null);
-  try{const c=await readFlexibleCatalog(client,config);onPrices(c.assets);
+ button.onclick=async()=>{if(busy)return;busy=true;button.disabled=true;status.textContent='Checking Base…';
+  try{
    const response=await fetch('/launch/region-catalog.json',{cache:'no-store'});if(!response.ok)throw Error('Region catalog unavailable');
    const canonical=validateRegionCatalog(await response.json(),editionIds.length);
    if(canonical.length!==MINT_REGIONS.length||canonical.some((r,i)=>r.label!==MINT_REGIONS[i]))throw Error('Unexpected expedition pool policy');
    onRegions(canonical);
-   const inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});
+   let c,inventory,lastError;
+   for(const client of clients){try{c=await readFlexibleCatalog(client,config);onPrices(c.assets);inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});break;}catch(e){lastError=e;}}
+   if(!inventory)throw lastError||Error('Live catalog unavailable');
    onAvailability(inventory);
    status.textContent=(inventory.open?'Contract mint enabled':'Contract mint closed')+' · '+inventory.globalAvailable+' editions in shared random inventory · '+(inventory.randomOpen?'random enabled':'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Inventory block '+inventory.block+' · Price block '+c.block+'. Exact purchase and discount verified at checkout.';
   }catch(e){onAvailability(null);onPrices([]);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
-  finally{button.disabled=false;}
- };void button.onclick();
+  finally{busy=false;button.disabled=false;}
+ };document.addEventListener('islands-page-changed',()=>{if(!document.getElementById('discover')?.hidden)void button.onclick();});void button.onclick();
 }
