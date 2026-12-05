@@ -1,0 +1,64 @@
+name: Deployed upgradeability check
+on:
+  push:
+    branches: [candidate/flexible-prices-payments-batch]
+    paths: ['.github/workflows/deployed-upgradeability.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Inspect exact live runtime and standard proxy slots on two RPCs
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createPublicClient,http,keccak256,stringToHex,toHex} from 'viem';
+          import {base} from 'viem/chains';
+          import {OWNER_RELEASE_PIN as p} from './src/flexible-owner-release.js';
+          const clients=['https://mainnet.base.org','https://base.publicnode.com'].map(url=>createPublicClient({chain:base,transport:http(url,{timeout:20000,retryCount:2})}));
+          const blockNumber=66189300n;
+          const txHash='0x658f5b77c7b5281b2b84c3c97b5d0232f7e8380659fbc6646ced915e35198e8a';
+          function inspect(code){
+            const bytes=Buffer.from(code.slice(2),'hex');
+            const metaLength=bytes.readUInt16BE(bytes.length-2);
+            const end=bytes.length-2-metaLength;
+            assert(end>0&&end<bytes.length);
+            const opcodes={delegatecall:[],callcode:[],selfdestruct:[]};
+            for(let i=0;i<end;i++){const op=bytes[i];if(op===0xf4)opcodes.delegatecall.push(i);if(op===0xf2)opcodes.callcode.push(i);if(op===0xff)opcodes.selfdestruct.push(i);if(op>=0x60&&op<=0x7f)i+=op-0x5f;}
+            return opcodes;
+          }
+          for(const [name,address,hash] of [['collection',p.collection,p.collectionCodeHash],['pool',p.pool,p.poolCodeHash]]){
+            const out=[];
+            for(const c of clients){
+              assert.equal(await c.getChainId(),8453);
+              const code=await c.getBytecode({address,blockNumber});assert.equal(keccak256(code),hash);
+              const slots={};
+              for(const kind of ['implementation','admin','beacon']){
+                const slot=toHex(BigInt(keccak256(stringToHex('eip1967.proxy.'+kind)))-1n,{size:32});
+                slots[kind]=await c.getStorageAt({address,slot,blockNumber});
+              }
+              const result={name,address,hash,blockHash:(await c.getBlock({blockNumber})).hash,slots,opcodes:inspect(code)};
+              if(name==='collection'){
+                const tx=await c.getTransaction({hash:txHash}),receipt=await c.getTransactionReceipt({hash:txHash});
+                assert.equal(tx.to,null);assert.equal(receipt.contractAddress.toLowerCase(),address);
+                assert.equal(receipt.status,'success');result.directCreation=true;
+              }
+              out.push(result);
+            }
+            assert.deepEqual(out[0],out[1]);
+            console.log('DEPLOYED_UPGRADEABILITY '+JSON.stringify(out[0]));
+            for(const slot of Object.values(out[0].slots))assert.equal(BigInt(slot),0n);
+            assert.equal(out[0].opcodes.delegatecall.length,0);
+            assert.equal(out[0].opcodes.callcode.length,0);
+          }
+          JS
