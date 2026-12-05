@@ -7,11 +7,11 @@ import {administratorWallet,createAdminPreview} from './admin-preview.js';
 // Fixture signer is deliberately NOT the creator: a real signature from another
 // wallet must still fail even if the provider claims the administrator address.
 const stranger=privateKeyToAccount('0x'+'11'.repeat(32));
-function setup(verify=async()=>true){
+function setup(verify=async()=>true,verifyTyped){
  let time=100000,timer;
  const provider=new EventEmitter();provider.accounts=[administratorWallet];provider.calls=[];
  provider.request=async({method,params})=>{provider.calls.push({method,params});if(method==='eth_accounts')return provider.accounts;if(method==='personal_sign')return '0x1234';throw Error('Unexpected '+method)};
- const admin=createAdminPreview({verify,origin:'https://islands-kappa.vercel.app',nonce:()=> 'test-nonce',now:()=>time,schedule:callback=>{timer=callback;return 1},cancel:()=>{timer=null}});
+ const admin=createAdminPreview({verify,verifyTyped,origin:'https://islands-kappa.vercel.app',nonce:()=> 'test-nonce',now:()=>time,schedule:callback=>{timer=callback;return 1},cancel:()=>{timer=null}});
  admin.bind(provider,provider.accounts);
  return {admin,provider,advance:ms=>{time+=ms;timer?.()}};
 }
@@ -44,4 +44,12 @@ test('same account and chain changes preserve verified read-only preview; discon
  await f.admin.enter();f.provider.emit('disconnect');assert.equal(f.admin.state().active,false);assert.equal(f.admin.state().eligible,false);
  const g=setup();g.provider.request=async({method})=>{if(method==='eth_accounts')return [administratorWallet];throw Error('User rejected signature')};
  await assert.rejects(g.admin.enter(),/rejected/);assert.equal(g.admin.state().active,false);assert.equal(g.admin.state().busy,false);
+});
+
+test('explicit Base typed administrator signature is scoped, verified and never requests a transaction',async()=>{
+ let payload;
+ const f=setup(async()=>false,async p=>{payload=p;return true});
+ f.provider.request=async({method,params})=>{f.provider.calls.push({method,params});if(method==='eth_accounts')return [administratorWallet];if(method==='eth_signTypedData_v4'){const typed=JSON.parse(params[1]);assert.equal(typed.domain.chainId,8453);assert.equal(typed.message.wallet,administratorWallet);assert.match(typed.message.statement,/No transaction, token approval or transfer/);return '0x1234';}throw Error('Unexpected '+method);};
+ await f.admin.enter({typed:true});assert.equal(f.admin.state().active,true);assert.equal(payload.address,administratorWallet);assert.equal(payload.domain.chainId,8453);assert.deepEqual(f.provider.calls.map(c=>c.method),['eth_accounts','eth_signTypedData_v4','eth_accounts']);
+ const g=setup(async()=>true,async()=>false);g.provider.request=f.provider.request;await assert.rejects(g.admin.enter({typed:true}),/could not be verified/);assert.equal(g.admin.state().active,false);
 });
