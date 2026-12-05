@@ -9,7 +9,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
  if(!container||!config)return;
  const client=createPublicClient({chain:base,transport:http(MAINNET_RPC,{retryCount:1})});
  container.hidden=config.authorization==='owner-operated-read-only';
- container.innerHTML='<details data-options><summary>Payment options</summary><label>Payment asset <select aria-label="Payment asset"></select></label><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:20px;height:20px;padding:0;flex:none"> <span>Use full price (no staking discount)</span></label></details><button type="button" class="primary">Review mint</button><small data-release-note></small><button type="button" class="primary" data-submit hidden>Confirm in wallet</button><a data-tx hidden target="_blank" rel="noopener noreferrer">View Base transaction</a><p role="status" aria-live="polite"></p>';
+ container.innerHTML='<details data-options><summary>Payment options</summary><label>Payment asset <select aria-label="Payment asset"></select></label><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:20px;height:20px;padding:0;flex:none"> <span>Use full price (no staking discount)</span></label></details><button type="button" class="primary">Review mint</button><small data-release-note></small><button type="button" class="primary" data-submit hidden>Confirm in wallet</button><a data-tx hidden target="_blank" rel="noopener noreferrer">View on BaseScan</a><p role="status" aria-live="polite"></p>';
  if(config.authorization==='owner-operated-read-only'){
   container.innerHTML='<h3>Flexible mint · production verification</h3><p>Owner-operated release preparation. No external audit. Mint and discount signing are not enabled. The live catalog below reads the verified deployed contract; no payments or wallet approvals are requested.</p>';
   return;
@@ -30,7 +30,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   button.disabled=busy||!!closed||!!missing||!canCheckout;
   button.textContent=closed?(a?'Mint not open yet':'Checking availability…'):missing?(s.mode==='direct'?'Choose an island':'Choose a region'):'Review mint';
  };
- const changed=()=>{invalidate();refresh();};
+ const changed=()=>{invalidate();refresh();const account=getWallet().address;try{const raw=account?localStorage.getItem(flexiblePendingKey(config.collection,account)):null;const pending=raw?JSON.parse(raw):null;if(/^0x[0-9a-f]{64}$/i.test(pending?.hash||''))showHash(pending.hash);}catch{}};
  document.addEventListener('islands-mint-selection-changed',changed);
  document.addEventListener('islands-wallet-changed',changed);
  document.addEventListener('islands-mint-availability-changed',changed);
@@ -68,7 +68,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   finally{lock(false);}
  };
  container.querySelector('[data-release-note]').textContent=canCheckout&&(config.ownerAllModes||config.ownerDirectOnly)?'Not externally audited. Confirm each transaction in your wallet.':'Confirm each transaction in your wallet.';
- refresh();
+ changed();
  submit.onclick=async()=>{
   if(busy||!reviewed||!canCheckout)return;
   const r=reviewed;invalidate();lock(true);
