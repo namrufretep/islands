@@ -16,10 +16,10 @@ export function mountFlexibleRecovery({root,rewards,config,getWallet,onConnect})
  function addButton(parent,label,fn){const b=document.createElement('button');b.type='button';b.className='outline';b.textContent=label;b.onclick=fn;parent.append(b);}
  function wallet(){const w=getWallet();if(!w.provider||!w.address){onConnect?.();throw Error('Connect wallet first');}return w;}
  function amount(a,n){return formatUnits(n,a.decimals)+' '+a.label;}
- async function send(w,prepare,status){
+ async function send(w,prepare,status,refreshOwnership=false){
   if(busy||!(config.transactions||config.recoveryTransactions))return;busy=true;invalidate();
   try{
-   const h=await executeRecoveryAction({client,config,wallet:w,getWallet,storage:localStorage,locks:navigator.locks,prepare,onStatus:t=>status.textContent=t,onHash:h=>status.textContent='Submitted: '+h});if(action==='claim')document.dispatchEvent(new Event('islands-mint-confirmed'));
+   const h=await executeRecoveryAction({client,config,wallet:w,getWallet,storage:localStorage,locks:navigator.locks,prepare,onStatus:t=>status.textContent=t,onHash:h=>status.textContent='Submitted: '+h});if(refreshOwnership)document.dispatchEvent(new Event('islands-mint-confirmed'));
    status.textContent='Confirmed on Base. Refresh the status. ';const a=document.createElement('a');a.href='https://basescan.org/tx/'+h;a.target='_blank';a.rel='noopener noreferrer';a.textContent='View transaction';status.append(a);
   }catch(e){status.textContent=e.shortMessage||e.message||'Transaction not confirmed';}finally{busy=false;}
  }
@@ -38,7 +38,7 @@ export function mountFlexibleRecovery({root,rewards,config,getWallet,onConnect})
     const old=recoveryPlan(s,action,token,proof),next=recoveryPlan(fresh,action,token,proof);
     if(old.data!==next.data||old.id!==next.id||old.amount!==next.amount)throw Error('Recovery status changed. Refresh.');
     return {...next,to:config.collection};
-   },rs);
+   },rs,action==='claim');
    if(s.actions.allocate)addButton(ra,'Allocate original result',()=>act('allocate'));
    if(s.actions.expire)addButton(ra,'Mark timed-out request refundable',()=>act('expire'));
    if(s.actions.ownClaim)addButton(ra,'Claim allocated island',()=>act('claim'));
