@@ -16,7 +16,7 @@ export function creatorMintPlan(config,account,editionId){
  return {to:pin.collection,account:CREATOR_ADDRESS,tokenId,editionId,uri,value:0n,data:encodeFunctionData({abi:creatorMintAbi,functionName:'issue',args:[CREATOR_ADDRESS,tokenId,uri]})};
 }
 export async function reviewCreatorMint(client,config,account,editionId){
- const p=creatorMintPlan(config,account,editionId),block=await client.getBlock();
+ const p=creatorMintPlan(config,account,editionId),block=await client.getBlock({blockTag:'finalized'});
  const read=await assertRecoveryDeployment(client,config,block.number);
  const cr=(name,args=[])=>read(p.to,creatorMintAbi,name,args);
  const [owner,offer,edition,pending,reserved]=await Promise.all([cr('owner'),cr('mintOffers',[p.tokenId]),cr('editions',[p.tokenId]),cr('pendingDraws'),cr('reservedEdition',[p.tokenId])]);
@@ -40,16 +40,20 @@ export async function executeCreatorMint({client,config,wallet,getWallet,reviewe
  const check=()=>{if(Date.now()-reviewed.reviewedAt>90000||getEdition()!==reviewed.editionId)throw Error('Selection or review expired');};
  return locks.request(key,{ifAvailable:true},async lock=>{
   if(!lock||storage.getItem(key))throw Error('Previous transaction unresolved. Check wallet and BaseScan.');
+  onStatus('Step 1/4: checking connected Base wallet.');
   check();await assertFlexibleWallet(wallet,getWallet);
-  const p=await reviewCreatorMint(client,config,wallet.address,reviewed.editionId);
+  onStatus('Step 2/4: rechecking finalized Base state and simulating issuance.');
+  let p;try{p=await reviewCreatorMint(client,config,wallet.address,reviewed.editionId);}catch(e){throw Error('Preflight failed (no transaction requested): '+(e.shortMessage||e.message),{cause:e});}
   if(p.data!==reviewed.data||!same(p.to,reviewed.to))throw Error('Creator mint changed');
   onStatus('Gas estimate '+formatUnits(p.estimatedGasCost,18)+' ETH; L1 fees additional. Confirm in wallet. No KEY payment.');
   check();await assertFlexibleWallet(wallet,getWallet);check();
   storage.setItem(key,JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:'0',action:'creator-mint'}));
-  let h;try{h=await wallet.provider.request({method:'eth_sendTransaction',params:[{from:p.account,to:p.to,data:p.data,value:'0x0'}]});}catch(e){if(Number(e?.code)===4001)storage.removeItem(key);throw e;}
+  onStatus('Step 3/4: waiting for wallet confirmation.');
+  let h;try{h=await wallet.provider.request({method:'eth_sendTransaction',params:[{from:p.account,to:p.to,data:p.data,value:'0x0'}]});}catch(e){if(Number(e?.code)===4001){storage.removeItem(key);throw Error('Wallet confirmation cancelled.');}throw Error('Wallet submission returned an error; submission status unknown ('+(e?.code??'no code')+'): '+(e.shortMessage||e.message),{cause:e});}
   if(!hash(h))throw Error('Unknown submission. Do not retry.');
   storage.setItem(key,JSON.stringify({state:'submitted',hash:h,to:p.to,dataHash:keccak256(p.data),value:'0',action:'creator-mint'}));onHash(h);
-  const receipt=await client.waitForTransactionReceipt({hash:h,confirmations:2,timeout:60000}),actual=await client.getTransaction({hash:h});
+  onStatus('Step 4/4: transaction hash received; checking Base receipt.');
+  let receipt,actual;try{receipt=await client.waitForTransactionReceipt({hash:h,confirmations:2,timeout:60000});actual=await client.getTransaction({hash:h});}catch(e){throw Error('Transaction submitted; receipt verification incomplete: '+(e.shortMessage||e.message),{cause:e});}
   if(!same(receipt.transactionHash,h)||!same(actual.hash,h)||!same(actual.from,p.account)||!same(actual.to,p.to)||actual.input!==p.data||actual.value!==0n)throw Error('Transaction identity mismatch');
   if(receipt.status==='reverted'){storage.removeItem(key);throw Error('Creator mint reverted');}
   verifyCreatorMintReceipt(receipt,p);
