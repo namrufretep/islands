@@ -158,7 +158,7 @@ const clearFlexiblePriceReview=mountFlexiblePriceReview($('flexiblePriceReview')
 const clearFlexibleRewardReview=mountFlexibleRewardReview($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active});
 const clearRewardPolicyEditor=mountRewardPolicyEditor($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress})});
 $('adminPreview').onclick=()=>{if(adminPreview.state().active)adminPreview.exit();else openWalletDialog('administrator')};
-$('walletVerify').onclick=async()=>{try{await adminPreview.enter();walletDialog.close();show('gallery');$('status').textContent='Administrator preview active · expires in 30 minutes.'}catch(e){$('walletMessage').textContent=walletError(e)}};
+$('walletVerify').onclick=async()=>{try{await adminPreview.enter();$('gallerySearch').value='';$('galleryFilter').value='All';galleryPage=0;renderGallery();walletDialog.close();show('gallery');$('status').textContent='Administrator preview active · expires in 30 minutes.'}catch(e){$('walletMessage').textContent=walletError(e)}};
 
 // Only verified published editions belong here. No placeholder NFTs.
 const publishedEditions=[];
@@ -170,15 +170,17 @@ const openArtwork=createArtworkViewer();
 const galleryPageSize=24;
 let galleryPage=0;
 function renderGallery(){
- const q=foldIslandSearch($('gallerySearch').value.trim()),filter=$('galleryFilter').value;
+ const q=foldIslandSearch($('gallerySearch').value.trim());
  const administrator=adminPreview.state().active,inventory=galleryInventory(publishedEditions,previewEditions,{administrator});
+ const galleryFilter=$('galleryFilter');const previewOption=galleryFilter.querySelector('option[value="Preview"]');if(administrator&&!previewOption){const option=document.createElement('option');option.value='Preview';option.textContent='Unminted artworks';galleryFilter.append(option);}else if(!administrator&&previewOption){if(galleryFilter.value==='Preview')galleryFilter.value='All';previewOption.remove();}
  $('galleryDescription').textContent=administrator?'ADMINISTRATOR PREVIEW · all prepared artworks, including unminted editions.':'Minted island artworks. The first collected islands will appear here after minting.';
  $('galleryStats').innerHTML='<div><small>'+(administrator?'PREVIEW EDITIONS':'MINTED EDITIONS')+'</small>'+inventory.length+'</div><div><small>ISLANDS</small>'+new Set(inventory.map(e=>e.islandId)).size+'</div>';
  const grid=$('galleryGrid');grid.replaceChildren();
  let pager=$('galleryPagination');
  if(!pager){pager=document.createElement('div');pager.id='galleryPagination';pager.className='gallery-pagination';grid.after(pager)}
  pager.replaceChildren();
- const matches=inventory.filter(e=>foldIslandSearch([e.name,e.mood,e.id,e.collection||''].join(' ')).includes(q)&&(filter==='All'||e.status===filter));
+ const filter=galleryFilter.value;
+ const matches=inventory.filter(e=>foldIslandSearch([e.name,e.mood,e.id,e.collection||''].join(' ')).includes(q)&&(filter==='All'||(administrator&&(filter==='Preview'||filter==='Available')&&!hasVerifiedMint(e))||e.status===filter));
  if(!matches.length){
   const empty=document.createElement('article');empty.className='galleryempty';
   if(!inventory.length&&!administrator){
@@ -188,7 +190,7 @@ function renderGallery(){
    for(const [page,label] of [['atlas','Explore World Atlas'],['index','Browse Island Index']]){
     const button=document.createElement('button');button.type='button';button.className='outline';button.textContent=label;button.onclick=()=>show(page);empty.append(button);
    }
-  }else empty.textContent='No matching editions';
+  }else{empty.textContent='No matching editions';const reset=document.createElement('button');reset.type='button';reset.className='outline';reset.textContent='Show all artworks';reset.onclick=()=>{$('gallerySearch').value='';$('galleryFilter').value='All';galleryPage=0;renderGallery();};empty.append(reset);}
   grid.append(empty);return;
  }
  const pages=Math.ceil(matches.length/galleryPageSize);galleryPage=Math.min(galleryPage,pages-1);
