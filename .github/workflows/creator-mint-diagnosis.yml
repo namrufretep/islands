@@ -30,7 +30,7 @@ jobs:
           const abi=parseAbi(['function ownerOf(uint256) view returns(address)','function mintOffers(uint256) view returns(bool,string)','function issuedCount() view returns(uint256)','function availableInPool(bytes32) view returns(uint256)','function paidPurchases() view returns(uint256)','function keyMintEnabled() view returns(bool)','function randomMintEnabled() view returns(bool)','event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)']);
           const clients=['https://mainnet.base.org','https://base.publicnode.com'].map(url=>createPublicClient({chain:base,transport:http(url,{timeout:20000,retryCount:2})}));
           const enc=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v);
-          const tips=await Promise.all(clients.map(c=>c.getBlockNumber()));
+          const tips=await Promise.all(clients.map(async c=>(await c.getBlock({blockTag:'finalized'})).number));
           const blockNumber=tips.reduce((a,b)=>a<b?a:b);
           const out=await Promise.all(clients.map(async c=>{
             assert.equal(await c.getChainId(),8453);
@@ -38,7 +38,7 @@ jobs:
             const read=(functionName,args=[],address=p.collection)=>c.readContract({address,abi,functionName,args,blockNumber});
             const [offer,issued,total,paid,open,random,nonce,pendingNonce]=await Promise.all([read('mintOffers',[id]),read('issuedCount'),read('availableInPool',['0x'+'00'.repeat(32)]),read('paidPurchases',[],p.pool),read('keyMintEnabled'),read('randomMintEnabled'),c.getTransactionCount({address:owner,blockNumber}),c.getTransactionCount({address:owner,blockTag:'pending'})]);
             let ownership=null;try{ownership=await read('ownerOf',[id]);}catch(e){if(!offer[0])throw e;}
-            const events=await c.getLogs({address:p.collection,event:abi.find(a=>a.type==='event'),args:{tokenId:id},fromBlock:blockNumber-2000n,toBlock:blockNumber});
+            const events=[]; // Ownership and listing are primary evidence; log endpoint is rate limited.
             return {blockNumber,blockHash:(await c.getBlock({blockNumber})).hash,edition:'000001-S',id,offer,ownership,issued,total,paid,open,random,nonce,pendingNonce,events:events.map(e=>({hash:e.transactionHash,block:e.blockNumber,from:e.args.from,to:e.args.to}))};
           }));
           console.log('CREATOR_MINT_DIAGNOSIS '+enc(out));
