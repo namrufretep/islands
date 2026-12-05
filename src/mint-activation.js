@@ -7,7 +7,8 @@ import {flexibleAbi} from './flexible-checkout.js';
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const hash=h=>typeof h==='string'&&/^0x[0-9a-f]{64}$/i.test(h);
 export const activationAbi=parseAbi(['function setKeyMintEnabled(bool enabled)','function setRandomMintEnabled(bool enabled)','event KeyMintEnabled(bool enabled)','event RandomMintEnabled(bool enabled)']);
-export function activationAllowed(config,wallet,admin){return admin===true&&wallet?.source==='browser'&&!!wallet.provider&&creatorMintAllowed(config,wallet.address)&&config.checkoutTransactions===true;}
+export function activationVisible(config,wallet){return !!wallet?.provider&&creatorMintAllowed(config,wallet.address)&&config.checkoutTransactions===true;}
+export function activationAllowed(config,wallet,admin){return activationVisible(config,wallet)&&admin===true&&wallet.source==='browser';}
 export function activationPlan(config,wallet,admin,s,kind,enabled){
  if(!activationAllowed(config,wallet,admin))throw Error('Verified administrator and owner browser wallet on Base required');
  if(!['paid','random'].includes(kind)||typeof enabled!=='boolean'||typeof s?.paid!=='boolean'||typeof s?.random!=='boolean')throw Error('Invalid mint activation');
