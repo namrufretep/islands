@@ -103,7 +103,7 @@ const islandContours=[
 const $=id=>document.getElementById(id);
 mountAtlasThemePicker($('atlasThemePicker'));
 const walletDialog=document.createElement('dialog');walletDialog.className='wallet-dialog';walletDialog.setAttribute('aria-labelledby','walletDialogTitle');
-walletDialog.innerHTML='<div class="wallet-dialog-heading"><h2 id="walletDialogTitle">Connect wallet</h2><button class="outline" id="walletClose" aria-label="Close wallet connection">Close ×</button></div><p id="walletHelp">Choose a wallet. No transaction is requested.</p><p id="walletCurrent" aria-live="polite"></p><p id="walletMessage" role="status" aria-live="polite"></p><button id="walletFarcaster" class="outline">Connect Farcaster wallet</button><a id="openFarcaster" class="artwork-link">Open ISLANDS in Farcaster ↗</a><button id="walletBrowser" class="outline" hidden>Connect browser wallet</button><button id="walletSwitch" class="outline" hidden>Switch account</button><button id="walletDisconnect" class="outline" hidden>Disconnect wallet</button><button id="walletVerify" class="outline" hidden>Verify administrator signature</button>';
+walletDialog.innerHTML='<div class="wallet-dialog-heading"><h2 id="walletDialogTitle">Connect wallet</h2><button class="outline" id="walletClose" aria-label="Close wallet connection">Close ×</button></div><p id="walletHelp">Choose a wallet. No transaction is requested.</p><p id="walletCurrent" aria-live="polite"></p><p id="walletMessage" role="status" aria-live="polite"></p><button id="walletFarcaster" class="outline">Connect Farcaster wallet</button><a id="openFarcaster" class="artwork-link">Open ISLANDS in Farcaster ↗</a><button id="walletBrowser" class="outline" hidden>Connect browser wallet</button><button id="walletSwitch" class="outline" hidden>Switch account</button><button id="walletDisconnect" class="outline" hidden>Disconnect wallet</button><button id="walletVerify" class="outline" hidden>Verify administrator signature</button><button id="walletVerifyBase" class="outline" hidden>Alternative: verify on Base</button>';
 document.body.append(walletDialog);
 $('openFarcaster').href=farcasterLaunchUrl(location.origin);
 $('walletClose').onclick=()=>{if(walletConnecting)walletAttempt++;walletDialog.close();};
@@ -116,7 +116,7 @@ let walletIntent='connect',walletAttempt=0,walletConnecting=false,connectedProvi
   $('walletSwitch').hidden=$('walletDisconnect').hidden=!connectedAddress;
   $('walletFarcaster').disabled=$('walletBrowser').disabled=$('walletSwitch').disabled=$('walletDisconnect').disabled=walletConnecting;
   $('walletBrowser').hidden=!window.ethereum;
-  $('walletVerify').hidden=!adminPreview.state().eligible;
+  $('walletVerify').hidden=$('walletVerifyBase').hidden=!adminPreview.state().eligible;
  }
 function openWalletDialog(intent='connect'){
  walletIntent=intent;$('walletDialogTitle').textContent=intent==='administrator'?'Administrator access':'Connect wallet';
@@ -140,9 +140,13 @@ const adminPreview=createAdminPreview({origin:location.origin,verify:async paylo
  const {verifyMessage}=await import('viem');
  try{if(await verifyMessage(payload))return true}catch{}
  return createPublicClient({chain:base,transport:http('https://mainnet.base.org')}).verifyMessage(payload);
+},verifyTyped:async payload=>{
+ const {verifyTypedData,createPublicClient,http}=await import('viem');const {base}=await import('viem/chains');
+ try{if(await verifyTypedData(payload))return true}catch{}
+ return createPublicClient({chain:base,transport:http('https://mainnet.base.org')}).verifyTypedData(payload);
 },onChange:state=>{
  const button=$('adminPreview');button.hidden=false;button.disabled=state.busy;button.textContent=state.busy?'Verifying wallet…':state.active?'Exit administrator view':'Administrator';button.setAttribute('aria-pressed',String(state.active));
- $('walletVerify').hidden=!state.eligible;$('walletVerify').disabled=state.busy;
+ $('walletVerify').hidden=$('walletVerifyBase').hidden=!state.eligible;$('walletVerify').disabled=$('walletVerifyBase').disabled=state.busy;
  document.body.classList.toggle('administrator-preview',state.active);
  $('launchReview').hidden=!state.active;
  $('flexiblePriceReview').hidden=!state.active;
@@ -158,7 +162,8 @@ const clearFlexiblePriceReview=mountFlexiblePriceReview($('flexiblePriceReview')
 const clearFlexibleRewardReview=mountFlexibleRewardReview($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active});
 const clearRewardPolicyEditor=mountRewardPolicyEditor($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress})});
 $('adminPreview').onclick=()=>{if(adminPreview.state().active)adminPreview.exit();else openWalletDialog('administrator')};
-$('walletVerify').onclick=async()=>{try{await adminPreview.enter();$('gallerySearch').value='';$('galleryFilter').value='All';galleryPage=0;renderGallery();walletDialog.close();show('gallery');$('status').textContent='Administrator preview active · expires in 30 minutes.'}catch(e){$('walletMessage').textContent=walletError(e)}};
+async function verifyAdministrator(typed=false){$('walletMessage').textContent='Confirm the read-only signature in your wallet. No gas required.';try{await adminPreview.enter({typed});$('gallerySearch').value='';$('galleryFilter').value='All';galleryPage=0;renderGallery();walletDialog.close();show('gallery');$('status').textContent='Administrator preview active · expires in 30 minutes.'}catch(e){$('walletMessage').textContent=walletError(e)}}
+$('walletVerify').onclick=()=>verifyAdministrator(false);$('walletVerifyBase').onclick=()=>verifyAdministrator(true);
 
 // Only verified published editions belong here. No placeholder NFTs.
 const publishedEditions=[];
