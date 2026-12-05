@@ -447,3 +447,12 @@ body header .header-faq{display:inline-flex;align-items:center;gap:7px;margin-to
 .page .galleryedition .gallerytip{grid-template-columns:minmax(0,1fr);max-width:100%;min-width:0}
 .page .galleryedition .gallerytip .tokens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .page .galleryedition .gallerytip .tokens button{width:100%;min-width:0;padding:5px 2px!important}
+
+/* Keep mint flow and collection readable on narrow wallet webviews. */
+#flexibleRecovery,#flexibleRewards,#rewardCountdown,#myIslandsGrid,#myIslandsGrid .galleryedition{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;}
+#flexibleRecovery button,#flexibleRecovery input,#flexibleRewards button,#myIslandsGrid button{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;}
+#flexibleRecovery progress{width:100%;height:8px;accent-color:currentColor;}
+#flexibleRecovery progress[hidden]{display:none;}
+#flexibleRecovery details{margin-top:12px;}
+#myIslandsGrid:has(> .galleryedition:only-child){grid-template-columns:minmax(0,1fr);}
+@media(max-width:480px){#myIslandsGrid{grid-template-columns:minmax(0,1fr);}#myIslandsGrid .edition-record{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} }
