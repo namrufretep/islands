@@ -49,7 +49,7 @@ export async function executeCreatorMint({client,config,wallet,getWallet,reviewe
   check();await assertFlexibleWallet(wallet,getWallet);check();
   storage.setItem(key,JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:'0',action:'creator-mint'}));
   onStatus('Step 3/4: waiting for wallet confirmation.');
-  let h;try{h=await wallet.provider.request({method:'eth_sendTransaction',params:[{from:p.account,to:p.to,data:p.data,value:'0x0'}]});}catch(e){if(Number(e?.code)===4001){storage.removeItem(key);throw Error('Wallet confirmation cancelled.');}throw Error('Wallet submission returned an error; submission status unknown ('+(e?.code??'no code')+'): '+(e.shortMessage||e.message),{cause:e});}
+  let h;try{h=await wallet.provider.request({method:'eth_sendTransaction',params:[{chainId:'0x2105',from:p.account,to:p.to,data:p.data,value:'0x0'}]});}catch(e){if(Number(e?.code)===4001){storage.removeItem(key);throw Error('Wallet confirmation cancelled.');}throw Error('Wallet submission returned an error; submission status unknown ('+(e?.code??'no code')+'): '+(e.shortMessage||e.message),{cause:e});}
   if(!hash(h))throw Error('Unknown submission. Do not retry.');
   storage.setItem(key,JSON.stringify({state:'submitted',hash:h,to:p.to,dataHash:keccak256(p.data),value:'0',action:'creator-mint'}));onHash(h);
   onStatus('Step 4/4: transaction hash received; checking Base receipt.');
