@@ -1,0 +1,85 @@
+name: Verify original ISLANDS contracts on BaseScan
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-basescan.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 239f013df8499a03fdfc32f6370aee867062363b
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: forge build
+      - name: Reproduce original bytecode and prepare public Solidity inputs
+        run: |
+          set -euo pipefail
+          mkdir -p verification
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          a=json.loads(pathlib.Path("out/IslandsFlexibleLaunch.sol/IslandsFlexibleLaunch.json").read_text())
+          raw=bytes.fromhex(a["bytecode"]["object"].removeprefix("0x"))
+          assert hashlib.sha256(raw).hexdigest()=="90d7e7be5a0a1e71ecf2c834c47c6a7f1ed6f96dafa285aa5aa4284c26646391"
+          print("Original creation bytecode digest matched")
+          PY
+          forge verify-contract --chain 8453 --verifier sourcify --show-standard-json-input 0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f contracts/IslandsFlexibleLaunch.sol:IslandsFlexibleLaunch > verification/collection-input.json
+          forge verify-contract --chain 8453 --verifier sourcify --show-standard-json-input 0x0f9cc51fe4d2196be5be4268a2f9bef55c3cc3ab contracts/IslandsFlexibleRewardPool.sol:IslandsFlexibleRewardPool > verification/pool-input.json
+      - name: Submit and confirm verification through Etherscan V2 on Base
+        env:
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,re,time,urllib.request,urllib.parse,urllib.error
+          key=os.environ.get("ETHERSCAN_API_KEY","").strip()
+          if not key: raise SystemExit("Missing ETHERSCAN_API_KEY repository secret")
+          collection="0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f"
+          pool="0x0f9cc51fe4d2196be5be4268a2f9bef55c3cc3ab"
+          creator="0xfc5708cb64604dcf6f62de5d63a051ed577e10c1"
+          contracts=[("collection",collection,"contracts/IslandsFlexibleLaunch.sol:IslandsFlexibleLaunch",""),("pool",pool,"contracts/IslandsFlexibleRewardPool.sol:IslandsFlexibleRewardPool",collection[2:].zfill(64)+creator[2:].zfill(64))]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(action,query=None,body=None):
+              params={"chainid":"8453","module":"contract","action":action,"apikey":key,**(query or {})}
+              url="https://api.etherscan.io/v2/api?"+urllib.parse.urlencode(params)
+              req=urllib.request.Request(url,data=urllib.parse.urlencode(body).encode() if body is not None else None,headers={"Content-Type":"application/x-www-form-urlencoded","Accept":"application/json"})
+              try:
+                  with opener.open(req,timeout=40) as r: return json.load(r)
+              except urllib.error.HTTPError as e: return {"status":"0","result":"HTTP "+str(e.code)}
+              except Exception: return {"status":"0","result":"Network or invalid response"}
+          def clean(value): return str(value).replace(key,"[redacted]")[:500]
+          def already(value): return "already verified" in value.lower() or "already been verified" in value.lower()
+          results=[]
+          for name,addr,target,args in contracts:
+              source=json.loads(pathlib.Path(f"verification/{name}-input.json").read_text())
+              assert source["language"]=="Solidity" and source["settings"]["optimizer"]["enabled"] and source["settings"]["optimizer"]["runs"]==1 and source["settings"]["viaIR"] is True
+              assert target.split(":")[0] in source["sources"]
+              assert all(k.startswith(("contracts/","lib/openzeppelin-contracts/","@openzeppelin/contracts/")) and k.endswith(".sol") and "content" in v for k,v in source["sources"].items())
+              form={"contractaddress":addr,"sourceCode":json.dumps(source,separators=(",",":")),"contractname":target,"compilerversion":"v0.8.24+commit.e11b9ed9","codeformat":"solidity-standard-json-input","optimizationUsed":"1","runs":"1","constructorArguments":args,"evmVersion":"default","licenseType":"3"}
+              result=api("verifysourcecode",body=form)
+              msg=clean(result.get("result",""))
+              print(name,"submission:",msg,flush=True)
+              ok=already(msg)
+              if not ok and result.get("status")=="1" and re.fullmatch(r"[a-zA-Z0-9-]{10,100}",msg):
+                  for i in range(32):
+                      time.sleep(10)
+                      check=api("checkverifystatus",{"guid":msg})
+                      status=clean(check.get("result",""))
+                      print(name,"status:",status,flush=True)
+                      if check.get("status")=="1" and "pass" in status.lower() and "verified" in status.lower() or already(status):
+                          ok=True
+                          break
+                      if "pending" not in status.lower() and "queue" not in status.lower(): break
+              results.append((name,ok))
+          print("Verification results:",results,flush=True)
+          if not all(ok for _,ok in results): raise SystemExit("One or more BaseScan verifications not confirmed")
+          PY
