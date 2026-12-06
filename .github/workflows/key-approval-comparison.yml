@@ -1,0 +1,77 @@
+name: Read-only KEY approval amount comparison
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/key-approval-comparison.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Compare five read-only approvals at one finalized Base block
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createPublicClient,http,keccak256,parseAbi,encodeFunctionData,decodeFunctionResult,formatUnits,toHex} from 'viem';
+          import {base} from 'viem/chains';
+          import {OWNER_RELEASE_PIN as p} from './src/flexible-owner-release.js';
+          import {flexibleAbi} from './src/flexible-checkout.js';
+          const account='0x69d77152842eff2642af99cde5b8513e7c77b1b3';
+          const clients=['https://mainnet.base.org','https://base.publicnode.com'].map(url=>createPublicClient({chain:base,transport:http(url,{timeout:15000,retryCount:1})}));
+          const enc=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v);
+          const pair=async fn=>{const [a,b]=await Promise.all(clients.map(fn));assert.equal(enc(a),enc(b),'RPC disagreement');return a;};
+          assert.equal(await pair(c=>c.getChainId()),8453);
+          const heads=await Promise.all(clients.map(c=>c.getBlock({blockTag:'finalized'})));
+          const blockNumber=heads.reduce((n,b)=>b.number<n?b.number:n,heads[0].number);
+          const blockHash=await pair(async c=>(await c.getBlock({blockNumber})).hash);
+          for(const [address,expected] of [[p.collection,p.collectionCodeHash],[p.pool,p.poolCodeHash],[p.asset.address,p.asset.codeHash]]){
+            assert.equal(keccak256(await pair(c=>c.getBytecode({address,blockNumber}))),expected);
+          }
+          const abi=parseAbi(['function approve(address,uint256) returns (bool)','function allowance(address,address) view returns (uint256)','function balanceOf(address) view returns (uint256)','function decimals() view returns (uint8)']);
+          const read=(functionName,args=[])=>pair(c=>c.readContract({address:p.asset.address,abi,functionName,args,blockNumber}));
+          const [allowance,balance,decimals,paidOpen,randomOpen]=await Promise.all([read('allowance',[account,p.collection]),read('balanceOf',[account]),read('decimals'),...['keyMintEnabled','randomMintEnabled'].map(functionName=>pair(c=>c.readContract({address:p.collection,abi:flexibleAbi,functionName,blockNumber})))]);
+          assert.equal(decimals,18);
+          console.log('APPROVAL_SNAPSHOT '+enc({blockNumber,blockHash,allowance:formatUnits(allowance,decimals),balance:formatUnits(balance,decimals),paidOpen,randomOpen,transactionSent:false}));
+          const results=[];
+          for(const amount of [350000n,600000n,750000n,999999n,1000000n]){
+            const value=amount*10n**BigInt(decimals),data=encodeFunctionData({abi,functionName:'approve',args:[p.collection,value]});
+            const tx={account,to:p.asset.address,data,value:0n,blockNumber};
+            const calls=await Promise.all(clients.map(async c=>{try{
+              const response=await c.call(tx);
+              return {success:decodeFunctionResult({abi,functionName:'approve',data:response.data})===true};
+            }catch(e){return {success:false,error:e.shortMessage||e.name};}}));
+            const gas=await Promise.all(clients.map(async c=>{try{
+              return String(BigInt(await c.request({method:'eth_estimateGas',params:[{from:account,to:p.asset.address,data,value:'0x0'},toHex(blockNumber)]})));
+            }catch{return 'unavailable';}}));
+            const result={amount:String(amount),selector:data.slice(0,10),spender:p.collection,simulation:calls,gasEstimate:gas,balanceCoversApproval:balance>=value};
+            results.push(result);console.log('APPROVAL_COMPARISON '+enc(result));
+          }
+          assert.equal(await pair(async c=>(await c.getBlock({blockNumber})).hash),blockHash);
+          assert.equal(await read('allowance',[account,p.collection]),allowance);
+          console.log('APPROVAL_SUMMARY '+enc({results,transactionSent:false,riskProviderRatingTested:false}));
+          assert(results.every(x=>x.simulation.every(y=>y.success)),'At least one approval simulation failed');
+          JS
+      - name: Optional current public DEX reference price
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          const token='0xb0ca1e094a1779018b194ac6151ece8d6f05db07';
+          try {
+            const response=await fetch('https://api.dexscreener.com/token-pairs/v1/base/'+token,{signal:AbortSignal.timeout(20000)});
+            if(!response.ok)throw Error('HTTP '+response.status);
+            const pairs=(await response.json()).filter(p=>p.chainId==='base'&&p.baseToken?.address?.toLowerCase()===token&&Number(p.priceUsd)>0&&Number(p.liquidity?.usd)>0).sort((a,b)=>Number(b.liquidity.usd)-Number(a.liquidity.usd));
+            if(!pairs.length)throw Error('No matching priced liquid pool');
+            const p=pairs[0];
+            console.log('KEY_PRICE_REFERENCE '+JSON.stringify({observedAt:new Date().toISOString(),pairAddress:p.pairAddress,dex:p.dexId,priceUsd:p.priceUsd,liquidityUsd:p.liquidity.usd,volume24h:p.volume?.h24,oneMillionUsd:Number(p.priceUsd)*1000000,url:p.url}));
+          }catch(e){console.log('KEY_PRICE_UNAVAILABLE '+e.message);}
+          JS
