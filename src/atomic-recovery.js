@@ -1,3 +1,4 @@
+import {readBaseAtomicCapability} from './wallet-capabilities.js';
 import {encodeFunctionData,decodeEventLog,parseAbi,zeroAddress,isAddress} from 'viem';
 import {assertFlexibleWallet,flexiblePendingKey} from './flexible-transactions.js';
 import {readRecovery,recoveryAbi,assertRecoveryDeployment} from './flexible-recovery.js';
@@ -13,9 +14,7 @@ const eventAbi=parseAbi([
 ]);
 export async function supportsAtomicRecovery(wallet){
  try{
-  const c=await wallet.provider.request({method:'wallet_getCapabilities',params:[wallet.address,['0x2105']]});
-  // Never request an EIP-7702 account upgrade.
-  return c?.['0x2105']?.atomic?.status==='supported';
+  return await readBaseAtomicCapability(wallet.provider,wallet.address)==='supported';
  }catch{return false;}
 }
 export function batchRecoveryPlan(s,collection,account){
