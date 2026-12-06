@@ -1,5 +1,7 @@
 import {createPublicClient,http,fallback,formatUnits,encodeFunctionData} from 'viem';
 import {base} from 'viem/chains';
+import {supportsAtomicRecovery,batchRecoveryPlan,submitAtomicRecovery,checkAtomicRecovery,readBatchRecord} from './atomic-recovery.js';
+const atomicPreview=import.meta.env.VITE_ISLANDS_ATOMIC_RECOVERY === 'true';
 import {MAINNET_RPC} from './launch-config.js';
 import {rememberDraw,rememberedDraw,drawProgress,renderFlexibleCountdown} from './mint-progress.js';
 import {readRecovery,recoveryPlan,readFlexibleRewards,flexibleRewardsAbi,executeRecoveryAction} from './flexible-recovery.js';
@@ -29,10 +31,29 @@ export function mountFlexibleRecovery({root,rewards,countdown,config,getWallet,o
    if(after&&same(w.address,getWallet().address))after();
   }catch(e){status.textContent=e.shortMessage||e.message||'Transaction not confirmed';}finally{busy=false;drain();}
  }
+ async function checkBatch(w){
+  if(busy)return;busy=true;invalidate();rs.textContent='Checking original combined wallet request. No new transaction.';
+  try{
+   const result=await checkAtomicRecovery({client,config,wallet:w,getWallet,storage:localStorage,locks:navigator.locks});
+   if(!same(w.address,getWallet().address))return;
+   if(result.kind==='confirmed'){
+    waiting=false;progress.textContent='Island delivered! Your NFT is now minted.';bar.hidden=false;bar.value=3;
+    rs.textContent='Confirmed on Base. ';const a=document.createElement('a');a.href='https://basescan.org/tx/'+result.hash;a.target='_blank';a.rel='noopener noreferrer';a.textContent='View transaction';rs.append(a);
+    addButton(ra,'View My Islands',onCollection);document.dispatchEvent(new Event('islands-mint-confirmed'));
+   }else if(result.kind==='failed'){rs.textContent='Combined wallet request failed. Original paid draw remains available.';refreshQueued=true;}
+   else{rs.textContent='Combined wallet request pending. Do not submit again.';addButton(ra,'Check combined request · no gas',()=>checkBatch(w));}
+  }catch(e){rs.textContent=e.shortMessage||e.message;addButton(ra,'Check combined request · no gas',()=>checkBatch(w));}finally{busy=false;drain();}
+ }
+ async function startBatch(w,reviewed){
+  if(busy)return;busy=true;invalidate();rs.textContent='Confirm Reveal + Receive together in your wallet. Gas only; no new KEY payment.';
+  try{await submitAtomicRecovery({client,config,wallet:w,getWallet,storage:localStorage,locks:navigator.locks,reviewed});}
+  catch(e){rs.textContent=e.shortMessage||e.message;}
+  finally{busy=false;if(same(w.address,getWallet().address)){if(readBatchRecord(localStorage,config.collection,w.address))void checkBatch(w);else refreshRequest();}drain();}
+ }
  async function loadRequest(){
   if(busy)return;busy=true;invalidate();const ticket=version;rs.textContent='Reading Base…';
   try{
-   const w=wallet();let s=await readRecovery(client,config,w.address,input.value.trim()||rememberedDraw(storage,config.collection,w.address));
+   const w=wallet();if(readBatchRecord(localStorage,config.collection,w.address)){waiting=false;rs.textContent='Combined wallet request unresolved. Check status before any new transaction.';addButton(ra,'Check combined request · no gas',()=>checkBatch(w));return;}let s=await readRecovery(client,config,w.address,input.value.trim()||rememberedDraw(storage,config.collection,w.address));
    if(!input.value.trim()&&!s.actions.own&&!s.actions.ownClaim){const active=await readRecovery(client,config,w.address,'');if(active.actions.own||active.actions.ownClaim)s=active;}
    if(ticket!==version||!same(w.address,getWallet().address))throw Error('Wallet or request changed');
    if(s.id>0n&&(s.actions.own||s.actions.ownClaim)){input.value=String(s.id);rememberDraw(storage,config.collection,w.address,String(s.id));}
@@ -47,7 +68,14 @@ export function mountFlexibleRecovery({root,rewards,countdown,config,getWallet,o
     if(old.data!==next.data||old.id!==next.id||old.amount!==next.amount)throw Error('Recovery status changed. Refresh.');
     return {...next,to:config.collection};
    },rs,action==='claim',()=>{if(action==='claim'){waiting=false;progress.textContent='Island delivered! Your NFT is now minted.';bar.hidden=false;bar.value=3;addButton(ra,'View My Islands',onCollection);}else refreshQueued=true;});
-   if(s.actions.allocate)addButton(ra,'Reveal my island · gas only',()=>act('allocate'));
+   if(s.actions.allocate){
+    if(atomicPreview&&same(s.draw.recipient,w.address)&&await supportsAtomicRecovery(w)&&ticket===version&&same(w.address,getWallet().address)){
+     const reviewed=batchRecoveryPlan(s,config.collection,w.address);
+     addButton(ra,'Reveal + Receive together · gas only',()=>startBatch(w,reviewed));
+    }
+    if(ticket!==version||!same(w.address,getWallet().address))return;
+    addButton(ra,'Reveal my island · gas only',()=>act('allocate'));
+   }
    if(s.actions.expire)addButton(ra,'Mark timed-out request refundable',()=>act('expire'));
    if(s.actions.ownClaim)addButton(ra,'Receive my island · gas only',()=>act('claim'));
    for(const a of s.refunds)if(a.amount>0n)addButton(ra,'Withdraw '+amount(a,a.amount),()=>act('refund',a.address));
