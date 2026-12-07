@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {activationVisible,activationAllowed,activationPlan,activationAbi,verifyActivationReceipt} from './mint-activation.js';import {OWNER_RELEASE_PIN as pin} from './flexible-owner-release.js';import {CREATOR_ADDRESS} from './launch-config.js';import {decodeFunctionData,encodeEventTopics,encodeAbiParameters} from 'viem';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {NATIVE_OWNER_TRANSACTION,activationVisible,activationReadable,activationAllowed,activationPlan,activationAbi,verifyActivationReceipt} from './mint-activation.js';import {OWNER_RELEASE_PIN as pin} from './flexible-owner-release.js';import {CREATOR_ADDRESS} from './launch-config.js';import {decodeFunctionData,encodeEventTopics,encodeAbiParameters} from 'viem';
 const c={...pin,assets:[pin.asset],authorization:'owner-operated-all-modes',ownerAllModes:true,checkoutTransactions:true},w={address:CREATOR_ADDRESS,source:'browser',provider:{}},s={paid:false,random:false,available:100n,paymentEnabled:true,prices:[350n,600n,1000n],randomReady:true};
 test('mint activation requires signed admin and pinned owner wallet from an allowed provider',()=>{assert.equal(activationAllowed(c,w,true),true);assert.equal(activationAllowed(c,w,false),false);assert.equal(activationAllowed(c,{...w,source:'farcaster'},true),true);assert.equal(activationAllowed(c,{...w,source:'farcaster'},false),false);assert.equal(activationAllowed(c,{...w,source:'unknown'},true),false);assert.equal(activationAllowed(c,{...w,address:'0x'+'ab'.repeat(20)},true),false);});
 test('paid and random switches are exact owner functions; random opens only after paid and oracle readiness',()=>{const p=activationPlan(c,w,true,s,'paid',true);assert.deepEqual(decodeFunctionData({abi:activationAbi,data:p.data}),{functionName:'setKeyMintEnabled',args:[true]});assert.throws(()=>activationPlan(c,w,true,s,'random',true));assert.throws(()=>activationPlan(c,w,true,{...s,paid:true,randomReady:false},'random',true));assert.throws(()=>activationPlan(c,w,true,{...s,available:0n},'paid',true));assert.equal(activationPlan(c,w,true,{...s,paid:true},'random',true).event,'RandomMintEnabled');assert.equal(activationPlan(c,w,true,{...s,paid:true,available:0n},'paid',false).enabled,false);});
@@ -14,4 +14,21 @@ test('native Farcaster plans all four owner-only switches with the identical cal
   assert.throws(()=>activationPlan(c,f,false,snapshot,kind,enabled));
   assert.throws(()=>activationPlan(c,{...f,address:'0x'+'ab'.repeat(20)},true,snapshot,kind,enabled));
  }
+});
+
+test('native owner can read status without signature but cannot plan switch changes',()=>{const f={...w,source:'farcaster'};assert.equal(activationReadable(c,f),true);assert.equal(activationAllowed(c,f,false),false);assert.throws(()=>activationPlan(c,f,false,s,'paid',true));assert.equal(activationReadable(c,{...f,address:'0x'+'ab'.repeat(20)}),false);});
+
+test('direct review is explicit and native-only; it does not change owner, deployment or switch calldata',()=>{
+ const f={...w,source:'farcaster'},mode=NATIVE_OWNER_TRANSACTION;
+ assert.equal(activationAllowed(c,f,mode),true);
+ for(const wallet of [w,{...f,source:'unknown'},{...f,address:'0x'+'ab'.repeat(20)},{...f,provider:null}])assert.equal(activationAllowed(c,wallet,mode),false);
+ assert.equal(activationAllowed({...c,checkoutTransactions:false},f,mode),false);
+ assert.equal(activationAllowed({...c,collection:'0x'+'ab'.repeat(20)},f,mode),false);
+ for(const kind of ['paid','random'])for(const enabled of [true,false]){
+  const snapshot={...s,paid:kind==='paid'?!enabled:true,random:kind==='random'?!enabled:false};
+  assert.deepEqual(activationPlan(c,f,mode,snapshot,kind,enabled),activationPlan(c,w,true,snapshot,kind,enabled));
+ }
+ assert.throws(()=>activationPlan(c,f,mode,s,'random',true));
+ assert.match(readFileSync(new URL('../contracts/IslandsFlexibleCore.sol',import.meta.url),'utf8'),/function setKeyMintEnabled\(bool enabled\) external onlyOwner/);
+ assert.match(readFileSync(new URL('../contracts/IslandsFlexibleLaunchBase.sol',import.meta.url),'utf8'),/function setRandomMintEnabled\(bool enabled\) external onlyOwner/);
 });

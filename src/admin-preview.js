@@ -1,7 +1,7 @@
 // Read-only UI permission. Published artwork files are not private storage.
 export const administratorWallet='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1';
 const same=(a,b)=>typeof a==='string'&&a.toLowerCase()===b.toLowerCase();
-export function createAdminPreview({verify,verifyTyped,origin,scope='gallery',onChange=()=>{},now=Date.now,nonce=()=>crypto.randomUUID(),schedule=setTimeout,cancel=clearTimeout}){
+export function createAdminPreview({verify,verifyTyped,origin,scope='gallery',onChange=()=>{},onProgress=()=>{},now=Date.now,nonce=()=>crypto.randomUUID(),schedule=setTimeout,cancel=clearTimeout}){
  if(!['gallery','mint-controls'].includes(scope))throw Error('Invalid administrator scope');
  const mint=scope==='mint-controls';
  let provider=null,account=null,active=false,busy=false,expires=0,revision=0,timer=null;
@@ -23,6 +23,7 @@ export function createAdminPreview({verify,verifyTyped,origin,scope='gallery',on
   if(typed&&typeof verifyTyped!=='function')throw Error('Typed signature verification unavailable.');
   revoke();busy=true;notify();const token=revision,p=provider;
   try{
+   onProgress('Reading wallet account…');
    const accounts=await p.request({method:'eth_accounts'});
    if(token!==revision||!same(accounts?.[0],administratorWallet))throw Error('Wallet changed. Please reconnect.');
    const issued=now(),expiry=issued+30*60*1000;
@@ -32,12 +33,16 @@ export function createAdminPreview({verify,verifyTyped,origin,scope='gallery',on
    if(typed){
     const data={domain:{name:mint?'ISLANDS Mint Controls':'ISLANDS Administrator Preview',version:'1',chainId:8453},primaryType:'AdministratorPreview',types:{AdministratorPreview:[{name:'wallet',type:'address'},{name:'origin',type:'string'},{name:'statement',type:'string'}]},message:{wallet:administratorWallet,origin,statement:message}};
     const signingData={...data,types:{EIP712Domain:[{name:'name',type:'string'},{name:'version',type:'string'},{name:'chainId',type:'uint256'}],...data.types}};
-    try{signature=await p.request({method:'eth_signTypedData_v4',params:[accounts[0],JSON.stringify(signingData)]});}catch(e){throw Error('Base typed signature request failed: '+(e.message||e.code||'unknown error'),{cause:e});}
+    onProgress('Waiting for eth_signTypedData_v4 wallet signature…');
+    try{signature=await p.request({method:'eth_signTypedData_v4',params:[accounts[0],JSON.stringify(signingData)]});}catch(e){throw Error('Base typed signature request failed: '+(e.message||'unknown error')+(e.code!==undefined?' (RPC '+String(e.code)+')':''),{cause:e});}
     if(token!==revision)throw Error('Administrator verification cancelled.');
+    onProgress('Checking typed signature…');
     verified=await verifyTyped({...data,address:administratorWallet,signature});
    }else{
+    onProgress('Waiting for personal_sign wallet signature…');
     try{signature=await p.request({method:'personal_sign',params:[hex,accounts[0]]});}catch(e){throw Error('Wallet message signature failed: '+(e.message||e.code||'unknown error'),{cause:e});}
     if(token!==revision)throw Error('Administrator verification cancelled.');
+    onProgress('Checking wallet message signature…');
     verified=await verify({address:administratorWallet,message,signature});
    }
    if(!verified)throw Error('Wallet signature could not be verified.');
