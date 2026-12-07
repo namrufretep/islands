@@ -25,3 +25,5 @@
 .page #islandMatch .im-consent input[type=checkbox]{width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;padding:0!important;margin:3px 0 0!important;justify-self:start;appearance:auto;accent-color:#16332f}
 .page #islandMatch .im-consent span{display:block;min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:clamp(13px,3.8vw,16px)!important;line-height:1.5!important}
 .page #islandMatch .im-manual input[type=file],.page #islandMatch .im-manual textarea{min-width:0;max-width:100%}
+
+.im-outline-caption{font-size:.72em;opacity:.85}.im-themes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.im-themes span{border:1px solid #aec6bb70;padding:4px 8px;font-size:.73em;color:#d9e7dc;background:#ffffff08}.im-story .im-combination{font:normal .8em/1.5 system-ui,sans-serif!important}.im-explanation ul{padding-inline-start:1.2em;margin:8px 0 0}.im-explanation li{margin:0 0 8px;line-height:1.5;overflow-wrap:anywhere}
