@@ -1,5 +1,5 @@
 .island-match-panel{overflow:hidden;padding:0!important;border-radius:20px!important}.im-hero{padding:26px 20px 22px;text-align:center;background:#16332f;color:#e0e9df}.im-hero svg{width:120px;height:90px;color:#c6d9cd}.im-hero h2{font-size:clamp(24px,6vw,36px);letter-spacing:.04em;margin:8px 0}.im-hero p{max-width:42ch;margin:8px auto;line-height:1.55}.im-controls{padding:20px;display:grid;gap:14px}.im-consent{display:flex;align-items:flex-start;gap:10px;font-size:.85em;line-height:1.5}.im-consent input{width:18px;height:18px;flex-shrink:0;margin-top:3px}.im-main{width:100%;min-height:48px;letter-spacing:.06em}.im-manual summary{cursor:pointer;font-size:.85em}.im-manual label{display:grid;gap:6px;margin:12px 0}.im-manual textarea{width:100%;box-sizing:border-box;font:inherit;resize:vertical;padding:10px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit}.im-manual input[type=file]{max-width:100%}.im-result{padding:22px;border-radius:14px;background:#1e343e;color:#edf2ed;text-align:center;display:grid;gap:12px}.im-result h2,.im-result p{margin:0}.im-result h2{font-size:clamp(22px,6vw,34px);overflow-wrap:anywhere}.im-edition{font-size:.82em;color:#bed3cb}.im-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.im-result .outline{color:#edf2ed;border-color:#aec6bb}.im-controls [data-status]:empty,.im-controls [data-result]:empty{display:none}.im-controls [data-status]{font-size:.85em;margin:0}
-.im-story{display:grid;gap:8px;padding:14px 0;border-top:1px solid #aec6bb55;border-bottom:1px solid #aec6bb55}.im-story h3{margin:0;color:#d9c99d;font-family:Georgia,serif;font-weight:400;font-size:clamp(20px,5vw,27px)}.im-story p{font-family:Georgia,serif;font-style:italic;line-height:1.55}.im-explanation{text-align:left;font-size:.85em;color:#bed3cb}.im-explanation summary{cursor:pointer}.im-explanation p{margin:8px 0 0!important;line-height:1.5}
+.im-story{display:grid;gap:8px;padding:14px 0;border-top:1px solid #aec6bb55;border-bottom:1px solid #aec6bb55}.im-story h3{margin:0;color:#d9c99d;font-family:"Courier New",Courier,monospace;font-weight:400;font-size:clamp(20px,5vw,27px)}.im-story p{font-family:"Courier New",Courier,monospace;font-style:italic;line-height:1.55}.im-explanation{text-align:left;font-size:.85em;color:#bed3cb}.im-explanation summary{cursor:pointer}.im-explanation p{margin:8px 0 0!important;line-height:1.5}
 
 .im-island-symbol{width:100%;max-width:220px;margin:0 auto;color:#c5d5c5;line-height:0}.im-island-symbol svg{display:block;width:100%;height:auto}
 
@@ -11,8 +11,8 @@
 .page #islandMatch :is(.im-hero,.im-result) :is(h2,h3,p,small,summary){color:#edf2ed!important;overflow-wrap:anywhere}
 .page #islandMatch :is(.im-hero,.im-result) .eyebrow{background:transparent!important;color:#bed3cb!important;border:0!important;padding:0!important;font-size:12px!important;line-height:1.5!important}
 .page #islandMatch .im-result .im-edition,.page #islandMatch .im-result small,.page #islandMatch .im-explanation summary{color:#bed3cb!important}
-.page #islandMatch .im-story h3{color:#ead9af!important;font-family:Georgia,serif!important}
-.page #islandMatch .im-story p{color:#edf2ed!important;font-family:Georgia,serif!important}
+.page #islandMatch .im-story h3{color:#ead9af!important;font-family:"Courier New",Courier,monospace!important}
+.page #islandMatch .im-story p{color:#edf2ed!important;font-family:"Courier New",Courier,monospace!important}
 .page #islandMatch .im-result .outline{color:#edf2ed!important;border-color:#aec6bb!important;background:transparent!important;min-height:44px}
 .page #islandMatch .im-result .primary{background:#c5d5c5!important;color:#16332f!important;border-color:#c5d5c5!important}
 .page #islandMatch .im-island-symbol{max-width:170px}
@@ -26,11 +26,17 @@
 .page #islandMatch .im-consent span{display:block;min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:clamp(13px,3.8vw,16px)!important;line-height:1.5!important}
 .page #islandMatch .im-manual input[type=file],.page #islandMatch .im-manual textarea{min-width:0;max-width:100%}
 
-.im-outline-caption{font-size:.72em;opacity:.85}.im-themes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.im-themes span{border:1px solid #aec6bb70;padding:4px 8px;font-size:.73em;color:#d9e7dc;background:#ffffff08}.im-story .im-combination{font:normal .8em/1.5 system-ui,sans-serif!important}.im-explanation ul{padding-inline-start:1.2em;margin:8px 0 0}.im-explanation li{margin:0 0 8px;line-height:1.5;overflow-wrap:anywhere}
+.im-outline-caption{font-size:.72em;opacity:.85}.im-themes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.im-themes span{border:1px solid #aec6bb70;padding:4px 8px;font-size:.73em;color:#d9e7dc;background:#ffffff08}.im-story .im-combination{font:normal .8em/1.5 "Courier New",Courier,monospace!important}.im-explanation ul{padding-inline-start:1.2em;margin:8px 0 0}.im-explanation li{margin:0 0 8px;line-height:1.5;overflow-wrap:anywhere}
 
 /* The global Atlas theme forces dark text on spans and list items.
    Keep the dark result card independent of all five page themes. */
 .page #islandMatch .im-result .im-themes span{color:#d9e7dc!important;background:#29434c!important;border-color:#78998f!important;font-family:inherit!important;font-size:clamp(12px,3.2vw,14px)!important;font-weight:600!important;line-height:1.45!important;max-width:100%;overflow-wrap:anywhere}
 .page #islandMatch .im-result .im-explanation :is(ul,li,li span,li strong){color:#e0e9e3!important;font-family:inherit!important;font-size:clamp(13px,3.6vw,16px)!important;font-weight:400!important;line-height:1.55!important}
 .page #islandMatch .im-result .im-explanation li::marker{color:#bed3cb!important}
-.page #islandMatch .im-result .im-story .im-combination{color:#edf2ed!important;font:400 clamp(13px,3.6vw,16px)/1.55 system-ui,sans-serif!important}
+.page #islandMatch .im-result .im-story .im-combination{color:#edf2ed!important;font:400 clamp(13px,3.6vw,16px)/1.55 "Courier New",Courier,monospace!important}
+
+/* Use the ISLANDS typewriter family throughout discovery, independent of global theme typography. */
+.page #islandMatch,.page #islandMatch :is(h1,h2,h3,p,span,small,summary,li,ul,strong,b,button,label,input,textarea){font-family:"Courier New",Courier,monospace!important}
+.page #islandMatch .im-result .im-story h3{font-weight:700!important;font-style:normal!important;font-size:clamp(20px,5vw,27px)!important;line-height:1.25!important}
+.page #islandMatch .im-result .im-story p{font-style:normal!important;font-weight:700!important;line-height:1.55!important}
+.page #islandMatch .im-result .im-story .im-combination{font-weight:400!important}
