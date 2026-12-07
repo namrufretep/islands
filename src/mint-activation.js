@@ -8,9 +8,9 @@ const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.
 const hash=h=>typeof h==='string'&&/^0x[0-9a-f]{64}$/i.test(h);
 export const activationAbi=parseAbi(['function setKeyMintEnabled(bool enabled)','function setRandomMintEnabled(bool enabled)','event KeyMintEnabled(bool enabled)','event RandomMintEnabled(bool enabled)']);
 export function activationVisible(config,wallet){return !!wallet?.provider&&creatorMintAllowed(config,wallet.address)&&config.checkoutTransactions===true;}
-export function activationAllowed(config,wallet,admin){return activationVisible(config,wallet)&&admin===true&&wallet.source==='browser';}
+export function activationAllowed(config,wallet,admin){return activationVisible(config,wallet)&&admin===true&&['browser','farcaster'].includes(wallet.source);}
 export function activationPlan(config,wallet,admin,s,kind,enabled){
- if(!activationAllowed(config,wallet,admin))throw Error('Verified administrator and owner browser wallet on Base required');
+ if(!activationAllowed(config,wallet,admin))throw Error('Verified administrator and owner wallet on Base required');
  if(!['paid','random'].includes(kind)||typeof enabled!=='boolean'||typeof s?.paid!=='boolean'||typeof s?.random!=='boolean')throw Error('Invalid mint activation');
  if(s[kind]===enabled)throw Error('This switch already has the requested state');
  if(enabled&&(s.available<=0n||!s.paymentEnabled||s.prices.some(p=>typeof p!=='bigint'||p<100n)))throw Error('No verified paid mint inventory or payment configuration');
@@ -19,7 +19,7 @@ export function activationPlan(config,wallet,admin,s,kind,enabled){
  return {kind,enabled,to:config.collection,data:encodeFunctionData({abi:activationAbi,functionName,args:[enabled]}),event:kind==='paid'?'KeyMintEnabled':'RandomMintEnabled'};
 }
 export async function readActivation(client,config,wallet,admin){
- if(!activationAllowed(config,wallet,admin))throw Error('Verified administrator and owner browser wallet required');
+ if(!activationAllowed(config,wallet,admin))throw Error('Verified administrator and owner wallet required');
  const b=await client.getBlock(),read=await assertRecoveryDeployment(client,config,b.number);
  const cr=(n,a=[])=>read(config.collection,flexibleAbi,n,a);
  const [owner,paid,random,payment,available,pending]=await Promise.all([cr('owner'),cr('keyMintEnabled'),cr('randomMintEnabled'),cr('payments',[config.assets[0].address]),cr('availableInPool',['0x'+'00'.repeat(32)]),cr('pendingDraws')]);
@@ -34,7 +34,7 @@ export function verifyActivationReceipt(receipt,p,account){
  if(!events.some(e=>e.eventName===p.event&&e.args.enabled===p.enabled))throw Error('Expected activation event missing');
 }
 export async function executeActivation({client,config,wallet,getWallet,getAdmin,reviewed,storage,locks,onStatus=()=>{},onHash=()=>{}}){
- const check=()=>{const w=getWallet();if(!activationAllowed(config,w,getAdmin())||w.provider!==wallet.provider||!same(w.address,wallet.address)||Date.now()-reviewed.at>90000)throw Error('Administrator, wallet or review changed');return w;};
+ const check=()=>{const w=getWallet();if(!activationAllowed(config,w,getAdmin())||w.provider!==wallet.provider||w.source!==wallet.source||!same(w.address,wallet.address)||Date.now()-reviewed.at>90000)throw Error('Administrator, wallet or review changed');return w;};
  check();if(!storage||!locks?.request)throw Error('Safe transaction locking unavailable');
  const key=flexiblePendingKey(config.collection,wallet.address);
  return locks.request(key,{ifAvailable:true},async lock=>{
