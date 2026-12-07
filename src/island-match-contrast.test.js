@@ -11,3 +11,8 @@ test('match card tags and explanation explicitly override global Atlas dark text
  assert.ok(contrast('#e0e9e3','#1e343e')>=4.5);
  assert.ok(contrast('#edf2ed','#1e343e')>=4.5);
 });
+
+test('discovery result uses the ISLANDS typewriter family instead of serif or system UI',()=>{
+ assert.match(css,/\.page #islandMatch,\.page #islandMatch :is\([^}]+\)\{font-family:"Courier New",Courier,monospace!important\}/);
+ assert.doesNotMatch(css,/font-family:Georgia|system-ui,sans-serif/);
+});
