@@ -21,3 +21,23 @@ test('availability is fail closed',()=>{
  assert.equal(islandMatchState([]),'missing');assert.equal(islandMatchState([{chain:{minted:false}}],{released:true}),'unknown');
  assert.equal(islandMatchState([{chain:{verified:true,minted:false,available:true,reserved:true}}],{released:true}),'unknown');
 });
+
+test('music and technology steer the physical island selection even without art',()=>{
+ const small={...a,key:'geonames:11',geography:{latitude:45,area:2},editions:[]};
+ const large={...a,key:'geonames:12',geography:{latitude:45,area:2000},editions:[]};
+ const music=rankWorldIslands({bio:'violinist composer',activity:'concert music'},[large,small]);
+ assert.equal(music[0].key,small.key);assert.equal(music[0].score,75);
+ assert.equal(music[0].story.theme,'music & composition');
+ assert.match(music[0].reasons.join(' '),/Recent casts.*Profile interests/);
+ const tech=rankWorldIslands({bio:'developer',activity:'coding software'},[small,large]);
+ assert.equal(tech[0].key,large.key);assert.equal(tech[0].story.theme,'building & structure');
+});
+test('recent casts outweigh conflicting bio and color matching is explicitly symbolic',()=>{
+ const small={...a,key:'geonames:21',geography:{area:3,latitude:72},editions:[]};
+ const large={...a,key:'geonames:22',geography:{area:3000,latitude:10},editions:[]};
+ const results=rankWorldIslands({bio:'music',activity:'coding',palette:['orange']},[small,large]);
+ assert.equal(results[0].key,large.key);assert.equal(results[0].score,60);
+ assert.match(results[0].reasons.join(' '),/not actual island colors/);
+ const unknown=rankWorldIslands({palette:['orange']},[{...a,geography:{area:null,latitude:null}}])[0];
+ assert.equal(unknown.score,0);assert.equal(unknown.story.theme,'discovery');
+});
