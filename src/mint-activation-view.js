@@ -21,7 +21,7 @@ export function mountMintActivation({root,shortcut,config,getAdmin,getWallet,onO
  async function verifyFarcaster(typed){
   if(busy||farcasterSession.state().busy)return;
   const w=getWallet();if(w.source!=='farcaster'||!activationVisible(config,w))return;
-  try{const chain=await w.provider.request({method:'eth_chainId'});if(BigInt(chain)!==8453n)throw Error('Connect your owner wallet on Base first.');await farcasterSession.enter({typed});status.textContent='Mint-control wallet signature verified. Read mint status before changing a switch.';}
+  try{const chain=await w.provider.request({method:'eth_chainId'});const current=getWallet();if(current.source!=='farcaster'||current.provider!==w.provider||current.address?.toLowerCase()!==w.address?.toLowerCase())throw Error('Wallet changed; verify again.');if(BigInt(chain)!==8453n)throw Error('Connect your owner wallet on Base first.');await farcasterSession.enter({typed});status.textContent='Mint-control wallet signature verified. Read mint status before changing a switch.';}
   catch(e){status.textContent=e.message||'Wallet signature verification failed.';}
   render();
  }
