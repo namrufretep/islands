@@ -1,6 +1,7 @@
 import {prepareWorldSignals,artisticWorldScore} from './island-match-artistic.js';
 import {geographicSignals} from './island-match-geography.js';
 import {rankIslandMatches} from './island-match.js';
+import {matchedThemes,paletteLabels} from './island-match-presentation.js';
 import {islandStory} from './island-match-story.js';
 const hash=s=>{let h=2166136261;for(const c of s){h=Math.imul(h^c.codePointAt(0),16777619);}return h>>>0;};
 export function islandMatchState(editions,{released=false}={}){
@@ -40,7 +41,7 @@ export function rankWorldIslands(signals,candidates,{released=false,limit=40}={}
   const weights=new Map();for(const t of [...worldArt.contributions,...hits.map(r=>({key:r.id,weight:geoTotal?10*Math.min(8,r.weight*2)/geoTotal:0}))])weights.set(t.key,(weights.get(t.key)||0)+t.weight);
   const contributions=[...weights].map(([key,weight])=>({key,weight}));
   const story=islandStory({id,name:c.name,orientation,contributions:contributions.length?contributions:[{key:'discovery',weight:1}]});
-  return {id,key:c.key,name:c.name,country:c.country,orientation,mood:chosen?.mood,score,story,state,record:c.record,
+  return {id,key:c.key,name:c.name,country:c.country,orientation,mood:chosen?.mood,score,story,state,record:c.record,themes:matchedThemes(contributions),palette:paletteLabels(palette),
    reasons:reasons.length?reasons:['An exploratory suggestion from the world index; no verified geographic interest match was found.'],editionIds:available.map(e=>e.id)};
  });
 }

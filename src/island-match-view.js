@@ -2,6 +2,7 @@ import {paletteFromPixels} from './island-match.js';
 import {rankWorldIslands} from './island-match-world.js';
 import {collectIslandSignals} from './island-match-flow.js';
 import {outlinePoints} from './island-match-outline.js';
+import {colorStops} from './island-match-presentation.js';
 import {matchCardUrl} from './island-match-card.js';
 import {matchShareText} from './island-match-story.js';
 import './island-match.css';
@@ -57,19 +58,28 @@ export function mountIslandMatch(panel,{sdk,getCandidates,released,preview,testM
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 220 140');
   const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx','110');circle.setAttribute('cy','70');circle.setAttribute('r','48');circle.setAttribute('fill','none');circle.setAttribute('stroke','currentColor');circle.setAttribute('opacity','.35');
   const compass=document.createElementNS(ns,'path');compass.setAttribute('d','M110 32L120 60L148 70L120 80L110 108L100 80L72 70L100 60Z');compass.setAttribute('fill','currentColor');svg.append(circle,compass);symbol.append(svg);
-  void matchOutline(match).then(data=>{const points=outlinePoints(data?.points,match.orientation,110,70,126);if(!points||!symbol.isConnected)return;const poly=document.createElementNS(ns,'polygon');poly.setAttribute('points',points);poly.setAttribute('fill','currentColor');svg.replaceChildren(poly);}).catch(()=>{});
+  const caption=document.createElement('small');caption.className='im-outline-caption';caption.textContent='Compass symbol · outline unavailable';
+  void matchOutline(match).then(data=>{const points=outlinePoints(data?.points,match.orientation,110,70,126);if(!points||!symbol.isConnected)return;
+   const defs=document.createElementNS(ns,'defs'),gradient=document.createElementNS(ns,'linearGradient');gradient.id='im-match-gradient';gradient.setAttribute('x1','0%');gradient.setAttribute('y1','0%');gradient.setAttribute('x2','100%');gradient.setAttribute('y2','100%');
+   const colors=colorStops(match.palette);colors.forEach((color,i)=>{const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',String(i/(colors.length-1)));stop.setAttribute('stop-color',color);gradient.append(stop);});defs.append(gradient);
+   const poly=document.createElementNS(ns,'polygon');poly.setAttribute('points',points);poly.setAttribute('fill','url(#im-match-gradient)');poly.setAttribute('stroke',colors.at(-1));poly.setAttribute('stroke-width','1.4');svg.replaceChildren(defs,poly);
+   caption.textContent='Simplified shoreline · '+(match.palette?.length?'profile-inspired colors':'collection colors');
+  }).catch(()=>{});
   const info=document.createElement('p');info.className='im-edition';info.textContent=match.country+' · '+(match.state==='missing'?'Artwork not created yet':match.orientation+' · '+match.mood);
   const story=document.createElement('div');story.className='im-story';
   if(match.story){const subtitle=document.createElement('h3');subtitle.textContent=match.story.title;const poem=document.createElement('p');poem.textContent=match.story.poem;story.append(subtitle,poem);}
-  const explanation=document.createElement('details');explanation.className='im-explanation';const summary=document.createElement('summary');summary.textContent='Why this island?';const reason=document.createElement('p');reason.textContent=match.reasons.join(' ');explanation.append(summary,reason);
+  const explanation=document.createElement('details');explanation.className='im-explanation';const summary=document.createElement('summary');summary.textContent='Why this island?';explanation.open=true;
+  const reasons=document.createElement('ul');for(const text of match.reasons){const li=document.createElement('li');li.textContent=text;reasons.append(li);}explanation.append(summary,reasons);
+  if(match.themes?.length){const themes=document.createElement('div');themes.className='im-themes';for(const name of match.themes){const tag=document.createElement('span');tag.textContent=name;themes.append(tag);}story.append(themes);}
+  if(match.themes?.length>1){const combination=document.createElement('p');combination.className='im-combination';combination.textContent='Your match brings together '+new Intl.ListFormat('en',{style:'long',type:'conjunction'}).format(match.themes.map(t=>t.toLowerCase()))+'. These are artistic associations, not a personality assessment.';story.append(combination);}
   const action=document.createElement('button');action.className='primary im-main';action.textContent=match.state==='missing'?(testMode?'VIEW UNCREATED ISLAND':'REQUEST MY ISLAND'):match.state==='collected'?'VIEW COLLECTED ISLAND':match.state==='available'?'WANT TO MINT?':'VIEW ISLAND';action.disabled=false;
   const price=document.createElement('small');price.textContent=match.state==='missing'?(testMode?'Wishlist is not part of this test · no purchase':'Request via the wishlist · no purchase'):match.state==='available'&&!preview?'Destination · 750,000 $KEY before verified staking discounts':match.state==='prepared'?'Artwork prepared · mint not open yet':match.state==='unknown'?'Availability not verified':'View island details';
   action.onclick=async()=>{if(!consent())return;if(match.state==='missing')return onRequest(match);if(match.state==='available'&&!preview){try{const latest=rankWorldIslands(signals,await getCandidates(),{released}).find(e=>e.key===match.key);if(consent()&&latest?.editionIds.includes(match.id))return onMint(match.id);}catch{}status.textContent='Availability changed or could not be verified.';return;}onView(match);};
   const next=document.createElement('button');next.className='outline';next.textContent='Find another match';next.disabled=matches.length<2;next.onclick=()=>{index=(index+1)%matches.length;showMatch();};
-  const share=document.createElement('button');share.className='outline';share.textContent='Share my island';
+  const share=document.createElement('button');share.className='outline';share.textContent='Share my island & colors';
   share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[matchCardUrl(match,location.origin)]});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
   const actions=document.createElement('div');actions.className='im-actions';actions.append(next,share);
-  card.append(label,symbol,title,info,story,explanation,action,price,actions);result.append(card);
+  card.append(label,symbol,caption,title,info,story,explanation,action,price,actions);result.append(card);
  }
  async function finish(data,note='',run=revision){
   busy(true);status.textContent='Searching the world island index…';

@@ -1,6 +1,7 @@
 import sharp from 'sharp';
 import {readFileSync} from 'node:fs';
 import {islandStory,storyThemes} from '../src/island-match-story.js';
+import {parsePalette,colorStops} from '../src/island-match-presentation.js';
 import {outlinePoints} from '../src/island-match-outline.js';
 import aliases from './island-match-card-aliases.js';
 import {cardModel,matchCardUrl} from '../src/island-match-card.js';
@@ -19,11 +20,12 @@ function worldOutlineFor(id){
   return worldOutlines.get(shard)?.[key]||null;
  }catch{return null;}
 }
-export function publicMatchCard(id,theme){
- const curated=cardModel(id,theme,catalog);if(curated)return {...curated,outline:outlineFor(id)};
+export function publicMatchCard(id,theme,colors){
+ const palette=parsePalette(colors);if(!palette)return null;
+ const curated=cardModel(id,theme,catalog);if(curated)return {...curated,palette,outline:outlineFor(id)};
  if(typeof id!=='string'||!/^geonames:[1-9]\d{0,11}$/.test(id)||typeof theme!=='string'||!/^(0|[1-9]\d?)$/.test(theme)||!storyThemes[Number(theme)])return null;
  const row=worldCatalog().get(id);if(!row)return null;
- const orientation='North-Up',name=row.name;return {id,name,orientation,story:islandStory({id,name,orientation,contributions:[{key:storyThemes[Number(theme)],weight:1}]}),outline:worldOutlineFor(id)};
+ const orientation='North-Up',name=row.name;return {id,name,orientation,palette,story:islandStory({id,name,orientation,contributions:[{key:storyThemes[Number(theme)],weight:1}]}),outline:worldOutlineFor(id)};
 }
 export function cardUrls(model){
  const page=matchCardUrl(model,origin);const image=new URL(page);image.searchParams.set('format','png');
@@ -32,8 +34,9 @@ export function cardUrls(model){
 export function cardSvg(model){
  const n=esc(model.name),t=esc(model.story.title),o=esc(model.orientation);
  const points=outlinePoints(model.outline?.points,model.orientation);
- const symbol=points?'<polygon points="'+points+'" fill="#c5d5c5" stroke="#90a99e" stroke-width="2"/><text x="600" y="299" text-anchor="middle" fill="#b9d1c0" font-size="14">'+esc(model.outline.source)+'</text>':'<g transform="translate(600 198)" fill="none" stroke="#aac4b2"><circle r="78" opacity=".35"/><circle r="60" opacity=".7"/><path d="M0 -98V-73 M0 73V98 M-98 0H-73 M73 0H98" stroke-width="2"/><path d="M0 -56L13 -12L56 0L13 12L0 56L-13 12L-56 0L-13 -12Z" fill="#c5d5c5" stroke="none"/><circle r="9" fill="#d5bc83" stroke="none"/></g>';
- return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#122a2a"/><stop offset="1" stop-color="#223947"/></linearGradient></defs><rect width="1200" height="800" fill="url(#bg)"/><rect x="28" y="28" width="1144" height="744" rx="0" fill="none" stroke="#90a99e" stroke-opacity=".55"/>'+symbol+'<g text-anchor="middle" font-family="DejaVu Sans,sans-serif"><text x="600" y="81" fill="#c6d9cd" font-size="26" letter-spacing="7">ISLANDS · PERSONAL DISCOVERY</text><text x="600" y="329" fill="#b9d1c0" font-size="24" letter-spacing="5">MY ISLAND MATCH</text><text x="600" y="414" fill="#f3f0e2" font-weight="bold" font-size="'+size(model.name,1000,68)+'">'+n+'</text><text x="600" y="462" fill="#b9d1c0" font-size="23">'+o+' · #'+esc(model.id)+'</text><path d="M260 500H940" stroke="#90a99e" stroke-opacity=".6"/><text x="600" y="570" font-family="DejaVu Serif,serif" font-style="italic" fill="#e1c98f" font-size="'+size(model.story.title,950,44)+'">'+t+'</text><rect x="310" y="635" width="580" height="68" rx="34" fill="#c5d5c5"/><text x="600" y="679" fill="#16332f" font-size="28" font-weight="bold">FIND YOUR ISLAND</text><text x="600" y="741" fill="#b9d1c0" font-size="18">FREE ARTISTIC MATCH · NOT PROOF OF OWNERSHIP</text></g></svg>';
+ const colors=colorStops(model.palette);const stops=colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('');
+ const symbol=points?'<polygon points="'+points+'" fill="url(#island)" stroke="#90a99e" stroke-width="2"/><text x="600" y="299" text-anchor="middle" fill="#b9d1c0" font-size="14">'+esc(model.outline.source+(model.palette?.length?' · Profile-inspired colors':''))+'</text>':'<g transform="translate(600 198)" fill="none" stroke="#aac4b2"><circle r="78" opacity=".35"/><circle r="60" opacity=".7"/><path d="M0 -98V-73 M0 73V98 M-98 0H-73 M73 0H98" stroke-width="2"/><path d="M0 -56L13 -12L56 0L13 12L0 56L-13 12L-56 0L-13 -12Z" fill="#c5d5c5" stroke="none"/><circle r="9" fill="#d5bc83" stroke="none"/></g>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#122a2a"/><stop offset="1" stop-color="#223947"/></linearGradient><linearGradient id="island" x1="0%" y1="0%" x2="100%" y2="100%">'+stops+'</linearGradient></defs><rect width="1200" height="800" fill="url(#bg)"/><rect x="28" y="28" width="1144" height="744" rx="0" fill="none" stroke="#90a99e" stroke-opacity=".55"/>'+symbol+'<g text-anchor="middle" font-family="DejaVu Sans,sans-serif"><text x="600" y="81" fill="#c6d9cd" font-size="26" letter-spacing="7">ISLANDS · PERSONAL DISCOVERY</text><text x="600" y="329" fill="#b9d1c0" font-size="24" letter-spacing="5">MY ISLAND MATCH</text><text x="600" y="414" fill="#f3f0e2" font-weight="bold" font-size="'+size(model.name,1000,68)+'">'+n+'</text><text x="600" y="462" fill="#b9d1c0" font-size="23">'+o+' · #'+esc(model.id)+'</text><path d="M260 500H940" stroke="#90a99e" stroke-opacity=".6"/><text x="600" y="570" font-family="DejaVu Serif,serif" font-style="italic" fill="#e1c98f" font-size="'+size(model.story.title,950,44)+'">'+t+'</text><rect x="310" y="635" width="580" height="68" rx="34" fill="#c5d5c5"/><text x="600" y="679" fill="#16332f" font-size="28" font-weight="bold">FIND YOUR ISLAND</text><text x="600" y="741" fill="#b9d1c0" font-size="18">FREE ARTISTIC MATCH · NOT PROOF OF OWNERSHIP</text></g></svg>';
 }
 export async function cardPng(model){return sharp(Buffer.from(cardSvg(model))).png().toBuffer();}
 export function cardHtml(model){
