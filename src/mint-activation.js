@@ -9,7 +9,10 @@ const hash=h=>typeof h==='string'&&/^0x[0-9a-f]{64}$/i.test(h);
 export const activationAbi=parseAbi(['function setKeyMintEnabled(bool enabled)','function setRandomMintEnabled(bool enabled)','event KeyMintEnabled(bool enabled)','event RandomMintEnabled(bool enabled)']);
 export function activationVisible(config,wallet){return !!wallet?.provider&&creatorMintAllowed(config,wallet.address)&&config.checkoutTransactions===true;}
 export function activationReadable(config,wallet){return activationVisible(config,wallet)&&['browser','farcaster'].includes(wallet.source);}
-export function activationAllowed(config,wallet,admin){return activationReadable(config,wallet)&&admin===true;}
+// Native direct mode is only permission to prepare a transaction, never proof of wallet ownership.
+// The pinned contract checks onlyOwner on each signed transaction; all preflight and receipt checks remain mandatory.
+export const NATIVE_OWNER_TRANSACTION='native-owner-transaction';
+export function activationAllowed(config,wallet,admin){return activationReadable(config,wallet)&&(admin===true||(wallet.source==='farcaster'&&admin===NATIVE_OWNER_TRANSACTION));}
 export function activationPlan(config,wallet,admin,s,kind,enabled){
  if(!activationAllowed(config,wallet,admin))throw Error('Verified administrator and owner wallet on Base required');
  if(!['paid','random'].includes(kind)||typeof enabled!=='boolean'||typeof s?.paid!=='boolean'||typeof s?.random!=='boolean')throw Error('Invalid mint activation');
