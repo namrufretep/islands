@@ -45,7 +45,13 @@ const motifs={
   ['The Chromatic Echo','A shared family of colors links your profile image and this artwork.'],
   ['A Palette in Common','The island’s recorded colors offer a visual echo of your profile picture.'],
   ['The Color Compass','A connection through color, leading from your profile palette to a new island.']],
- discovery:[['The Unwritten Map','A new name on the map, a starting point for an imagined journey.'],['A Place to Begin','A fragment of the world waiting to be discovered.']]
+ discovery:[['The Unwritten Map','A new name on the map, a starting point for an imagined journey.'],['A Place to Begin','A fragment of the world waiting to be discovered.']],
+ 'music & composition':[['An Island in Counterpoint','A compact geography becomes an imagined motif, a small world with room for an entire composition.'],['A Geography of Resonance','An island becomes a miniature score: a boundary for an unbounded imagination.']],
+ 'artistic miniature':[['The Artist’s Atlas','A compact outline becomes an imagined canvas for a creative world.'],['The Art of Small Worlds','An island as a miniature: one outline, countless possible interpretations.']],
+ 'building & structure':[['The Architect’s Atlas','An expansive island becomes a metaphor for building, structure and possibility.']],
+ 'nature & water':[['The Living Atlas','Water and geography offer a starting point for an imagined landscape.']],
+ 'journeys & exploration':[['The Open Horizon','A coastal setting becomes an invitation to imagine a new journey.']],
+ 'symbolic palette':[['The Color Compass','Your profile colors inspire an imagined palette for this geography, not a claim about its actual colors.']]
 };
 function stableIndex(value,count){let h=2166136261;for(const c of value){h=Math.imul(h^c.codePointAt(0),16777619);}return (h>>>0)%count;}
 export const storyThemes=Object.freeze(Object.keys(motifs));
