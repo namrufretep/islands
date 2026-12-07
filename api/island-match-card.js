@@ -1,8 +1,8 @@
 import {publicMatchCard,cardPng,cardHtml} from '../server/island-match-card.js';
 export default async function handler(req,res){
  if(!['GET','HEAD'].includes(req.method))return res.status(405).end();
- const {id,theme,format}=req.query||{};
- let model;try{model=publicMatchCard(id,theme);}catch{res.setHeader('Cache-Control','no-store');return res.status(503).end();}
+ const {id,theme,format,colors}=req.query||{};
+ let model;try{model=publicMatchCard(id,theme,colors);}catch{res.setHeader('Cache-Control','no-store');return res.status(503).end();}
  if(!model||(format!==undefined&&format!=='png')){res.setHeader('Cache-Control','no-store');return res.status(404).end();}
  res.setHeader('Cache-Control','public, max-age=3600, s-maxage=86400');
  res.setHeader('X-Content-Type-Options','nosniff');
