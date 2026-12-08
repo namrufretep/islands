@@ -92,12 +92,13 @@ export function mountIslandMatch(panel,{sdk,getCandidates,released,preview,testM
  main.onclick=async()=>{
   if(!requireConsent())return;
   const run=++revision;busy(true);result.replaceChildren();signals=null;matches=[];status.textContent='Reading your public profile and picture colors…';
+  let profileNotice='Public profile import unavailable. You can enter interests manually.';
   const data=await collectIslandSignals({
-   profile:async()=>{if(!await timed(sdk.isInMiniApp(),3000))throw Error('Not in Farcaster');const r=await timed(sdk.quickAuth.fetch('/api/island-match-profile',{method:'POST',signal:AbortSignal.timeout(12000)}),15000);if(!r.ok)throw Error('Import unavailable');return r.json();},
+   profile:async()=>{if(!await timed(sdk.isInMiniApp(),3000))throw Error('Not in Farcaster');const r=await timed(sdk.quickAuth.fetch('/api/island-match-profile',{method:'POST',signal:AbortSignal.timeout(12000)}),15000);if(!r.ok){profileNotice=r.status===429?'Profile lookup is busy. Try again in a minute or enter interests manually.':r.status===401?'Farcaster sign-in could not be verified. You can enter interests manually.':r.status===403?'Automatic profile import is not available for this account yet. Enter interests manually.':'Public profile import temporarily unavailable. Enter interests manually.';throw Error('Import unavailable');}return r.json();},
    pfp:async()=>{const c=await timed(sdk.context,4000);const url=new URL(c?.user?.pfpUrl||'');if(url.protocol!=='https:')throw Error('Invalid image');return {fid:String(c?.user?.fid||''),palette:await paletteFromImage(url.href)};}
   },manual());
   if(run!==revision||!consent())return;busy(false);
-  const note=[data.profileOK?'Public profile read.':'Public profile import unavailable.',data.pfpOK?'PFP colors read.':'PFP colors unavailable.'].join(' ');
+  const note=[data.profileOK?'Public profile read.':profileNotice,data.pfpOK&&data.palette.length?'PFP colors read.':'PFP colors unavailable.'].join(' ');
   if(!data.profileOK)el('.im-manual').open=true;
   void finish(data,note,run);
  };
