@@ -195,7 +195,7 @@ $('walletVerify').onclick=()=>verifyAdministrator(false);$('walletVerifyBase').o
 const publishedEditions=[];
 const walletNames=createWalletNames();
 function walletIdentity(address,fallback){const node=document.createElement('span');node.textContent=fallback;if(address){node.title=address;const update=name=>{if(name){node.textContent='@'+name;node.title=address;}};update(walletNames.get(address));void walletNames.resolve(address).then(update);}return node;}
-function renderMyIslands(){const grid=$('myIslandsGrid'),status=$('myIslandsStatus');if(!grid)return;grid.replaceChildren();if(!connectedAddress){status.textContent='Connect your wallet to view your islands.';const b=document.createElement('button');b.type='button';b.className='outline';b.textContent='Connect wallet';b.onclick=()=>openWalletDialog();grid.append(b);return;}if(!flexibleAvailability){status.textContent='Checking verified ownership on Base…';return;}const owned=ownedEditions(publishedEditions,connectedAddress);status.textContent=owned.length+' verified artwork'+(owned.length===1?'':'s')+' owned by your connected wallet.';if(!owned.length){const b=document.createElement('button');b.type='button';b.className='outline';b.textContent='Discover islands';b.onclick=()=>show('discover');grid.append(b);return;}for(const e of owned){const card=document.createElement('article');card.className='galleryedition';const b=document.createElement('button');b.type='button';b.className='artwork-preview';b.onclick=()=>openArtwork(e);b.setAttribute('aria-label','Enlarge '+e.name+' '+e.orientation);const img=document.createElement('img');img.src='/thumbnails/'+e.id+'.webp';img.alt=e.name+' '+e.orientation;img.loading='lazy';b.append(img);const h=document.createElement('h2');h.textContent=e.name;const meta=document.createElement('p');meta.textContent=e.id+' · '+e.orientation;const link=document.createElement('button');link.type='button';link.className='outline';link.textContent='View island';link.onclick=()=>openEdition(e.id,{fromIndex:true});const sharing=document.createElement('div');sharing.className='artwork-actions';sharing.setAttribute('aria-label','Share my island');sharing.append(farcasterShareLink(e),shareLink(e));card.append(b,h,meta,editionRecord(true,e.chain),link,sharing,acquisitionButtons(editionStatus({artworkExists:true,collectionReleased,chain:e.chain}),e));grid.append(card);}}
+function renderMyIslands(){const grid=$('myIslandsGrid'),status=$('myIslandsStatus');if(!grid)return;grid.replaceChildren();if(!connectedAddress){status.textContent='Connect your wallet to view your islands.';const b=document.createElement('button');b.type='button';b.className='outline';b.textContent='Connect wallet';b.onclick=()=>openWalletDialog();grid.append(b);return;}if(!flexibleAvailability){status.textContent='Checking verified ownership on Base…';return;}const owned=ownedEditions(publishedEditions,connectedAddress);status.textContent=owned.length+' verified artwork'+(owned.length===1?'':'s')+' owned by your connected wallet.';if(!owned.length){const b=document.createElement('button');b.type='button';b.className='outline';b.textContent='Discover islands';b.onclick=()=>show('discover');grid.append(b);return;}for(const e of owned){const card=document.createElement('article');card.className='galleryedition';const b=document.createElement('button');b.type='button';b.className='artwork-preview';b.onclick=()=>openArtwork(e);b.setAttribute('aria-label','Enlarge '+e.name+' '+e.orientation);const img=document.createElement('img');img.src='/thumbnails/'+e.id+'.webp';img.alt=e.name+' '+e.orientation;img.loading='lazy';b.append(img);const h=document.createElement('h2');h.textContent=e.name;const meta=document.createElement('p');meta.textContent=e.id+' · '+e.orientation;const link=document.createElement('button');link.type='button';link.className='outline';link.textContent='View island';link.onclick=()=>openEdition(e.id,{fromIndex:true});const sharing=document.createElement('div');sharing.className='artwork-actions';sharing.setAttribute('aria-label','Share my island');sharing.append(farcasterShareLink(e),shareLink(e));card.classList.add('compact-island-card');const state=editionStatus({artworkExists:true,collectionReleased,chain:e.chain});card.append(b,h,meta,compactMintStatus(state),editionRecord(true,e.chain,{compact:true}),link,sharing,acquisitionButtons(state,e,{compact:true}));grid.append(card);}}
 $('myIslandsRefresh').onclick=()=>requestInventoryRefresh();
 function requestInventoryRefresh(){const b=$('flexibleCatalog')?.querySelector('button');if(b&&!b.disabled)b.click();}
 document.addEventListener('islands-mint-confirmed',requestInventoryRefresh);
@@ -232,17 +232,17 @@ function renderGallery(){
  }
  const pages=Math.ceil(matches.length/galleryPageSize);galleryPage=Math.min(galleryPage,pages-1);
  for(const e of matches.slice(galleryPage*galleryPageSize,(galleryPage+1)*galleryPageSize)){
-  const card=document.createElement('article');card.className='galleryedition';
+  const card=document.createElement('article');card.className='galleryedition compact-island-card';
   const visible=administrator||hasVerifiedMint(e);
   const preview=document.createElement('button');preview.type='button';preview.className='artwork-preview';preview.setAttribute('aria-label','Enlarge '+e.name+' '+e.orientation);preview.setAttribute('aria-haspopup','dialog');preview.onclick=()=>visible?openArtwork(e):openEdition(e.id,{fromIndex:true});
   const img=document.createElement('img');if(visible)img.src='/thumbnails/'+e.id+'.webp';img.alt=e.name+' '+e.orientation;img.width=640;img.height=640;img.loading='lazy';img.decoding='async';if(visible)preview.append(img);else{preview.removeAttribute('aria-haspopup');preview.setAttribute('aria-label','View '+e.name+' details');preview.append(artworkMystery('Artwork revealed after mint'))}
   const title=document.createElement('h2');title.textContent=e.name;
   const meta=document.createElement('p');meta.textContent=e.id+' · '+e.orientation+(visible?' · '+e.mood:'');
-  const status=document.createElement('p');status.className='edition-status-summary';const state=editionStatus({artworkExists:true,collectionReleased,chain:e.chain});status.textContent=state.artwork+' · '+state.mint;status.setAttribute('aria-label','Artwork: '+state.artwork+'; Mint: '+state.mint);
-  card.append(preview,title,meta,status);if(hasVerifiedMint(e))card.append(editionRecord(true,e.chain));
+  const state=editionStatus({artworkExists:true,collectionReleased,chain:e.chain});const status=compactMintStatus(state);
+  card.append(preview,title,meta,status);if(hasVerifiedMint(e))card.append(editionRecord(true,e.chain,{compact:true}));
   const actions=document.createElement('div');actions.className='artwork-actions';
   const view=document.createElement('a');view.className='artwork-link';view.href=editionUrl(e.id,location.origin,{fromIndex:true});view.textContent='View island';view.onclick=event=>{event.preventDefault();openEdition(e.id,{fromIndex:true})};
-  actions.append(view);card.append(actions,acquisitionButtons(state,e));
+  actions.append(view);card.append(actions,acquisitionButtons(state,e,{compact:true}));
   // Artwork tipping is postponed until payments are implemented.
   grid.append(card);
  }
@@ -749,11 +749,14 @@ function farcasterShareLink(edition){
  };
  return link;
 }
-function editionRecord(artworkExists,chain=null){
+function compactMintStatus(state){
+ const status=document.createElement('p');status.className='compact-mint-status';status.dataset.minted=String(state.mint==='Minted');status.textContent=state.mint==='Minted'?'✓ MINTED':state.mint;status.setAttribute('aria-label','Mint status: '+state.mint);return status;
+}
+function editionRecord(artworkExists,chain=null,{compact=false}={}){
  const state=editionStatus({artworkExists,collectionReleased,chain});
- const record=document.createElement('dl');record.className='edition-record';record.setAttribute('aria-label','Artwork and NFT status');
- for(const [label,key] of [['Artwork','artwork'],['Mint','mint'],['Minted by','mintedBy'],['Owned by','ownedBy']]){
-  const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=state[key];
+ const record=document.createElement('dl');record.className=compact?'edition-record compact-edition-record':'edition-record';record.setAttribute('aria-label',compact?'Mint provenance and owner':'Artwork and NFT status');
+ for(const [label,key] of compact?[['Minter','mintedBy'],['Owner','ownedBy']]:[['Artwork','artwork'],['Mint','mint'],['Minted by','mintedBy'],['Owned by','ownedBy']]){
+  const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=compact&&state[key]==='Not verified'?'Unverified':state[key];
   const address=state[key+'Address'];if(address){dd.replaceChildren(walletIdentity(address,state[key]));dd.title=address;}
   record.append(dt,dd);
  }
@@ -767,16 +770,17 @@ function openEdition(id,options={}){
 }
 
 function directBuyLabel(){const amount=flexibleReviewConfig?(flexiblePrices?.direct??verifiedMintPreview?.basePrices?.direct):referencePrice('direct');return amount===undefined?'Buy · Check live price':'Buy · '+keyDisplay(amount);}
-function acquisitionButtons(state,edition){
- const box=document.createElement('div');box.className='artwork-actions acquisition-actions';
+function acquisitionButtons(state,edition,{compact=false}={}){
+ const box=document.createElement('div');box.className='artwork-actions acquisition-actions'+(compact?' compact-acquisition-actions':'');
  if(typeof flexibleReviewConfig!=='undefined'&&flexibleReviewConfig&&hasVerifiedMint(edition)){
   const tokenId=canonicalTokenId(edition.id),address=flexibleReviewConfig.collection;
   for(const [label,href] of [['View on OpenSea','https://opensea.io/item/base/'+address+'/'+tokenId],['View on BaseScan','https://basescan.org/nft/'+address+'/'+tokenId]]){
-   const link=document.createElement('a');link.className='artwork-link';link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label+' ↗';box.append(link);
+   const link=document.createElement('a');link.className='artwork-link';link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=(compact?label.replace('View on ',''):label)+' ↗';link.setAttribute('aria-label',label);box.append(link);
   }
  }
 
  for(const action of islandActions(state)){
+  if(compact&&action==='offer')continue;
   const button=document.createElement('button');button.type='button';button.className=action==='buy'?'primary':'outline';
   if(action==='buy'){button.dataset.directPrice='';button.textContent=directBuyLabel();button.onclick=()=>openMint('direct',edition.id);}
   if(action==='luck'){button.textContent='Try your luck →';button.onclick=()=>openMint('blind');}
