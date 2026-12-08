@@ -124,3 +124,40 @@ export async function checkConfirmedApproval({clients,config,record,account,veri
  if(results.some(r=>r.amount!==results[0].amount||!same(r.blockHash,results[0].blockHash)||!same(r.snapshotHash,results[0].snapshotHash)))throw Error('Base RPCs disagree');
  return results[0].amount;
 }
+
+
+// An approval-only request cannot purchase an NFT. Abandoning its local lock
+// is not proof of failure; a late approval can still change allowance or cost gas.
+// Never use this path for paid mint, combined checkout, or known submitted hashes.
+export function hashlessApprovalAsset(record,assets){
+ if(record?.state!=='unknown'||record.hash||!['approve','reset'].includes(record.action)||record.value!=='0'||!hash(record.dataHash))return null;
+ return assets.find(a=>same(a.address,record.to))||null;
+}
+export async function reviewHashlessApproval({clients,config,wallet,getWallet,storage,locks,historyChecked,verifyDeployment=assertRecoveryDeployment}){
+ if(historyChecked!==true||!(config?.transactions||config?.checkoutTransactions)||!locks?.request||!storage||clients.length<2||new Set(clients).size<2)throw Error('Check wallet history first; approval review requires two Base RPCs.');
+ const key=flexiblePendingKey(config.collection,wallet.address);
+ return locks.request(key,{ifAvailable:true},async lock=>{
+  if(!lock)throw Error('Transaction check already running');
+  await assertFlexibleWallet(wallet,getWallet);
+  const raw=storage.getItem(key),record=JSON.parse(raw||'null'),asset=hashlessApprovalAsset(record,config.assets);
+  if(!asset)throw Error('Only a hashless approval can be abandoned. Payment lock retained.');
+  const heads=await Promise.all(clients.map(c=>c.getBlock({blockTag:'latest'})));
+  if(heads.some(b=>typeof b.number!=='bigint'||!hash(b.hash)))throw Error('Base head unavailable');
+  const height=heads.reduce((n,b)=>b.number<n?b.number:n,heads[0].number);
+  const results=await Promise.all(clients.map(async c=>{
+   const snapshot=await c.getBlock({blockNumber:height});
+   if(snapshot.number!==height||!hash(snapshot.hash))throw Error('Base snapshot unavailable');
+   await verifyDeployment(c,config,height);
+   const request={address:asset.address,abi:flexibleTokenAbi,functionName:'allowance',args:[wallet.address,config.collection]};
+   const amount=await c.readContract({...request,blockNumber:height});
+   const latest=await c.readContract(request);
+   if(typeof amount!=='bigint'||amount<0n||amount!==latest||!same((await c.getBlock({blockNumber:height})).hash,snapshot.hash))throw Error('Allowance or Base snapshot changed; check wallet history again.');
+   return {amount,blockHash:snapshot.hash};
+  }));
+  if(results.some(r=>r.amount!==results[0].amount||!same(r.blockHash,results[0].blockHash)))throw Error('Base RPCs disagree; try again later.');
+  await assertFlexibleWallet(wallet,getWallet);
+  if(storage.getItem(key)!==raw)throw Error('Pending record changed');
+  storage.removeItem(key);
+  return {amount:results[0].amount,asset};
+ });
+}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {encodeEventTopics,encodeAbiParameters,parseAbi,keccak256,encodeFunctionData} from 'viem';
 import {flexibleAbi} from './flexible-checkout.js';
-import {assertSamePlan,assertFlexibleWallet,verifyFlexibleReceipt,executeFlexiblePlan,flexiblePendingKey,verifyApprovalRecovery,checkConfirmedApproval,approvalRecoveryRecord} from './flexible-transactions.js';
+import {assertSamePlan,assertFlexibleWallet,verifyFlexibleReceipt,executeFlexiblePlan,flexiblePendingKey,verifyApprovalRecovery,checkConfirmedApproval,approvalRecoveryRecord,hashlessApprovalAsset,reviewHashlessApproval} from './flexible-transactions.js';
 import {CREATOR_ADDRESS,KEY_ADDRESS} from './launch-config.js';
 const account='0x'+'56'.repeat(20),collection='0x'+'12'.repeat(20),asset={address:KEY_ADDRESS},txHash='0x'+'ab'.repeat(32);
 const s={account,collection,asset,selection:{mode:'direct',tokenId:1n}},p={action:'mint',to:collection,price:350000n,value:0n,data:'0x1234'};
@@ -55,4 +55,26 @@ test('hashless approval can be recovered only with original matching transaction
  assert.throws(()=>approvalRecoveryRecord({...record,action:'mint'},txHash),/purchase lock retained/);
  assert.throws(()=>approvalRecoveryRecord({...record,action:'atomic-checkout'},txHash));
  assert.throws(()=>approvalRecoveryRecord(candidate,'0x'+'cd'.repeat(32)),/differs/);
+});
+
+test('hashless approval review uses two agreeing snapshots and never clears paid or known transactions',async()=>{
+ const record={state:'unknown',to:KEY_ADDRESS,dataHash:keccak256('0x1234'),value:'0',action:'approve'};
+ const key=flexiblePendingKey(collection,account),blockHash='0x'+'44'.repeat(32);
+ let raw=JSON.stringify(record),removed=0;
+ const provider={request:async({method})=>{if(method==='eth_chainId')return '0x2105';if(method==='eth_accounts')return [account];assert.fail('Unexpected wallet request');}};
+ const wallet={address:account,provider},storage={getItem:k=>{assert.equal(k,key);return raw;},removeItem:k=>{assert.equal(k,key);raw=null;removed++;}};
+ const mk=(amount=350000n,latest=amount,tip=blockHash)=>({getBlock:async({blockNumber})=>({number:blockNumber??101n,hash:tip}),readContract:async({blockNumber})=>blockNumber===undefined?latest:amount});
+ const args={config:{transactions:true,collection,assets:[asset]},wallet,getWallet:()=>wallet,storage,locks:{request:async(k,o,fn)=>fn({})},historyChecked:true,verifyDeployment:async()=>{},clients:[mk(),mk()]};
+ assert.equal(hashlessApprovalAsset(record,[asset]),asset);
+ for(const bad of [{...record,action:'mint'},{...record,action:'atomic-checkout'},{...record,state:'submitted',hash:txHash},{...record,hash:txHash},{...record,to:collection},{...record,value:'1'},{...record,dataHash:'invalid'}]){
+  raw=JSON.stringify(bad);await assert.rejects(reviewHashlessApproval(args),/Only a hashless approval/);assert.equal(removed,0);
+ }
+ raw=JSON.stringify(record);
+ await assert.rejects(reviewHashlessApproval({...args,historyChecked:false}),/history/);
+ await assert.rejects(reviewHashlessApproval({...args,clients:[mk(),mk(1n)]}),/disagree/);
+ await assert.rejects(reviewHashlessApproval({...args,clients:[mk(),mk(350000n,0n)]}),/changed/);
+ await assert.rejects(reviewHashlessApproval({...args,clients:[mk(),mk(350000n,350000n,'0x'+'55'.repeat(32))]}),/disagree/);
+ await assert.rejects(reviewHashlessApproval({...args,verifyDeployment:async()=>{throw Error('wrong runtime');}}),/wrong runtime/);
+ assert.equal(removed,0);
+ const result=await reviewHashlessApproval(args);assert.equal(result.amount,350000n);assert.equal(removed,1);assert.equal(raw,null);
 });
