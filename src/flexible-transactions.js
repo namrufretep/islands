@@ -48,12 +48,14 @@ export async function executeFlexiblePlan({client,receiptClients=[client],config
   if(balance<=p.value+gas*gasPrice)throw Error('Insufficient ETH for estimated execution and randomness fee; L1 fees may be additional');
   onStatus('Estimated execution gas: '+formatUnits(gas*gasPrice,18)+' ETH; L1 data fees may be additional. Confirm in your wallet.');
   await assertFlexibleWallet(wallet,getWallet);
-  storage.setItem(key,JSON.stringify({state:'unknown',to:p.to,dataHash:keccak256(p.data),value:String(p.value),action:p.action}));
+  const submission={state:'unknown',to:p.to,dataHash:keccak256(p.data),value:String(p.value),action:p.action,requestedAt:Date.now(),blockNumber:String(s.blockNumber)};
+  storage.setItem(key,JSON.stringify(submission));
   let txHash;
   try{txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[{chainId:'0x2105',from:s.account,to:p.to,data:p.data,value:toHex(p.value)}]});}
-  catch(e){if(Number(e?.code)===4001){storage.removeItem(key);throw Error('Wallet confirmation cancelled.');}throw Error('Wallet submission status unknown ('+(e?.code??'no code')+'): '+(e.shortMessage||e.message),{cause:e});}
+  catch(e){if(Number(e?.code)===4001){storage.removeItem(key);throw Error('Wallet confirmation cancelled.');}try{storage.setItem(key,JSON.stringify({...submission,rpcCode:Number.isSafeInteger(Number(e?.code))?Number(e.code):null}));}catch{}
+   throw Error('Wallet submission status unknown ('+(e?.code??'no code')+'): '+(e.shortMessage||e.message),{cause:e});}
   if(!hash(txHash))throw Error('Unknown wallet submission. Do not retry.');
-  storage.setItem(key,JSON.stringify({state:'submitted',hash:txHash,to:p.to,dataHash:keccak256(p.data),value:String(p.value),action:p.action}));
+  storage.setItem(key,JSON.stringify({...submission,state:'submitted',hash:txHash}));
   onHash(txHash);onStatus('Submitted on Base; awaiting receipt.');
   let receipt,actual;try{({receipt,actual}=await Promise.any(receiptClients.map(async c=>({receipt:await c.waitForTransactionReceipt({hash:txHash,confirmations:2,timeout:60000}),actual:await c.getTransaction({hash:txHash})}))));}catch(e){throw Error('Transaction submitted; receipt lookup incomplete. Do not send again.',{cause:e});}
   if(!same(receipt.transactionHash,txHash)||!same(actual.hash,txHash)||!same(actual.from,s.account)||!same(actual.to,p.to)||!same(actual.input,p.data)||actual.value!==p.value)throw Error('Transaction mismatch. Do not retry.');
@@ -72,12 +74,24 @@ export function verifyApprovalRecovery({receipt,actual,record,account,collection
  if(!same(receipt.transactionHash,txHash)||!same(actual.hash,txHash)||!same(actual.from,account)||!same(receipt.from,account)||!same(actual.to,record.to)||!same(receipt.to,record.to)||actual.value!==0n||!same(keccak256(actual.input),record.dataHash)||receipt.status!=='success')throw Error('Approval transaction does not match local record');
  const decoded=decodeFunctionData({abi:flexibleTokenAbi,data:actual.input});if(decoded.functionName!=='approve'||!same(decoded.args[0],collection)||(record.action==='reset'?decoded.args[1]!==0n:decoded.args[1]<=0n))throw Error('Unexpected approval target or amount');return decoded.args[1];
 }
-export async function recoverSubmittedApproval({clients,config,wallet,getWallet,storage,locks}){
+// A hash supplied from wallet history can only recover an allowance operation.
+ // Never infer that an uncertain paid mint failed, and never retry it here.
+export function approvalRecoveryRecord(record,suppliedHash){
+ if(!record||!['approve','reset'].includes(record.action))throw Error('Not an approval; purchase lock retained.');
+ if(record.state==='submitted'&&hash(record.hash)){
+  if(suppliedHash&&!same(suppliedHash,record.hash))throw Error('Hash differs from submitted approval');
+  return record;
+ }
+ if(record.state!=='unknown'||record.hash||!hash(suppliedHash))throw Error('Enter the original approval transaction hash from wallet history.');
+ return {...record,state:'submitted',hash:suppliedHash};
+}
+export async function recoverSubmittedApproval({clients,config,wallet,getWallet,storage,locks,suppliedHash}){
  if(!(config?.transactions||config?.checkoutTransactions)||!locks?.request||!storage||clients.length<2)throw Error('Approval recovery unavailable');
  const key=flexiblePendingKey(config.collection,wallet.address);
  return locks.request(key,{ifAvailable:true},async lock=>{
   if(!lock)throw Error('Transaction check already running');await assertFlexibleWallet(wallet,getWallet);
-  const raw=storage.getItem(key),record=JSON.parse(raw||'null');if(!record||!['approve','reset'].includes(record.action)||!hash(record.hash))throw Error('No submitted approval with a known transaction hash. Check wallet history; do not retry an uncertain payment.');
+  const raw=storage.getItem(key),original=JSON.parse(raw||'null');
+  const record=approvalRecoveryRecord(original,suppliedHash);
   // Approvals alone may resume at two confirmations; paid mint locks are never cleared here.
   const amount=await checkConfirmedApproval({clients,config,record,account:wallet.address});
 
@@ -97,6 +111,7 @@ export async function checkConfirmedApproval({clients,config,record,account,veri
   await verifyDeployment(c,config,height);
   const [receipt,actual]=await Promise.all([c.getTransactionReceipt({hash:record.hash}),c.getTransaction({hash:record.hash})]);
   const amount=verifyApprovalRecovery({receipt,actual,record,account,collection:config.collection,assets:config.assets,txHash:record.hash});
+  if(record.blockNumber!==undefined&&(!/^\d+$/.test(record.blockNumber)||typeof receipt.blockNumber!=='bigint'||receipt.blockNumber<BigInt(record.blockNumber)))throw Error('Approval predates original submission');
   if(typeof receipt.blockNumber!=='bigint'||!hash(receipt.blockHash)||height<receipt.blockNumber+1n)throw Error('Waiting for two Base confirmations');
   if(actual.blockNumber!==receipt.blockNumber||!same(actual.blockHash,receipt.blockHash)||!same((await c.getBlock({blockNumber:receipt.blockNumber})).hash,receipt.blockHash))throw Error('Approval block mismatch');
   const allowance=await c.readContract({address:record.to,abi:flexibleTokenAbi,functionName:'allowance',args:[account,config.collection],blockNumber:height});

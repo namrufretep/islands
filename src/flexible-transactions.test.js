@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {encodeEventTopics,encodeAbiParameters,parseAbi,keccak256,encodeFunctionData} from 'viem';
 import {flexibleAbi} from './flexible-checkout.js';
-import {assertSamePlan,assertFlexibleWallet,verifyFlexibleReceipt,executeFlexiblePlan,flexiblePendingKey,verifyApprovalRecovery,checkConfirmedApproval} from './flexible-transactions.js';
+import {assertSamePlan,assertFlexibleWallet,verifyFlexibleReceipt,executeFlexiblePlan,flexiblePendingKey,verifyApprovalRecovery,checkConfirmedApproval,approvalRecoveryRecord} from './flexible-transactions.js';
 import {CREATOR_ADDRESS,KEY_ADDRESS} from './launch-config.js';
 const account='0x'+'56'.repeat(20),collection='0x'+'12'.repeat(20),asset={address:KEY_ADDRESS},txHash='0x'+'ab'.repeat(32);
 const s={account,collection,asset,selection:{mode:'direct',tokenId:1n}},p={action:'mint',to:collection,price:350000n,value:0n,data:'0x1234'};
@@ -45,4 +45,14 @@ test('approval recovery needs two matching confirmed Base snapshots, not L1 fina
  await assert.rejects(checkConfirmedApproval({...args,clients:[mk(),mk({tipHash:'0x'+'33'.repeat(32)})]}),/disagree/);
  await assert.rejects(checkConfirmedApproval({...args,clients:[mk(),mk({txBlockHash:'0x'+'44'.repeat(32)})]}),/block mismatch/);
  await assert.rejects(checkConfirmedApproval({...args,record:{...record,action:'mint'},clients:[mk(),mk()]}),/approval/);
+});
+
+test('hashless approval can be recovered only with original matching transaction hash',()=>{
+ const record={state:'unknown',to:KEY_ADDRESS,dataHash:keccak256('0x1234'),value:'0',action:'approve'};
+ const candidate=approvalRecoveryRecord(record,txHash);
+ assert.equal(candidate.hash,txHash);assert.equal(candidate.state,'submitted');assert.equal(record.state,'unknown');
+ assert.throws(()=>approvalRecoveryRecord(record,'not a hash'));
+ assert.throws(()=>approvalRecoveryRecord({...record,action:'mint'},txHash),/purchase lock retained/);
+ assert.throws(()=>approvalRecoveryRecord({...record,action:'atomic-checkout'},txHash));
+ assert.throws(()=>approvalRecoveryRecord(candidate,'0x'+'cd'.repeat(32)),/differs/);
 });
