@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
 import catalog from '../server/island-match-card-catalog.js';
-import {publicMatchCard,cardUrls,cardHtml,cardPng} from '../server/island-match-card.js';
+import {publicMatchCard,cardUrls,cardHtml,cardPng,cardSvg} from '../server/island-match-card.js';
 import {matchCardUrl} from './island-match-card.js';
 test('card catalog exactly matches all prepared editions',()=>{
  const source=readFileSync(new URL('./main.js',import.meta.url),'utf8');
@@ -29,4 +29,13 @@ test('shared profile color theme is finite and survives canonical card URL and P
  const url=new URL(matchCardUrl({...model,bio:'private',seed:'123456789'},'https://islands-kappa.vercel.app'));assert.equal(url.searchParams.get('colors'),'blue,orange');assert.equal(url.href,cardUrls(model).page);assert.ok(!url.href.includes('private')&&!url.href.includes('123456789'));
  assert.equal(publicMatchCard('000001-N','1','red,<script>'),null);assert.equal(publicMatchCard('000001-N','1','red,red'),null);assert.equal(publicMatchCard('000001-N','1',['red']),null);
  const m=await sharp(await cardPng(model)).metadata();assert.equal(m.width,1200);assert.equal(m.height,800);
+});
+
+test('share image uses all five atlas colors and vector glyphs without installed fonts',()=>{
+ for(const [theme,color] of [['signal-red','#fa1b0b'],['golden-sand','#e4b84e'],['ocean-blue','#85c9d8'],['sage-green','#a7c993'],['lavender-stone','#c6b5df']]){
+  const model=publicMatchCard('000001-N','1','blue',theme),svg=cardSvg(model);
+  assert.ok(svg.includes('fill="'+color+'"'));assert.doesNotMatch(svg,/<text|font-family/);
+  const url=new URL(cardUrls(model).image);assert.equal(url.searchParams.get('appearance'),theme);assert.equal(url.searchParams.get('v'),'2');
+  assert.match(svg,/<path transform="translate\(/);
+ }
 });

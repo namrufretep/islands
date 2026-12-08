@@ -1,4 +1,6 @@
 import sharp from 'sharp';
+import {vectorText} from './card-vector-text.js';
+import {atlasThemes,validAtlasTheme} from '../src/atlas-theme.js';
 import {readFileSync} from 'node:fs';
 import {islandStory,storyThemes} from '../src/island-match-story.js';
 import {parsePalette,colorStops} from '../src/island-match-presentation.js';
@@ -8,7 +10,6 @@ import {cardModel,matchCardUrl} from '../src/island-match-card.js';
 import catalog from './island-match-card-catalog.js';
 const origin='https://islands-kappa.vercel.app';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const size=(s,max,initial)=>Math.min(initial,Math.floor(max/Math.max(1,Array.from(s).length)*1.6));
 let world=null,outlines=null;
 const worldOutlines=new Map();
 function worldCatalog(){if(world)return world;const review=JSON.parse(readFileSync(new URL('../public/data/island-index-review.json',import.meta.url),'utf8'));const excluded=new Set([...aliases,...review.curatedAliases,...Object.keys(review.duplicateOf)]);const rows=JSON.parse(readFileSync(new URL('../public/data/world-islands.json',import.meta.url),'utf8'));world=new Map(rows.filter(r=>!excluded.has(r.sourceId)).map(r=>[r.sourceId,r]));return world;}
@@ -20,23 +21,27 @@ function worldOutlineFor(id){
   return worldOutlines.get(shard)?.[key]||null;
  }catch{return null;}
 }
-export function publicMatchCard(id,theme,colors){
+export function publicMatchCard(id,theme,colors,appearance){
+ const atlasTheme=validAtlasTheme(appearance);
  const palette=parsePalette(colors);if(!palette)return null;
- const curated=cardModel(id,theme,catalog);if(curated)return {...curated,palette,outline:outlineFor(id)};
+ const curated=cardModel(id,theme,catalog);if(curated)return {...curated,palette,atlasTheme,outline:outlineFor(id)};
  if(typeof id!=='string'||!/^geonames:[1-9]\d{0,11}$/.test(id)||typeof theme!=='string'||!/^(0|[1-9]\d?)$/.test(theme)||!storyThemes[Number(theme)])return null;
  const row=worldCatalog().get(id);if(!row)return null;
- const orientation='North-Up',name=row.name;return {id,name,orientation,palette,story:islandStory({id,name,orientation,contributions:[{key:storyThemes[Number(theme)],weight:1}]}),outline:worldOutlineFor(id)};
+ const orientation='North-Up',name=row.name;return {id,name,orientation,palette,atlasTheme,story:islandStory({id,name,orientation,contributions:[{key:storyThemes[Number(theme)],weight:1}]}),outline:worldOutlineFor(id)};
 }
 export function cardUrls(model){
  const page=matchCardUrl(model,origin);const image=new URL(page);image.searchParams.set('format','png');
  return {page,image:image.href,launch:origin+'/?find=1'};
 }
 export function cardSvg(model){
- const n=esc(model.name),t=esc(model.story.title),o=esc(model.orientation);
- const points=outlinePoints(model.outline?.points,model.orientation);
- const colors=colorStops(model.palette);const stops=colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('');
- const symbol=points?'<polygon points="'+points+'" fill="url(#island)" stroke="#90a99e" stroke-width="2"/><text x="600" y="299" text-anchor="middle" fill="#b9d1c0" font-size="14">'+esc(model.outline.source+(model.palette?.length?' · Profile-inspired colors':''))+'</text>':'<g transform="translate(600 198)" fill="none" stroke="#aac4b2"><circle r="78" opacity=".35"/><circle r="60" opacity=".7"/><path d="M0 -98V-73 M0 73V98 M-98 0H-73 M73 0H98" stroke-width="2"/><path d="M0 -56L13 -12L56 0L13 12L0 56L-13 12L-56 0L-13 -12Z" fill="#c5d5c5" stroke="none"/><circle r="9" fill="#d5bc83" stroke="none"/></g>';
- return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#122a2a"/><stop offset="1" stop-color="#223947"/></linearGradient><linearGradient id="island" x1="0%" y1="0%" x2="100%" y2="100%">'+stops+'</linearGradient></defs><rect width="1200" height="800" fill="url(#bg)"/><rect x="28" y="28" width="1144" height="744" rx="0" fill="none" stroke="#90a99e" stroke-opacity=".55"/>'+symbol+'<g text-anchor="middle" font-family="DejaVu Sans,sans-serif"><text x="600" y="81" fill="#c6d9cd" font-size="26" letter-spacing="7">ISLANDS · PERSONAL DISCOVERY</text><text x="600" y="329" fill="#b9d1c0" font-size="24" letter-spacing="5">MY ISLAND MATCH</text><text x="600" y="414" fill="#f3f0e2" font-weight="bold" font-size="'+size(model.name,1000,68)+'">'+n+'</text><text x="600" y="462" fill="#b9d1c0" font-size="23">'+o+' · #'+esc(model.id)+'</text><path d="M260 500H940" stroke="#90a99e" stroke-opacity=".6"/><text x="600" y="570" font-family="DejaVu Serif,serif" font-style="italic" fill="#e1c98f" font-size="'+size(model.story.title,950,44)+'">'+t+'</text><rect x="310" y="635" width="580" height="68" rx="34" fill="#c5d5c5"/><text x="600" y="679" fill="#16332f" font-size="28" font-weight="bold">FIND YOUR ISLAND</text><text x="600" y="741" fill="#b9d1c0" font-size="18">FREE ARTISTIC MATCH · NOT PROOF OF OWNERSHIP</text></g></svg>';
+ const ink='#082818',bg=atlasThemes.find(t=>t.id===validAtlasTheme(model.atlasTheme)).color;
+ const colors=colorStops(model.palette),stops=colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('');
+ const points=outlinePoints(model.outline?.points,model.orientation,600,300,292);
+ const symbol=points?'<polygon points="'+points+'" fill="url(#island)" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"/>':'<g transform="translate(600 300)" fill="none" stroke="'+ink+'" stroke-width="3"><circle r="80"/><circle r="60"/><path d="M0 -100V100 M-100 0H100 M0 -54L12 -12 54 0 12 12 0 54 -12 12 -54 0 -12 -12Z" fill="#ffffff" fill-opacity=".4"/></g>';
+ const text=(s,y,h,w=1000,color=ink)=>vectorText(s,600,y,h,w,color);
+ const label=points?'PROFILE-INSPIRED ISLAND SYMBOL':'ISLAND MATCH';
+ const dots=atlasThemes.map((t,i)=>'<circle cx="'+(1000+i*30)+'" cy="65" r="10" fill="'+t.color+'" stroke="'+ink+'" stroke-width="'+(t.color===bg?4:1.5)+'"/>').join('');
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><defs><linearGradient id="island" x1="0%" y1="0%" x2="100%" y2="100%">'+stops+'</linearGradient><pattern id="grid" width="95" height="95" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0H95V95" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/></pattern></defs><rect width="1200" height="800" fill="'+bg+'"/><rect width="1200" height="800" fill="url(#grid)"/><rect x="28" y="28" width="1144" height="744" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M28 103H1172 M28 718H1172" stroke="'+ink+'" stroke-width="2"/><path d="M67 45L87 65 67 85 47 65Z" fill="none" stroke="'+ink+'" stroke-width="2"/>'+vectorText('I',67,65,17,20,ink)+vectorText('ISLANDS',218,65,30,220,ink)+dots+text('MY ISLAND MATCH',133,21)+ '<rect x="430" y="155" width="340" height="292" fill="#fff" fill-opacity=".22" stroke="'+ink+'" stroke-width="1"/>'+symbol+text(label,472,12)+text(model.name,520,50,1060)+text(model.orientation+' / '+model.id,570,19)+text(model.story.title,611,20,1000)+'<rect x="295" y="645" width="610" height="54" fill="'+ink+'"/>'+text('FIND YOUR ISLAND!',672,24,570,'#ffffff')+text('FREE ARTISTIC MATCH / NOT PROOF OF OWNERSHIP',745,14,1060)+'</svg>';
 }
 export async function cardPng(model){return sharp(Buffer.from(cardSvg(model))).png().toBuffer();}
 export function cardHtml(model){
