@@ -45,3 +45,10 @@ body{background:#080d13}main{max-width:620px;padding:12px 16px 110px}header{padd
 /* Equal-width navigation items, scrollable on narrow screens. */
 nav{display:flex;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}nav button{flex:1 0 64px;min-width:64px!important;white-space:nowrap}nav button b{pointer-events:none}
 @media(min-width:660px){nav{justify-content:center}}
+
+
+/* Mobile navigation and checkout: suppress browser double-tap zoom, not
+   accessibility pinch zoom or ordinary scrolling. Keep the artwork viewer
+   outside #app (mounted on body) and preserve its native image zoom.
+   The schematic Atlas retains its own touch-action:none gesture handling. */
+#app, dialog:not(.artwork-viewer){touch-action:manipulation;}
