@@ -1,4 +1,4 @@
-import {createPublicClient,http,fallback} from 'viem';
+import {createPublicClient,http,fallback,formatUnits} from 'viem';
 import {base} from 'viem/chains';
 import {supportsAtomicRecovery} from './atomic-recovery.js';
 import {planAtomicCheckout,submitAtomicCheckout,checkAtomicCheckout,readAtomicCheckoutRecord} from './atomic-checkout.js';
@@ -6,6 +6,7 @@ const atomicPreview=import.meta.env.VITE_ISLANDS_ATOMIC_CHECKOUT === 'true';
 import {MAINNET_RPC} from './launch-config.js';
 import {normalizeSelection} from './key-checkout.js';
 import {executeFlexiblePlan,flexiblePendingKey,recoverSubmittedApproval} from './flexible-transactions.js';
+import {assertMintContinuation} from './mint-continuation.js';
 import {readFlexibleSnapshot,validateFlexibleBrowserQuote,planFlexibleCheckout,flexibleReviewText} from './flexible-browser-checkout.js';
 
 export function mountFlexibleCheckoutReview({container,config,getWallet,getSelection,onConnect,getAvailability}){
@@ -14,7 +15,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
  const client=createPublicClient({chain:base,transport:fallback(rpcUrls.map(url=>http(url,{retryCount:0,timeout:12000})),{retryCount:1})});
  const receiptClients=rpcUrls.map(url=>createPublicClient({chain:base,transport:http(url,{retryCount:1,timeout:12000})}));
  container.hidden=config.authorization==='owner-operated-read-only';
- container.innerHTML='<details data-options><summary>Payment options</summary><label>Payment asset <select aria-label="Payment asset"></select></label><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:20px;height:20px;padding:0;flex:none"> <span>Use full price (no staking discount)</span></label></details><button type="button" class="primary">Review mint</button><small data-release-note></small><button type="button" class="primary" data-submit hidden>Confirm in wallet</button><a data-tx hidden target="_blank" rel="noopener noreferrer">View on BaseScan</a><p role="status" aria-live="polite"></p><button type="button" class="outline" data-recover-approval hidden>Verify previous token approval (no gas)</button><button type="button" class="outline" data-atomic-submit hidden>Approve + Mint together</button><button type="button" class="outline" data-atomic-check hidden>Check combined checkout · no gas</button>';
+ container.innerHTML='<div class="collector-checkout" data-checkout-summary hidden><h3 data-checkout-title></h3><dl class="edition-traits" data-quote-rows></dl><p data-next-step></p></div><p data-checkout-progress aria-live="polite">1 · Review price → 2 · Approve if needed → 3 · Mint</p><details data-options><summary>Payment options</summary><label>Payment asset <select aria-label="Payment asset"></select></label><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:20px;height:20px;padding:0;flex:none"> <span>Use full price (no staking discount)</span></label></details><button type="button" class="primary">Review mint</button><small data-release-note></small><button type="button" class="primary" data-submit hidden>Confirm in wallet</button><a data-tx hidden target="_blank" rel="noopener noreferrer">View on BaseScan</a><p role="status" aria-live="polite"></p><button type="button" class="outline" data-my-islands hidden>View My Islands →</button><details data-technical hidden><summary>Transaction details</summary><p data-technical-text></p></details><button type="button" class="outline" data-recover-approval hidden>Verify previous token approval (no gas)</button><button type="button" class="outline" data-atomic-submit hidden>Approve + Mint together</button><button type="button" class="outline" data-atomic-check hidden>Check combined checkout · no gas</button>';
  if(config.authorization==='owner-operated-read-only'){
   container.innerHTML='<h3>Flexible mint · production verification</h3><p>Owner-operated release preparation. No external audit. Mint and discount signing are not enabled. The live catalog below reads the verified deployed contract; no payments or wallet approvals are requested.</p>';
   return;
@@ -28,26 +29,51 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
  const submit=container.querySelector('[data-submit]'),txLink=container.querySelector('[data-tx]');
  const recover=container.querySelector('[data-recover-approval]');
  const atomicSubmit=container.querySelector('[data-atomic-submit]'),atomicCheck=container.querySelector('[data-atomic-check]');
- let sequence=0,reviewed=null,busy=false,approvalCheckAt=0;
+ let sequence=0,reviewed=null,busy=false,approvalCheckAt=0,continuation=null,completed=null;
+ const summary=container.querySelector('[data-checkout-summary]'),rows=container.querySelector('[data-quote-rows]'),title=container.querySelector('[data-checkout-title]'),next=container.querySelector('[data-next-step]'),progress=container.querySelector('[data-checkout-progress]'),technical=container.querySelector('[data-technical]'),myIslands=container.querySelector('[data-my-islands]');
+ myIslands.onclick=()=>document.querySelector('nav [data-page="collection"]')?.click();
+ const money=(n,a)=>formatUnits(n,a.decimals)+' '+a.label;
+ function showQuote(s,p,signed){
+  const entries=[['Base price',money(s.basePrice,s.asset)],['Staked BaseFriend Keys',signed?String(signed.message.stakedKeys)+' · verified':'Full price selected'],['You save',money(s.basePrice-p.price,s.asset)],['You pay',money(p.price,s.asset)],['Network fee','ETH gas shown in wallet']];
+  if(s.fee>0n)entries.push(['Randomness fee',formatUnits(s.fee,18)+' ETH']);
+  rows.replaceChildren();for(const [label,value] of entries){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;rows.append(dt,dd);}
+  title.textContent='Review your purchase';summary.hidden=false;technical.hidden=false;technical.querySelector('[data-technical-text]').textContent=flexibleReviewText(s,p,signed);
+  progress.textContent=p.action==='mint'?'Price checked · Approval ready · Next: mint':'Price checked · Next: '+(p.action==='reset'?'reset old approval':'approve tokens')+' · Mint follows';
+  next.textContent=p.action==='mint'?'Confirm mint to purchase.':p.action==='approve'?'Approval permits the payment. It does NOT buy an NFT. After approval, your wallet will ask you to confirm mint automatically if the reviewed price is unchanged.':'Reset the old allowance before approving the new amount.';
+ }
+ function markAllowance(action,wallet,selection=JSON.stringify(getSelection())){
+  if(getWallet().address?.toLowerCase()!==wallet.address?.toLowerCase()||getWallet().provider!==wallet.provider||selection!==JSON.stringify(getSelection()))return;
+  completed=null;continuation={account:wallet.address,provider:wallet.provider,selection,action};
+  progress.textContent=action==='reset'?'Old approval reset · Next: review new approval':'Approval complete · NFT NOT minted · Next: mint';
+  status.textContent=action==='reset'?'Old allowance reset. Continue to review the new allowance.':'Token approval confirmed. You have NOT purchased an NFT. Tap Continue to mint (fresh price check; no payment yet).';
+ }
+ function markPurchase(result,wallet){
+  if(getWallet().address?.toLowerCase()!==wallet.address?.toLowerCase()||getWallet().provider!==wallet.provider)return;
+  completed={result,wallet};continuation=null;summary.hidden=true;progress.textContent=result.kind==='mint'?'Last mint complete · NFT received':'Payment complete · Next: reveal and receive';
+  status.textContent=result.kind==='mint'?'Mint confirmed! Your NFT is now in your wallet.':'Payment confirmed. Follow discovery progress below. Do not pay again.';
+  myIslands.hidden=result.kind!=='mint';
+ }
  function pendingRecord(){try{const a=getWallet().address;return a?JSON.parse(localStorage.getItem(flexiblePendingKey(config.collection,a))||'null'):null;}catch{return null;}}
- const invalidate=()=>{sequence++;reviewed=null;submit.hidden=true;atomicSubmit.hidden=true;status.textContent='';};
+ const invalidate=()=>{sequence++;reviewed=null;submit.hidden=true;atomicSubmit.hidden=true;status.textContent='';summary.hidden=true;technical.hidden=true;myIslands.hidden=true;progress.textContent='1 · Review price → 2 · Approve if needed → 3 · Mint';};
  const refresh=()=>{
   const a=getAvailability?.(),s=getSelection();
   const closed=getAvailability&&(!a?.open||(s.mode!=='direct'&&!a.randomOpen));
   const missing=s.mode==='direct'&&!s.editionId||s.mode==='regional'&&!s.regionLabel;
+  if(continuation&&(continuation.account!==getWallet().address||continuation.provider!==getWallet().provider||continuation.selection!==JSON.stringify(s)))continuation=null;
   const record=pendingRecord();recover.hidden=!record||!['approve','reset'].includes(record.action)||!/^0x[0-9a-f]{64}$/i.test(record.hash||'');recover.disabled=busy;atomicCheck.hidden=record?.action!=='atomic-checkout';atomicCheck.disabled=busy;
+  button.className=reviewed?'outline':'primary';
   button.disabled=busy||!!closed||!!missing||!canCheckout||!!record;
-  button.textContent=record?(recover.hidden?'Previous transaction unresolved':'Checking previous approval…'):closed?(a?'Mint not open yet':'Checking availability…'):missing?(s.mode==='direct'?'Choose an island':'Choose a region'):'Review mint';
+  button.textContent=record?(recover.hidden?'Previous transaction unresolved':'Checking previous approval…'):closed?(a?'Mint not open yet':'Checking availability…'):missing?(s.mode==='direct'?'Choose an island':'Choose a region'):reviewed?'Review price again':continuation?(continuation.action==='reset'?'Continue to approval':'Continue to mint'):!getWallet().address?'Connect wallet to mint':'Review price & mint';
  };
- const changed=()=>{invalidate();refresh();const account=getWallet().address;try{const raw=account?localStorage.getItem(flexiblePendingKey(config.collection,account)):null;const pending=raw?JSON.parse(raw):null;if(/^0x[0-9a-f]{64}$/i.test(pending?.hash||''))showHash(pending.hash);}catch{}};
+ const changed=()=>{invalidate();refresh();if(completed){if(completed.wallet.address?.toLowerCase()===getWallet().address?.toLowerCase()&&completed.wallet.provider===getWallet().provider)markPurchase(completed.result,completed.wallet);else completed=null;}else if(continuation&&!button.disabled)markAllowance(continuation.action,getWallet());const account=getWallet().address;try{const raw=account?localStorage.getItem(flexiblePendingKey(config.collection,account)):null;const pending=raw?JSON.parse(raw):null;if(/^0x[0-9a-f]{64}$/i.test(pending?.hash||''))showHash(pending.hash);}catch{}};
  document.addEventListener('islands-mint-selection-changed',changed);
  document.addEventListener('islands-wallet-changed',changed);
  document.addEventListener('islands-mint-availability-changed',changed);
  const showHash=hash=>{txLink.href='https://basescan.org/tx/'+hash;txLink.hidden=false;};
  const lock=value=>{busy=value;select.disabled=submit.disabled=atomicSubmit.disabled=value;full.disabled=value||fullOnly;refresh();};
- select.onchange=full.onchange=invalidate;
+ select.onchange=full.onchange=()=>{continuation=null;completed=null;invalidate();refresh();};
  button.onclick=async()=>{
-  if(busy||button.disabled)return;invalidate();
+  if(busy||button.disabled)return;completed=null;invalidate();
   const selectionPreview=getSelection();
   if(directOnly&&selectionPreview.mode!=='direct'){status.textContent='Random mint is not enabled yet. You can explore all modes.';return;}
   if(selectionPreview.mode==='direct'&&!selectionPreview.editionId){status.textContent='Choose an island and orientation first.';return;}
@@ -67,11 +93,11 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
    }
    const p=planFlexibleCheckout(s,signed);
    if(ticket!==sequence||getWallet().address?.toLowerCase()!==wallet.address.toLowerCase()||getWallet().provider!==wallet.provider||JSON.stringify(getSelection())!==JSON.stringify(selectionInput))throw Error('Selection or wallet changed. Review again.');
-   status.textContent=flexibleReviewText(s,p,signed)+' Next step: '+({mint:'exact allowance already present; review mint',approve:'approve exact amount',reset:'reset previous nonmatching allowance to zero'}[p.action])+'.';
+   showQuote(s,p,signed);status.textContent='Price checked. Review the amount and next step above.';
    if(canCheckout){
     const pending=localStorage.getItem(flexiblePendingKey(config.collection,wallet.address));
     if(pending){const record=JSON.parse(pending);if(/^0x[0-9a-f]{64}$/i.test(record.hash||''))showHash(record.hash);throw Error('Previous transaction unresolved. Check wallet and BaseScan before retrying.');}
-    reviewed={wallet,selection,selectionInput,paymentToken,useFull,p,payload,reviewedAt:Date.now()};submit.textContent=({mint:'Confirm mint in wallet',approve:'Approve exact amount',reset:'Reset allowance to zero'}[p.action]);submit.hidden=false;
+    reviewed={wallet,selection,selectionInput,paymentToken,useFull,p,payload,fee:s.fee,metadataHash:s.metadataHash,reviewedAt:Date.now()};submit.textContent=({mint:'Mint my island · '+money(p.price,s.asset),approve:'Approve & Mint · '+money(p.price,s.asset),reset:'Reset old approval'}[p.action]);submit.hidden=false;
     if(atomicPreview&&useFull&&p.action==='approve'&&await supportsAtomicRecovery(wallet)&&ticket===sequence&&getWallet().provider===wallet.provider&&getWallet().address?.toLowerCase()===wallet.address.toLowerCase()){
      reviewed.atomic=planAtomicCheckout(s);atomicSubmit.hidden=false;
     }
@@ -80,7 +106,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   finally{lock(false);}
  };
  container.querySelector('[data-release-note]').textContent=canCheckout&&(config.ownerAllModes||config.ownerDirectOnly)?'Not externally audited. Confirm each transaction in your wallet.':'Confirm each transaction in your wallet.';
- async function verifyApproval(){if(busy||recover.hidden)return;approvalCheckAt=Date.now();invalidate();lock(true);const wallet=getWallet();status.textContent='Checking approval on two Base RPCs. No new transaction.';try{await recoverSubmittedApproval({clients:receiptClients,config,wallet,getWallet,storage:localStorage,locks:navigator.locks});if(getWallet().address?.toLowerCase()===wallet.address.toLowerCase()&&getWallet().provider===wallet.provider)status.textContent='Step 1 complete: token approval verified. Press Review mint to continue. No new approval needed if the price is unchanged.';}catch(e){if(getWallet().address?.toLowerCase()===wallet.address.toLowerCase()&&getWallet().provider===wallet.provider)status.textContent=(e.shortMessage||e.message)+' · Automatic recheck while this page is open. Do not approve again.';}finally{lock(false);}}
+ async function verifyApproval(){if(busy||recover.hidden)return;approvalCheckAt=Date.now();invalidate();lock(true);const wallet=getWallet(),action=pendingRecord()?.action,selection=JSON.stringify(getSelection());status.textContent='Checking approval on two Base RPCs. No new transaction.';try{await recoverSubmittedApproval({clients:receiptClients,config,wallet,getWallet,storage:localStorage,locks:navigator.locks});if(getWallet().address?.toLowerCase()===wallet.address.toLowerCase()&&getWallet().provider===wallet.provider)markAllowance(action,wallet,selection);}catch(e){if(getWallet().address?.toLowerCase()===wallet.address.toLowerCase()&&getWallet().provider===wallet.provider)status.textContent=(e.shortMessage||e.message)+' · Automatic recheck while this page is open. Do not approve again.';}finally{lock(false);}}
  recover.onclick=verifyApproval;
  setInterval(()=>{if(!document.hidden&&!container.closest('.page')?.hidden&&!busy&&!recover.hidden&&Date.now()-approvalCheckAt>=15000)void verifyApproval();},5000);
  async function checkCombined(){
@@ -90,7 +116,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
    if(getWallet().address?.toLowerCase()!==w.address.toLowerCase()||getWallet().provider!==w.provider)return;
    if(result.kind==='pending'){status.textContent='Combined checkout pending. Do not pay again.';return;}
    showHash(result.hash);
-   status.textContent=result.kind==='mint'?'Mint confirmed · NFT #'+result.tokenId:'Payment confirmed. Follow discovery progress below; do not pay again.';
+   markPurchase(result,w);
    if(result.kind==='mint')document.dispatchEvent(new Event('islands-mint-confirmed'));
    else document.dispatchEvent(new CustomEvent('islands-random-request',{detail:{account:w.address,id:String(result.drawId)}}));
   }catch(e){status.textContent=(e.shortMessage||e.message)+' Check your wallet before retrying.';}finally{lock(false);}
@@ -109,12 +135,39 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
  changed();
  submit.onclick=async()=>{
   if(busy||!reviewed||!canCheckout)return;
-  const r=reviewed;invalidate();lock(true);
+  const r=reviewed;invalidate();lock(true);const flowTicket=sequence;
   try{
    const context=()=>{if(Date.now()-r.reviewedAt>90000||select.value!==r.paymentToken||full.checked!==r.useFull||JSON.stringify(getSelection())!==JSON.stringify(r.selectionInput))throw Error('Selection or price review expired. Review again.');};
    context();
    const result=await executeFlexiblePlan({client,receiptClients,config,wallet:r.wallet,getWallet:()=>{context();return getWallet();},selection:r.selection,paymentToken:r.paymentToken,reviewed:r.p,payload:r.payload,storage:localStorage,locks:navigator.locks,onStatus:message=>{status.textContent=message;},onHash:showHash});
-   status.textContent=result.kind==='mint'?'Mint confirmed · NFT #'+result.tokenId:result.kind==='draw'?'Payment confirmed. Your island is being discovered. Follow the progress below; do not pay again.':'Step 1 complete: token approval confirmed. No NFT purchased yet. Press Review mint for the next step.';if(result.kind==='mint')document.dispatchEvent(new Event('islands-mint-confirmed'));if(result.kind==='draw')document.dispatchEvent(new CustomEvent('islands-random-request',{detail:{account:r.wallet.address,id:String(result.drawId)}}));
+   let finalResult=result;
+   if(result.kind==='allowance'){
+    markAllowance(r.p.action,r.wallet,JSON.stringify(r.selectionInput));
+    // Only the explicit Approve & Mint click authorizes this in-page continuation.
+    // Recovered approvals, cancelled prompts and allowance resets never trigger it.
+    if(r.p.action==='approve'){
+     const sameFlow=()=>{const w=getWallet();if(flowTicket!==sequence||w.provider!==r.wallet.provider||w.address?.toLowerCase()!==r.wallet.address.toLowerCase()||JSON.stringify(getSelection())!==JSON.stringify(r.selectionInput)||select.value!==r.paymentToken||full.checked!==r.useFull||document.hidden||container.closest('.page')?.hidden||pendingRecord()||Date.now()-r.reviewedAt>180000)throw Error('Checkout changed or paused. Continue to mint manually.');return w;};
+     try{
+      sameFlow();status.textContent='Approval confirmed. Checking the same mint price before opening your wallet again…';
+      const request={config,account:r.wallet.address,selection:r.selection,paymentToken:r.paymentToken};
+      let fresh=await readFlexibleSnapshot(client,request),payload=null,signed=null;
+      if(!r.useFull){
+       const body={action:'flexible-quote',payer:r.wallet.address,recipient:r.wallet.address,paymentToken:r.paymentToken,mode:r.selection.mode,...(r.selection.mode==='direct'?{tokenId:String(r.selection.tokenId)}:{region:r.selection.region})};
+       const response=await fetch('/api/staking-quote',{method:'POST',headers:{'content-type':'application/json'},cache:'no-store',body:JSON.stringify(body),signal:AbortSignal.timeout(60000)});
+       if(!response.ok)throw Error('Fresh verified discount unavailable. Review again.');
+       payload=await response.json();fresh=await readFlexibleSnapshot(client,request);signed=await validateFlexibleBrowserQuote(payload,fresh);
+      }
+      const mintPlan=planFlexibleCheckout(fresh,signed);
+      assertMintContinuation(r,mintPlan,fresh);sameFlow();
+      progress.textContent='Approval complete · Confirm mint in your wallet';
+      status.textContent='Approval complete. Confirm the purchase in your wallet. No second approval needed.';
+      finalResult=await executeFlexiblePlan({client,receiptClients,config,wallet:r.wallet,getWallet:sameFlow,selection:r.selection,paymentToken:r.paymentToken,reviewed:mintPlan,payload,storage:localStorage,locks:navigator.locks,onStatus:message=>{status.textContent=message;},onHash:showHash});
+     }catch(e){status.textContent='Approval confirmed; mint not confirmed. '+(e.shortMessage||e.message)+' Check wallet and transaction status before continuing.';return;}
+    }
+   }
+   if(finalResult.kind!=='allowance')markPurchase(finalResult,r.wallet);
+   if(finalResult.kind==='mint')document.dispatchEvent(new Event('islands-mint-confirmed'));
+   if(finalResult.kind==='draw')document.dispatchEvent(new CustomEvent('islands-random-request',{detail:{account:r.wallet.address,id:String(finalResult.drawId)}}));
   }catch(e){status.textContent=(e.shortMessage||e.message||'Transaction not confirmed.')+' Check your wallet before retrying.';}
   finally{lock(false);}
  };
