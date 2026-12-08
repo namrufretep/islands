@@ -52,3 +52,6 @@ nav{display:flex;justify-content:flex-start;overflow-x:auto;overscroll-behavior-
    outside #app (mounted on body) and preserve its native image zoom.
    The schematic Atlas retains its own touch-action:none gesture handling. */
 #app, dialog:not(.artwork-viewer){touch-action:manipulation;}
+
+/* Allow long Farcaster handles to wrap in the existing collector table. */
+.leaderboard-wallet-name{overflow-wrap:anywhere;}
