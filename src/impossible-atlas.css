@@ -456,3 +456,20 @@ body header .header-faq{display:inline-flex;align-items:center;gap:7px;margin-to
 #flexibleRecovery details{margin-top:12px;}
 #myIslandsGrid:has(> .galleryedition:only-child){grid-template-columns:minmax(0,1fr);}
 @media(max-width:480px){#myIslandsGrid{grid-template-columns:minmax(0,1fr);}#myIslandsGrid .edition-record{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} }
+
+
+/* Compact collection cards: keep the detail page's complete record unchanged. */
+.page .gallerygrid{align-items:stretch}
+.page .galleryedition.compact-island-card{display:flex;flex-direction:column;gap:6px;padding:8px}
+.page .compact-island-card h2{margin:4px 0 0;font-size:clamp(15px,3.8vw,22px)!important;line-height:1.2!important}
+.page .compact-island-card>p:not(.compact-mint-status){margin:0;font-size:12px!important;line-height:1.35!important}
+.page .compact-island-card .compact-mint-status{margin:3px 0;padding:5px 3px;border:1px solid #082818;text-align:center;font-size:12px!important;font-weight:900;line-height:1.2}
+.page .compact-island-card .compact-mint-status[data-minted="true"]{background:#082818;color:#fff!important}
+body .page .compact-island-card .compact-edition-record{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 6px;border:0;padding:0;margin:3px 0 5px}
+body .page .compact-island-card .compact-edition-record dt,body .page .compact-island-card .compact-edition-record dd{font-size:clamp(10px,2.7vw,13px)!important;line-height:1.35!important;letter-spacing:0!important;margin:0;min-width:0;overflow-wrap:anywhere}
+.page .compact-island-card .artwork-actions{margin-top:0;gap:4px}
+.page .compact-island-card .artwork-actions:not(.acquisition-actions){margin-top:auto}
+body .page .compact-island-card .artwork-actions a{font-size:clamp(10px,2.7vw,13px)!important;line-height:1.3!important;letter-spacing:0!important;padding:4px 0}
+.page .compact-island-card .compact-acquisition-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 6px}
+.page .compact-island-card .compact-acquisition-actions button{width:100%}
+.page .compact-island-card .compact-acquisition-actions:empty{display:none}
