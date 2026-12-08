@@ -77,7 +77,7 @@ export function mountIslandMatch(panel,{sdk,getCandidates,released,preview,testM
   action.onclick=async()=>{if(!consent())return;if(match.state==='missing')return onRequest(match);if(match.state==='available'&&!preview){try{const latest=rankWorldIslands(signals,await getCandidates(),{released}).find(e=>e.key===match.key);if(consent()&&latest?.editionIds.includes(match.id))return onMint(match.id);}catch{}status.textContent='Availability changed or could not be verified.';return;}onView(match);};
   const next=document.createElement('button');next.className='outline';next.textContent='Find another match';next.disabled=matches.length<2;next.onclick=()=>{index=(index+1)%matches.length;showMatch();};
   const share=document.createElement('button');share.className='outline';share.textContent='Share my island & colors';
-  share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[matchCardUrl(match,location.origin)]});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
+  share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[matchCardUrl({...match,atlasTheme:document.documentElement.dataset.atlasTheme},location.origin)]});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
   const actions=document.createElement('div');actions.className='im-actions';actions.append(next,share);
   card.append(label,symbol,caption,title,info,story,explanation,action,price,actions);result.append(card);
  }
