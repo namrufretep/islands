@@ -1,0 +1,45 @@
+name: Island match database checks
+on:
+  pull_request:
+    paths:
+      - 'server/island-match-rate-limit*'
+      - '.github/workflows/island-match-db.yml'
+  push:
+    paths:
+      - 'server/island-match-rate-limit*'
+      - '.github/workflows/island-match-db.yml'
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: localtest
+          POSTGRES_DB: islands_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      PGPASSWORD: localtest
+      PGHOST: localhost
+      PGUSER: postgres
+      PGDATABASE: islands_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role bypassrls;'
+      - run: psql -v ON_ERROR_STOP=1 -f server/island-match-rate-limit.sql
+      - run: psql -v ON_ERROR_STOP=1 -f server/island-match-rate-limit.test.sql
+      - name: Verify concurrency across independent database sessions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            psql -qAt -v ON_ERROR_STOP=1 -c "set role service_role; select public.islands_match_take_slot(repeat('c',64));" > "/tmp/match-$i" &
+          done
+          wait
+          test "$(cat /tmp/match-* | grep -c '^t$')" = 1
+          test "$(cat /tmp/match-* | grep -c '^f$')" = 11
