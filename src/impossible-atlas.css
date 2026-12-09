@@ -473,3 +473,6 @@ body .page .compact-island-card .artwork-actions a{font-size:clamp(10px,2.7vw,13
 .page .compact-island-card .compact-acquisition-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 6px}
 .page .compact-island-card .compact-acquisition-actions button{width:100%}
 .page .compact-island-card .compact-acquisition-actions:empty{display:none}
+
+/* Inactive legacy checkout must stay hidden even under atlas button styles. */
+body #mintCheckout[hidden]{display:none!important}
