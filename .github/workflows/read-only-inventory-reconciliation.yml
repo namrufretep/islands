@@ -1,0 +1,58 @@
+name: Read-only inventory reconciliation
+on:
+  push:
+    branches: [diagnostics/inventory-reconciliation-dec10]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Read canonical Base inventory
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import {createPublicClient,http,fallback,parseAbi,keccak256,stringToHex} from 'viem';
+          import {base} from 'viem/chains';
+          import {readFileSync} from 'node:fs';
+          import {canonicalTokenId} from './src/launch-config.js';
+          import {OWNER_RELEASE_PIN as pin} from './src/flexible-owner-release.js';
+          const client=createPublicClient({chain:base,transport:fallback([http('https://mainnet.base.org',{timeout:15000}),http('https://base.publicnode.com',{timeout:15000})])});
+          const block=await client.getBlock();
+          const blockNumber=block.number,address=pin.collection;
+          const abi=parseAbi(['function mintOffers(uint256) view returns(bool,string)','function editions(uint256) view returns(bytes32,bytes32)','function ownerOf(uint256) view returns(address)','function reservedEdition(uint256) view returns(bool)','function issuedCount() view returns(uint256)','function pendingDraws() view returns(uint256)','function availableInPool(bytes32) view returns(uint256)','function nextDraw() view returns(uint256)','function keyMintEnabled() view returns(bool)','function randomMintEnabled() view returns(bool)']);
+          const source=readFileSync('src/main.js','utf8');
+          const start=source.indexOf('const previewEditions=')+'const previewEditions='.length;
+          const editions=JSON.parse(source.slice(start,source.indexOf(';',start)));
+          const summary={prepared:editions.length,listed:0,minted:0,unregistered:0,other:0};
+          const missing=[],minted=[];
+          const read=(functionName,args=[])=>client.readContract({address,abi,functionName,args,blockNumber});
+          const totals=await Promise.all(['issuedCount','pendingDraws','nextDraw','keyMintEnabled','randomMintEnabled'].map(async n=>[n,String(await read(n))]));
+          totals.push(['globalAvailable',String(await read('availableInPool',['0x'+'00'.repeat(32)]))]);
+          console.log('BLOCK',String(blockNumber),'TOTALS',JSON.stringify(Object.fromEntries(totals)));
+          for(let i=0;i<editions.length;i+=40){
+            const chunk=editions.slice(i,i+40);
+            const calls=chunk.flatMap(e=>['mintOffers','editions'].map(functionName=>({address,abi,functionName,args:[BigInt(canonicalTokenId(e.id))]})));
+            const result=await client.multicall({contracts:calls,allowFailure:false,blockNumber});
+            for(let j=0;j<chunk.length;j++){
+              const e=chunk[j],tokenId=BigInt(canonicalTokenId(e.id)),offer=result[2*j],registered=result[2*j+1],uri='https://islands-kappa.vercel.app/nft/'+e.id+'.json';
+              if(registered[0].toLowerCase()===keccak256(stringToHex(uri)).toLowerCase()&&offer[0]&&offer[1]===uri){summary.listed++;continue;}
+              let owner=null,ownerError=null,reserved=null;
+              try{owner=await read('ownerOf',[tokenId]);}catch(err){ownerError=err.shortMessage||err.message;}
+              try{reserved=await read('reservedEdition',[tokenId]);}catch(err){console.log('RESERVATION_READ_ERROR',e.id,err.shortMessage||err.message);}
+              const item={id:e.id,name:e.name,orientation:e.orientation,tokenId:String(tokenId),owner,reserved,listed:offer[0],registered:registered[0].toLowerCase()===keccak256(stringToHex(uri)).toLowerCase(),ownerError};
+              if(owner&&/^0x[0-9a-f]{40}$/i.test(owner)&&!/^0x0{40}$/i.test(owner)){summary.minted++;minted.push(item);}
+              else {summary[item.registered?'other':'unregistered']++;missing.push(item);}
+            }
+          }
+          if((await client.getBlock({blockNumber})).hash!==block.hash)throw Error('Block changed');
+          console.log('RECONCILIATION',JSON.stringify(summary));
+          console.log('MINTED',JSON.stringify(minted));
+          console.log('UNACCOUNTED',JSON.stringify(missing));
+          JS
