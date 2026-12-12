@@ -1,0 +1,25 @@
+name: Read-only BaseFriend KEY price
+on:
+  push:
+    branches: [candidate/usdc-mint]
+    paths: ['.github/workflows/key-spot-price.yml']
+permissions:
+  contents: read
+jobs:
+  price:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Fetch exact contract price from public API
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request,datetime
+          token='0xb0ca1e094a1779018b194ac6151ece8d6f05db07'
+          url='https://api.dexscreener.com/token-pairs/v1/base/'+token
+          req=urllib.request.Request(url,headers={'User-Agent':'ISLANDS-price-check/1.0'})
+          with urllib.request.urlopen(req,timeout=15) as r: pairs=json.load(r)
+          valid=[p for p in pairs if p.get('chainId')=='base' and p.get('baseToken',{}).get('address','').lower()==token and float(p.get('priceUsd') or 0)>0 and float(p.get('liquidity',{}).get('usd') or 0)>=1000]
+          valid.sort(key=lambda p:float(p['liquidity']['usd']),reverse=True)
+          if not valid: raise RuntimeError('No valid liquid pair')
+          print('KEY_QUOTE',json.dumps({'time':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pairs':[{k:p.get(k) for k in ['url','pairAddress','baseToken','quoteToken','priceUsd','liquidity','volume']} for p in valid[:3]]}))
+          PY
