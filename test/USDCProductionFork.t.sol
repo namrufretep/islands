@@ -66,7 +66,8 @@ contract USDCProductionForkTest is FlexibleProductionForkTest {
   // Existing paid KEY claim must survive the payment migration.
   uint256 old=request(bytes32(0),350000 ether);
   IslandsFlexibleLaunchBase.Draw memory d=nft.getDraw(old);
-  vm.prank(nft.entropy());nft._entropyCallback(d.sequence,nft.entropyProvider(),bytes32(uint256(123)));
+  address entropy=nft.entropy();address provider=nft.entropyProvider();
+  vm.prank(entropy);nft._entropyCallback(d.sequence,provider,bytes32(uint256(123)));
   uint256 oldToken=nft.allocateRandomMint(old);
   enableUSDC();disableKEY();
   vm.prank(BUYER);nft.claimRandomMint(old,address(0));
@@ -79,7 +80,7 @@ contract USDCProductionForkTest is FlexibleProductionForkTest {
   uint256 id=nft.requestRandomMint{value:fee}(USDC,REGION,BUYER,EXPEDITION);
   vm.stopPrank();
   d=nft.getDraw(id);
-  vm.prank(nft.entropy());nft._entropyCallback(d.sequence,nft.entropyProvider(),bytes32(uint256(456)));
+  vm.prank(entropy);nft._entropyCallback(d.sequence,provider,bytes32(uint256(456)));
   uint256 token=nft.allocateRandomMint(id);
   assertEq(nft.editionRegion(token),REGION);
   vm.prank(BUYER);nft.claimRandomMint(id,address(0));
