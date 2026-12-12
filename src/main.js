@@ -82,7 +82,7 @@ root.innerHTML=`<main><header><div class="header-identity"><div class="brand">�
 document.querySelector('#releaseNotice').hidden=release.live;
 if(usdcMint){
  document.querySelector('#verifyStakeButton').closest('article').hidden=true;
- document.querySelector('#discover .mintpreview').hidden=true;
+ const preview=document.querySelector('#discover .mintpreview');if(preview)preview.hidden=true;
  for(const panel of document.querySelectorAll('#faq .panel')){
   const heading=panel.querySelector('h2')?.textContent;
   if(heading==='How do BaseFriend staking discounts work?')panel.hidden=true;
@@ -502,6 +502,7 @@ function render(){const k=Number($('keysRange').value);$('price').textContent=k+
 async function verifyConnectedStake(){
  const account=connectedAddress,provider=connectedProvider,ticket=++previewSequence;
  const result=$('verifiedStakeResult'),button=$('verifyStakeButton');
+ if(usdcMint){result.textContent='Staking discounts are temporarily paused.';return;}
  if(!account||!provider){result.textContent='Connect your wallet first.';return;}
  verifiedMintPreview=null;button.disabled=true;result.textContent='Verifying on Base…';updateWalletPricing();
  try{
@@ -535,7 +536,7 @@ function updateWalletPricing(){
   $('mintVerifyStake').hidden=true;
   $('mintDiscountNote').textContent='Pay in USDC on Base. ETH gas and applicable randomness fees are separate.';
   $('paymentnote').textContent='New mints use USDC; previous KEY claims and rewards remain available.';
-  $('mintAvailability').textContent=!flexibleAvailability?'Checking live mint availability.':!flexibleAvailability.open?'Contract mint is closed.':!flexiblePrices?'USDC payment is not available. No payment will be requested.':'Review exact price and availability in the checkout panel.';
+  $('mintAvailability').textContent=!flexibleAvailability?'Checking live mint availability.':!flexibleAvailability.open?'Contract mint is closed.':mode!=='direct'&&!flexibleAvailability.randomOpen?'Random mint is closed. Destination may be available.':!flexiblePrices?'USDC payment is not available. No payment will be requested.':'Review exact price and availability in the checkout panel.';
   return;
  }
  const p=walletPortfolio,valid=p?.complete&&p.staked!==null;
@@ -800,7 +801,7 @@ function openEdition(id,options={}){
  openIsland(row,id,options);return true;
 }
 
-function directBuyLabel(){if(usdcMint)return flexiblePrices?.direct===undefined?'Buy · Check USDC price':'Buy · '+mintPriceText(flexiblePrices.direct,flexibleReviewConfig.mintAsset);const amount=flexibleReviewConfig?(flexiblePrices?.direct??verifiedMintPreview?.basePrices?.direct):referencePrice('direct');return amount===undefined?'Buy · Check live price':'Buy · '+keyDisplay(amount);}
+function directBuyLabel(){if(flexibleReviewConfig?.usdcMint)return flexiblePrices?.direct===undefined?'Buy · Check USDC price':'Buy · '+mintPriceText(flexiblePrices.direct,flexibleReviewConfig.mintAsset);const amount=flexibleReviewConfig?(flexiblePrices?.direct??verifiedMintPreview?.basePrices?.direct):referencePrice('direct');return amount===undefined?'Buy · Check live price':'Buy · '+keyDisplay(amount);}
 function acquisitionButtons(state,edition,{compact=false}={}){
  const box=document.createElement('div');box.className='artwork-actions acquisition-actions'+(compact?' compact-acquisition-actions':'');
  if(typeof flexibleReviewConfig!=='undefined'&&flexibleReviewConfig&&hasVerifiedMint(edition)){

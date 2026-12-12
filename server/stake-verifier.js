@@ -161,6 +161,7 @@ export async function buildQuote({clients,collection,collectionCodeHash,signer,r
 }
 // Separate v2 configuration: no fallback to legacy collection or signing key.
 export function readFlexibleLiveConfig(env){
+ if(env.VITE_ISLANDS_USDC_MINT_ENABLED==='true'||env.ISLANDS_STAKE_DISCOUNTS_PAUSED==='true')throw Error('Staking discounts temporarily paused');
  if(env.VERCEL_ENV!=='production'||env.ISLANDS_FLEXIBLE_QUOTE_ENABLED!=='true')throw Error('Flexible quotes are closed');
  const ownerMode=env.ISLANDS_FLEXIBLE_SECURITY_APPROVED==='false'&&env.ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED==='true';
  if(env.ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='true'&&!ownerMode)throw Error('Flexible quotes are closed');
@@ -216,6 +217,7 @@ export async function buildOwnerStakePreview(clients,config,stake){
  return serialize({verified:true,...stake,prices,basePrices,paymentToken:asset.address,chainId:8453,collection:config.collection,previewOnly:true,open,randomOpen});
 }
 export async function evaluateRequest(body,env=process.env){
+ if(env.VITE_ISLANDS_USDC_MINT_ENABLED==='true'||env.ISLANDS_STAKE_DISCOUNTS_PAUSED==='true')throw Error('Staking discounts temporarily paused');
  const request=normalizeRequest(body);
  const flexible=request.action==='flexible-quote'?readFlexibleLiveConfig(env):null;
  const ownerPreview=request.action==='preview'?readOwnerPreviewConfig(env):null;

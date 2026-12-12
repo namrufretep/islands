@@ -42,9 +42,12 @@ test('detail and gallery actions route exact editions without requesting payment
 test('direct buy label uses live price and reports unavailable pricing honestly',()=>{
  const source=readFileSync(new URL('./main.js',import.meta.url),'utf8');
  const helper=source.slice(source.indexOf('function directBuyLabel('),source.indexOf('function acquisitionButtons('));
- const label=(prices,preview=null,config={})=>new Function('flexibleReviewConfig','flexiblePrices','verifiedMintPreview','referencePrice','keyDisplay',helper+';return directBuyLabel();')(config,prices,preview,()=>750000n*10n**18n,n=>(n/10n**18n).toLocaleString('en-US')+' $KEY');
+ const label=(prices,preview=null,config={})=>new Function('flexibleReviewConfig','flexiblePrices','verifiedMintPreview','referencePrice','keyDisplay','mintPriceText',helper+';return directBuyLabel();')(config,prices,preview,()=>750000n*10n**18n,n=>(n/10n**18n).toLocaleString('en-US')+' $KEY',(n,a)=>String(Number(n)/10**a.decimals)+' '+a.label);
  assert.equal(label({direct:1000000n*10n**18n}),'Buy · 1,000,000 $KEY');
  assert.equal(label({direct:1200000n*10n**18n}),'Buy · 1,200,000 $KEY');
  assert.equal(label(null),'Buy · Check live price');
  assert.equal(label(null,null,null),'Buy · 750,000 $KEY');
+ const usdc={usdcMint:true,mintAsset:{decimals:6,label:'USDC'}};
+ assert.equal(label({direct:190000n},null,usdc),'Buy · 0.19 USDC');
+ assert.equal(label(null,null,usdc),'Buy · Check USDC price');
 });
