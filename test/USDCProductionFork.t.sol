@@ -6,13 +6,13 @@ import {FlexibleProductionForkTest} from "./FlexibleProductionFork.t.sol";
 import {IslandsFlexibleLaunchBase} from "../contracts/IslandsFlexibleLaunchBase.sol";
 
 // Local fork only. No real USDC, wallet signature or broadcast.
-// Prices are test fixtures, not a decision to activate production prices.
+// Owner-selected USDC prices; fork test only, not a live activation.
 contract USDCProductionForkTest is FlexibleProductionForkTest {
  address constant USDC=address(bytes20(hex"833589fcd6edb6e08f4c7c32d4f71b54bda02913"));
  IERC20 usdc=IERC20(USDC);
- uint128 constant DISCOVERY=500_000;
- uint128 constant EXPEDITION=900_000;
- uint128 constant DESTINATION=1_500_000;
+ uint128 constant DISCOVERY=70_000;
+ uint128 constant EXPEDITION=130_000;
+ uint128 constant DESTINATION=190_000;
 
  function enableUSDC() internal {
   assertGt(USDC.code.length,0);
@@ -37,9 +37,9 @@ contract USDCProductionForkTest is FlexibleProductionForkTest {
   vm.stopPrank();
   assertEq(nft.ownerOf(id),BUYER);
   assertEq(buyerBefore-usdc.balanceOf(BUYER),DESTINATION);
-  assertEq(usdc.balanceOf(OWNER)-a,1_275_000);
-  assertEq(usdc.balanceOf(POOL)-b,225_000);
-  assertEq(pool.liabilities(USDC),225_000);
+  assertEq(usdc.balanceOf(OWNER)-a,161_500);
+  assertEq(usdc.balanceOf(POOL)-b,28_500);
+  assertEq(pool.liabilities(USDC),28_500);
   assertEq(pool.paidPurchases(),1);
   assertEq(usdc.allowance(BUYER,COLLECTION),0);
   vm.expectRevert();nft.priceForStake(KEY,2,0);
@@ -84,10 +84,10 @@ contract USDCProductionForkTest is FlexibleProductionForkTest {
   assertEq(nft.editionRegion(token),REGION);
   vm.prank(BUYER);nft.claimRandomMint(id,address(0));
   assertEq(nft.ownerOf(token),BUYER);
-  assertEq(usdc.balanceOf(OWNER)-a,765_000);
-  assertEq(usdc.balanceOf(POOL)-b,135_000);
+  assertEq(usdc.balanceOf(OWNER)-a,110_500);
+  assertEq(usdc.balanceOf(POOL)-b,19_500);
   assertEq(pool.liabilities(KEY),52500 ether);
-  assertEq(pool.liabilities(USDC),135_000);
+  assertEq(pool.liabilities(USDC),19_500);
   assertEq(pool.paidPurchases(),2);
  }
 }
