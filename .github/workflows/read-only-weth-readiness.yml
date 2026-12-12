@@ -1,0 +1,48 @@
+name: Read-only WETH payment readiness
+on:
+  push:
+    branches: [diagnostics/weth-payment-readiness]
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Read and simulate only
+        run: |
+          node --input-type=module <<'JS'
+          import {createPublicClient,http,fallback,parseAbi,keccak256,parseEther} from 'viem';
+          import {base} from 'viem/chains';
+          import {OWNER_RELEASE_PIN as pin} from './src/flexible-owner-release.js';
+          import {assertRecoveryDeployment,recoveryAbi} from './src/flexible-recovery.js';
+          const client=createPublicClient({chain:base,transport:fallback([http('https://mainnet.base.org',{timeout:15000}),http('https://base.publicnode.com',{timeout:15000})])});
+          const block=await client.getBlock();
+          const blockNumber=block.number,address=pin.collection,weth='0x4200000000000000000000000000000000000006';
+          const abi=parseAbi(['function owner() view returns(address)','function payments(address) view returns(bool,uint128,uint128,uint128)','function paymentTokens(uint256) view returns(address)','function configurePayment(address,bool,uint128,uint128,uint128)','function pendingDraws() view returns(uint256)','function issuedCount() view returns(uint256)','function keyMintEnabled() view returns(bool)','function randomMintEnabled() view returns(bool)','function nextDraw() view returns(uint256)']);
+          await assertRecoveryDeployment(client,{...pin,assets:[pin.asset]},blockNumber);
+          const read=(functionName,args=[])=>client.readContract({address,abi,functionName,args,blockNumber});
+          const tokenAbi=parseAbi(['function name() view returns(string)','function symbol() view returns(string)','function decimals() view returns(uint8)']);
+          const code=await client.getBytecode({address:weth,blockNumber});
+          if(!code||code==='0x')throw Error('Missing WETH bytecode');
+          const metadata=await Promise.all(['name','symbol','decimals'].map(functionName=>client.readContract({address:weth,abi:tokenAbi,functionName,blockNumber})));
+          if(metadata[1]!=='WETH'||metadata[2]!==18)throw Error('Unexpected WETH metadata');
+          const tokens=[];
+          for(let i=0n;i<3n;i++){try{tokens.push(await read('paymentTokens',[i]));}catch(e){if(e.name!=='ContractFunctionExecutionError')throw e;break;}}
+          const owner=await read('owner');
+          const key=await read('payments',[pin.asset.address]),wrapped=await read('payments',[weth]);
+          const draft=['0.00035','0.0006','0.001'].map(parseEther);
+          await client.simulateContract({address,abi,functionName:'configurePayment',args:[weth,true,...draft],account:owner,blockNumber});
+          await client.simulateContract({address,abi,functionName:'configurePayment',args:[pin.asset.address,false,...key.slice(1)],account:owner,blockNumber});
+          const next=await read('nextDraw'),claims=[];
+          if(next>1001n)throw Error('Too many claims for diagnostic');
+          for(let i=1n;i<next;i++){const c=await client.readContract({address,abi:recoveryAbi,functionName:'randomClaims',args:[i],blockNumber});if(c[0]>0n)claims.push({draw:String(i),token:String(c[0]),asset:c[3],price:String(c[4])});}
+          const result={block:String(blockNumber),owner,weth,codeHash:keccak256(code),metadata,tokens,key,wrapped,draft,claims,issued:await read('issuedCount'),pending:await read('pendingDraws'),paidOpen:await read('keyMintEnabled'),randomOpen:await read('randomMintEnabled'),simulateEnableWeth:'success',simulateDisableKey:'success'};
+          if((await client.getBlock({blockNumber})).hash!==block.hash)throw Error('Block changed');
+          console.log('WETH_READINESS',JSON.stringify(result,(_,v)=>typeof v==='bigint'?String(v):v));
+          JS
