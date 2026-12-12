@@ -1,0 +1,56 @@
+name: USDC live identity and configuration check
+on:
+  push:
+    branches: [candidate/usdc-mint]
+    paths: ['.github/workflows/usdc-live-identity.yml']
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: |
+          node --input-type=module <<'JS'
+          import {createPublicClient,http,parseAbi,keccak256,stringToHex} from 'viem';
+          import {base} from 'viem/chains';
+          import {OWNER_RELEASE_PIN as p} from './src/flexible-owner-release.js';
+          import {assertRecoveryDeployment} from './src/flexible-recovery.js';
+          const clients=['https://mainnet.base.org','https://base.publicnode.com'].map(url=>createPublicClient({chain:base,transport:http(url,{timeout:15000,retryCount:1})}));
+          const block=await clients[0].getBlock({blockTag:'finalized'}),blockNumber=block.number;
+          const serialize=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v);
+          const addr='0x833589fcd6edb6e08f4c7c32d4f71b54bda02913';
+          const slots=[keccak256(stringToHex('org.zeppelinos.proxy.implementation')),'0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc'];
+          const abi=parseAbi(['function name() view returns(string)','function symbol() view returns(string)','function decimals() view returns(uint8)']);
+          const paymentAbi=parseAbi(['function owner() view returns(address)','function payments(address) view returns(bool,uint128,uint128,uint128)','function paymentTokens(uint256) view returns(address)','function configurePayment(address,bool,uint128,uint128,uint128)']);
+          const snapshots=await Promise.all(clients.map(async c=>{
+            await assertRecoveryDeployment(c,{...p,assets:[p.asset]},blockNumber);
+            const code=await c.getBytecode({address:addr,blockNumber});
+            const slotsRead=await Promise.all(slots.map(slot=>c.getStorageAt({address:addr,slot,blockNumber})));
+            const implementations=[];
+            for(let i=0;i<slotsRead.length;i++){
+              const v=slotsRead[i];if(v&&!/^0x0+$/.test(v)){
+                const address='0x'+v.slice(-40),code=await c.getBytecode({address,blockNumber});
+                if(!code||code==='0x')throw Error('Missing USDC implementation');
+                implementations.push({slot:slots[i],address,codeHash:keccak256(code)});
+              }
+            }
+            const metadata=await Promise.all(['name','symbol','decimals'].map(functionName=>c.readContract({address:addr,abi,functionName,blockNumber})));
+            if(metadata[1]!=='USDC'||metadata[2]!==6||!code||code==='0x'||implementations.length!==1)throw Error('USDC identity mismatch');
+            const read=(functionName,args=[])=>c.readContract({address:p.collection,abi:paymentAbi,functionName,args,blockNumber});
+            const owner=await read('owner'),key=await read('payments',[p.asset.address]),usdc=await read('payments',[addr]);
+            const tokens=[];
+            for(let i=0;i<3;i++){try{tokens.push(await read('paymentTokens',[BigInt(i)]));}catch(e){if(e.name!=='ContractFunctionExecutionError')throw e;break;}}
+            await c.simulateContract({address:p.collection,abi:paymentAbi,functionName:'configurePayment',account:owner,args:[addr,true,70000n,130000n,190000n],blockNumber});
+            return {block:String(blockNumber),hash:(await c.getBlock({blockNumber})).hash,address:addr,codeHash:keccak256(code),metadata,implementations,owner,key,usdc,tokens};
+          }));
+          if(serialize(snapshots[0])!==serialize(snapshots[1])||snapshots[0].hash!==block.hash)throw Error('RPC disagreement');
+          console.log('USDC_IDENTITY',serialize(snapshots[0]));
+          JS
