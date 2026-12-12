@@ -45,7 +45,7 @@ export function mountFlexibleRecovery({root,rewards,countdown,config,getWallet,o
   }catch(e){rs.textContent=e.shortMessage||e.message;addButton(ra,'Check combined request · no gas',()=>checkBatch(w));}finally{busy=false;drain();}
  }
  async function startBatch(w,reviewed){
-  if(busy)return;busy=true;invalidate();rs.textContent='Confirm Reveal + Receive together in your wallet. Gas only; no new KEY payment.';
+  if(busy)return;busy=true;invalidate();rs.textContent='Confirm Reveal + Receive together in your wallet. Gas only; no new token payment.';
   try{await submitAtomicRecovery({client,config,wallet:w,getWallet,storage:localStorage,locks:navigator.locks,reviewed});}
   catch(e){rs.textContent=e.shortMessage||e.message;}
   finally{busy=false;if(same(w.address,getWallet().address)){if(readBatchRecord(localStorage,config.collection,w.address))void checkBatch(w);else refreshRequest();}drain();}
@@ -59,7 +59,7 @@ export function mountFlexibleRecovery({root,rewards,countdown,config,getWallet,o
    if(s.id>0n&&(s.actions.own||s.actions.ownClaim)){input.value=String(s.id);rememberDraw(storage,config.collection,w.address,String(s.id));}
    updateProgress(s);
    const asset=config.assets.find(a=>same(a.address,s.draw?.paymentToken));
-   rs.textContent=s.actions.own?'Request #'+s.id+' · '+amount(asset,s.draw.price)+' · '+(s.draw.ready?'original randomness received':s.status===3?'callback failed — recover original proof':s.status===null?'oracle status unavailable':'waiting for randomness')+(s.id!==s.head?' · waiting for earlier requests':''):s.actions.ownClaim?'NFT #'+s.claim[0]+' allocated; ready to claim. No further KEY payment.':'No active request or allocated claim found.';
+   rs.textContent=s.actions.own?'Request #'+s.id+' · '+amount(asset,s.draw.price)+' · '+(s.draw.ready?'original randomness received':s.status===3?'callback failed — recover original proof':s.status===null?'oracle status unavailable':'waiting for randomness')+(s.id!==s.head?' · waiting for earlier requests':''):s.actions.ownClaim?'NFT #'+s.claim[0]+' allocated; ready to claim. No further token payment.':'No active request or allocated claim found.';
    for(const a of s.refunds)if(a.amount>0n)rs.textContent+=' Refund available: '+amount(a,a.amount)+'.';
    if(!(config.transactions||config.recoveryTransactions))return;
    const act=(action,token,proof=[])=>send(w,async()=>{

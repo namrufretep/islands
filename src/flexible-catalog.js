@@ -5,6 +5,7 @@ import {MINT_REGIONS} from './mint-regions.js';
 import {MAINNET_RPC,KEY_ADDRESS,canonicalTokenId} from './launch-config.js';
 import {FLEXIBLE_DEFAULT_KEY,FLEXIBLE_MODES,flexibleDiscountPrice,flexibleAbi} from './flexible-checkout.js';
 import {assertRecoveryDeployment} from './flexible-recovery.js';
+import {assertUsdcImplementation} from './usdc-payment.js';
 const eq=(a,b)=>a?.toLowerCase()===b?.toLowerCase();
 export function proposedKeyPrice(mode,keys=0){return flexibleDiscountPrice(FLEXIBLE_DEFAULT_KEY[mode],BigInt(keys));}
 export async function readFlexibleCatalog(client,config){
@@ -12,6 +13,7 @@ export async function readFlexibleCatalog(client,config){
  const read=await assertRecoveryDeployment(client,config,block.number);
  const cr=(name,args=[])=>read(config.collection,flexibleAbi,name,args);
  const [open,randomOpen,available]=await Promise.all([cr('keyMintEnabled'),cr('randomMintEnabled'),cr('availableInPool',['0x'+'00'.repeat(32)])]);
+ if(config.usdcMint)await assertUsdcImplementation(client,config.mintAsset,block.number);
  const assets=await Promise.all(config.assets.map(async a=>{
   const p=await cr('payments',[a.address]);
   if(p[0]&&p.slice(1).some(n=>typeof n!=='bigint'||n<100n))throw Error('Invalid payment configuration');

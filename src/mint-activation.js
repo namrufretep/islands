@@ -26,7 +26,7 @@ export async function readActivation(client,config,wallet){
  if(!activationReadable(config,wallet))throw Error('Connected owner wallet required for this status view');
  const b=await client.getBlock(),read=await assertRecoveryDeployment(client,config,b.number);
  const cr=(n,a=[])=>read(config.collection,flexibleAbi,n,a);
- const [owner,paid,random,payment,available,pending]=await Promise.all([cr('owner'),cr('keyMintEnabled'),cr('randomMintEnabled'),cr('payments',[config.assets[0].address]),cr('availableInPool',['0x'+'00'.repeat(32)]),cr('pendingDraws')]);
+ const [owner,paid,random,payment,available,pending]=await Promise.all([cr('owner'),cr('keyMintEnabled'),cr('randomMintEnabled'),cr('payments',[(config.mintAsset||config.assets[0]).address]),cr('availableInPool',['0x'+'00'.repeat(32)]),cr('pendingDraws')]);
  if(!same(owner,CREATOR_ADDRESS))throw Error('Collection owner mismatch');
  let fee=null;try{fee=await cr('entropyFee');}catch{}
  if(!same((await client.getBlock({blockNumber:b.number})).hash,b.hash))throw Error('Base snapshot changed');
