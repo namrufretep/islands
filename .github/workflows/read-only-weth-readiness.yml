@@ -36,7 +36,7 @@ jobs:
           for(let i=0n;i<3n;i++){try{tokens.push(await read('paymentTokens',[i]));}catch(e){if(e.name!=='ContractFunctionExecutionError')throw e;break;}}
           const owner=await read('owner');
           const key=await read('payments',[pin.asset.address]),wrapped=await read('payments',[weth]);
-          const draft=['0.00035','0.0006','0.001'].map(parseEther);
+          const draft=['0.00035','0.0006','0.001'].map(v=>parseEther(v));
           await client.simulateContract({address,abi,functionName:'configurePayment',args:[weth,true,...draft],account:owner,blockNumber});
           await client.simulateContract({address,abi,functionName:'configurePayment',args:[pin.asset.address,false,...key.slice(1)],account:owner,blockNumber});
           const next=await read('nextDraw'),claims=[];
