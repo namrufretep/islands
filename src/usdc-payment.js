@@ -1,4 +1,5 @@
 import {keccak256,formatUnits} from 'viem';
+import {OWNER_RELEASE_PIN as p,ownerReadOnlyConfig} from './flexible-owner-release.js';
 // Verified at finalized Base block 69639522 by two independent RPC endpoints.
 // USDC is upgradeable: fail closed for new purchases if the implementation changes.
 export const USDC_ASSET=Object.freeze({
@@ -16,6 +17,13 @@ const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.
 export function usdcOwnerConfig(owner){
  if(!owner?.ownerAllModes||owner.authorization!=='owner-operated-all-modes'||owner.assets.length!==1)return null;
  return {...owner,assets:[...owner.assets,USDC_ASSET],mintAsset:USDC_ASSET,ownerQuotes:false,usdcMint:true};
+}
+// Explicit USDC preview is read-only, even if other preview variables are absent.
+export function usdcReadOnlyPreview(env={}){
+ if(env.VITE_ISLANDS_USDC_MINT_ENABLED!=='true'||env.VITE_ISLANDS_RELEASE_MODE==='live')return null;
+ const raw={chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,ownerAuthorization:{mode:'owner-operated-v1',stage:'read-only',externalAudit:false,evidence:p.evidence}};
+ const c=ownerReadOnlyConfig(raw);
+ return {...c,assets:[...c.assets,USDC_ASSET],mintAsset:USDC_ASSET,usdcMint:true,usdcPreview:true,ownerQuotes:false,checkoutTransactions:false,recoveryTransactions:false};
 }
 export function checkoutAssets(config){return config.mintAsset?[config.mintAsset]:config.assets;}
 export function mintPriceText(n,asset){return formatUnits(n,asset.decimals)+' '+asset.label;}

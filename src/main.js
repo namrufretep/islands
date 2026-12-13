@@ -9,7 +9,7 @@ import {createWalletNames} from './wallet-names.js';
 import {createAdminPreview,administratorWallet} from './admin-preview.js';
 import {mountFlexiblePriceReview} from './flexible-price-review.js';
 import {flexibleBrowserConfig} from './flexible-browser-checkout.js';
-import {mintPriceText} from './usdc-payment.js';
+import {mintPriceText,usdcReadOnlyPreview,USDC_INITIAL_PRICES} from './usdc-payment.js';
 import {mountFlexibleCheckoutReview} from './flexible-checkout-view.js';
 import {mountCreatorMint} from './creator-mint-view.js';
 import {mountMintActivation} from './mint-activation-view.js';
@@ -47,9 +47,10 @@ let miniApp=false;
 const nativeMatchTest=new URLSearchParams(location.search).get('find')==='1';
 const release=releaseMode(nativeMatchTest?{}:import.meta.env);
 const keyCheckoutConfig=release.live?checkoutConfig(import.meta.env):null;
-const flexibleReviewConfig=release.live?flexibleBrowserConfig(import.meta.env):null;
+const flexibleReviewConfig=release.live?flexibleBrowserConfig(import.meta.env):nativeMatchTest?null:usdcReadOnlyPreview(import.meta.env);
 const usdcMint=flexibleReviewConfig?.usdcMint===true;
-const collectionReleased=Boolean((flexibleReviewConfig&&flexibleReviewConfig.authorization!=='owner-operated-read-only')||keyCheckoutConfig);
+const usdcPreview=flexibleReviewConfig?.usdcPreview===true;
+const collectionReleased=Boolean((flexibleReviewConfig&&(flexibleReviewConfig.authorization!=='owner-operated-read-only'||usdcPreview))||keyCheckoutConfig);
 let flexibleAvailability=null,flexiblePrices=null,verifiedMintPreview=null,previewSequence=0;
 const root=document.querySelector('#app');
 root.innerHTML=`<main><header><div class="header-identity"><div class="brand">◈ ISLANDS<small>COLLECT THE WORLD · V0.31</small></div><div id="atlasThemePicker" class="atlas-theme-picker" role="group" aria-label="App background color"></div><button id="faqShortcut" type="button" class="header-faq" data-page="faq" aria-label="Frequently asked questions" aria-current="false"><span aria-hidden="true">?</span> FAQ</button></div><div class="header-actions"><button id="adminPreview" class="outline">Administrator</button><button id="mintControlsShortcut" type="button" class="outline" hidden>Mint controls</button><button id="connect" class="outline">Connect wallet</button><div class="creator-actions"><details id="tipOwnerHeader" class="creator-apps tip-menu"><summary class="outline">Tip the owner</summary><ul aria-label="Choose a tipping method"><li><a class="tip-owner" href="https://cheers.up.railway.app/web/tip?to=namrufretep" target="_blank" rel="noopener noreferrer">CHEERS tipping</a></li><li><button type="button" data-owner-tip="KEY">Send $KEY</button></li><li><button type="button" data-owner-tip="ETH">Send ETH</button></li></ul></details><details id="creatorAppsHeader" class="creator-apps"><summary class="outline">More apps</summary><ul aria-label="More apps by @namrufretep"><li><a href="https://farcaster.xyz/miniapps/eXbFHHd5HjQC/binary-pixels" target="_blank" rel="noopener noreferrer" data-creator-app><strong>Binary Pixels</strong><span>9 × 9 generative pixel art</span></a></li><li><a href="https://farcaster.xyz/miniapps/HHINhvnbb5QQ/all-the-flags-alone" target="_blank" rel="noopener noreferrer" data-creator-app><strong>All The Flags Alone</strong><span>Hand-drawn flags from around the world</span></a></li></ul></details></div></div></header>
@@ -80,6 +81,7 @@ root.innerHTML=`<main><header><div class="header-identity"><div class="brand">�
 </section>
 </main><nav aria-label="Main navigation"><button data-page="atlas" class="active"><b>◎</b>Atlas</button><button data-page="discover"><b>◇</b>Mint</button><button data-page="gallery"><b>▧</b>Gallery</button><button data-page="collection"><b>◈</b>My Islands</button><button data-page="trade"><b>⇄</b>Trade</button><button data-page="keys"><b>⚿</b>Keys</button><button data-page="cheers"><b>🏆</b>Leaderboard</button><button data-page="index"><b>≡</b>Index</button><button data-page="wishlist"><b>♡</b>Wishlist</button></nav>`;
 document.querySelector('#releaseNotice').hidden=release.live;
+if(usdcPreview)document.querySelector('#releaseNotice').textContent='USDC preview · Real Base inventory · Planned prices · No transactions.';
 if(usdcMint){
  document.querySelector('#verifyStakeButton').closest('article').hidden=true;
  const preview=document.querySelector('#discover .mintpreview');if(preview)preview.hidden=true;
@@ -192,7 +194,7 @@ const adminPreview=createAdminPreview({origin:location.origin,verify:async paylo
 }});
 const clearFlexiblePriceReview=mountFlexiblePriceReview($('flexiblePriceReview'));
 const clearFlexibleRewardReview=mountFlexibleRewardReview($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active});
-const clearRewardPolicyEditor=mountRewardPolicyEditor($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress})});
+const clearRewardPolicyEditor=mountRewardPolicyEditor($('flexibleRewardReview'),{config:usdcPreview?null:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress})});
 $('adminPreview').onclick=()=>{if(galleryAccess()){revokeGalleryAuth();adminPreview.exit();return;}if(connectedSource==='farcaster'&&adminPreview.state().eligible){void enterFarcasterAdministrator();return;}openWalletDialog('administrator');};
 async function enterFarcasterAdministrator(){
  if(galleryAuthBusy||connectedSource!=='farcaster'||!adminPreview.state().eligible)return;
@@ -529,14 +531,15 @@ async function verifyConnectedStake(){
 function updateWalletPricing(){
  if(usdcMint){
   const mode=document.querySelector('[data-mode].active')?.dataset.mode||'blind';
-  const showPrice=n=>n===undefined?'Live USDC price unavailable':mintPriceText(n,flexibleReviewConfig.mintAsset);
-  $('modePrice').textContent=showPrice(flexiblePrices?.[mode]);
-  for(const button of document.querySelectorAll('[data-mode]'))button.querySelector('strong').textContent=showPrice(flexiblePrices?.[button.dataset.mode]);
+  const prices=usdcPreview?USDC_INITIAL_PRICES:flexiblePrices;
+  const showPrice=n=>n===undefined?'Live USDC price unavailable':mintPriceText(n,flexibleReviewConfig.mintAsset)+(usdcPreview?' · preview':'');
+  $('modePrice').textContent=showPrice(prices?.[mode]);
+  for(const button of document.querySelectorAll('[data-mode]'))button.querySelector('strong').textContent=showPrice(prices?.[button.dataset.mode]);
   for(const button of document.querySelectorAll('[data-direct-price]'))button.textContent=directBuyLabel();
   $('mintVerifyStake').hidden=true;
-  $('mintDiscountNote').textContent='Pay in USDC on Base. ETH gas and applicable randomness fees are separate.';
+  $('mintDiscountNote').textContent=usdcPreview?'Planned USDC prices. Staking discounts paused. Preview only — payments disabled.':'Pay in USDC on Base. ETH gas and applicable randomness fees are separate.';
   $('paymentnote').textContent='New mints use USDC; previous KEY claims and rewards remain available.';
-  $('mintAvailability').textContent=!flexibleAvailability?'Checking live mint availability.':!flexibleAvailability.open?'Contract mint is closed.':mode!=='direct'&&!flexibleAvailability.randomOpen?'Random mint is closed. Destination may be available.':!flexiblePrices?'USDC payment is not available. No payment will be requested.':'Review exact price and availability in the checkout panel.';
+  $('mintAvailability').textContent=usdcPreview?(flexibleAvailability?'Read-only preview · Live inventory verified. No payments.':'Read-only preview · Checking live inventory.'):!flexibleAvailability?'Checking live mint availability.':!flexibleAvailability.open?'Contract mint is closed.':mode!=='direct'&&!flexibleAvailability.randomOpen?'Random mint is closed. Destination may be available.':!flexiblePrices?'USDC payment is not available. No payment will be requested.':'Review exact price and availability in the checkout panel.';
   return;
  }
  const p=walletPortfolio,valid=p?.complete&&p.staked!==null;
@@ -660,9 +663,9 @@ mountRewardApproval($('rewardApproval'),{config:keyCheckoutConfig,getWallet:()=>
 if(!flexibleReviewConfig)mountRewardCountdown($('rewardCountdown'),{config:keyCheckoutConfig});
 if(flexibleReviewConfig)$('rewardClaim').hidden=true;else mountRewardClaim($('rewardClaim'),{config:keyCheckoutConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),onConnect:()=>openWalletDialog()});
 if(!flexibleReviewConfig)mountKeyCheckout({button:$('mintCheckout'),config:keyCheckoutConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog(),onDraw:id=>{const input=$('recoveryDraw');if(input)input.value=String(id);}});
-mountMintActivation({root:$('mintActivation'),shortcut:$('mintControlsShortcut'),config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress,source:connectedSource}),onOpen:()=>{show('gallery');$('mintActivation').scrollIntoView({block:'start'});},onVerify:()=>openWalletDialog('administrator'),onConfirmed:requestInventoryRefresh});
-mountCreatorMint({root:$('creatorMint'),config:flexibleReviewConfig,editionIds:previewEditions.map(e=>e.id),getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value})});
-mountFlexibleCheckoutReview({container:$('flexibleCheckoutReview'),config:flexibleReviewConfig,getAvailability:()=>flexibleAvailability,getPaymentReady:()=>!usdcMint||!!flexiblePrices,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog()});
+mountMintActivation({root:$('mintActivation'),shortcut:$('mintControlsShortcut'),config:usdcPreview?null:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress,source:connectedSource}),onOpen:()=>{show('gallery');$('mintActivation').scrollIntoView({block:'start'});},onVerify:()=>openWalletDialog('administrator'),onConfirmed:requestInventoryRefresh});
+mountCreatorMint({root:$('creatorMint'),config:usdcPreview?null:flexibleReviewConfig,editionIds:previewEditions.map(e=>e.id),getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value})});
+mountFlexibleCheckoutReview({container:$('flexibleCheckoutReview'),config:usdcPreview?null:flexibleReviewConfig,getAvailability:()=>flexibleAvailability,getPaymentReady:()=>!usdcMint||!!flexiblePrices,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog()});
 mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig,{editionIds:previewEditions.map(e=>e.id),onPrices:assets=>{flexiblePrices=assets.find(a=>a.enabled&&a.label===(usdcMint?'USDC':'$KEY'))?.prices??null;updateWalletPricing();},onRegions:regions=>{
  const select=$('regionChoice'),previous=select.value;select.replaceChildren();
  for(const r of regions){const o=document.createElement('option');o.value=r.label;o.textContent=r.label;select.append(o);}
@@ -690,7 +693,7 @@ mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig,{editionIds:previ
  const mode=document.querySelector('[data-mode].active')?.dataset.mode||'blind',choice=$('destinationChoice').value;
  if(mode==='direct')selectMintMode(mode,choice);else if(mode==='regional')updateRegion();
 }});
-mountFlexibleRecovery({root:$('flexibleRecovery'),rewards:$('flexibleRewards'),countdown:$('rewardCountdown'),config:flexibleReviewConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),onConnect:()=>openWalletDialog(),onCollection:()=>show('collection')});
+mountFlexibleRecovery({root:$('flexibleRecovery'),rewards:$('flexibleRewards'),countdown:$('rewardCountdown'),config:usdcPreview?null:flexibleReviewConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),onConnect:()=>openWalletDialog(),onCollection:()=>show('collection')});
 if(keyCheckoutConfig&&!flexibleReviewConfig){$('mintCheckout').hidden=false;$('mintCheckout').disabled=document.querySelector('[data-mode].active')?.dataset.mode==='direct'&&!$('destinationChoice').value;$('mintCheckout').textContent='Review KEY mint';}
 initFarcaster();
 // Keep the recipient selected in both the web and Farcaster tipping flows.
@@ -801,7 +804,7 @@ function openEdition(id,options={}){
  openIsland(row,id,options);return true;
 }
 
-function directBuyLabel(){if(flexibleReviewConfig?.usdcMint)return flexiblePrices?.direct===undefined?'Buy · Check USDC price':'Buy · '+mintPriceText(flexiblePrices.direct,flexibleReviewConfig.mintAsset);const amount=flexibleReviewConfig?(flexiblePrices?.direct??verifiedMintPreview?.basePrices?.direct):referencePrice('direct');return amount===undefined?'Buy · Check live price':'Buy · '+keyDisplay(amount);}
+function directBuyLabel(){if(flexibleReviewConfig?.usdcPreview)return 'Preview · '+mintPriceText(190000n,flexibleReviewConfig.mintAsset);if(flexibleReviewConfig?.usdcMint)return flexiblePrices?.direct===undefined?'Buy · Check USDC price':'Buy · '+mintPriceText(flexiblePrices.direct,flexibleReviewConfig.mintAsset);const amount=flexibleReviewConfig?(flexiblePrices?.direct??verifiedMintPreview?.basePrices?.direct):referencePrice('direct');return amount===undefined?'Buy · Check live price':'Buy · '+keyDisplay(amount);}
 function acquisitionButtons(state,edition,{compact=false}={}){
  const box=document.createElement('div');box.className='artwork-actions acquisition-actions'+(compact?' compact-acquisition-actions':'');
  if(typeof flexibleReviewConfig!=='undefined'&&flexibleReviewConfig&&hasVerifiedMint(edition)){

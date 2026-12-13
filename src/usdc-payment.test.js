@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {decodeFunctionData} from 'viem';
 import {OWNER_RELEASE_PIN as p,OWNER_DIRECT_EVIDENCE} from './flexible-owner-release.js';
 import {flexibleBrowserConfig,readFlexibleSnapshot} from './flexible-browser-checkout.js';
-import {USDC_ASSET,USDC_INITIAL_PRICES,checkoutAssets,mintPriceText,assertUsdcImplementation} from './usdc-payment.js';
+import {USDC_ASSET,USDC_INITIAL_PRICES,checkoutAssets,mintPriceText,assertUsdcImplementation,usdcReadOnlyPreview} from './usdc-payment.js';
 import {flexibleAbi,encodePriceUpdate} from './flexible-checkout.js';
 import {evaluateRequest,readFlexibleLiveConfig} from '../server/stake-verifier.js';
 const raw={chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,ownerAuthorization:{mode:'owner-operated-v1',stage:'all-modes',externalAudit:false,evidence:OWNER_DIRECT_EVIDENCE}};
@@ -15,6 +15,14 @@ test('USDC is explicitly opted in; old KEY recovery remains enabled and new KEY 
  assert.deepEqual(checkoutAssets(c),[USDC_ASSET]);
  await assert.rejects(readFlexibleSnapshot(null,{config:c,account:'0x0000000000000000000000000000000000000123',selection:{mode:'blind'},paymentToken:p.asset.address}),/legacy-only/);
  assert.equal(flexibleBrowserConfig({...env,VITE_ISLANDS_USDC_MINT_ENABLED:'true',VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED:'false'}),null);
+});
+test('explicit USDC preview restores real inventory access without wallet transactions',()=>{
+ assert.equal(usdcReadOnlyPreview({}),null);
+ assert.equal(usdcReadOnlyPreview({...env,VITE_ISLANDS_USDC_MINT_ENABLED:'true'}),null);
+ const c=usdcReadOnlyPreview({VITE_ISLANDS_USDC_MINT_ENABLED:'true'});
+ assert.equal(c.collection,p.collection);assert.equal(c.assets.length,2);
+ assert.equal(c.authorization,'owner-operated-read-only');assert.equal(c.usdcPreview,true);
+ assert.equal(c.transactions,false);assert.equal(c.checkoutTransactions,false);assert.equal(c.recoveryTransactions,false);assert.equal(c.ownerQuotes,false);
 });
 test('six-decimal owner price configuration is exact',()=>{
  const data=encodePriceUpdate({token:USDC_ASSET.address,enabled:true,discovery:'0.07',expedition:'0.13',destination:'0.19',decimals:6});
