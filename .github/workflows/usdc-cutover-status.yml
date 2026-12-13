@@ -42,5 +42,9 @@ jobs:
           }
           if(serialize(snapshots[0])!==serialize(snapshots[1])||snapshots[0].hash!==b.hash)throw Error('RPC disagreement');
           console.log('CUTOVER_STATUS',serialize(snapshots[0]));
-          if(snapshots[0].paid||snapshots[0].random||snapshots[0].pending!==0n)throw Error('Paid mint still open at finalized snapshot');
+          const s=snapshots[0];
+          if(s.paid||s.random||s.pending!==0n)throw Error('Mint is not safely closed');
+          if(s.verifier.toLowerCase()!==zeroAddress||s.key[0]!==false||s.usdc[0]!==true||s.usdc[1]!==70000n||s.usdc[2]!==130000n||s.usdc[3]!==190000n)throw Error('USDC cutover configuration not yet confirmed');
+          if(s.key[1]!==350000n*10n**18n||s.key[2]!==600000n*10n**18n||s.key[3]!==1000000n*10n**18n)throw Error('Legacy prices changed');
+          console.log('CUTOVER_CONFIGURATION_CONFIRMED');
           JS
