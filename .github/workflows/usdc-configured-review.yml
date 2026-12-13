@@ -1,0 +1,64 @@
+name: USDC configured deployment review
+on:
+  push:
+    branches: [diagnostics/usdc-reopening-review]
+permissions:
+  contents: read
+jobs:
+  configured-fork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - name: Post-cutover pinned fork, no broadcast
+        env:
+          ISLANDS_BASE_FORK_URL: https://base.publicnode.com
+        run: |
+          set -euo pipefail
+          forge test --match-contract USDCConfiguredForkTest -vvv | tee /tmp/configured-fork.log
+          grep -E 'Suite result: ok\. 3 passed; 0 failed; 0 skipped;' /tmp/configured-fork.log
+  deployed-scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - run: python -m pip install slither-analyzer==0.11.6
+      - name: Unfiltered analysis of actual deployed collection and pool dependency scopes
+        run: |
+          mkdir -p security-reports
+          slither . --json security-reports/unfiltered.json --fail-none
+          python - <<'PY'
+          import importlib.util,json,pathlib
+          spec=importlib.util.spec_from_file_location('scope','scripts/scope-reward-slither.py')
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          root=pathlib.Path.cwd()
+          data=json.loads((root/'security-reports/unfiltered.json').read_text())
+          for entry in ['contracts/IslandsFlexibleLaunch.sol','contracts/IslandsFlexibleRewardPool.sol']:
+              r=m.summarize(root,data,entry)
+              print(entry, r['counts'], 'blocking',r['blocking_findings'])
+              for category in ['candidate','unattributed']:
+                  for finding in r['findings'][category]:
+                      if finding.get('impact') not in m.NONBLOCKING:
+                          print(finding['impact'],finding['check'],finding['description'])
+              (root/'security-reports'/ (pathlib.Path(entry).stem+'.json')).write_text(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deployed-scope-report
+          path: security-reports/
