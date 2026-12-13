@@ -1,0 +1,45 @@
+name: USDC cutover read-only status
+on:
+  push:
+    branches: [diagnostics/usdc-cutover-dec13]
+    paths: ['.github/workflows/usdc-cutover-status.yml']
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: |
+          node --input-type=module <<'JS'
+          import {createPublicClient,http,parseAbi,zeroAddress} from 'viem';
+          import {base} from 'viem/chains';
+          import {OWNER_RELEASE_PIN as p} from './src/flexible-owner-release.js';
+          import {assertRecoveryDeployment} from './src/flexible-recovery.js';
+          import {USDC_ASSET,assertUsdcImplementation} from './src/usdc-payment.js';
+          const clients=['https://mainnet.base.org','https://base.publicnode.com'].map(url=>createPublicClient({chain:base,transport:http(url,{timeout:15000,retryCount:1})}));
+          const b=await clients[0].getBlock({blockTag:'finalized'}),blockNumber=b.number;
+          const abi=parseAbi(['function owner() view returns(address)','function payments(address) view returns(bool,uint128,uint128,uint128)','function keyMintEnabled() view returns(bool)','function randomMintEnabled() view returns(bool)','function discountVerifier() view returns(address)','function verifierVersion() view returns(uint256)','function pendingDraws() view returns(uint256)','function nextDraw() view returns(uint256)','function issuedCount() view returns(uint256)','function availableInPool(bytes32) view returns(uint256)','function entropyFee() view returns(uint256)','function setDiscountVerifier(address)','function configurePayment(address,bool,uint128,uint128,uint128)']);
+          const serialize=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v);
+          const snapshots=await Promise.all(clients.map(async c=>{
+            const read=await assertRecoveryDeployment(c,{...p,assets:[p.asset,USDC_ASSET]},blockNumber);
+            await assertUsdcImplementation(c,USDC_ASSET,blockNumber);
+            const cr=(fn,args=[])=>read(p.collection,abi,fn,args);
+            const [owner,paid,random,verifier,version,pending,nextDraw,issued,available,fee,key,usdc]=await Promise.all([
+              cr('owner'),cr('keyMintEnabled'),cr('randomMintEnabled'),cr('discountVerifier'),cr('verifierVersion'),cr('pendingDraws'),cr('nextDraw'),cr('issuedCount'),cr('availableInPool',['0x'+'00'.repeat(32)]),cr('entropyFee'),cr('payments',[p.asset.address]),cr('payments',[USDC_ASSET.address])
+            ]);
+            await c.simulateContract({address:p.collection,abi,functionName:'setDiscountVerifier',account:owner,args:[zeroAddress],blockNumber});
+            await c.simulateContract({address:p.collection,abi,functionName:'configurePayment',account:owner,args:[USDC_ASSET.address,true,70000n,130000n,190000n],blockNumber});
+            return {block:blockNumber,hash:(await c.getBlock({blockNumber})).hash,owner,paid,random,verifier,version,pending,nextDraw,issued,available,fee,key,usdc};
+          }));
+          if(serialize(snapshots[0])!==serialize(snapshots[1])||snapshots[0].hash!==b.hash)throw Error('RPC disagreement');
+          console.log('CUTOVER_STATUS',serialize(snapshots[0]));
+          if(snapshots[0].paid)throw Error('Paid mint still open at finalized snapshot');
+          JS
