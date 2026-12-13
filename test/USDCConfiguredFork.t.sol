@@ -18,7 +18,9 @@ contract USDCConfiguredForkTest is Test {
  IslandsFlexibleRewardPool pool=IslandsFlexibleRewardPool(POOL);
  IERC20 usdc=IERC20(USDC);
  function setUp() public {
-  vm.createSelectFork(vm.envString("ISLANDS_BASE_FORK_URL"),69800641);
+  string memory url=vm.envOr("ISLANDS_BASE_FORK_URL",string(""));
+  if(bytes(url).length==0){vm.skip(true);return;}
+  vm.createSelectFork(url,69800641);
   assertEq(block.chainid,8453);
   assertEq(COLLECTION.codehash,hex"fd899dc024f83edb8a568f9ae85fa9202bf7a5fa8789837d4a7892c715265b45");
   assertEq(POOL.codehash,hex"ca9b18fa660d9f8ac46b39f683ed3a0b7ca92bfa56a9c23f6014fba719795c05");
