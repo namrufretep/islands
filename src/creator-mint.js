@@ -1,13 +1,14 @@
 import {parseAbi,keccak256,stringToHex,zeroAddress,encodeFunctionData,decodeEventLog,formatUnits,decodeFunctionData} from 'viem';
 import {CREATOR_ADDRESS,canonicalTokenId} from './launch-config.js';
 import {OWNER_RELEASE_PIN as pin} from './flexible-owner-release.js';
+import {USDC_ASSET} from './usdc-payment.js';
 import {assertRecoveryDeployment} from './flexible-recovery.js';
 import {assertFlexibleWallet,flexiblePendingKey} from './flexible-transactions.js';
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const hash=h=>typeof h==='string'&&/^0x[0-9a-f]{64}$/i.test(h);
 export const creatorMintAbi=parseAbi(['function owner() view returns(address)','function mintOffers(uint256) view returns(bool,string)','function editions(uint256) view returns(bytes32,bytes32)','function pendingDraws() view returns(uint256)','function reservedEdition(uint256) view returns(bool)','function issue(address,uint256,string)','function ownerOf(uint256) view returns(address)','event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)','event PaidMint(uint256 indexed tokenId,address indexed payer,address indexed recipient,address paymentToken,uint256 price,address payout)']);
 export function creatorMintAllowed(config,account){
- return config?.authorization==='owner-operated-all-modes'&&config.ownerAllModes===true&&same(account,CREATOR_ADDRESS)&&same(config.collection,pin.collection)&&same(config.pool,pin.pool)&&same(config.collectionCodeHash,pin.collectionCodeHash)&&same(config.poolCodeHash,pin.poolCodeHash)&&config.assets?.length===1&&same(config.assets[0].address,pin.asset.address)&&same(config.assets[0].codeHash,pin.asset.codeHash);
+ return config?.authorization==='owner-operated-all-modes'&&config.ownerAllModes===true&&same(account,CREATOR_ADDRESS)&&same(config.collection,pin.collection)&&same(config.pool,pin.pool)&&same(config.collectionCodeHash,pin.collectionCodeHash)&&same(config.poolCodeHash,pin.poolCodeHash)&&(config.assets?.length===1||config.usdcMint===true&&config.assets?.length===2&&same(config.assets[1].address,USDC_ASSET.address)&&same(config.assets[1].codeHash,USDC_ASSET.codeHash)&&config.assets[1].decimals===6&&same(config.mintAsset?.address,USDC_ASSET.address))&&same(config.assets[0].address,pin.asset.address)&&same(config.assets[0].codeHash,pin.asset.codeHash);
 }
 export function creatorMintPlan(config,account,editionId){
  if(!creatorMintAllowed(config,account))throw Error('Creator mint requires the collection owner wallet');

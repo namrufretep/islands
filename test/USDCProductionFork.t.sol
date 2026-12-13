@@ -25,6 +25,18 @@ contract USDCProductionForkTest is FlexibleProductionForkTest {
   vm.prank(OWNER);nft.configurePayment(KEY,false,350000 ether,600000 ether,1000000 ether);
  }
 
+ function testUSDCDiscountVerifierPauseAndRestore() public {
+  enableUSDC();disableKEY();
+  uint256 v=nft.verifierVersion();
+  vm.prank(OWNER);nft.setDiscountVerifier(address(0));
+  assertEq(nft.discountVerifier(),address(0));assertEq(nft.verifierVersion(),v+1);
+  assertEq(nft.priceForStake(USDC,0,0),DISCOVERY);
+  assertEq(nft.priceForStake(USDC,1,0),EXPEDITION);
+  assertEq(nft.priceForStake(USDC,2,0),DESTINATION);
+  vm.prank(OWNER);nft.setDiscountVerifier(SIGNER);
+  assertEq(nft.discountVerifier(),SIGNER);assertEq(nft.verifierVersion(),v+2);
+ }
+
  function testUSDCExactDestinationAndRewards() public {
   enableUSDC();disableKEY();
   uint256 id=nft.poolTokenAt(bytes32(0),0);
@@ -70,6 +82,7 @@ contract USDCProductionForkTest is FlexibleProductionForkTest {
   vm.prank(entropy);nft._entropyCallback(d.sequence,provider,bytes32(uint256(123)));
   uint256 oldToken=nft.allocateRandomMint(old);
   enableUSDC();disableKEY();
+  vm.prank(OWNER);nft.setDiscountVerifier(address(0));
   vm.prank(BUYER);nft.claimRandomMint(old,address(0));
   assertEq(nft.ownerOf(oldToken),BUYER);
   assertEq(pool.liabilities(KEY),52500 ether);

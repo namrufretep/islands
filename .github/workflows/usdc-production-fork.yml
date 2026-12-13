@@ -22,4 +22,4 @@ jobs:
         run: |
           set -euo pipefail
           forge test --match-contract USDCProductionForkTest --match-test testUSDC -vvv | tee /tmp/usdc-fork.log
-          grep -E 'Suite result: ok\. 3 passed; 0 failed; 0 skipped;' /tmp/usdc-fork.log
+          grep -E 'Suite result: ok\. 4 passed; 0 failed; 0 skipped;' /tmp/usdc-fork.log

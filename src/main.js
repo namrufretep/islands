@@ -200,7 +200,7 @@ const adminPreview=createAdminPreview({origin:location.origin,verify:async paylo
  renderGallery();
  if(currentIslandDetail&&!$('islandDetail').hidden){const {record,selectedEdition,options}=currentIslandDetail;openIsland(record,selectedEdition,options)}
 }});
-const clearFlexiblePriceReview=mountFlexiblePriceReview($('flexiblePriceReview'));
+const clearFlexiblePriceReview=mountFlexiblePriceReview($('flexiblePriceReview'),{usdc:usdcMint});
 const clearFlexibleRewardReview=mountFlexibleRewardReview($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active});
 const clearRewardPolicyEditor=mountRewardPolicyEditor($('flexibleRewardReview'),{config:usdcPreview?null:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress})});
 $('adminPreview').onclick=()=>{if(galleryAccess()){revokeGalleryAuth();adminPreview.exit();return;}if(connectedSource==='farcaster'&&adminPreview.state().eligible){void enterFarcasterAdministrator();return;}openWalletDialog('administrator');};
