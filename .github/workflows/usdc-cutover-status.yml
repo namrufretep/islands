@@ -24,7 +24,7 @@ jobs:
           import {OWNER_RELEASE_PIN as p} from './src/flexible-owner-release.js';
           import {assertRecoveryDeployment} from './src/flexible-recovery.js';
           import {USDC_ASSET,assertUsdcImplementation} from './src/usdc-payment.js';
-          const clients=['https://mainnet.base.org','https://base.publicnode.com'].map(url=>createPublicClient({chain:base,transport:http(url,{timeout:15000,retryCount:1})}));
+          const clients=['https://base.publicnode.com','https://base.llamarpc.com'].map(url=>createPublicClient({chain:base,transport:http(url,{timeout:15000,retryCount:1})}));
           const b=await clients[0].getBlock({blockTag:'finalized'}),blockNumber=b.number;
           const abi=parseAbi(['function owner() view returns(address)','function payments(address) view returns(bool,uint128,uint128,uint128)','function keyMintEnabled() view returns(bool)','function randomMintEnabled() view returns(bool)','function discountVerifier() view returns(address)','function verifierVersion() view returns(uint256)','function pendingDraws() view returns(uint256)','function nextDraw() view returns(uint256)','function issuedCount() view returns(uint256)','function availableInPool(bytes32) view returns(uint256)','function entropyFee() view returns(uint256)','function setDiscountVerifier(address)','function configurePayment(address,bool,uint128,uint128,uint128)']);
           const serialize=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v);
@@ -32,9 +32,7 @@ jobs:
             const read=await assertRecoveryDeployment(c,{...p,assets:[p.asset,USDC_ASSET]},blockNumber);
             await assertUsdcImplementation(c,USDC_ASSET,blockNumber);
             const cr=(fn,args=[])=>read(p.collection,abi,fn,args);
-            const [owner,paid,random,verifier,version,pending,nextDraw,issued,available,fee,key,usdc]=await Promise.all([
-              cr('owner'),cr('keyMintEnabled'),cr('randomMintEnabled'),cr('discountVerifier'),cr('verifierVersion'),cr('pendingDraws'),cr('nextDraw'),cr('issuedCount'),cr('availableInPool',['0x'+'00'.repeat(32)]),cr('entropyFee'),cr('payments',[p.asset.address]),cr('payments',[USDC_ASSET.address])
-            ]);
+            const [owner,paid,random,verifier,version,pending,nextDraw,issued,available,fee,key,usdc]=await c.multicall({contracts:[['owner'],['keyMintEnabled'],['randomMintEnabled'],['discountVerifier'],['verifierVersion'],['pendingDraws'],['nextDraw'],['issuedCount'],['availableInPool',['0x'+'00'.repeat(32)]],['entropyFee'],['payments',[p.asset.address]],['payments',[USDC_ASSET.address]]].map(([functionName,args=[]])=>({address:p.collection,abi,functionName,args})),allowFailure:false,blockNumber});
             await c.simulateContract({address:p.collection,abi,functionName:'setDiscountVerifier',account:owner,args:[zeroAddress],blockNumber});
             await c.simulateContract({address:p.collection,abi,functionName:'configurePayment',account:owner,args:[USDC_ASSET.address,true,70000n,130000n,190000n],blockNumber});
             return {block:blockNumber,hash:(await c.getBlock({blockNumber})).hash,owner,paid,random,verifier,version,pending,nextDraw,issued,available,fee,key,usdc};
