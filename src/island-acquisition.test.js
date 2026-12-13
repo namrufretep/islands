@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {islandActions,mintEntryUrl} from './island-acquisition.js';
+import {hasVerifiedMint} from './gallery-inventory.js';
 const origin='https://islands-kappa.vercel.app';
 test('island actions distinguish reservation, primary acquisition, resale and unknown issuance',()=>{
  assert.deepEqual(islandActions({artwork:'Not existing',mint:'Not minted'}),['reserve']);
@@ -24,7 +25,7 @@ test('detail and gallery actions route exact editions without requesting payment
  const document={createElement:tag=>({tag,dataset:{},children:[],append(...items){this.children.push(...items);}})};
  const calls=[];
  const reservationConfig=source.match(/const reservationStart=(\d+),reservationStep=(\d+);/);assert.ok(reservationConfig);
- const makeRender=(config)=>new Function('document','islandActions','openMint','openOffer','directBuyLabel','reservationStart','reservationStep','flexibleReviewConfig',helper+';return acquisitionButtons;')(document,islandActions,(...args)=>calls.push(args),edition=>calls.push(['offer',edition.id]),()=> 'Buy · 1,000,000 $KEY',Number(reservationConfig[1]),Number(reservationConfig[2]),config);
+ const makeRender=(config)=>new Function('document','islandActions','openMint','openOffer','directBuyLabel','reservationStart','reservationStep','flexibleReviewConfig','hasVerifiedMint',helper+';return acquisitionButtons;')(document,islandActions,(...args)=>calls.push(args),edition=>calls.push(['offer',edition.id]),()=> 'Buy · 1,000,000 $KEY',Number(reservationConfig[1]),Number(reservationConfig[2]),config,hasVerifiedMint);
  const render=makeRender(null);
  for(const suffix of ['N','S']){
   const edition={id:'000076-'+suffix};
