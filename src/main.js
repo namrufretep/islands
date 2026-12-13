@@ -84,10 +84,18 @@ document.querySelector('#releaseNotice').hidden=release.live;
 if(usdcPreview)document.querySelector('#releaseNotice').textContent='USDC preview · Real Base inventory · Planned prices · No transactions.';
 if(usdcMint){
  document.querySelector('#verifyStakeButton').closest('article').hidden=true;
+ // Pause the entire BaseFriend holdings UI without deleting its implementation.
+ document.querySelector('nav [data-page="keys"]')?.remove();
+ for(const button of document.querySelectorAll('[data-page="keys"]')){button.hidden=true;button.disabled=true;}
+ for(const id of ['holdings','wallet','load','search','keysRange','verifyStakeButton'])document.getElementById(id).disabled=true;
+ document.querySelector('#trade .empty small').textContent='Planned settlement: USDC on Base · 10% secondary-sale royalty · USDC swap fee to be announced.';
+
  const preview=document.querySelector('#discover .mintpreview');if(preview)preview.hidden=true;
  for(const panel of document.querySelectorAll('#faq .panel')){
   const heading=panel.querySelector('h2')?.textContent;
   if(heading==='How do BaseFriend staking discounts work?')panel.hidden=true;
+  if(heading==='Can I reserve an island or make an offer?')panel.querySelector('p').textContent='Reservations and offers are not open yet. Future in-app payments are planned in USDC on Base. Reservation pricing, bid increments and refund rules will be confirmed before activation. No payment or bid is requested. For a released edition use Destination; for an island without artwork use the free Wishlist.';
+  if(heading==='Can I trade or swap islands? What about OpenSea?')panel.querySelector('p').textContent='In-app trading and swapping are not enabled. USDC on Base is the planned settlement currency for the Island Exchange. Swap fees will be announced before activation. ISLANDS is an ERC-721 collection on Base with a 10% ERC-2981 secondary-sale royalty; external marketplaces may support other payment currencies, and royalty enforcement can vary. The royalty is separate from the primary-sale reward pool.';
   if(heading==='Which mint should I choose?'){
    panel.querySelector('p').textContent='Three ways to collect on Base. Live USDC prices are shown in Mint.';
    for(const dd of panel.querySelectorAll('dd'))dd.textContent=dd.textContent.replace(/^[\d,]+ \$KEY · /,'');
@@ -491,7 +499,7 @@ $('backIndex').onclick=()=>{
 };$('indexSearch').oninput=()=>{indexLimit=100;renderIndex()};$('indexSort').onchange=$('indexStatus').onchange=()=>{indexLimit=100;renderIndex()};renderIndex();
 
 function rotateIsland(angle){angle=((Number(angle)%360)+360)%360;$('rotation').value=angle;$('islandRotation').style.transform=`rotate(${angle}deg)`;$('northArrow').style.transform=`rotate(${angle}deg)`;$('degrees').textContent=angle+'°';$('orientation').textContent=angle===0?'North up':angle===180?'South up':angle+'° clockwise';} $('rotation').oninput=e=>rotateIsland(e.target.value);$('north').onclick=()=>rotateIsland(0);$('south').onclick=()=>rotateIsland(180);$('resetRotation').onclick=()=>rotateIsland(0);
-function show(page){if(page==='collection'){renderMyIslands();}if(page==='cheers')updateLeaderboards();if(page==='index')loadGlobalIslands();if(page!=='islandDetail'&&new URLSearchParams(location.search).has('edition')){const url=new URL(location.href);url.searchParams.delete('edition');url.searchParams.delete('view');history.replaceState(null,'',url);}if(page!=='discover'&&new URLSearchParams(location.search).has('mint')){const url=new URL(location.href);url.searchParams.delete('mint');url.searchParams.delete('destination');history.replaceState(null,'',url);}for(const el of document.querySelectorAll('.page'))el.hidden=el.id!==page;document.dispatchEvent(new Event('islands-page-changed'));for(const el of document.querySelectorAll('nav button')){el.classList.toggle('active',el.dataset.page===(page==='islandDetail'?'index':page));el.setAttribute('aria-current',el.dataset.page===page?'page':'false')}$('faqShortcut').setAttribute('aria-current',page==='faq'?'page':'false');window.scrollTo(0,0);if(page==='atlas')requestAnimationFrame(sizeAtlasViewport)}
+function show(page){if(usdcMint&&page==='keys')page='atlas';if(page==='collection'){renderMyIslands();}if(page==='cheers')updateLeaderboards();if(page==='index')loadGlobalIslands();if(page!=='islandDetail'&&new URLSearchParams(location.search).has('edition')){const url=new URL(location.href);url.searchParams.delete('edition');url.searchParams.delete('view');history.replaceState(null,'',url);}if(page!=='discover'&&new URLSearchParams(location.search).has('mint')){const url=new URL(location.href);url.searchParams.delete('mint');url.searchParams.delete('destination');history.replaceState(null,'',url);}for(const el of document.querySelectorAll('.page'))el.hidden=el.id!==page;document.dispatchEvent(new Event('islands-page-changed'));for(const el of document.querySelectorAll('nav button')){el.classList.toggle('active',el.dataset.page===(page==='islandDetail'?'index':page));el.setAttribute('aria-current',el.dataset.page===page?'page':'false')}$('faqShortcut').setAttribute('aria-current',page==='faq'?'page':'false');window.scrollTo(0,0);if(page==='atlas')requestAnimationFrame(sizeAtlasViewport)}
 document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>show(el.dataset.page));
 document.querySelectorAll('[data-match-link]').forEach(el=>el.onclick=()=>{show('discover');$('islandMatch').scrollIntoView({block:'start'});});
 let walletPortfolio=null,connectedAddress='';
@@ -592,7 +600,7 @@ function setConnectedWallet(provider,accounts,source,reason='connect'){
   const disconnected=()=>{if(binding!==walletBinding)return;setConnectedWallet(null,[],null,'provider-disconnect');};
   provider.on?.('accountsChanged',update);provider.on?.('disconnect',disconnected);
   detachWalletUI=()=>{provider.removeListener?.('accountsChanged',update);provider.removeListener?.('disconnect',disconnected)};
-  void keyPortfolio.load(next);
+  if(!usdcMint)void keyPortfolio.load(next);
   if(flexibleReviewConfig?.ownerQuotes)void verifyConnectedStake();
  }
 }
@@ -637,9 +645,9 @@ const keyPortfolio=createKeyPortfolio($('positions'),{onPortfolio:p=>{walletPort
  const response=await fetch('/api/wallet?'+query);if(!response.ok)throw Error('Holdings unavailable');
  const payload=await response.json();return payload.data;
 }});
-$('holdings').onclick=()=>keyPortfolio.load($('wallet').value.trim());
+$('holdings').onclick=()=>{if(!usdcMint)return keyPortfolio.load($('wallet').value.trim());};
 $('wallet').oninput=()=>keyPortfolio.clear();
-$('load').onclick=()=>read($('load'),$('results'),'/api/markets?q='+encodeURIComponent($('search').value),renderCreatorMarkets);
+$('load').onclick=()=>{if(!usdcMint)return read($('load'),$('results'),'/api/markets?q='+encodeURIComponent($('search').value),renderCreatorMarkets);};
 let keyQuote=null;function displayUsd(){const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:4});$('usdquote').textContent=keyQuote===null?'KEY market quote unavailable':'≈ '+fmt(Number(referencePrice('regional')/10n**18n)*keyQuote)+' USD equivalent · KEY reference price';$('discountusd').textContent=keyQuote===null?'USD estimate unavailable':Object.keys(mintModeLabels).map(mode=>mintModeLabels[mode]+': ≈ '+fmt(Number(modeKeyAmount(mode,Number($('keysRange').value)))*keyQuote)).join(' · ')+' · simulated USD equivalents';} $('keysRange').addEventListener('input',displayUsd);async function refreshQuote(){try{const r=await fetch('/api/key-price');if(!r.ok)throw Error();const q=await r.json();if(q.token!=='0xb0ca1e094a1779018b194ac6151ece8d6f05db07'||!Number.isFinite(Number(q.priceUsd))||Number(q.priceUsd)<=0)throw Error();keyQuote=Number(q.priceUsd);}catch{keyQuote=null}displayUsd()}if(!usdcMint){refreshQuote();setInterval(refreshQuote,60000);}
 
 async function initFarcaster(){
@@ -821,8 +829,8 @@ function acquisitionButtons(state,edition,{compact=false}={}){
   if(action==='luck'){button.textContent='Try your luck →';button.onclick=()=>openMint('blind');}
   if(action==='offer'){button.textContent='Make an offer';button.onclick=()=>openOffer(edition);}
   if(action==='reserve'){
-   button.textContent='Reserve · '+reservationStart.toLocaleString('en-US')+' $KEY';button.disabled=true;
-   const note=document.createElement('small');note.textContent='Reservations have not opened yet. Outbid step: '+reservationStep.toLocaleString('en-US')+' $KEY.';box.append(note);
+   button.textContent=flexibleReviewConfig?.usdcMint?'Reserve · Coming soon':'Reserve · '+reservationStart.toLocaleString('en-US')+' $KEY';button.disabled=true;
+   const note=document.createElement('small');note.textContent=flexibleReviewConfig?.usdcMint?'Reservations have not opened yet. USDC prices and bid increments to be announced.':'Reservations have not opened yet. Outbid step: '+reservationStep.toLocaleString('en-US')+' $KEY.';box.append(note);
   }
   box.append(button);
  }
@@ -834,7 +842,7 @@ function openOffer(edition){
  panel.replaceChildren();
  const title=document.createElement('h2');title.textContent='Make an offer';
  const selected=document.createElement('p');selected.textContent=edition.name+' · '+edition.orientation+' · #'+edition.id;
- const note=document.createElement('p');note.textContent='Offers are not open yet. No offer has been submitted and no payment will be requested.';
+ const note=document.createElement('p');note.textContent=(usdcMint?'Future offers are planned in USDC on Base. ':'')+'Offers are not open yet. No offer has been submitted and no payment will be requested.';
  const back=document.createElement('button');back.className='outline';back.textContent='← Back to island';back.onclick=()=>openEdition(edition.id,{fromIndex:true});
  panel.append(title,selected,note,back);show('trade');panel.scrollIntoView({block:'start'});
 }
