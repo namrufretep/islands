@@ -1,6 +1,7 @@
 import {default as walletNameHandler} from '../server/wallet-name.js';
 export default async function handler(req,res){
 if(req.query?.action==='name')return walletNameHandler(req,res);
+if(process.env.VITE_ISLANDS_USDC_MINT_ENABLED==='true'||process.env.ISLANDS_KEY_HOLDINGS_PAUSED==='true'){res.setHeader('Cache-Control','private, no-store');return res.status(503).json({error:'BaseFriend holdings temporarily paused'});}
 if(req.method!=='GET')return res.status(405).end();
 const wallet=req.query.wallet;if(typeof wallet!=='string'||!/^0x[a-fA-F0-9]{40}$/.test(wallet))return res.status(400).json({error:'Invalid wallet'});
 const q=new URLSearchParams({wallet});if(typeof req.query.cursor==='string')q.set('cursor',req.query.cursor.slice(0,2048));

@@ -3,6 +3,7 @@ import {CREATOR_ADDRESS,KEY_ADDRESS} from './launch-config.js';
 import {flexibleAbi,FLEXIBLE_MODES,flexibleTypedData,flexibleDiscountPrice,encodeFlexibleMint} from './flexible-checkout.js';
 import {allowanceAction} from './key-checkout.js';
 import {ownerReadOnlyConfig,ownerDirectConfig,ownerAllModesConfig} from './flexible-owner-release.js';
+import {usdcOwnerConfig,checkoutAssets,assertUsdcImplementation} from './usdc-payment.js';
 
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const addr=v=>typeof v==='string'&&isAddress(v)&&!same(v,zeroAddress);
@@ -18,6 +19,7 @@ export function flexibleBrowserConfig(env={}){
    if(env.VITE_ISLANDS_FLEXIBLE_SECURITY_APPROVED!=='false'||env.VITE_ISLANDS_FLEXIBLE_RECOVERY_APPROVED!=='false'||env.VITE_ISLANDS_KEY_CHECKOUT_ENABLED!=='false')return null;
    if(c.ownerAuthorization.stage==='all-modes'){
     const owner=env.VITE_ISLANDS_FLEXIBLE_TRANSACTIONS_ENABLED==='true'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_DIRECT_ENABLED==='false'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED==='true'&&env.VITE_ISLANDS_FLEXIBLE_OWNER_RECOVERY_ENABLED==='true'?ownerAllModesConfig(c):null;
+    if(env.VITE_ISLANDS_USDC_MINT_ENABLED==='true')return usdcOwnerConfig(owner);
     return owner?{...owner,ownerQuotes:env.VITE_ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED==='true'}:null;
    }
    if(env.VITE_ISLANDS_FLEXIBLE_OWNER_ALL_MODES_ENABLED==='true'||env.VITE_ISLANDS_FLEXIBLE_OWNER_RECOVERY_ENABLED==='true'||env.VITE_ISLANDS_FLEXIBLE_OWNER_QUOTES_ENABLED==='true')return null;
@@ -37,7 +39,7 @@ export async function readFlexibleSnapshot(client,{config,account,selection,paym
  if(same(account,CREATOR_ADDRESS))throw Error('The creator payout wallet cannot buy its own islands. Connect a different wallet to purchase.');
  if(same(account,config.collection)||same(account,config.pool)||!Object.hasOwn(FLEXIBLE_MODES,selection.mode))throw Error('Invalid purchase selection');
  if(config.ownerDirectOnly&&selection.mode!=='direct')throw Error('Only Destination direct mint is enabled in the initial release');
- const asset=config.assets.find(a=>same(a.address,paymentToken));if(!asset)throw Error('Unknown payment asset');
+ const asset=checkoutAssets(config).find(a=>same(a.address,paymentToken));if(!asset)throw Error('Unknown or legacy-only payment asset');
  if(await client.getChainId()!==8453)throw Error('Wrong chain');
  const block=await client.getBlock();if(typeof block.number!=='bigint'||!hash(block.hash))throw Error('Invalid Base block');
  const blockNumber=block.number,read=(address,abi,functionName,args=[])=>client.readContract({address,abi,functionName,args,blockNumber});
@@ -45,6 +47,7 @@ export async function readFlexibleSnapshot(client,{config,account,selection,paym
  for(const [address,expected] of [[config.collection,config.collectionCodeHash],[config.pool,config.poolCodeHash],[asset.address,asset.codeHash]]){
   const code=await client.getBytecode({address,blockNumber});if(!code||code==='0x'||!same(keccak256(code),expected))throw Error('Contract identity changed');
  }
+ if(config.usdcMint)await assertUsdcImplementation(client,asset,blockNumber);
  const [owner,creator,key,pool,enabled,pc,po,share,decimals,payment,verifier,version,nonce,balance,allowance,basePrice]=await Promise.all([
  cr('owner'),cr('CREATOR'),cr('KEY'),cr('rewardPool'),cr('keyMintEnabled'),pr('collection'),pr('creator'),pr('contribution',[100n]),tr('decimals'),cr('payments',[asset.address]),cr('discountVerifier'),cr('verifierVersion'),cr('quoteNonces',[account]),tr('balanceOf',[account]),tr('allowance',[account,config.collection]),cr('priceForStake',[asset.address,FLEXIBLE_MODES[selection.mode],0n])]);
  if(!same(owner,CREATOR_ADDRESS)||!same(creator,CREATOR_ADDRESS)||!same(key,KEY_ADDRESS)||!same(pool,config.pool)||!same(pc,config.collection)||!same(po,CREATOR_ADDRESS)||(typeof share!=='bigint'||share<0n||share>100n)||decimals!==asset.decimals||payment[0]!==true||basePrice!==payment[FLEXIBLE_MODES[selection.mode]+1]||basePrice<100n||basePrice>=2n**128n)throw Error('Payment or reward configuration mismatch');

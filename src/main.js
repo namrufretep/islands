@@ -9,6 +9,7 @@ import {createWalletNames} from './wallet-names.js';
 import {createAdminPreview,administratorWallet} from './admin-preview.js';
 import {mountFlexiblePriceReview} from './flexible-price-review.js';
 import {flexibleBrowserConfig} from './flexible-browser-checkout.js';
+import {mintPriceText,usdcReadOnlyPreview,USDC_INITIAL_PRICES} from './usdc-payment.js';
 import {mountFlexibleCheckoutReview} from './flexible-checkout-view.js';
 import {mountCreatorMint} from './creator-mint-view.js';
 import {mountMintActivation} from './mint-activation-view.js';
@@ -46,8 +47,10 @@ let miniApp=false;
 const nativeMatchTest=new URLSearchParams(location.search).get('find')==='1';
 const release=releaseMode(nativeMatchTest?{}:import.meta.env);
 const keyCheckoutConfig=release.live?checkoutConfig(import.meta.env):null;
-const flexibleReviewConfig=release.live?flexibleBrowserConfig(import.meta.env):null;
-const collectionReleased=Boolean((flexibleReviewConfig&&flexibleReviewConfig.authorization!=='owner-operated-read-only')||keyCheckoutConfig);
+const flexibleReviewConfig=release.live?flexibleBrowserConfig(import.meta.env):nativeMatchTest?null:usdcReadOnlyPreview(import.meta.env);
+const usdcMint=flexibleReviewConfig?.usdcMint===true;
+const usdcPreview=flexibleReviewConfig?.usdcPreview===true;
+const collectionReleased=Boolean((flexibleReviewConfig&&(flexibleReviewConfig.authorization!=='owner-operated-read-only'||usdcPreview))||keyCheckoutConfig);
 let flexibleAvailability=null,flexiblePrices=null,verifiedMintPreview=null,previewSequence=0;
 const root=document.querySelector('#app');
 root.innerHTML=`<main><header><div class="header-identity"><div class="brand">◈ ISLANDS<small>COLLECT THE WORLD · V0.31</small></div><div id="atlasThemePicker" class="atlas-theme-picker" role="group" aria-label="App background color"></div><button id="faqShortcut" type="button" class="header-faq" data-page="faq" aria-label="Frequently asked questions" aria-current="false"><span aria-hidden="true">?</span> FAQ</button></div><div class="header-actions"><button id="adminPreview" class="outline">Administrator</button><button id="mintControlsShortcut" type="button" class="outline" hidden>Mint controls</button><button id="connect" class="outline">Connect wallet</button><div class="creator-actions"><details id="tipOwnerHeader" class="creator-apps tip-menu"><summary class="outline">Tip the owner</summary><ul aria-label="Choose a tipping method"><li><a class="tip-owner" href="https://cheers.up.railway.app/web/tip?to=namrufretep" target="_blank" rel="noopener noreferrer">CHEERS tipping</a></li><li><button type="button" data-owner-tip="KEY">Send $KEY</button></li><li><button type="button" data-owner-tip="ETH">Send ETH</button></li></ul></details><details id="creatorAppsHeader" class="creator-apps"><summary class="outline">More apps</summary><ul aria-label="More apps by @namrufretep"><li><a href="https://farcaster.xyz/miniapps/eXbFHHd5HjQC/binary-pixels" target="_blank" rel="noopener noreferrer" data-creator-app><strong>Binary Pixels</strong><span>9 × 9 generative pixel art</span></a></li><li><a href="https://farcaster.xyz/miniapps/HHINhvnbb5QQ/all-the-flags-alone" target="_blank" rel="noopener noreferrer" data-creator-app><strong>All The Flags Alone</strong><span>Hand-drawn flags from around the world</span></a></li></ul></details></div></div></header>
@@ -78,6 +81,31 @@ root.innerHTML=`<main><header><div class="header-identity"><div class="brand">�
 </section>
 </main><nav aria-label="Main navigation"><button data-page="atlas" class="active"><b>◎</b>Atlas</button><button data-page="discover"><b>◇</b>Mint</button><button data-page="gallery"><b>▧</b>Gallery</button><button data-page="collection"><b>◈</b>My Islands</button><button data-page="trade"><b>⇄</b>Trade</button><button data-page="keys"><b>⚿</b>Keys</button><button data-page="cheers"><b>🏆</b>Leaderboard</button><button data-page="index"><b>≡</b>Index</button><button data-page="wishlist"><b>♡</b>Wishlist</button></nav>`;
 document.querySelector('#releaseNotice').hidden=release.live;
+if(usdcPreview)document.querySelector('#releaseNotice').textContent='USDC preview · Real Base inventory · Planned prices · No transactions.';
+if(usdcMint){
+ document.querySelector('#verifyStakeButton').closest('article').hidden=true;
+ // Pause the entire BaseFriend holdings UI without deleting its implementation.
+ document.querySelector('nav [data-page="keys"]')?.remove();
+ for(const button of document.querySelectorAll('[data-page="keys"]')){button.hidden=true;button.disabled=true;}
+ for(const id of ['holdings','wallet','load','search','keysRange','verifyStakeButton'])document.getElementById(id).disabled=true;
+ document.querySelector('#trade .empty small').textContent='Planned settlement: USDC on Base · 10% secondary-sale royalty · USDC swap fee to be announced.';
+
+ const preview=document.querySelector('#discover .mintpreview');if(preview)preview.hidden=true;
+ for(const panel of document.querySelectorAll('#faq .panel')){
+  const heading=panel.querySelector('h2')?.textContent;
+  if(heading==='How do BaseFriend staking discounts work?')panel.hidden=true;
+  if(heading==='Can I reserve an island or make an offer?')panel.querySelector('p').textContent='Reservations and offers are not open yet. Future in-app payments are planned in USDC on Base. Reservation pricing, bid increments and refund rules will be confirmed before activation. No payment or bid is requested. For a released edition use Destination; for an island without artwork use the free Wishlist.';
+  if(heading==='Can I trade or swap islands? What about OpenSea?')panel.querySelector('p').textContent='In-app trading and swapping are not enabled. USDC on Base is the planned settlement currency for the Island Exchange. Swap fees will be announced before activation. ISLANDS is an ERC-721 collection on Base with a 10% ERC-2981 secondary-sale royalty; external marketplaces may support other payment currencies, and royalty enforcement can vary. The royalty is separate from the primary-sale reward pool.';
+  if(heading==='Which mint should I choose?'){
+   panel.querySelector('p').textContent='Three ways to collect on Base. Live USDC prices are shown in Mint.';
+   for(const dd of panel.querySelectorAll('dd'))dd.textContent=dd.textContent.replace(/^[\d,]+ \$KEY · /,'');
+  }
+  if(heading==='Can I pay with $KEY or $CHEERS?'){
+   panel.querySelector('h2').textContent='How do I pay?';
+   panel.querySelector('p').textContent='New mints use USDC on Base. Network gas and applicable randomness fees are paid in ETH. Existing KEY claims and rewards remain available. BaseFriend staking discounts do not apply to USDC mints. Optional owner tips are separate from collecting.';
+  }
+ }
+}
 if(!release.ownerTips){
  for(const menu of document.querySelectorAll('.tip-menu')){
   const li=document.createElement('li');li.textContent='Tips are not open yet.';
@@ -172,9 +200,9 @@ const adminPreview=createAdminPreview({origin:location.origin,verify:async paylo
  renderGallery();
  if(currentIslandDetail&&!$('islandDetail').hidden){const {record,selectedEdition,options}=currentIslandDetail;openIsland(record,selectedEdition,options)}
 }});
-const clearFlexiblePriceReview=mountFlexiblePriceReview($('flexiblePriceReview'));
+const clearFlexiblePriceReview=mountFlexiblePriceReview($('flexiblePriceReview'),{usdc:usdcMint});
 const clearFlexibleRewardReview=mountFlexibleRewardReview($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active});
-const clearRewardPolicyEditor=mountRewardPolicyEditor($('flexibleRewardReview'),{config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress})});
+const clearRewardPolicyEditor=mountRewardPolicyEditor($('flexibleRewardReview'),{config:usdcPreview?null:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress})});
 $('adminPreview').onclick=()=>{if(galleryAccess()){revokeGalleryAuth();adminPreview.exit();return;}if(connectedSource==='farcaster'&&adminPreview.state().eligible){void enterFarcasterAdministrator();return;}openWalletDialog('administrator');};
 async function enterFarcasterAdministrator(){
  if(galleryAuthBusy||connectedSource!=='farcaster'||!adminPreview.state().eligible)return;
@@ -471,7 +499,7 @@ $('backIndex').onclick=()=>{
 };$('indexSearch').oninput=()=>{indexLimit=100;renderIndex()};$('indexSort').onchange=$('indexStatus').onchange=()=>{indexLimit=100;renderIndex()};renderIndex();
 
 function rotateIsland(angle){angle=((Number(angle)%360)+360)%360;$('rotation').value=angle;$('islandRotation').style.transform=`rotate(${angle}deg)`;$('northArrow').style.transform=`rotate(${angle}deg)`;$('degrees').textContent=angle+'°';$('orientation').textContent=angle===0?'North up':angle===180?'South up':angle+'° clockwise';} $('rotation').oninput=e=>rotateIsland(e.target.value);$('north').onclick=()=>rotateIsland(0);$('south').onclick=()=>rotateIsland(180);$('resetRotation').onclick=()=>rotateIsland(0);
-function show(page){if(page==='collection'){renderMyIslands();}if(page==='cheers')updateLeaderboards();if(page==='index')loadGlobalIslands();if(page!=='islandDetail'&&new URLSearchParams(location.search).has('edition')){const url=new URL(location.href);url.searchParams.delete('edition');url.searchParams.delete('view');history.replaceState(null,'',url);}if(page!=='discover'&&new URLSearchParams(location.search).has('mint')){const url=new URL(location.href);url.searchParams.delete('mint');url.searchParams.delete('destination');history.replaceState(null,'',url);}for(const el of document.querySelectorAll('.page'))el.hidden=el.id!==page;document.dispatchEvent(new Event('islands-page-changed'));for(const el of document.querySelectorAll('nav button')){el.classList.toggle('active',el.dataset.page===(page==='islandDetail'?'index':page));el.setAttribute('aria-current',el.dataset.page===page?'page':'false')}$('faqShortcut').setAttribute('aria-current',page==='faq'?'page':'false');window.scrollTo(0,0);if(page==='atlas')requestAnimationFrame(sizeAtlasViewport)}
+function show(page){if(usdcMint&&page==='keys')page='atlas';if(page==='collection'){renderMyIslands();}if(page==='cheers')updateLeaderboards();if(page==='index')loadGlobalIslands();if(page!=='islandDetail'&&new URLSearchParams(location.search).has('edition')){const url=new URL(location.href);url.searchParams.delete('edition');url.searchParams.delete('view');history.replaceState(null,'',url);}if(page!=='discover'&&new URLSearchParams(location.search).has('mint')){const url=new URL(location.href);url.searchParams.delete('mint');url.searchParams.delete('destination');history.replaceState(null,'',url);}for(const el of document.querySelectorAll('.page'))el.hidden=el.id!==page;document.dispatchEvent(new Event('islands-page-changed'));for(const el of document.querySelectorAll('nav button')){el.classList.toggle('active',el.dataset.page===(page==='islandDetail'?'index':page));el.setAttribute('aria-current',el.dataset.page===page?'page':'false')}$('faqShortcut').setAttribute('aria-current',page==='faq'?'page':'false');window.scrollTo(0,0);if(page==='atlas')requestAnimationFrame(sizeAtlasViewport)}
 document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>show(el.dataset.page));
 document.querySelectorAll('[data-match-link]').forEach(el=>el.onclick=()=>{show('discover');$('islandMatch').scrollIntoView({block:'start'});});
 let walletPortfolio=null,connectedAddress='';
@@ -484,6 +512,7 @@ function render(){const k=Number($('keysRange').value);$('price').textContent=k+
 async function verifyConnectedStake(){
  const account=connectedAddress,provider=connectedProvider,ticket=++previewSequence;
  const result=$('verifiedStakeResult'),button=$('verifyStakeButton');
+ if(usdcMint){result.textContent='Staking discounts are temporarily paused.';return;}
  if(!account||!provider){result.textContent='Connect your wallet first.';return;}
  verifiedMintPreview=null;button.disabled=true;result.textContent='Verifying on Base…';updateWalletPricing();
  try{
@@ -508,6 +537,19 @@ async function verifyConnectedStake(){
  finally{if(ticket===previewSequence){button.disabled=false;updateWalletPricing();}}
 }
 function updateWalletPricing(){
+ if(usdcMint){
+  const mode=document.querySelector('[data-mode].active')?.dataset.mode||'blind';
+  const prices=usdcPreview?USDC_INITIAL_PRICES:flexiblePrices;
+  const showPrice=n=>n===undefined?'Live USDC price unavailable':mintPriceText(n,flexibleReviewConfig.mintAsset)+(usdcPreview?' · preview':'');
+  $('modePrice').textContent=showPrice(prices?.[mode]);
+  for(const button of document.querySelectorAll('[data-mode]'))button.querySelector('strong').textContent=showPrice(prices?.[button.dataset.mode]);
+  for(const button of document.querySelectorAll('[data-direct-price]'))button.textContent=directBuyLabel();
+  $('mintVerifyStake').hidden=true;
+  $('mintDiscountNote').textContent=usdcPreview?'Planned USDC prices. Staking discounts paused. Preview only — payments disabled.':'Pay in USDC on Base. ETH gas and applicable randomness fees are separate.';
+  $('paymentnote').textContent='New mints use USDC; previous KEY claims and rewards remain available.';
+  $('mintAvailability').textContent=usdcPreview?(flexibleAvailability?'Read-only preview · Live inventory verified. No payments.':'Read-only preview · Checking live inventory.'):!flexibleAvailability?'Checking live mint availability.':!flexibleAvailability.open?'Contract mint is closed.':mode!=='direct'&&!flexibleAvailability.randomOpen?'Random mint is closed. Destination may be available.':!flexiblePrices?'USDC payment is not available. No payment will be requested.':'Review exact price and availability in the checkout panel.';
+  return;
+ }
  const p=walletPortfolio,valid=p?.complete&&p.staked!==null;
  const linked=valid&&connectedAddress&&p.wallet.toLowerCase()===connectedAddress.toLowerCase();
  const mode=document.querySelector('[data-mode].active')?.dataset.mode||'blind';
@@ -558,7 +600,7 @@ function setConnectedWallet(provider,accounts,source,reason='connect'){
   const disconnected=()=>{if(binding!==walletBinding)return;setConnectedWallet(null,[],null,'provider-disconnect');};
   provider.on?.('accountsChanged',update);provider.on?.('disconnect',disconnected);
   detachWalletUI=()=>{provider.removeListener?.('accountsChanged',update);provider.removeListener?.('disconnect',disconnected)};
-  void keyPortfolio.load(next);
+  if(!usdcMint)void keyPortfolio.load(next);
   if(flexibleReviewConfig?.ownerQuotes)void verifyConnectedStake();
  }
 }
@@ -603,10 +645,10 @@ const keyPortfolio=createKeyPortfolio($('positions'),{onPortfolio:p=>{walletPort
  const response=await fetch('/api/wallet?'+query);if(!response.ok)throw Error('Holdings unavailable');
  const payload=await response.json();return payload.data;
 }});
-$('holdings').onclick=()=>keyPortfolio.load($('wallet').value.trim());
+$('holdings').onclick=()=>{if(!usdcMint)return keyPortfolio.load($('wallet').value.trim());};
 $('wallet').oninput=()=>keyPortfolio.clear();
-$('load').onclick=()=>read($('load'),$('results'),'/api/markets?q='+encodeURIComponent($('search').value),renderCreatorMarkets);
-let keyQuote=null;function displayUsd(){const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:4});$('usdquote').textContent=keyQuote===null?'KEY market quote unavailable':'≈ '+fmt(Number(referencePrice('regional')/10n**18n)*keyQuote)+' USD equivalent · KEY reference price';$('discountusd').textContent=keyQuote===null?'USD estimate unavailable':Object.keys(mintModeLabels).map(mode=>mintModeLabels[mode]+': ≈ '+fmt(Number(modeKeyAmount(mode,Number($('keysRange').value)))*keyQuote)).join(' · ')+' · simulated USD equivalents';} $('keysRange').addEventListener('input',displayUsd);async function refreshQuote(){try{const r=await fetch('/api/key-price');if(!r.ok)throw Error();const q=await r.json();if(q.token!=='0xb0ca1e094a1779018b194ac6151ece8d6f05db07'||!Number.isFinite(Number(q.priceUsd))||Number(q.priceUsd)<=0)throw Error();keyQuote=Number(q.priceUsd);}catch{keyQuote=null}displayUsd()}refreshQuote();setInterval(refreshQuote,60000);
+$('load').onclick=()=>{if(!usdcMint)return read($('load'),$('results'),'/api/markets?q='+encodeURIComponent($('search').value),renderCreatorMarkets);};
+let keyQuote=null;function displayUsd(){const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:4});$('usdquote').textContent=keyQuote===null?'KEY market quote unavailable':'≈ '+fmt(Number(referencePrice('regional')/10n**18n)*keyQuote)+' USD equivalent · KEY reference price';$('discountusd').textContent=keyQuote===null?'USD estimate unavailable':Object.keys(mintModeLabels).map(mode=>mintModeLabels[mode]+': ≈ '+fmt(Number(modeKeyAmount(mode,Number($('keysRange').value)))*keyQuote)).join(' · ')+' · simulated USD equivalents';} $('keysRange').addEventListener('input',displayUsd);async function refreshQuote(){try{const r=await fetch('/api/key-price');if(!r.ok)throw Error();const q=await r.json();if(q.token!=='0xb0ca1e094a1779018b194ac6151ece8d6f05db07'||!Number.isFinite(Number(q.priceUsd))||Number(q.priceUsd)<=0)throw Error();keyQuote=Number(q.priceUsd);}catch{keyQuote=null}displayUsd()}if(!usdcMint){refreshQuote();setInterval(refreshQuote,60000);}
 
 async function initFarcaster(){
  const initialAttempt=walletAttempt;
@@ -629,10 +671,10 @@ mountRewardApproval($('rewardApproval'),{config:keyCheckoutConfig,getWallet:()=>
 if(!flexibleReviewConfig)mountRewardCountdown($('rewardCountdown'),{config:keyCheckoutConfig});
 if(flexibleReviewConfig)$('rewardClaim').hidden=true;else mountRewardClaim($('rewardClaim'),{config:keyCheckoutConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),onConnect:()=>openWalletDialog()});
 if(!flexibleReviewConfig)mountKeyCheckout({button:$('mintCheckout'),config:keyCheckoutConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog(),onDraw:id=>{const input=$('recoveryDraw');if(input)input.value=String(id);}});
-mountMintActivation({root:$('mintActivation'),shortcut:$('mintControlsShortcut'),config:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress,source:connectedSource}),onOpen:()=>{show('gallery');$('mintActivation').scrollIntoView({block:'start'});},onVerify:()=>openWalletDialog('administrator'),onConfirmed:requestInventoryRefresh});
-mountCreatorMint({root:$('creatorMint'),config:flexibleReviewConfig,editionIds:previewEditions.map(e=>e.id),getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value})});
-mountFlexibleCheckoutReview({container:$('flexibleCheckoutReview'),config:flexibleReviewConfig,getAvailability:()=>flexibleAvailability,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog()});
-mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig,{editionIds:previewEditions.map(e=>e.id),onPrices:assets=>{flexiblePrices=assets.find(a=>a.enabled&&a.label==='$KEY')?.prices??null;updateWalletPricing();},onRegions:regions=>{
+mountMintActivation({root:$('mintActivation'),shortcut:$('mintControlsShortcut'),config:usdcPreview?null:flexibleReviewConfig,getAdmin:()=>adminPreview.state().active,getWallet:()=>({provider:connectedProvider,address:connectedAddress,source:connectedSource}),onOpen:()=>{show('gallery');$('mintActivation').scrollIntoView({block:'start'});},onVerify:()=>openWalletDialog('administrator'),onConfirmed:requestInventoryRefresh});
+mountCreatorMint({root:$('creatorMint'),config:usdcPreview?null:flexibleReviewConfig,editionIds:previewEditions.map(e=>e.id),getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value})});
+mountFlexibleCheckoutReview({container:$('flexibleCheckoutReview'),config:usdcPreview?null:flexibleReviewConfig,getAvailability:()=>flexibleAvailability,getPaymentReady:()=>!usdcMint||!!flexiblePrices,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),getSelection:()=>({mode:document.querySelector('[data-mode].active')?.dataset.mode||'blind',editionId:$('destinationChoice').value,regionLabel:$('regionChoice').value}),onConnect:()=>openWalletDialog()});
+mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig,{editionIds:previewEditions.map(e=>e.id),onPrices:assets=>{flexiblePrices=assets.find(a=>a.enabled&&a.label===(usdcMint?'USDC':'$KEY'))?.prices??null;updateWalletPricing();},onRegions:regions=>{
  const select=$('regionChoice'),previous=select.value;select.replaceChildren();
  for(const r of regions){const o=document.createElement('option');o.value=r.label;o.textContent=r.label;select.append(o);}
  if(regions.some(r=>r.label===previous))select.value=previous;
@@ -659,7 +701,7 @@ mountFlexibleCatalog($('flexibleCatalog'),flexibleReviewConfig,{editionIds:previ
  const mode=document.querySelector('[data-mode].active')?.dataset.mode||'blind',choice=$('destinationChoice').value;
  if(mode==='direct')selectMintMode(mode,choice);else if(mode==='regional')updateRegion();
 }});
-mountFlexibleRecovery({root:$('flexibleRecovery'),rewards:$('flexibleRewards'),countdown:$('rewardCountdown'),config:flexibleReviewConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),onConnect:()=>openWalletDialog(),onCollection:()=>show('collection')});
+mountFlexibleRecovery({root:$('flexibleRecovery'),rewards:$('flexibleRewards'),countdown:$('rewardCountdown'),config:usdcPreview?null:flexibleReviewConfig,getWallet:()=>({provider:connectedProvider,address:connectedAddress}),onConnect:()=>openWalletDialog(),onCollection:()=>show('collection')});
 if(keyCheckoutConfig&&!flexibleReviewConfig){$('mintCheckout').hidden=false;$('mintCheckout').disabled=document.querySelector('[data-mode].active')?.dataset.mode==='direct'&&!$('destinationChoice').value;$('mintCheckout').textContent='Review KEY mint';}
 initFarcaster();
 // Keep the recipient selected in both the web and Farcaster tipping flows.
@@ -770,7 +812,7 @@ function openEdition(id,options={}){
  openIsland(row,id,options);return true;
 }
 
-function directBuyLabel(){const amount=flexibleReviewConfig?(flexiblePrices?.direct??verifiedMintPreview?.basePrices?.direct):referencePrice('direct');return amount===undefined?'Buy · Check live price':'Buy · '+keyDisplay(amount);}
+function directBuyLabel(){if(flexibleReviewConfig?.usdcPreview)return 'Preview · '+mintPriceText(190000n,flexibleReviewConfig.mintAsset);if(flexibleReviewConfig?.usdcMint)return flexiblePrices?.direct===undefined?'Buy · Check USDC price':'Buy · '+mintPriceText(flexiblePrices.direct,flexibleReviewConfig.mintAsset);const amount=flexibleReviewConfig?(flexiblePrices?.direct??verifiedMintPreview?.basePrices?.direct):referencePrice('direct');return amount===undefined?'Buy · Check live price':'Buy · '+keyDisplay(amount);}
 function acquisitionButtons(state,edition,{compact=false}={}){
  const box=document.createElement('div');box.className='artwork-actions acquisition-actions'+(compact?' compact-acquisition-actions':'');
  if(typeof flexibleReviewConfig!=='undefined'&&flexibleReviewConfig&&hasVerifiedMint(edition)){
@@ -787,8 +829,8 @@ function acquisitionButtons(state,edition,{compact=false}={}){
   if(action==='luck'){button.textContent='Try your luck →';button.onclick=()=>openMint('blind');}
   if(action==='offer'){button.textContent='Make an offer';button.onclick=()=>openOffer(edition);}
   if(action==='reserve'){
-   button.textContent='Reserve · '+reservationStart.toLocaleString('en-US')+' $KEY';button.disabled=true;
-   const note=document.createElement('small');note.textContent='Reservations have not opened yet. Outbid step: '+reservationStep.toLocaleString('en-US')+' $KEY.';box.append(note);
+   button.textContent=flexibleReviewConfig?.usdcMint?'Reserve · Coming soon':'Reserve · '+reservationStart.toLocaleString('en-US')+' $KEY';button.disabled=true;
+   const note=document.createElement('small');note.textContent=flexibleReviewConfig?.usdcMint?'Reservations have not opened yet. USDC prices and bid increments to be announced.':'Reservations have not opened yet. Outbid step: '+reservationStep.toLocaleString('en-US')+' $KEY.';box.append(note);
   }
   box.append(button);
  }
@@ -800,7 +842,7 @@ function openOffer(edition){
  panel.replaceChildren();
  const title=document.createElement('h2');title.textContent='Make an offer';
  const selected=document.createElement('p');selected.textContent=edition.name+' · '+edition.orientation+' · #'+edition.id;
- const note=document.createElement('p');note.textContent='Offers are not open yet. No offer has been submitted and no payment will be requested.';
+ const note=document.createElement('p');note.textContent=(usdcMint?'Future offers are planned in USDC on Base. ':'')+'Offers are not open yet. No offer has been submitted and no payment will be requested.';
  const back=document.createElement('button');back.className='outline';back.textContent='← Back to island';back.onclick=()=>openEdition(edition.id,{fromIndex:true});
  panel.append(title,selected,note,back);show('trade');panel.scrollIntoView({block:'start'});
 }

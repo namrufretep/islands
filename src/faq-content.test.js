@@ -22,9 +22,11 @@ test('reservation preview and FAQ agree on 1M starting bid, 50k increments and d
  const source=readFileSync(new URL('./main.js',import.meta.url),'utf8');
  const docs=readFileSync(new URL('../docs/island-reservations.md',import.meta.url),'utf8');
  assert.ok(source.includes('const reservationStart=1000000,reservationStep=50000;'));
- assert.ok(source.includes("button.textContent='Reserve · '+reservationStart.toLocaleString('en-US')+' $KEY';button.disabled=true;"));
+ assert.ok(source.includes("button.textContent=flexibleReviewConfig?.usdcMint?'Reserve · Coming soon':'Reserve · '+reservationStart.toLocaleString('en-US')+' $KEY';button.disabled=true;"));
  assert.ok(source.includes('The planned starting bid is 1,000,000 $KEY'));
  assert.ok(source.includes('exact 50,000 $KEY increments'));
  assert.ok(docs.includes('1,000,000 KEY initial bid; exactly 50,000 KEY increments'));
  assert.ok(docs.includes('No funds may be accepted yet.'));
+ assert.ok(source.includes('Reservation pricing, bid increments and refund rules will be confirmed before activation.'));
+ assert.ok(source.includes('USDC prices and bid increments to be announced.'));
 });

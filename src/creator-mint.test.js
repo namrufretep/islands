@@ -3,10 +3,16 @@ import assert from 'node:assert/strict';
 import {decodeFunctionData,encodeEventTopics,encodeAbiParameters,zeroAddress,keccak256} from 'viem';
 import {OWNER_RELEASE_PIN as p,OWNER_DIRECT_EVIDENCE,ownerAllModesConfig} from './flexible-owner-release.js';
 import {CREATOR_ADDRESS} from './launch-config.js';
+import {usdcOwnerConfig} from './usdc-payment.js';
 import {creatorMintAbi,creatorMintAllowed,creatorMintPlan,verifyCreatorMintReceipt,legacyCreatorRecoveryRecord,isCreatorPendingRecord,matchCreatorPendingTransaction,identifyHashlessCreatorIntent} from './creator-mint.js';
 const config=ownerAllModesConfig({chainId:p.chainId,collection:p.collection,pool:p.pool,collectionCodeHash:p.collectionCodeHash,poolCodeHash:p.poolCodeHash,assets:[{...p.asset,reviewed:false}],reviewed:false,ownerAuthorization:{mode:'owner-operated-v1',stage:'all-modes',externalAudit:false,evidence:OWNER_DIRECT_EVIDENCE}});
 test('creator mint binds canonical edition and only issues to pinned owner with zero value',()=>{
  assert.equal(creatorMintAllowed(config,CREATOR_ADDRESS),true);
+ const usdc=usdcOwnerConfig(config);
+ assert.equal(creatorMintAllowed(usdc,CREATOR_ADDRESS),true);
+ assert.equal(creatorMintAllowed({...usdc,assets:[usdc.assets[0],{...usdc.assets[1],address:p.signer}]},CREATOR_ADDRESS),false);
+ assert.equal(creatorMintAllowed({...usdc,assets:[...usdc.assets,p.asset]},CREATOR_ADDRESS),false);
+ assert.deepEqual(creatorMintPlan(usdc,CREATOR_ADDRESS,'000001-N'),creatorMintPlan(config,CREATOR_ADDRESS,'000001-N'));
  assert.equal(creatorMintAllowed(config,p.signer),false);
  assert.equal(creatorMintAllowed({...config,collection:p.pool},CREATOR_ADDRESS),false);
  assert.equal(creatorMintAllowed({...config,ownerAllModes:false},CREATOR_ADDRESS),false);

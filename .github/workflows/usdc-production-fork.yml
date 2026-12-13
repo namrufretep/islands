@@ -1,0 +1,25 @@
+name: USDC payment fork rehearsal
+on:
+  push:
+    branches: [candidate/usdc-mint]
+permissions:
+  contents: read
+jobs:
+  fork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.2.0 foundry-rs/forge-std@v1.9.6 --no-git
+      - name: Pinned Base fork only, no broadcast
+        env:
+          ISLANDS_BASE_FORK_URL: https://base.publicnode.com
+        run: |
+          set -euo pipefail
+          forge test --match-contract USDCProductionForkTest --match-test testUSDC -vvv | tee /tmp/usdc-fork.log
+          grep -E 'Suite result: ok\. 4 passed; 0 failed; 0 skipped;' /tmp/usdc-fork.log
