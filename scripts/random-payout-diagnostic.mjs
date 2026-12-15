@@ -1,8 +1,8 @@
 import {createPublicClient,http,parseAbi,formatUnits,zeroAddress} from 'viem';
 import {base} from 'viem/chains';
-import {OWNER_RELEASE_PIN as p} from './src/flexible-owner-release.js';
-import {USDC_ASSET} from './src/usdc-payment.js';
-import {assertRecoveryDeployment} from './src/flexible-recovery.js';
+import {OWNER_RELEASE_PIN as p} from '../src/flexible-owner-release.js';
+import {USDC_ASSET} from '../src/usdc-payment.js';
+import {assertRecoveryDeployment} from '../src/flexible-recovery.js';
 const clients=['https://base.publicnode.com','https://mainnet.base.org'].map(url=>createPublicClient({chain:base,transport:http(url,{timeout:20000,retryCount:3,retryDelay:1500})}));
 const abi=parseAbi(['function MINT_PROCEEDS_RECIPIENT() view returns(address)','function drawCount() view returns(uint256)','function pendingDraws() view returns(uint256)','function escrowed(address) view returns(uint256)','function randomClaims(uint256) view returns(uint256 tokenId,address payer,address recipient,address paymentToken,uint256 price)','function getDraw(uint256) view returns((uint256 id,uint64 sequence,uint64 expiresAt,address payer,address recipient,address paymentToken,bytes32 region,uint256 price,uint256 word,bool ready))','function randomRefunds(address,address) view returns(uint256)','function issuedCount() view returns(uint256)','function keyMintEnabled() view returns(bool)','function randomMintEnabled() view returns(bool)','event RandomMintRequested(uint256 indexed drawId,uint64 indexed sequence,address indexed payer,address paymentToken,bytes32 region,uint256 price)','event RandomMintAllocated(uint256 indexed drawId,uint256 indexed tokenId)','event RandomMintClaimed(uint256 indexed drawId,uint256 indexed tokenId)','event RandomMintExpired(uint256 indexed drawId,address indexed payer,address indexed paymentToken,uint256 refund)','event PaidMint(uint256 indexed tokenId,address indexed payer,address indexed recipient,address paymentToken,uint256 price,address payout)']);
 const tokenAbi=parseAbi(['function balanceOf(address) view returns(uint256)','event Transfer(address indexed from,address indexed to,uint256 value)']);
