@@ -1,3 +1,4 @@
+import {paidBatchAttribution} from './builder-attribution.js';
 import {decodeFunctionResult,decodeEventLog,parseAbi,toHex,zeroAddress} from 'viem';
 import {supportsAtomicRecovery} from './atomic-recovery.js';
 import {assertFlexibleWallet,flexiblePendingKey,verifyFlexibleReceipt} from './flexible-transactions.js';
@@ -54,7 +55,7 @@ export async function submitAtomicCheckout({client,config,wallet,getWallet,stora
   const r={...p,action:'atomic-checkout',state:'unknown',batchId};
   storage.setItem(k,JSON.stringify(r));
   let response;
-  try{response=await wallet.provider.request({method:'wallet_sendCalls',params:[{version:'2.0.0',id:batchId,from:wallet.address,chainId:'0x2105',atomicRequired:true,calls:p.calls}]});}
+  try{response=await wallet.provider.request({method:'wallet_sendCalls',params:[{version:'2.0.0',id:batchId,from:wallet.address,chainId:'0x2105',atomicRequired:true,calls:p.calls,...paidBatchAttribution(config)}]});}
   catch(e){if(Number(e?.code)===4001)storage.removeItem(k);throw e;}
   if(!idOk(response?.id)||!same(response.id,batchId))throw Error('Uncertain batch submission; do not retry.');
   storage.setItem(k,JSON.stringify({...r,state:'submitted'}));return batchId;

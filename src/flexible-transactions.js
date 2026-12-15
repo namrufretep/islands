@@ -1,3 +1,4 @@
+import {paidMintCalldata} from './builder-attribution.js';
 import {decodeFunctionResult,decodeEventLog,decodeFunctionData,parseAbi,keccak256,formatUnits,toHex} from 'viem';
 import {assertRecoveryDeployment} from './flexible-recovery.js';
 import {flexibleAbi} from './flexible-checkout.js';
@@ -40,7 +41,8 @@ export async function executeFlexiblePlan({client,receiptClients=[client],config
   const s=await readFlexibleSnapshot(client,{config,account:wallet.address,selection,paymentToken});
   const signed=payload?await validateFlexibleBrowserQuote(payload,s):null,p=planFlexibleCheckout(s,signed);
   assertSamePlan(reviewed,p);
-  const tx={account:s.account,to:p.to,data:p.data,value:p.value};
+  const data=paidMintCalldata(config,p);
+  const tx={account:s.account,to:p.to,data,value:p.value};
   onStatus('Simulating '+p.action+' on Base. No transaction sent yet.');
   let simulation;try{simulation=await client.call(tx);}catch(e){throw Error('Preflight failed; no wallet transaction requested: '+(e.shortMessage||e.message),{cause:e});}
   if(p.action!=='mint'&&(!simulation.data||decodeFunctionResult({abi:flexibleTokenAbi,functionName:'approve',data:simulation.data})!==true))throw Error('Token approval simulation failed');
@@ -48,17 +50,17 @@ export async function executeFlexiblePlan({client,receiptClients=[client],config
   if(balance<=p.value+gas*gasPrice)throw Error('Insufficient ETH for estimated execution and randomness fee; L1 fees may be additional');
   onStatus('Estimated execution gas: '+formatUnits(gas*gasPrice,18)+' ETH; L1 data fees may be additional. Confirm in your wallet.');
   await assertFlexibleWallet(wallet,getWallet);
-  const submission={state:'unknown',to:p.to,dataHash:keccak256(p.data),value:String(p.value),action:p.action,requestedAt:Date.now(),blockNumber:String(s.blockNumber)};
+  const submission={state:'unknown',to:p.to,dataHash:keccak256(data),value:String(p.value),action:p.action,requestedAt:Date.now(),blockNumber:String(s.blockNumber)};
   storage.setItem(key,JSON.stringify(submission));
   let txHash;
-  try{txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[{chainId:'0x2105',from:s.account,to:p.to,data:p.data,value:toHex(p.value)}]});}
+  try{txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[{chainId:'0x2105',from:s.account,to:p.to,data,value:toHex(p.value)}]});}
   catch(e){if(Number(e?.code)===4001){storage.removeItem(key);throw Error('Wallet confirmation cancelled.');}try{storage.setItem(key,JSON.stringify({...submission,rpcCode:Number.isSafeInteger(Number(e?.code))?Number(e.code):null}));}catch{}
    throw Error('Wallet submission status unknown ('+(e?.code??'no code')+'): '+(e.shortMessage||e.message),{cause:e});}
   if(!hash(txHash))throw Error('Unknown wallet submission. Do not retry.');
   storage.setItem(key,JSON.stringify({...submission,state:'submitted',hash:txHash}));
   onHash(txHash);onStatus('Submitted on Base; awaiting receipt.');
   let receipt,actual;try{({receipt,actual}=await Promise.any(receiptClients.map(async c=>({receipt:await c.waitForTransactionReceipt({hash:txHash,confirmations:2,timeout:60000}),actual:await c.getTransaction({hash:txHash})}))));}catch(e){throw Error('Transaction submitted; receipt lookup incomplete. Do not send again.',{cause:e});}
-  if(!same(receipt.transactionHash,txHash)||!same(actual.hash,txHash)||!same(actual.from,s.account)||!same(actual.to,p.to)||!same(actual.input,p.data)||actual.value!==p.value)throw Error('Transaction mismatch. Do not retry.');
+  if(!same(receipt.transactionHash,txHash)||!same(actual.hash,txHash)||!same(actual.from,s.account)||!same(actual.to,p.to)||!same(actual.input,data)||actual.value!==p.value)throw Error('Transaction mismatch. Do not retry.');
   if(receipt.status==='reverted'){storage.removeItem(key);throw Error('Transaction reverted. No mint confirmed.');}
   const result=verifyFlexibleReceipt(receipt,s,p);
   if(result.kind==='allowance'){
