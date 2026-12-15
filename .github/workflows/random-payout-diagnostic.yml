@@ -1,0 +1,19 @@
+name: Random mint payout reconciliation
+on:
+  push:
+    branches: [diagnostics/random-payout-dec15]
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/random-payout-diagnostic.mjs
