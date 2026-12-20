@@ -13,3 +13,13 @@ test('mint page prioritizes checkout and provides direct free matching and staki
  assert.ok(source.indexOf('id="flexibleCheckoutReview"')<source.indexOf('id="islandMatch"'));
  for(const term of ['data-match-link','id="mintVerifyStake"','Check my staking discount','You save','fresh quote at checkout'])assert.ok(source.includes(term),term);
 });
+
+test('flexible price review switches to Base and checks the same wallet before pricing, not during submission',()=>{
+ const source=read('./flexible-checkout-view.js');
+ const review=source.slice(source.indexOf('button.onclick=async()=>'),source.indexOf('container.querySelector(\'[data-release-note]\').textContent'));
+ assert.match(review,/await ensureBase\([\s\S]*?await assertFlexibleWallet\(wallet,reviewWallet\)[\s\S]*?readFlexibleSnapshot/);
+ assert.match(review,/await assertFlexibleWallet\(wallet,reviewWallet\);\s*if\(ticket/);
+ assert.doesNotMatch(review,/eth_sendTransaction|executeFlexiblePlan\(/);
+ const submission=source.slice(source.indexOf('atomicSubmit.onclick=async()=>'));
+ assert.doesNotMatch(submission,/ensureBase\(/);
+});

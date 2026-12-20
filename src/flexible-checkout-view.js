@@ -4,9 +4,10 @@ import {supportsAtomicRecovery} from './atomic-recovery.js';
 import {planAtomicCheckout,submitAtomicCheckout,checkAtomicCheckout,readAtomicCheckoutRecord} from './atomic-checkout.js';
 const atomicPreview=import.meta.env.VITE_ISLANDS_ATOMIC_CHECKOUT === 'true';
 import {MAINNET_RPC} from './launch-config.js';
+import {ensureBase} from './base-network.js';
 import {checkoutAssets} from './usdc-payment.js';
 import {normalizeSelection} from './key-checkout.js';
-import {executeFlexiblePlan,flexiblePendingKey,recoverSubmittedApproval,hashlessApprovalAsset,reviewHashlessApproval} from './flexible-transactions.js';
+import {assertFlexibleWallet,executeFlexiblePlan,flexiblePendingKey,recoverSubmittedApproval,hashlessApprovalAsset,reviewHashlessApproval} from './flexible-transactions.js';
 import {assertMintContinuation} from './mint-continuation.js';
 import {readFlexibleSnapshot,validateFlexibleBrowserQuote,planFlexibleCheckout,flexibleReviewText} from './flexible-browser-checkout.js';
 
@@ -93,6 +94,15 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   lock(true);status.textContent='Reading Base…';
   try{
    const selection=normalizeSelection(selectionInput);
+   // A price review can request a network change, but never a payment or approval.
+   // Preserve the exact wallet and selection through the asynchronous prompt.
+   const reviewWallet=()=>{
+    if(ticket!==sequence||JSON.stringify(getSelection())!==JSON.stringify(selectionInput)||select.value!==paymentToken||(fullOnly||full.checked)!==useFull)throw Error('Selection or wallet changed. Review again.');
+    return getWallet();
+   };
+   await ensureBase(args=>wallet.provider.request(args),message=>{status.textContent=message;});
+   await assertFlexibleWallet(wallet,reviewWallet);
+   status.textContent='Reading Base…';
    const request={config,account:wallet.address,selection,paymentToken};
    let s=await readFlexibleSnapshot(client,request),signed=null,payload=null;
    if(!useFull){
@@ -102,6 +112,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
     payload=await response.json();s=await readFlexibleSnapshot(client,request);signed=await validateFlexibleBrowserQuote(payload,s);
    }
    const p=planFlexibleCheckout(s,signed);
+   await assertFlexibleWallet(wallet,reviewWallet);
    if(ticket!==sequence||getWallet().address?.toLowerCase()!==wallet.address.toLowerCase()||getWallet().provider!==wallet.provider||JSON.stringify(getSelection())!==JSON.stringify(selectionInput))throw Error('Selection or wallet changed. Review again.');
    showQuote(s,p,signed);status.textContent='Price checked. Review the amount and next step above.';
    if(canCheckout){

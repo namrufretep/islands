@@ -78,3 +78,14 @@ test('hashless approval review uses two agreeing snapshots and never clears paid
  assert.equal(removed,0);
  const result=await reviewHashlessApproval(args);assert.equal(result.amount,350000n);assert.equal(removed,1);assert.equal(raw,null);
 });
+
+test('wallet assertions distinguish network, account and mid-request changes',async()=>{
+ const wrongChain={request:async({method})=>method==='eth_chainId'?'0x1':[account]},wrongWallet={provider:wrongChain,address:account};
+ await assert.rejects(assertFlexibleWallet(wrongWallet,()=>wrongWallet),/not on Base/);
+ const wrongAccount={request:async({method})=>method==='eth_chainId'?'0x2105':[CREATOR_ADDRESS]},accountWallet={provider:wrongAccount,address:account};
+ await assert.rejects(assertFlexibleWallet(accountWallet,()=>accountWallet),/account changed/);
+ let current;
+ const switched={request:async({method})=>{current={provider:switched,address:CREATOR_ADDRESS};return method==='eth_chainId'?'0x2105':[account];}};
+ const original={provider:switched,address:account};current=original;
+ await assert.rejects(assertFlexibleWallet(original,()=>current),/Wallet changed/);
+});
