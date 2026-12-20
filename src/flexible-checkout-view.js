@@ -6,6 +6,7 @@ const atomicPreview=import.meta.env.VITE_ISLANDS_ATOMIC_CHECKOUT === 'true';
 import {MAINNET_RPC} from './launch-config.js';
 import {checkoutAssets} from './usdc-payment.js';
 import {normalizeSelection} from './key-checkout.js';
+import {prepareFlexibleWallet} from './flexible-wallet.js';
 import {executeFlexiblePlan,flexiblePendingKey,recoverSubmittedApproval,hashlessApprovalAsset,reviewHashlessApproval} from './flexible-transactions.js';
 import {assertMintContinuation} from './mint-continuation.js';
 import {readFlexibleSnapshot,validateFlexibleBrowserQuote,planFlexibleCheckout,flexibleReviewText} from './flexible-browser-checkout.js';
@@ -90,9 +91,14 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   if(selectionPreview.mode==='regional'&&!selectionPreview.regionLabel){status.textContent='Choose a region first.';return;}
   const wallet=getWallet();if(!wallet.provider||!wallet.address){onConnect?.();return;}
   const ticket=++sequence,selectionInput=getSelection(),paymentToken=select.value,useFull=fullOnly||full.checked;
-  lock(true);status.textContent='Reading Base…';
+  lock(true);status.textContent='Checking wallet and Base network…';
   try{
    const selection=normalizeSelection(selectionInput);
+   if(canCheckout){
+    await prepareFlexibleWallet(wallet,getWallet,message=>{if(ticket===sequence)status.textContent=message;});
+    if(ticket!==sequence)return;
+   }
+   status.textContent='Reading Base…';
    const request={config,account:wallet.address,selection,paymentToken};
    let s=await readFlexibleSnapshot(client,request),signed=null,payload=null;
    if(!useFull){
@@ -113,7 +119,10 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
     }
    }else status.textContent+=' Review only — transactions disabled.';
   }catch(e){if(ticket===sequence)status.textContent=e.shortMessage||e.message||'Checkout unavailable.';}
-  finally{lock(false);}
+  finally{
+   if(ticket!==sequence&&!status.textContent)status.textContent='Wallet, selection or availability changed. Review again.';
+   lock(false);
+  }
  };
  container.querySelector('[data-release-note]').textContent=canCheckout&&(config.ownerAllModes||config.ownerDirectOnly)?'Not externally audited. Confirm each transaction in your wallet.':'Confirm each transaction in your wallet.';
  async function verifyApproval(suppliedHash){if(busy||(recover.hidden&&!suppliedHash))return;approvalCheckAt=Date.now();invalidate();lock(true);const wallet=getWallet(),action=pendingRecord()?.action,selection=JSON.stringify(getSelection());status.textContent='Checking approval on two Base RPCs. No new transaction.';try{await recoverSubmittedApproval({clients:receiptClients,config,wallet,getWallet,storage:localStorage,locks:navigator.locks,suppliedHash});if(getWallet().address?.toLowerCase()===wallet.address.toLowerCase()&&getWallet().provider===wallet.provider){hashInput.value='';markAllowance(action,wallet,selection);}}catch(e){if(getWallet().address?.toLowerCase()===wallet.address.toLowerCase()&&getWallet().provider===wallet.provider)status.textContent=(e.shortMessage||e.message)+' · Automatic recheck while this page is open. Do not approve again.';}finally{lock(false);}}
