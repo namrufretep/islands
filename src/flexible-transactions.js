@@ -12,10 +12,15 @@ export function assertSamePlan(old,next){
  if(old.action!==next.action||old.price!==next.price||old.value!==next.value||!same(old.to,next.to)||!same(old.data,next.data))throw Error('Price, allowance or purchase changed. Review again.');
 }
 export async function assertFlexibleWallet(wallet,getWallet){
- const current=getWallet();
- if(!wallet.provider||wallet.provider!==current.provider||!same(wallet.address,current.address))throw Error('Wallet changed');
+ const checkIdentity=()=>{
+  const current=getWallet();
+  if(!wallet.provider||wallet.provider!==current.provider||!same(wallet.address,current.address))throw Error('Wallet changed. Review again.');
+ };
+ checkIdentity();
  const [chain,accounts]=await Promise.all([wallet.provider.request({method:'eth_chainId'}),wallet.provider.request({method:'eth_accounts'})]);
- if(BigInt(chain)!==8453n||!same(accounts?.[0],wallet.address))throw Error('Connect the original wallet on Base');
+ checkIdentity();
+ if(!same(accounts?.[0],wallet.address))throw Error('Wallet account changed. Connect the original wallet and review again.');
+ if(BigInt(chain)!==8453n)throw Error('Wallet is not on Base. Review price again to switch to Base mainnet.');
 }
 export function verifyFlexibleReceipt(receipt,s,p){
  if(receipt.status!=='success')throw Error('Transaction reverted');
