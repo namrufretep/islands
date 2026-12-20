@@ -1,4 +1,6 @@
 import {paidMintCalldata} from './builder-attribution.js';
+import {assertFlexibleWallet} from './flexible-wallet.js';
+export {assertFlexibleWallet};
 import {decodeFunctionResult,decodeEventLog,decodeFunctionData,parseAbi,keccak256,formatUnits,toHex} from 'viem';
 import {assertRecoveryDeployment} from './flexible-recovery.js';
 import {flexibleAbi} from './flexible-checkout.js';
@@ -10,12 +12,6 @@ const eventAbi=parseAbi(['event RandomMintRequested(uint256 indexed drawId,uint6
 export const flexiblePendingKey=(collection,account)=>'islands:flexible-pending:8453:'+collection.toLowerCase()+':'+account.toLowerCase();
 export function assertSamePlan(old,next){
  if(old.action!==next.action||old.price!==next.price||old.value!==next.value||!same(old.to,next.to)||!same(old.data,next.data))throw Error('Price, allowance or purchase changed. Review again.');
-}
-export async function assertFlexibleWallet(wallet,getWallet){
- const current=getWallet();
- if(!wallet.provider||wallet.provider!==current.provider||!same(wallet.address,current.address))throw Error('Wallet changed');
- const [chain,accounts]=await Promise.all([wallet.provider.request({method:'eth_chainId'}),wallet.provider.request({method:'eth_accounts'})]);
- if(BigInt(chain)!==8453n||!same(accounts?.[0],wallet.address))throw Error('Connect the original wallet on Base');
 }
 export function verifyFlexibleReceipt(receipt,s,p){
  if(receipt.status!=='success')throw Error('Transaction reverted');
