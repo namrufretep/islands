@@ -1,0 +1,112 @@
+{
+  "id": "000528",
+  "letter": "A",
+  "name": "Ambrym",
+  "slug": "ambrym",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "VU",
+  "country": "Vanuatu",
+  "region": "Malampa Province",
+  "reference": [
+    168.11667,
+    -16.25
+  ],
+  "source_id": "geonames:2137575",
+  "source_name": "Ambrym",
+  "source_reference": [
+    168.11667,
+    -16.25
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 830,
+  "area_km2": 689.8209071301943,
+  "gshhg_area_km2": 689.8209071301943,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#1c1943",
+        "#342d7c",
+        "#665ec8",
+        "#ac9fea"
+      ],
+      "#0b0925",
+      "Night purple • indigo"
+    ],
+    "S": [
+      [
+        "#944534",
+        "#ef9b6c",
+        "#ffe2a6",
+        "#fff9db"
+      ],
+      "#e66b53",
+      "Cream • vermilion"
+    ]
+  },
+  "background_names": {
+    "N": "Night purple • indigo background",
+    "S": "Cream • vermilion background"
+  },
+  "color_families": {
+    "N": "Night purple • indigo",
+    "S": "Cream • vermilion"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 53,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 12
+    }
+  },
+  "identity_source": "https://www.geonames.org/2137575",
+  "geonames_source_id": "geonames:2137575",
+  "physical_coastline_sha256": "7330615a8cedabcf66d9cbcad0ec3c94d5e1dc155d570ce4f4717b7c92322df2",
+  "previous_artwork_sha256": {
+    "N": "cc40c9b51f3f582ab978f7c4a5d8454adcb9e828058a4965da5847540dfd51b3",
+    "S": "63bd0206121fa3734fe1df0f543c95ab3f6e1861830a87dad3157220a2bd7e98"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "halo",
+      "angle_degrees": 298,
+      "phase": 0.2499999999999991,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 49,
+      "phase": 1.969999999999998,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.61
+    }
+  }
+}

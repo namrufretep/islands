@@ -1,0 +1,119 @@
+{
+  "id": "000526",
+  "letter": "M",
+  "name": "Makira",
+  "slug": "makira",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "SB",
+  "country": "Solomon Islands",
+  "region": "Makira-Ulawa Province",
+  "reference": [
+    161.8281,
+    -10.55109
+  ],
+  "source_id": "geonames:2178514",
+  "source_name": "San Cristobal",
+  "source_reference": [
+    161.8281,
+    -10.55109
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Solomon Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Kirakira",
+  "largest_settlement_evidence": {
+    "name": "Kirakira",
+    "country": "SB",
+    "lon": 161.92045,
+    "lat": -10.45442,
+    "population": 2107,
+    "source": "https://www.geonames.org/2178753"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2950,
+  "area_km2": 3299.6151976985702,
+  "gshhg_area_km2": 3299.6151976985702,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#12404c",
+        "#2e8190",
+        "#bb638f",
+        "#f4a8c8"
+      ],
+      "#e5deb1",
+      "Rose • petrol"
+    ],
+    "S": [
+      [
+        "#282b15",
+        "#707232",
+        "#c7b94a",
+        "#f8dc6c"
+      ],
+      "#43371a",
+      "Olive • yellow clay"
+    ]
+  },
+  "background_names": {
+    "N": "Rose • petrol background",
+    "S": "Olive • yellow clay background"
+  },
+  "color_families": {
+    "N": "Rose • petrol",
+    "S": "Olive • yellow clay"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 35,
+      "shadow_distance_px": 18
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 10
+    }
+  },
+  "identity_source": "https://www.geonames.org/2178514",
+  "geonames_source_id": "geonames:2178514",
+  "physical_coastline_sha256": "2b945d0910812b3ac05d433a49ba53b9e47df1069447a887223c4f39b436893b",
+  "previous_artwork_sha256": {
+    "N": "53b7a89a40eca324844732d67f81c7d98d98d20fcf1eb30da3696597e262c5a6",
+    "S": "00411e7fd14ac5b5138cd1a54afcb44c194486c2a635224f8da6dba6003d7c56"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "fold",
+      "angle_degrees": 24,
+      "phase": 4.869999999999999,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 135,
+      "phase": 0.30999999999999783,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  }
+}

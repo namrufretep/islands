@@ -1,0 +1,117 @@
+{
+  "id": "000511",
+  "letter": "L",
+  "name": "Litzlberg (Island)",
+  "slug": "litzlbergisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "AT",
+  "country": "Austria",
+  "region": "Upper Austria",
+  "reference": [
+    13.55836,
+    47.933
+  ],
+  "source_id": "osm:way:129872587",
+  "source_name": "Litzlberg (Island)",
+  "source_reference": [
+    13.55836,
+    47.933
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Attersee",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 24,
+  "area_km2": 0.005023141350257909,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#181d55",
+        "#254bb8",
+        "#5a8bf3",
+        "#c9b3f4"
+      ],
+      "#f8b2a1",
+      "Lapis • lavender"
+    ],
+    "S": [
+      [
+        "#382319",
+        "#ab7040",
+        "#ebbe6f",
+        "#fff0bb"
+      ],
+      "#5e382c",
+      "Wheat • walnut"
+    ]
+  },
+  "background_names": {
+    "N": "Lapis • lavender background",
+    "S": "Wheat • walnut background"
+  },
+  "color_families": {
+    "N": "Lapis • lavender",
+    "S": "Wheat • walnut"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 37,
+      "shadow_distance_px": 17
+    }
+  },
+  "coastline_capture_sha256": "17525bfa2c45c4ccd74258d8a0b721ba323a58a85a69f3d9d251fd192088d9e7",
+  "coastline_capture": "000511-osm.json.gz",
+  "identity_source": "https://www.openstreetmap.org/way/129872587",
+  "geonames_source_id": null,
+  "identity_review_required": true,
+  "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+  "area_validation_sources": [
+    "https://www.openstreetmap.org/way/129872587"
+  ],
+  "physical_coastline_sha256": "ab5fea0e4c395734ff1c1bba75e7b736acff38f68c341dfa4337f4d384aac744",
+  "previous_artwork_sha256": {
+    "N": "11f636eb2756d0d83a7d71e82be6560c863178d0a794330be91b62979d4c61c5",
+    "S": "3e725954cea481ac5dc38525000907423c41615f4e33feb0c148ee0f5c57271a"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "ribbon",
+      "angle_degrees": 129,
+      "phase": 4.9799999999999995,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 240,
+      "phase": 0.41999999999999904,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  }
+}

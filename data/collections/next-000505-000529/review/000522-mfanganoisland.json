@@ -1,0 +1,112 @@
+{
+  "id": "000522",
+  "letter": "M",
+  "name": "Mfangano Island",
+  "slug": "mfanganoisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "KE",
+  "country": "Kenya",
+  "region": "Homa Bay County",
+  "reference": [
+    34.01181,
+    -0.46559
+  ],
+  "source_id": "geonames:186794",
+  "source_name": "Mfangano Island",
+  "source_reference": [
+    34.01181,
+    -0.46559
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Victoria",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L3",
+  "coastline_points": 61,
+  "area_km2": 68.60375419724126,
+  "gshhg_area_km2": 68.60375419724126,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#571a25",
+        "#c42e44",
+        "#1b929b",
+        "#82ded6"
+      ],
+      "#dfe172",
+      "Carmine • electric teal"
+    ],
+    "S": [
+      [
+        "#11161b",
+        "#394650",
+        "#788b97",
+        "#b1c4cf"
+      ],
+      "#c4ccd0",
+      "Graphite • pale smoke"
+    ]
+  },
+  "background_names": {
+    "N": "Carmine • electric teal background",
+    "S": "Graphite • pale smoke background"
+  },
+  "color_families": {
+    "N": "Carmine • electric teal",
+    "S": "Graphite • pale smoke"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 61,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 17
+    }
+  },
+  "identity_source": "https://www.geonames.org/186794",
+  "geonames_source_id": "geonames:186794",
+  "physical_coastline_sha256": "571c9930c78577ea3a49e15fac550a8be7b03c58c92713fd5ed31ddbbde1bb7b",
+  "previous_artwork_sha256": {
+    "N": "c0df575a07900ea615f5856841fe562228571b47c0d31d76b485ce509ac5df9e",
+    "S": "768023866083a8788428545fd93ee5d522fc61db7cf696e80ec58f0cf25e4bee"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "ribbon",
+      "angle_degrees": 196,
+      "phase": 1.549999999999999,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 307,
+      "phase": 3.2699999999999996,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    }
+  }
+}

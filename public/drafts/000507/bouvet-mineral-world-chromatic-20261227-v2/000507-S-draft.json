@@ -1,0 +1,205 @@
+{
+  "id": "000507",
+  "letter": "L",
+  "name": "Lützelau",
+  "slug": "lutzelau",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "CH",
+  "country": "Switzerland",
+  "region": "Schwyz",
+  "reference": [
+    8.79318,
+    47.22108
+  ],
+  "source_id": "geonames:9609557",
+  "source_name": "Insel Lützelau",
+  "source_reference": [
+    8.79318,
+    47.22108
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Zurich",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 217,
+  "area_km2": 0.047685177122336345,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 1,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0c1846",
+        "#203faf",
+        "#437ee0",
+        "#aad5ff"
+      ],
+      "#efb924",
+      "Ultramarine • saffron"
+    ],
+    "S": [
+      [
+        "#733432",
+        "#d26365",
+        "#ffae9d",
+        "#ffe3ca"
+      ],
+      "#0e2426",
+      "Petrol • salmon"
+    ]
+  },
+  "background_names": {
+    "N": "Ultramarine • saffron background",
+    "S": "Petrol • salmon background"
+  },
+  "color_families": {
+    "N": "Ultramarine • saffron",
+    "S": "Petrol • salmon"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 32,
+      "shadow_distance_px": 13
+    }
+  },
+  "coastline_capture_sha256": "3d6671dd5b47d2d16f60e05463cfcf5ed6bb05110f0d11d4e383118770028e07",
+  "coastline_capture": "000507-osm.json.gz",
+  "identity_source": "https://www.geonames.org/9609557",
+  "geonames_source_id": "geonames:9609557",
+  "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+  "area_validation_sources": [
+    "https://www.geonames.org/9609557"
+  ],
+  "physical_coastline_sha256": "7a65aae146171095a964d563d580ac3df67892edc88482e747d47b794fb76c3e",
+  "previous_artwork_sha256": {
+    "N": "3da1bd618a7ce86fe429c22fde3443e194a64c65c42d5238eb9b065cfbf85284",
+    "S": "f7c8d4480f58abc393a89558fe66fdab4026a48156272655a634dc1c9f07ee55"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 301,
+      "phase": 1.66,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "halo",
+      "angle_degrees": 52,
+      "phase": 3.38,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": 398.0468444824219,
+  "max_land_elevation_m": 408.0,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2147/1436.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2147/1437.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2148/1436.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2148/1437.tif"
+  ],
+  "resolution_m": 1.0791388127115893,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=47.22108 +lon_0=8.79318 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -278.1579105912854,
+    -105.60469077977848,
+    191.48330070079828,
+    82.83667532034592
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 0.2697847031778973,
+  "artwork_print_scale_denominator": 3186.4335021011498,
+  "color_mood": "Petrol • salmon",
+  "background": "#0e2426",
+  "background_name": "Petrol • salmon background",
+  "color_family": "Petrol • salmon",
+  "palette": [
+    "#733432",
+    "#d26365",
+    "#ffae9d",
+    "#ffe3ca"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "left",
+    "azimuth_degrees": 270,
+    "elevation_degrees": 32,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -1.0,
+      1.8369701987210297e-16
+    ],
+    "shadow_offset_px": [
+      13,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "47227d4ce6a0937045f71d9ccbef9f22b76e0b9da8e54eaae85accc95c920882",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#733432",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "halo",
+    "angle_degrees": 52,
+    "phase": 3.38,
+    "centre_x": -0.28,
+    "centre_y": 0.31,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}

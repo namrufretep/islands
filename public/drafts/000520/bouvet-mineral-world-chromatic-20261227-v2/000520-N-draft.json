@@ -1,0 +1,203 @@
+{
+  "id": "000520",
+  "letter": "B",
+  "name": "Benguerra Island",
+  "slug": "benguerraisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "MZ",
+  "country": "Mozambique",
+  "region": "Bazaruto Archipelago",
+  "reference": [
+    35.43795,
+    -21.87297
+  ],
+  "source_id": "geonames:1052327",
+  "source_name": "Benguerra Island",
+  "source_reference": [
+    35.43795,
+    -21.87297
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 151,
+  "area_km2": 28.988151264478354,
+  "gshhg_area_km2": 28.988151264478354,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#571922",
+        "#a93938",
+        "#e46b40",
+        "#f8c679"
+      ],
+      "#76c9ba",
+      "Sand • carmine"
+    ],
+    "S": [
+      [
+        "#44374f",
+        "#a8789d",
+        "#edafc4",
+        "#ffe5de"
+      ],
+      "#34253e",
+      "Pink salt • slate"
+    ]
+  },
+  "background_names": {
+    "N": "Sand • carmine background",
+    "S": "Pink salt • slate background"
+  },
+  "color_families": {
+    "N": "Sand • carmine",
+    "S": "Pink salt • slate"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 15
+    }
+  },
+  "identity_source": "https://www.geonames.org/1052327",
+  "geonames_source_id": "geonames:1052327",
+  "area_validation_sources": [
+    "https://www.geonames.org/1052327/benguerra-island.html",
+    "https://science.nasa.gov/earth/earth-observatory/bazaruto-archipelago-national-park-154448/",
+    "https://bcssmz.org/wp-content/uploads/2025/03/Marine-debris-yearly-report_202425.pdf"
+  ],
+  "area_validation_note": "Published general area 55 km² differs from GSHHG shoreline-derived polygon (~29 km²); Bazaruto Archipelago has dynamic tidal shoreline and extensive intertidal habitats. Draft uses actual GSHHG physical polygon area, not the general reported area; independent coastline/area review required before release.",
+  "physical_coastline_sha256": "bc26473b26c119500686a624df682001ba10abcdc7371ca947758eb653f8fc0a",
+  "previous_artwork_sha256": {
+    "N": "6fb37e127f04be37de614e464dd21e503650ae01740ee0389b0b3dc68e828671",
+    "S": "73b0f80e117d46b59119b1a50bee3bc1f0987b87d16ba718f1d22a0d2be189ed"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "arc",
+      "angle_degrees": 282,
+      "phase": 6.169999999999999,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.61
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 33,
+      "phase": 1.6099999999999994,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -32.54159927368164,
+  "max_land_elevation_m": 47.254554748535156,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1225/1151.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1226/1151.tif"
+  ],
+  "resolution_m": 28.84242314604061,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-21.87297 +lon_0=35.43795 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -2759.7327911473044,
+    -5533.729416844632,
+    3445.9866383070034,
+    7018.4931363122405
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 7.210605786510152,
+  "artwork_print_scale_denominator": 85164.63527374195,
+  "color_mood": "Sand • carmine",
+  "background": "#76c9ba",
+  "background_name": "Sand • carmine background",
+  "color_family": "Sand • carmine",
+  "palette": [
+    "#571922",
+    "#a93938",
+    "#e46b40",
+    "#f8c679"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 43,
+    "shadow_distance_px": 12,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -12
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "23126d071d1668466f11923129fa7fd7ef7244862384b471a175dc962d638528",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#571922",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "arc",
+    "angle_degrees": 282,
+    "phase": 6.169999999999999,
+    "centre_x": -0.28,
+    "centre_y": 0.31,
+    "shade_floor": 0.61
+  },
+  "physical_coastline_preserved": true
+}

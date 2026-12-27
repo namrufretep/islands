@@ -1,0 +1,214 @@
+{
+  "id": "000515",
+  "letter": "A",
+  "name": "Amrum",
+  "slug": "amrum",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "DE",
+  "country": "Germany",
+  "region": "North Frisian Islands",
+  "reference": [
+    8.33969,
+    54.65974
+  ],
+  "source_id": "geonames:2956359",
+  "source_name": "Amrum",
+  "source_reference": [
+    8.33969,
+    54.65974
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Nebel",
+  "largest_settlement_evidence": {
+    "name": "Nebel",
+    "country": "DE",
+    "lon": 8.35373,
+    "lat": 54.65085,
+    "population": 952,
+    "source": "https://www.geonames.org/2866826"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 156,
+  "area_km2": 33.06596282456256,
+  "gshhg_area_km2": 33.06596282456256,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#6e2a11",
+        "#c45b1d",
+        "#f29143",
+        "#fff2cb"
+      ],
+      "#b6d6ff",
+      "Fireclay • ivory"
+    ],
+    "S": [
+      [
+        "#122623",
+        "#25634d",
+        "#6caa47",
+        "#d8e859"
+      ],
+      "#2c1a31",
+      "Pine • lime"
+    ]
+  },
+  "background_names": {
+    "N": "Fireclay • ivory background",
+    "S": "Pine • lime background"
+  },
+  "color_families": {
+    "N": "Fireclay • ivory",
+    "S": "Pine • lime"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 60,
+      "shadow_distance_px": 18
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 10
+    }
+  },
+  "identity_source": "https://www.geonames.org/2956359",
+  "geonames_source_id": "geonames:2956359",
+  "physical_coastline_sha256": "e024a820857d41482aad4e4c058667a980cc9c485853acb34056deeb94e13dec",
+  "previous_artwork_sha256": {
+    "N": "2a1c798cd75f4334b0c5368c35a4effbf8f8c3c77834c8c7b704f6f1cb845617",
+    "S": "5b4c5cab4ffd69c9d94757ad7f2ac39a7a9c6d6ce76bfa9361c0031441c99181"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "ribbon",
+      "angle_degrees": 317,
+      "phase": 2.0199999999999987,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "fold",
+      "angle_degrees": 68,
+      "phase": 3.7399999999999993,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -11.0,
+  "max_land_elevation_m": 25.978307723999023,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2141/1301.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2141/1302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2141/1303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2142/1301.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2142/1302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2142/1303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2143/1301.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2143/1302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2143/1303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2144/1301.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2144/1302.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2144/1303.tif"
+  ],
+  "resolution_m": 26.004478075635138,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=54.65974 +lon_0=8.33969 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -3048.5484519798097,
+    -5400.533937560571,
+    4051.267521324369,
+    5916.614920955841
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 6.5011195189087845,
+  "artwork_print_scale_denominator": 76784.87620758406,
+  "color_mood": "Pine • lime",
+  "background": "#2c1a31",
+  "background_name": "Pine • lime background",
+  "color_family": "Pine • lime",
+  "palette": [
+    "#122623",
+    "#25634d",
+    "#6caa47",
+    "#d8e859"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "left",
+    "azimuth_degrees": 270,
+    "elevation_degrees": 42,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -1.0,
+      1.8369701987210297e-16
+    ],
+    "shadow_offset_px": [
+      10,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "0274184fe79053d02a2f9dbb59e8a70295c231eb3f8259fd60287cadd304e430",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#122623",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "fold",
+    "angle_degrees": 68,
+    "phase": 3.7399999999999993,
+    "centre_x": -0.28,
+    "centre_y": -0.22,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}

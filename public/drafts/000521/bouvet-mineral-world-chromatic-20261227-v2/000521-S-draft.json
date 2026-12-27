@@ -1,0 +1,197 @@
+{
+  "id": "000521",
+  "letter": "M",
+  "name": "Magaruque Island",
+  "slug": "magaruqueisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "MZ",
+  "country": "Mozambique",
+  "region": "Bazaruto Archipelago",
+  "reference": [
+    35.42614,
+    -21.97039
+  ],
+  "source_id": "geonames:1041965",
+  "source_name": "Magaruque Island",
+  "source_reference": [
+    35.42614,
+    -21.97039
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 162,
+  "area_km2": 1.7717988746125322,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#153626",
+        "#32633c",
+        "#b4a12d",
+        "#f6d651"
+      ],
+      "#10251b",
+      "Forest • saffron"
+    ],
+    "S": [
+      [
+        "#173560",
+        "#247bc0",
+        "#7ec5e8",
+        "#ffffe5"
+      ],
+      "#e5a89e",
+      "Bright blue • ivory"
+    ]
+  },
+  "background_names": {
+    "N": "Forest • saffron background",
+    "S": "Bright blue • ivory background"
+  },
+  "color_families": {
+    "N": "Forest • saffron",
+    "S": "Bright blue • ivory"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 34,
+      "shadow_distance_px": 16
+    }
+  },
+  "coastline_capture_sha256": "15cf06af0ae3e4df8847a1995e82598bf337d5c91e53c380f37798c146ac2144",
+  "coastline_capture": "000521-osm.json.gz",
+  "identity_source": "https://www.geonames.org/1041965",
+  "geonames_source_id": "geonames:1041965",
+  "physical_coastline_sha256": "8ac4d9a6f6f01f9f65bb5ca6f6e344d06ac4a9d69769f75a3273f59cb3679829",
+  "previous_artwork_sha256": {
+    "N": "ff4905896cd313acc708b465a1e23e8e3c10050c4212e544af7b74db6c357c88",
+    "S": "7e2a63ed26841741674b61ab40b84f6a37f3239026ff39aa01abcf56b98d7f2a"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "fold",
+      "angle_degrees": 59,
+      "phase": 0.7199999999999989,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 170,
+      "phase": 2.4399999999999995,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": 0.0,
+  "max_land_elevation_m": 45.94122314453125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2450/2304.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2451/2304.tif"
+  ],
+  "resolution_m": 4.936850982213315,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=-21.97039 +lon_0=35.42614 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -657.844807410468,
+    -1042.2018286654186,
+    879.1606899922995,
+    1106.3157187938161
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 1.2342127455533287,
+  "artwork_print_scale_denominator": 14577.315892362152,
+  "color_mood": "Bright blue • ivory",
+  "background": "#e5a89e",
+  "background_name": "Bright blue • ivory background",
+  "color_family": "Bright blue • ivory",
+  "palette": [
+    "#173560",
+    "#247bc0",
+    "#7ec5e8",
+    "#ffffe5"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 34,
+    "shadow_distance_px": 16,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -16
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "8bb3392ddb1a1f7c93ddfdadad1b44debe00ae7fcdbf00a0a2518b02e5e715c6",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#173560",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "tonal",
+    "angle_degrees": 170,
+    "phase": 2.4399999999999995,
+    "centre_x": -0.28,
+    "centre_y": -0.22,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}

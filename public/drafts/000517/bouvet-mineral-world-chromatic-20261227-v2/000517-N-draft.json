@@ -1,0 +1,208 @@
+{
+  "id": "000517",
+  "letter": "H",
+  "name": "Hallig Hooge",
+  "slug": "hallighooge",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "DE",
+  "country": "Germany",
+  "region": "North Frisian Islands",
+  "reference": [
+    8.54283,
+    54.56916
+  ],
+  "source_id": "geonames:2899294",
+  "source_name": "Hallig Hooge",
+  "source_reference": [
+    8.54283,
+    54.56916
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Wadden Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Hooge",
+  "largest_settlement_evidence": {
+    "name": "Hooge",
+    "country": "DE",
+    "lon": 8.54806,
+    "lat": 54.57,
+    "population": 91,
+    "source": "https://www.geonames.org/3208549"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 276,
+  "area_km2": 5.630787708250599,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 150,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#173323",
+        "#3f774c",
+        "#a48e3d",
+        "#e9b64d"
+      ],
+      "#f6d395",
+      "Moss • brass"
+    ],
+    "S": [
+      [
+        "#20152b",
+        "#4b2455",
+        "#ad356d",
+        "#ff826e"
+      ],
+      "#101016",
+      "Soot • molten pink"
+    ]
+  },
+  "background_names": {
+    "N": "Moss • brass background",
+    "S": "Soot • molten pink background"
+  },
+  "color_families": {
+    "N": "Moss • brass",
+    "S": "Soot • molten pink"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 9
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 60,
+      "shadow_distance_px": 12
+    }
+  },
+  "coastline_capture_sha256": "936777d46c376673fe1ba08e74e0971c87bd7dd8f8956daaad5788cf572dad2b",
+  "coastline_capture": "000517-osm.json.gz",
+  "identity_source": "https://www.geonames.org/2899294",
+  "geonames_source_id": "geonames:2899294",
+  "physical_coastline_sha256": "43f5a7defe397d168e439610a6eab1b58804ecb13645fbd4ee52738d837af12e",
+  "previous_artwork_sha256": {
+    "N": "50f590197b7f7839ba93e99777742eed6b5b5403f905430c09e6d0781af667ca",
+    "S": "7e788c6b036e833b6b5f9c98545575b2935b4e8d988c6eddfa819e606d4f399c"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "fold",
+      "angle_degrees": 231,
+      "phase": 3.679999999999999,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "halo",
+      "angle_degrees": 342,
+      "phase": 5.3999999999999995,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -3.0,
+  "max_land_elevation_m": 3.0,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2144/1303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2144/1304.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2145/1303.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2145/1304.tif"
+  ],
+  "resolution_m": 9.60821305219061,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=54.56916 +lon_0=8.54283 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -2196.3276512155953,
+    -1362.4088964530185,
+    1985.166669097758,
+    1117.5993044671368
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 2.4020532630476525,
+  "artwork_print_scale_denominator": 28370.707831271488,
+  "color_mood": "Moss • brass",
+  "background": "#f6d395",
+  "background_name": "Moss • brass background",
+  "color_family": "Moss • brass",
+  "palette": [
+    "#173323",
+    "#3f774c",
+    "#a48e3d",
+    "#e9b64d"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_left",
+    "azimuth_degrees": 225,
+    "elevation_degrees": 47,
+    "shadow_distance_px": 9,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865475,
+      0.7071067811865477
+    ],
+    "shadow_offset_px": [
+      6,
+      -6
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "8cfe1ffcd1436931529078ba262fff9a30d7f09d6419f3962a69183c66c8cbba",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#173323",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "fold",
+    "angle_degrees": 231,
+    "phase": 3.679999999999999,
+    "centre_x": 0.25,
+    "centre_y": 0.31,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}

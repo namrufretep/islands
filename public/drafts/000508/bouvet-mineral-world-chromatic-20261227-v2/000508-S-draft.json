@@ -1,0 +1,200 @@
+{
+  "id": "000508",
+  "letter": "S",
+  "name": "Schwanau",
+  "slug": "schwanau",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "CH",
+  "country": "Switzerland",
+  "region": "Schwyz",
+  "reference": [
+    8.59782,
+    47.03266
+  ],
+  "source_id": "geonames:11590215",
+  "source_name": "Insel Schwanau",
+  "source_reference": [
+    8.59782,
+    47.03266
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Lauerz",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 133,
+  "area_km2": 0.005936435233566968,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#22102f",
+        "#542260",
+        "#bd4e78",
+        "#f99b3f"
+      ],
+      "#cffff0",
+      "Aubergine • mango"
+    ],
+    "S": [
+      [
+        "#1b2b4a",
+        "#557a95",
+        "#a5d6e0",
+        "#e7f8fb"
+      ],
+      "#131738",
+      "Slate • ice"
+    ]
+  },
+  "background_names": {
+    "N": "Aubergine • mango background",
+    "S": "Slate • ice background"
+  },
+  "color_families": {
+    "N": "Aubergine • mango",
+    "S": "Slate • ice"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 59,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 14
+    }
+  },
+  "coastline_capture_sha256": "fa45730690a55dea207efb26a9a3f59e7eef512874e91496f1e6d7b08d4c178b",
+  "coastline_capture": "000508-osm.json.gz",
+  "identity_source": "https://www.geonames.org/11590215",
+  "geonames_source_id": "geonames:11590215",
+  "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+  "area_validation_sources": [
+    "https://www.geonames.org/11590215"
+  ],
+  "physical_coastline_sha256": "003237a1510804ae47af47aa1e1e8364b040e7c328992df50da1052b83c1e7e3",
+  "previous_artwork_sha256": {
+    "N": "165f63dcd232e496f73debde5d880b93f500e2e63fb6ec551fe2e77bb3b08729",
+    "S": "5754f99fa1fc619eb01fb28023a7ec53aeb24332d5e5eeda50c83852ee666fd7"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "ribbon",
+      "angle_degrees": 78,
+      "phase": 2.4899999999999998,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.61
+    },
+    "S": {
+      "mode": "sweep",
+      "angle_degrees": 189,
+      "phase": 4.21,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": 442.0234375,
+  "max_land_elevation_m": 443.0,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2145/1440.tif"
+  ],
+  "resolution_m": 0.40622961293323806,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=47.03266 +lon_0=8.59782 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -90.26962533428323,
+    -49.482070999992914,
+    86.52150221426199,
+    24.580382097858287
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 0.10155740323330952,
+  "artwork_print_scale_denominator": 1199.496888582396,
+  "color_mood": "Slate • ice",
+  "background": "#131738",
+  "background_name": "Slate • ice background",
+  "color_family": "Slate • ice",
+  "palette": [
+    "#1b2b4a",
+    "#557a95",
+    "#a5d6e0",
+    "#e7f8fb"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "lower_right",
+    "azimuth_degrees": 135,
+    "elevation_degrees": 41,
+    "shadow_distance_px": 14,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "shadow_offset_px": [
+      -10,
+      -10
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "f0a820c3ece7cca5352e0cedb185a82e0150db9758b4fd549ea06844afe431c4",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#1b2b4a",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "sweep",
+    "angle_degrees": 189,
+    "phase": 4.21,
+    "centre_x": 0.25,
+    "centre_y": -0.22,
+    "shade_floor": 0.61
+  },
+  "physical_coastline_preserved": true
+}

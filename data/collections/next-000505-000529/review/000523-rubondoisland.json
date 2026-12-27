@@ -1,0 +1,112 @@
+{
+  "id": "000523",
+  "letter": "R",
+  "name": "Rubondo Island",
+  "slug": "rubondoisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "TZ",
+  "country": "Tanzania",
+  "region": "Lake Victoria",
+  "reference": [
+    31.86667,
+    -2.33333
+  ],
+  "source_id": "geonames:150505",
+  "source_name": "Rubondo Island",
+  "source_reference": [
+    31.86667,
+    -2.33333
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Victoria",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L3",
+  "coastline_points": 155,
+  "area_km2": 203.72501716918316,
+  "gshhg_area_km2": 203.72501716918316,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#67426f",
+        "#b065a6",
+        "#e5a1b0",
+        "#ffd2a2"
+      ],
+      "#162a49",
+      "Peach • purple"
+    ],
+    "S": [
+      [
+        "#1a284a",
+        "#224fbc",
+        "#d39521",
+        "#ffe86b"
+      ],
+      "#e6b1ce",
+      "Turmeric • cobalt"
+    ]
+  },
+  "background_names": {
+    "N": "Peach • purple background",
+    "S": "Turmeric • cobalt background"
+  },
+  "color_families": {
+    "N": "Peach • purple",
+    "S": "Turmeric • cobalt"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 18
+    }
+  },
+  "identity_source": "https://www.geonames.org/150505",
+  "geonames_source_id": "geonames:150505",
+  "physical_coastline_sha256": "81c070a94bdd9f3c3b76661db53568324d292fafcdfdd08b2b48033ff4db597c",
+  "previous_artwork_sha256": {
+    "N": "07b28dec077db3db9897c3ebc9ae85d2227512ad00ec8cfdaf891535e79e22ae",
+    "S": "137db0fdcc38d33841458ebc14eb7f2e7df41f914044f0b593627ae3e429e7a6"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "halo",
+      "angle_degrees": 333,
+      "phase": 2.379999999999999,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "arc",
+      "angle_degrees": 84,
+      "phase": 4.1,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  }
+}

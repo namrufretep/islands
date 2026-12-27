@@ -1,0 +1,112 @@
+{
+  "id": "000521",
+  "letter": "M",
+  "name": "Magaruque Island",
+  "slug": "magaruqueisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "MZ",
+  "country": "Mozambique",
+  "region": "Bazaruto Archipelago",
+  "reference": [
+    35.42614,
+    -21.97039
+  ],
+  "source_id": "geonames:1041965",
+  "source_name": "Magaruque Island",
+  "source_reference": [
+    35.42614,
+    -21.97039
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 162,
+  "area_km2": 1.7717988746125322,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#153626",
+        "#32633c",
+        "#b4a12d",
+        "#f6d651"
+      ],
+      "#10251b",
+      "Forest • saffron"
+    ],
+    "S": [
+      [
+        "#173560",
+        "#247bc0",
+        "#7ec5e8",
+        "#ffffe5"
+      ],
+      "#e5a89e",
+      "Bright blue • ivory"
+    ]
+  },
+  "background_names": {
+    "N": "Forest • saffron background",
+    "S": "Bright blue • ivory background"
+  },
+  "color_families": {
+    "N": "Forest • saffron",
+    "S": "Bright blue • ivory"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 52,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 34,
+      "shadow_distance_px": 16
+    }
+  },
+  "coastline_capture_sha256": "15cf06af0ae3e4df8847a1995e82598bf337d5c91e53c380f37798c146ac2144",
+  "coastline_capture": "000521-osm.json.gz",
+  "identity_source": "https://www.geonames.org/1041965",
+  "geonames_source_id": "geonames:1041965",
+  "physical_coastline_sha256": "8ac4d9a6f6f01f9f65bb5ca6f6e344d06ac4a9d69769f75a3273f59cb3679829",
+  "previous_artwork_sha256": {
+    "N": "ff4905896cd313acc708b465a1e23e8e3c10050c4212e544af7b74db6c357c88",
+    "S": "7e2a63ed26841741674b61ab40b84f6a37f3239026ff39aa01abcf56b98d7f2a"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "fold",
+      "angle_degrees": 59,
+      "phase": 0.7199999999999989,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 170,
+      "phase": 2.4399999999999995,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  }
+}

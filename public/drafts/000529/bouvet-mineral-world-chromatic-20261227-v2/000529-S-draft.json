@@ -1,0 +1,207 @@
+{
+  "id": "000529",
+  "letter": "P",
+  "name": "Pentecost Island",
+  "slug": "pentecostisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "VU",
+  "country": "Vanuatu",
+  "region": "Penama Province",
+  "reference": [
+    168.18592,
+    -15.74633
+  ],
+  "source_id": "geonames:2135267",
+  "source_name": "Pentecost Island",
+  "source_reference": [
+    168.18592,
+    -15.74633
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Pacific Ocean",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 722,
+  "area_km2": 513.48434201633,
+  "gshhg_area_km2": 513.48434201633,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#30472b",
+        "#88b44e",
+        "#d3df72",
+        "#c44c7d",
+        "#702345"
+      ],
+      "#f5ccd6",
+      "Pistachio • raspberry"
+    ],
+    "S": [
+      [
+        "#4b322b",
+        "#b76b3d",
+        "#f5b686",
+        "#89cfbb",
+        "#378f94"
+      ],
+      "#064149",
+      "Copper • sea glass"
+    ]
+  },
+  "background_names": {
+    "N": "Pistachio • raspberry background",
+    "S": "Copper • sea glass background"
+  },
+  "color_families": {
+    "N": "Pistachio • raspberry",
+    "S": "Copper • sea glass"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 62,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 13
+    }
+  },
+  "identity_source": "https://www.geonames.org/2135267",
+  "geonames_source_id": "geonames:2135267",
+  "physical_coastline_sha256": "991c24a128fc0edf6f005edfb8d4c7ea939d73e5e256d52e37375fb4052d4b88",
+  "previous_artwork_sha256": {
+    "N": "f60c0afdfc86c900a4e207b56de7aae96b2dcb6cec3d6211e0811aaf4588ea23",
+    "S": "f4753568e64103413fb357d7f0fad43c3820c0a8848440546da5039fb3619b50"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "fold",
+      "angle_degrees": 75,
+      "phase": 1.0799999999999974,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "arc",
+      "angle_degrees": 186,
+      "phase": 2.7999999999999963,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -183.80136108398438,
+  "max_land_elevation_m": 904.0370483398438,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/989/556.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/989/557.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/989/558.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/990/556.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/990/557.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/990/558.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/991/556.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/991/557.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/991/558.tif"
+  ],
+  "resolution_m": 138.14345336272095,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-15.74633 +lon_0=168.18592 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -8003.218142149478,
+    -28759.063417597998,
+    10035.481902360161,
+    31360.967485858153
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 34.53586334068024,
+  "artwork_print_scale_denominator": 407903.8977245698,
+  "color_mood": "Copper • sea glass",
+  "background": "#064149",
+  "background_name": "Copper • sea glass background",
+  "color_family": "Copper • sea glass",
+  "palette": [
+    "#4b322b",
+    "#b76b3d",
+    "#f5b686",
+    "#89cfbb",
+    "#378f94"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 44,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -13
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "63bb6cb0ad42345f1cf7742af99cd27083ac9fef3d387308d04a5d432ee0dc32",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#4b322b",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 5,
+  "palette_with_background_count": 6,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "arc",
+    "angle_degrees": 186,
+    "phase": 2.7999999999999963,
+    "centre_x": -0.28,
+    "centre_y": -0.22,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}

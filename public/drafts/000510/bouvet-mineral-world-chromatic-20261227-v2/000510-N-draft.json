@@ -1,0 +1,201 @@
+{
+  "id": "000510",
+  "letter": "F",
+  "name": "Faaker-See-Insel",
+  "slug": "faakerseeinsel",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "AT",
+  "country": "Austria",
+  "region": "Carinthia",
+  "reference": [
+    13.92305556,
+    46.57527778
+  ],
+  "source_id": "https://de.wikipedia.org/wiki/Faaker-See-Insel",
+  "source_name": "Faaker-See-Insel",
+  "source_reference": [
+    13.92305556,
+    46.57527778
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Faak",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 85,
+  "area_km2": 0.08883760415309219,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#5b1324",
+        "#a72737",
+        "#ea514d",
+        "#ffd597"
+      ],
+      "#ccf4ef",
+      "Mint ice • scarlet"
+    ],
+    "S": [
+      [
+        "#652a18",
+        "#d85b20",
+        "#faaa32",
+        "#ffe179"
+      ],
+      "#062f4b",
+      "Tangerine • marine"
+    ]
+  },
+  "background_names": {
+    "N": "Mint ice • scarlet background",
+    "S": "Tangerine • marine background"
+  },
+  "color_families": {
+    "N": "Mint ice • scarlet",
+    "S": "Tangerine • marine"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 13
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 59,
+      "shadow_distance_px": 16
+    }
+  },
+  "coastline_capture_sha256": "47a4a2325d35df2e477cbd1f435fe8a1b6c44b12554e8451ce7f496bb0de938a",
+  "coastline_capture": "000510-osm.json.gz",
+  "identity_source": "https://de.wikipedia.org/wiki/Faaker-See-Insel",
+  "geonames_source_id": null,
+  "identity_review_required": true,
+  "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+  "area_validation_sources": [
+    "https://de.wikipedia.org/wiki/Faaker-See-Insel"
+  ],
+  "physical_coastline_sha256": "28d8ebe8cf71d69f21f93609945e22c70c2243ece64b29bc1e51b3cfefaa0674",
+  "previous_artwork_sha256": {
+    "N": "123e57ac42c3cb6662b04a34beb5d59b825a0d654a195bd8778f77d140156d8c",
+    "S": "b9491acd5b131c5a0ee501aa2b3a856157738b24ebed03808bc14753aabbb11a"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "sweep",
+      "angle_degrees": 352,
+      "phase": 4.1499999999999995,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 103,
+      "phase": 5.869999999999999,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": 554.0,
+  "max_land_elevation_m": 566.95361328125,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2206/1447.tif"
+  ],
+  "resolution_m": 1.601639199170612,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=46.57527778 +lon_0=13.92305556 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -299.6422214043172,
+    -155.35749746496083,
+    397.39115807473314,
+    60.01076450480547
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 0.400409799792653,
+  "artwork_print_scale_denominator": 4729.249603850233,
+  "color_mood": "Mint ice • scarlet",
+  "background": "#ccf4ef",
+  "background_name": "Mint ice • scarlet background",
+  "color_family": "Mint ice • scarlet",
+  "palette": [
+    "#5b1324",
+    "#a72737",
+    "#ea514d",
+    "#ffd597"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 46,
+    "shadow_distance_px": 13,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -13,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "dcb296aa862ffe8bedc2151f126cff7516bf3981a2d119316c78824549db8979",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#5b1324",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "sweep",
+    "angle_degrees": 352,
+    "phase": 4.1499999999999995,
+    "centre_x": -0.28,
+    "centre_y": -0.22,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}

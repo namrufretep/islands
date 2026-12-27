@@ -1,0 +1,119 @@
+{
+  "id": "000524",
+  "letter": "M",
+  "name": "Manus Island",
+  "slug": "manusisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "PG",
+  "country": "Papua New Guinea",
+  "region": "Admiralty Islands",
+  "reference": [
+    146.9672,
+    -2.07579
+  ],
+  "source_id": "geonames:2091496",
+  "source_name": "Manus Island",
+  "source_reference": [
+    146.9672,
+    -2.07579
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Bismarck Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Lorengau",
+  "largest_settlement_evidence": {
+    "name": "Lorengau",
+    "country": "PG",
+    "lon": 147.27173,
+    "lat": -2.0341,
+    "population": 5806,
+    "source": "https://www.geonames.org/2092164"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2503,
+  "area_km2": 1918.7843791178163,
+  "gshhg_area_km2": 1918.7843791178163,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#273459",
+        "#4368c4",
+        "#eb6554",
+        "#ffa77b"
+      ],
+      "#092331",
+      "Coral • cobalt"
+    ],
+    "S": [
+      [
+        "#386861",
+        "#6aaea3",
+        "#b7e0ca",
+        "#eee6bb"
+      ],
+      "#c8dfd1",
+      "Pale jade • sand"
+    ]
+  },
+  "background_names": {
+    "N": "Coral • cobalt background",
+    "S": "Pale jade • sand background"
+  },
+  "color_families": {
+    "N": "Coral • cobalt",
+    "S": "Pale jade • sand"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 48,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 61,
+      "shadow_distance_px": 8
+    }
+  },
+  "identity_source": "https://www.geonames.org/2091496",
+  "geonames_source_id": "geonames:2091496",
+  "physical_coastline_sha256": "185d230aeb29dd81af3f59d2aa71bcc50dd007b01d557e6c9e792b48b9ff14dd",
+  "previous_artwork_sha256": {
+    "N": "ea38333653fac7aff253fb19c6ccffd4a1a89af08d4bea378e5f3c775614a92a",
+    "S": "8622e2e94d23dcbc4131198660591d724c4fa6bbb2c4f62b329b5bb5ba61378e"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "ribbon",
+      "angle_degrees": 110,
+      "phase": 3.209999999999999,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 221,
+      "phase": 4.929999999999998,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    }
+  }
+}

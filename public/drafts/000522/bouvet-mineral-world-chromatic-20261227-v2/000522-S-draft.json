@@ -1,0 +1,197 @@
+{
+  "id": "000522",
+  "letter": "M",
+  "name": "Mfangano Island",
+  "slug": "mfanganoisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "KE",
+  "country": "Kenya",
+  "region": "Homa Bay County",
+  "reference": [
+    34.01181,
+    -0.46559
+  ],
+  "source_id": "geonames:186794",
+  "source_name": "Mfangano Island",
+  "source_reference": [
+    34.01181,
+    -0.46559
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Victoria",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L3",
+  "coastline_points": 61,
+  "area_km2": 68.60375419724126,
+  "gshhg_area_km2": 68.60375419724126,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#571a25",
+        "#c42e44",
+        "#1b929b",
+        "#82ded6"
+      ],
+      "#dfe172",
+      "Carmine • electric teal"
+    ],
+    "S": [
+      [
+        "#11161b",
+        "#394650",
+        "#788b97",
+        "#b1c4cf"
+      ],
+      "#c4ccd0",
+      "Graphite • pale smoke"
+    ]
+  },
+  "background_names": {
+    "N": "Carmine • electric teal background",
+    "S": "Graphite • pale smoke background"
+  },
+  "color_families": {
+    "N": "Carmine • electric teal",
+    "S": "Graphite • pale smoke"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 61,
+      "shadow_distance_px": 14
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 17
+    }
+  },
+  "identity_source": "https://www.geonames.org/186794",
+  "geonames_source_id": "geonames:186794",
+  "physical_coastline_sha256": "571c9930c78577ea3a49e15fac550a8be7b03c58c92713fd5ed31ddbbde1bb7b",
+  "previous_artwork_sha256": {
+    "N": "c0df575a07900ea615f5856841fe562228571b47c0d31d76b485ce509ac5df9e",
+    "S": "768023866083a8788428545fd93ee5d522fc61db7cf696e80ec58f0cf25e4bee"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "ribbon",
+      "angle_degrees": 196,
+      "phase": 1.549999999999999,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 307,
+      "phase": 3.2699999999999996,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": 1129.0,
+  "max_land_elevation_m": 1671.8916015625,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1217/1026.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1217/1027.tif"
+  ],
+  "resolution_m": 31.54621479408557,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-0.46559 +lon_0=34.01181 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -7529.745025097218,
+    -4296.25604085554,
+    6199.167653288823,
+    3904.5992635750313
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 7.886553698521393,
+  "artwork_print_scale_denominator": 93148.27202978023,
+  "color_mood": "Graphite • pale smoke",
+  "background": "#c4ccd0",
+  "background_name": "Graphite • pale smoke background",
+  "color_family": "Graphite • pale smoke",
+  "palette": [
+    "#11161b",
+    "#394650",
+    "#788b97",
+    "#b1c4cf"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_right",
+    "azimuth_degrees": 45,
+    "elevation_degrees": 43,
+    "shadow_distance_px": 17,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      0.7071067811865475,
+      -0.7071067811865476
+    ],
+    "shadow_offset_px": [
+      -12,
+      12
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "8180580baf026831d9800145877883b7f43bf2a18ba7f7361c549d46d79c266b",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#11161b",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "tonal",
+    "angle_degrees": 307,
+    "phase": 3.2699999999999996,
+    "centre_x": 0.25,
+    "centre_y": 0.31,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}

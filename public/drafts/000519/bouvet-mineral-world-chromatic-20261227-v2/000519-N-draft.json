@@ -1,0 +1,199 @@
+{
+  "id": "000519",
+  "letter": "C",
+  "name": "Curieuse",
+  "slug": "curieuse",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "SC",
+  "country": "Seychelles",
+  "region": "Inner Seychelles",
+  "reference": [
+    55.72489,
+    -4.28427
+  ],
+  "source_id": "geonames:241361",
+  "source_name": "Curieuse",
+  "source_reference": [
+    55.72489,
+    -4.28427
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 455,
+  "area_km2": 2.902699417701982,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#161227",
+        "#392c6c",
+        "#8f54c1",
+        "#eec840"
+      ],
+      "#fee5b0",
+      "Deep violet • lemon"
+    ],
+    "S": [
+      [
+        "#183a31",
+        "#488e6b",
+        "#a9d8a0",
+        "#fff5c3"
+      ],
+      "#285b44",
+      "Jade • cream"
+    ]
+  },
+  "background_names": {
+    "N": "Deep violet • lemon background",
+    "S": "Jade • cream background"
+  },
+  "color_families": {
+    "N": "Deep violet • lemon",
+    "S": "Jade • cream"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 34,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 47,
+      "shadow_distance_px": 14
+    }
+  },
+  "coastline_capture_sha256": "262a41f663f6a52d1a219200e04c43c481215ad863e355a86080901c3f9eb43e",
+  "coastline_capture": "000519-osm.json.gz",
+  "identity_source": "https://www.geonames.org/241361",
+  "geonames_source_id": "geonames:241361",
+  "physical_coastline_sha256": "91c6e0f089af3ff98923d4f9f0a2394f5f4c848feae48186cd248f4cca040d07",
+  "previous_artwork_sha256": {
+    "N": "68331876c01653a23821417697980f953629e02ee23b9ceb0f3b01bcd5ce537b",
+    "S": "398089ee55c46d1932b8d6bb6b63bfc0d2b5f4afe3c243a6c1596d7d6ad54d8a"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "ribbon",
+      "angle_degrees": 145,
+      "phase": 5.339999999999999,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "halo",
+      "angle_degrees": 256,
+      "phase": 0.7799999999999994,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -5.303035736083984,
+  "max_land_elevation_m": 166.0,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2681/2096.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2681/2097.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2682/2096.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2682/2097.tif"
+  ],
+  "resolution_m": 8.346168703159014,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=-4.28427 +lon_0=55.72489 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -1430.0205700092365,
+    -861.5121708396301,
+    2202.2320496055663,
+    868.4740394608998
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 2.0865421757897535,
+  "artwork_print_scale_denominator": 24644.198926650635,
+  "color_mood": "Deep violet • lemon",
+  "background": "#fee5b0",
+  "background_name": "Deep violet • lemon background",
+  "color_family": "Deep violet • lemon",
+  "palette": [
+    "#161227",
+    "#392c6c",
+    "#8f54c1",
+    "#eec840"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "upper_left",
+    "azimuth_degrees": 315,
+    "elevation_degrees": 34,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      -0.7071067811865477,
+      -0.7071067811865474
+    ],
+    "shadow_offset_px": [
+      8,
+      8
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "5a5158a63431e7d5b7b10fc0be47ed0faa68799401d85c7be00a4900d1ced446",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#161227",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "ribbon",
+    "angle_degrees": 145,
+    "phase": 5.339999999999999,
+    "centre_x": 0.25,
+    "centre_y": -0.22,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}
