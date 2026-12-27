@@ -5,10 +5,7 @@
   "source_artifact_id": 17961893873,
   "source_artifact_sha256": "c8c5eb2e405c5af612d9e1dd5d51bf724ded16cb08505666a8a374e9ed4022d2",
   "release_status": "preview_only_not_registered",
-  "geographic_review_required": [
-    "000520: Benguerra published area differs from shoreline-derived area",
-    "000510/000511/000512: external source identities retained; review before chain registration"
-  ],
+  "geographic_review_required": [],
   "editions": [
     {
       "id": "000505-N",
@@ -192,15 +189,15 @@
     },
     {
       "id": "000520-N",
-      "image": "/drafts/000520/bouvet-mineral-world-chromatic-20261227-v2/000520-N-draft.png",
-      "sha256": "23126d071d1668466f11923129fa7fd7ef7244862384b471a175dc962d638528",
-      "metadata_sha256": "2246e54377185cc06e3973cb8609afd93f8d4c00c67fe76a188da6e824786b4d"
+      "image": "/drafts/000520/bouvet-mineral-world-chromatic-20261227-v3-benguerra/000520-N-draft.png",
+      "sha256": "6b45755fcd911bb364a47e81a93ca8fc21edc53c436a17297819c40088bfeea9",
+      "metadata_sha256": "7e4af4c31d4e419d7a6b22e061bac8734618baa8890c3069ac5d53edee290400"
     },
     {
       "id": "000520-S",
-      "image": "/drafts/000520/bouvet-mineral-world-chromatic-20261227-v2/000520-S-draft.png",
-      "sha256": "f3f533f3f461baff10236c53dcb351d39c048bb181c7b071e5afe0f029e70558",
-      "metadata_sha256": "fbc58997a1c6b1a6a37dd53d7e296c4721958985c41756cf2a748165715d3469"
+      "image": "/drafts/000520/bouvet-mineral-world-chromatic-20261227-v3-benguerra/000520-S-draft.png",
+      "sha256": "926d3adf946981f515395a8b99b8aae7e68355b063521664f4f37d9a7ed4d8ce",
+      "metadata_sha256": "f21a0c7418db07ba4d95dea6f44108c2c0c2227932cca734a5579f7b29d3bb15"
     },
     {
       "id": "000521-N",
@@ -310,5 +307,27 @@
       "sha256": "63bb6cb0ad42345f1cf7742af99cd27083ac9fef3d387308d04a5d432ee0dc32",
       "metadata_sha256": "6381ae3d356980956a3ef9ae104b8cc983475664c174c8ee6410bbec88e73793"
     }
-  ]
+  ],
+  "geographic_review": "geographic-review.json",
+  "revision": {
+    "id": "000520",
+    "source_run": 52146825545,
+    "source_artifact_id": 17990438286,
+    "source_artifact_sha256": "1e7177ad38f534dd9420cd37a33ff6a611dd366b175b86c7957eb3c59890d8ed",
+    "previous_editions": [
+      {
+        "id": "000520-N",
+        "image": "/drafts/000520/bouvet-mineral-world-chromatic-20261227-v2/000520-N-draft.png",
+        "sha256": "23126d071d1668466f11923129fa7fd7ef7244862384b471a175dc962d638528",
+        "metadata_sha256": "2246e54377185cc06e3973cb8609afd93f8d4c00c67fe76a188da6e824786b4d"
+      },
+      {
+        "id": "000520-S",
+        "image": "/drafts/000520/bouvet-mineral-world-chromatic-20261227-v2/000520-S-draft.png",
+        "sha256": "f3f533f3f461baff10236c53dcb351d39c048bb181c7b071e5afe0f029e70558",
+        "metadata_sha256": "fbc58997a1c6b1a6a37dd53d7e296c4721958985c41756cf2a748165715d3469"
+      }
+    ],
+    "scope": "Benguerra coastline correction approved; all other 48 new artworks unchanged; published area estimates remain explicitly approximate."
+  }
 }
