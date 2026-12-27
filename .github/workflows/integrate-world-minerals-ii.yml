@@ -47,13 +47,14 @@ jobs:
       - name: Stage all 50 exact approved artworks
         run: python scripts/stage_world_minerals_ii.py "$RUNNER_TEMP/approved"
       - run: npm test
-      - run: npm run build
+      # npm test already ran the exact prebuild asset generation pipeline.
+      - run: npx --no-install vite build
       - name: Verify unchanged original 1,008 artworks and metadata
         run: python scripts/stage_world_minerals_ii.py "$RUNNER_TEMP/approved" --check-baseline "$RUNNER_TEMP/baseline.json"
       - name: Commit verified additions
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/main.js public/data/island-index-review.json docs/index-data-review.json data/collections/next-000505-000529/review public/drafts
+          git add src/main.js server/island-match-card-catalog.js public/data/island-index-review.json docs/index-data-review.json data/collections/next-000505-000529/review public/drafts
           git commit -m "Integrate 25 creator-approved World Minerals II island pairs as previews"
           git push origin HEAD:artworks/000505-000529-approved-integration

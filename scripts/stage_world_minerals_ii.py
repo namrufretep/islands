@@ -101,6 +101,8 @@ write(dest/'approval.json',{'visual_approval':'creator approved World Minerals I
 v['previewEditions'].sort(key=lambda e:e['id'])
 for key,val in v.items():s=re.sub('const '+key+'=.*?;',lambda m:'const '+key+'='+json.dumps(val,ensure_ascii=False,separators=(',',':'))+';',s,count=1)
 app.write_text(s)
+# Keep the server-side Find Your Island share-card allowlist synchronized.
+Path('server/island-match-card-catalog.js').write_text('export default '+json.dumps({e['id']:e['name'] for e in v['previewEditions']},ensure_ascii=False,separators=(',',':'))+';\n')
 review_path.write_text(json.dumps(review,ensure_ascii=False,separators=(',',':'))+'\n')
 report_path=Path('docs/index-data-review.json');report=read(report_path)
 report['curated_registry_entries_checked']=len(v['registry'])
