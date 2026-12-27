@@ -1,0 +1,44 @@
+name: Review Benguerra revision and Base registration state
+on:
+  push:
+    branches: ['artworks/000520-benguerra-registration-review']
+    paths: ['.github/workflows/review-benguerra-registration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chain-read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/review-world-minerals-registration.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: world-minerals-base-snapshot
+          path: base-registration-snapshot.json
+  geography:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy pillow shapely pyproj rasterio
+      - run: python scripts/revise_benguerra_000520.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benguerra-revised-000520
+          path: |
+            benguerra-revision-source/
+            public/drafts/000520/bouvet-mineral-world-chromatic-20261227-v3-benguerra/
