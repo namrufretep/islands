@@ -1,0 +1,634 @@
+[
+  {
+    "id": "000505",
+    "N": {
+      "name": "Deep turquoise • copper",
+      "background": "#27254d",
+      "palette": [
+        "#103b44",
+        "#096b80",
+        "#11b6b1",
+        "#f2aa57",
+        "#f5e1b4"
+      ],
+      "field": "sweep"
+    },
+    "S": {
+      "name": "Lava red • cream",
+      "background": "#fff1d2",
+      "palette": [
+        "#421414",
+        "#ab2424",
+        "#e35527",
+        "#ffb043"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000506",
+    "N": {
+      "name": "Porcelain • apricot",
+      "background": "#224b43",
+      "palette": [
+        "#8b7059",
+        "#e1a98a",
+        "#f5dfc4",
+        "#fff9e6"
+      ],
+      "field": "tonal"
+    },
+    "S": {
+      "name": "Acid moss • amethyst",
+      "background": "#e8b6da",
+      "palette": [
+        "#2b153d",
+        "#735493",
+        "#a5ad30",
+        "#e4e843"
+      ],
+      "field": "arc"
+    }
+  },
+  {
+    "id": "000507",
+    "N": {
+      "name": "Ultramarine • saffron",
+      "background": "#efb924",
+      "palette": [
+        "#0c1846",
+        "#203faf",
+        "#437ee0",
+        "#aad5ff"
+      ],
+      "field": "tonal"
+    },
+    "S": {
+      "name": "Petrol • salmon",
+      "background": "#0e2426",
+      "palette": [
+        "#733432",
+        "#d26365",
+        "#ffae9d",
+        "#ffe3ca"
+      ],
+      "field": "halo"
+    }
+  },
+  {
+    "id": "000508",
+    "N": {
+      "name": "Aubergine • mango",
+      "background": "#cffff0",
+      "palette": [
+        "#22102f",
+        "#542260",
+        "#bd4e78",
+        "#f99b3f"
+      ],
+      "field": "ribbon"
+    },
+    "S": {
+      "name": "Slate • ice",
+      "background": "#131738",
+      "palette": [
+        "#1b2b4a",
+        "#557a95",
+        "#a5d6e0",
+        "#e7f8fb"
+      ],
+      "field": "sweep"
+    }
+  },
+  {
+    "id": "000509",
+    "N": {
+      "name": "Vermilion • floral jade",
+      "background": "#f9dbe0",
+      "palette": [
+        "#482821",
+        "#c6492d",
+        "#f0b049",
+        "#5d9b6b",
+        "#1d6b61"
+      ],
+      "field": "arc"
+    },
+    "S": {
+      "name": "Black glass • violet",
+      "background": "#060c18",
+      "palette": [
+        "#18213b",
+        "#312b83",
+        "#8c59c9",
+        "#ecb6f5"
+      ],
+      "field": "halo"
+    }
+  },
+  {
+    "id": "000510",
+    "N": {
+      "name": "Mint ice • scarlet",
+      "background": "#ccf4ef",
+      "palette": [
+        "#5b1324",
+        "#a72737",
+        "#ea514d",
+        "#ffd597"
+      ],
+      "field": "sweep"
+    },
+    "S": {
+      "name": "Tangerine • marine",
+      "background": "#062f4b",
+      "palette": [
+        "#652a18",
+        "#d85b20",
+        "#faaa32",
+        "#ffe179"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000511",
+    "N": {
+      "name": "Lapis • lavender",
+      "background": "#f8b2a1",
+      "palette": [
+        "#181d55",
+        "#254bb8",
+        "#5a8bf3",
+        "#c9b3f4"
+      ],
+      "field": "ribbon"
+    },
+    "S": {
+      "name": "Wheat • walnut",
+      "background": "#5e382c",
+      "palette": [
+        "#382319",
+        "#ab7040",
+        "#ebbe6f",
+        "#fff0bb"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000512",
+    "N": {
+      "name": "Cerulean • coral",
+      "background": "#142739",
+      "palette": [
+        "#10375a",
+        "#148bd5",
+        "#72cfe2",
+        "#f57662",
+        "#ffb766"
+      ],
+      "field": "fold"
+    },
+    "S": {
+      "name": "Orchid • lemon",
+      "background": "#f2e65f",
+      "palette": [
+        "#30144f",
+        "#7838ac",
+        "#db6bd0",
+        "#fbd6e5"
+      ],
+      "field": "halo"
+    }
+  },
+  {
+    "id": "000513",
+    "N": {
+      "name": "Malachite • violet",
+      "background": "#e7a46a",
+      "palette": [
+        "#183526",
+        "#258459",
+        "#72c88e",
+        "#b1b2d8",
+        "#693e8c"
+      ],
+      "field": "arc"
+    },
+    "S": {
+      "name": "Moonstone • coal",
+      "background": "#242b2a",
+      "palette": [
+        "#28313b",
+        "#687b80",
+        "#b8cee1",
+        "#fff6d8"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000514",
+    "N": {
+      "name": "Cranberry • blush",
+      "background": "#093e38",
+      "palette": [
+        "#3f0b24",
+        "#9b1740",
+        "#e64069",
+        "#f3ada9"
+      ],
+      "field": "tonal"
+    },
+    "S": {
+      "name": "Citrine • ink",
+      "background": "#e1e9ed",
+      "palette": [
+        "#1a2348",
+        "#3f639f",
+        "#d4b52d",
+        "#fff0a5"
+      ],
+      "field": "sweep"
+    }
+  },
+  {
+    "id": "000515",
+    "N": {
+      "name": "Fireclay • ivory",
+      "background": "#b6d6ff",
+      "palette": [
+        "#6e2a11",
+        "#c45b1d",
+        "#f29143",
+        "#fff2cb"
+      ],
+      "field": "ribbon"
+    },
+    "S": {
+      "name": "Pine • lime",
+      "background": "#2c1a31",
+      "palette": [
+        "#122623",
+        "#25634d",
+        "#6caa47",
+        "#d8e859"
+      ],
+      "field": "fold"
+    }
+  },
+  {
+    "id": "000516",
+    "N": {
+      "name": "Pearl • shell",
+      "background": "#e6d3be",
+      "palette": [
+        "#795b51",
+        "#c6aca1",
+        "#e5d9c9",
+        "#fffaf0"
+      ],
+      "field": "tonal"
+    },
+    "S": {
+      "name": "Lazuli • rose",
+      "background": "#531a23",
+      "palette": [
+        "#111b41",
+        "#2249a1",
+        "#748ee2",
+        "#ec86ba"
+      ],
+      "field": "arc"
+    }
+  },
+  {
+    "id": "000517",
+    "N": {
+      "name": "Moss • brass",
+      "background": "#f6d395",
+      "palette": [
+        "#173323",
+        "#3f774c",
+        "#a48e3d",
+        "#e9b64d"
+      ],
+      "field": "fold"
+    },
+    "S": {
+      "name": "Soot • molten pink",
+      "background": "#101016",
+      "palette": [
+        "#20152b",
+        "#4b2455",
+        "#ad356d",
+        "#ff826e"
+      ],
+      "field": "halo"
+    }
+  },
+  {
+    "id": "000518",
+    "N": {
+      "name": "Ceramic cobalt • orange",
+      "background": "#0d355e",
+      "palette": [
+        "#6d210f",
+        "#bc3a16",
+        "#f97625",
+        "#ffdb76"
+      ],
+      "field": "tonal"
+    },
+    "S": {
+      "name": "Turquoise • burgundy",
+      "background": "#fbdde6",
+      "palette": [
+        "#20374c",
+        "#278c9c",
+        "#78d9c3",
+        "#a04466",
+        "#601e43"
+      ],
+      "field": "sweep"
+    }
+  },
+  {
+    "id": "000519",
+    "N": {
+      "name": "Deep violet • lemon",
+      "background": "#fee5b0",
+      "palette": [
+        "#161227",
+        "#392c6c",
+        "#8f54c1",
+        "#eec840"
+      ],
+      "field": "ribbon"
+    },
+    "S": {
+      "name": "Jade • cream",
+      "background": "#285b44",
+      "palette": [
+        "#183a31",
+        "#488e6b",
+        "#a9d8a0",
+        "#fff5c3"
+      ],
+      "field": "halo"
+    }
+  },
+  {
+    "id": "000520",
+    "N": {
+      "name": "Sand • carmine",
+      "background": "#76c9ba",
+      "palette": [
+        "#571922",
+        "#a93938",
+        "#e46b40",
+        "#f8c679"
+      ],
+      "field": "arc"
+    },
+    "S": {
+      "name": "Pink salt • slate",
+      "background": "#34253e",
+      "palette": [
+        "#44374f",
+        "#a8789d",
+        "#edafc4",
+        "#ffe5de"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000521",
+    "N": {
+      "name": "Forest • saffron",
+      "background": "#10251b",
+      "palette": [
+        "#153626",
+        "#32633c",
+        "#b4a12d",
+        "#f6d651"
+      ],
+      "field": "fold"
+    },
+    "S": {
+      "name": "Bright blue • ivory",
+      "background": "#e5a89e",
+      "palette": [
+        "#173560",
+        "#247bc0",
+        "#7ec5e8",
+        "#ffffe5"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000522",
+    "N": {
+      "name": "Carmine • electric teal",
+      "background": "#dfe172",
+      "palette": [
+        "#571a25",
+        "#c42e44",
+        "#1b929b",
+        "#82ded6"
+      ],
+      "field": "ribbon"
+    },
+    "S": {
+      "name": "Graphite • pale smoke",
+      "background": "#c4ccd0",
+      "palette": [
+        "#11161b",
+        "#394650",
+        "#788b97",
+        "#b1c4cf"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000523",
+    "N": {
+      "name": "Peach • purple",
+      "background": "#162a49",
+      "palette": [
+        "#67426f",
+        "#b065a6",
+        "#e5a1b0",
+        "#ffd2a2"
+      ],
+      "field": "halo"
+    },
+    "S": {
+      "name": "Turmeric • cobalt",
+      "background": "#e6b1ce",
+      "palette": [
+        "#1a284a",
+        "#224fbc",
+        "#d39521",
+        "#ffe86b"
+      ],
+      "field": "arc"
+    }
+  },
+  {
+    "id": "000524",
+    "N": {
+      "name": "Coral • cobalt",
+      "background": "#092331",
+      "palette": [
+        "#273459",
+        "#4368c4",
+        "#eb6554",
+        "#ffa77b"
+      ],
+      "field": "ribbon"
+    },
+    "S": {
+      "name": "Pale jade • sand",
+      "background": "#c8dfd1",
+      "palette": [
+        "#386861",
+        "#6aaea3",
+        "#b7e0ca",
+        "#eee6bb"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000525",
+    "N": {
+      "name": "Ruby • orange",
+      "background": "#1b1529",
+      "palette": [
+        "#390c2a",
+        "#9d234c",
+        "#e35d48",
+        "#ffb442"
+      ],
+      "field": "sweep"
+    },
+    "S": {
+      "name": "Frost • cyan",
+      "background": "#71c0d7",
+      "palette": [
+        "#123545",
+        "#366b82",
+        "#94d4e5",
+        "#ecfbff"
+      ],
+      "field": "halo"
+    }
+  },
+  {
+    "id": "000526",
+    "N": {
+      "name": "Rose • petrol",
+      "background": "#e5deb1",
+      "palette": [
+        "#12404c",
+        "#2e8190",
+        "#bb638f",
+        "#f4a8c8"
+      ],
+      "field": "fold"
+    },
+    "S": {
+      "name": "Olive • yellow clay",
+      "background": "#43371a",
+      "palette": [
+        "#282b15",
+        "#707232",
+        "#c7b94a",
+        "#f8dc6c"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000527",
+    "N": {
+      "name": "Obsidian • emerald",
+      "background": "#b9c9e6",
+      "palette": [
+        "#061c18",
+        "#134e41",
+        "#1c9a69",
+        "#8ae1ae"
+      ],
+      "field": "tonal"
+    },
+    "S": {
+      "name": "Lavender • flame",
+      "background": "#382563",
+      "palette": [
+        "#663d76",
+        "#b37ca8",
+        "#df765d",
+        "#ffcc62"
+      ],
+      "field": "ribbon"
+    }
+  },
+  {
+    "id": "000528",
+    "N": {
+      "name": "Night purple • indigo",
+      "background": "#0b0925",
+      "palette": [
+        "#1c1943",
+        "#342d7c",
+        "#665ec8",
+        "#ac9fea"
+      ],
+      "field": "halo"
+    },
+    "S": {
+      "name": "Cream • vermilion",
+      "background": "#e66b53",
+      "palette": [
+        "#944534",
+        "#ef9b6c",
+        "#ffe2a6",
+        "#fff9db"
+      ],
+      "field": "tonal"
+    }
+  },
+  {
+    "id": "000529",
+    "N": {
+      "name": "Pistachio • raspberry",
+      "background": "#f5ccd6",
+      "palette": [
+        "#30472b",
+        "#88b44e",
+        "#d3df72",
+        "#c44c7d",
+        "#702345"
+      ],
+      "field": "fold"
+    },
+    "S": {
+      "name": "Copper • sea glass",
+      "background": "#064149",
+      "palette": [
+        "#4b322b",
+        "#b76b3d",
+        "#f5b686",
+        "#89cfbb",
+        "#378f94"
+      ],
+      "field": "arc"
+    }
+  }
+]
