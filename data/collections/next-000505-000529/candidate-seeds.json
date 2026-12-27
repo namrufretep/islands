@@ -297,7 +297,8 @@
     "area_validation_sources": [
       "https://www.schleswig-holstein.de/DE/fachinhalte/K/kuestenschutz_fachplaene/5_Halligen/2_Grundlagen/2_03_04_Halligen_Groede",
       "https://www.island-database.uni-hamburg.de/islands.php?island=59"
-    ]
+    ],
+    "prefer_osm": true
   },
   {
     "id": "000514",
@@ -460,7 +461,8 @@
       55.69,
       -4.26,
       55.75
-    ]
+    ],
+    "prefer_osm": true
   },
   {
     "id": "000520",
@@ -526,7 +528,8 @@
       35.39,
       -21.94,
       35.46
-    ]
+    ],
+    "prefer_osm": true
   },
   {
     "id": "000522",

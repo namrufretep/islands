@@ -127,7 +127,7 @@ def main():
                 if distance(matches[0],lon,lat)<1: matches.append(reference)
             low,high=item["area_range"]
             options=[]
-            for r in ([] if ident=="000414" else matches):
+            for r in ([] if item.get("prefer_osm") or ident=="000414" else matches):
                 x,y=r["longitude"],r["latitude"]
                 frame=gpd.read_file(shape_dir/f"GSHHS_f_L{level}.shp",bbox=(x-.015,y-.015,x+.015,y+.015))
                 for g in frame.geometry:
@@ -143,7 +143,7 @@ def main():
                             if q.is_valid and u.intersects(moved):parts.append(q)
                     g=unary_union(parts)
                     if low<area(g)<high:options.append((r,g,parts))
-            if not options and matches and level==1:
+            if not options and matches and level==1 and not item.get("prefer_osm"):
                 # Gazetteer points can be slightly offshore. Search a bounded
                 # window for the nearest polygon, requiring a unique match in
                 # the declared area interval and proximity to the independent seed.
@@ -156,7 +156,7 @@ def main():
                         if g.distance(Point(x,y))>.025:continue
                         if g.distance(Point(lon,lat))>.08:continue
                         options.append((r,g,[g]))
-            if not options and level==1:
+            if not options and level==1 and not item.get("prefer_osm"):
                 # A second local search uses the independently selected seed and
                 # requires a unique area-valid polygon close to the named point.
                 frame=gpd.read_file(shape_dir/f"GSHHS_f_L{level}.shp",bbox=(lon-.25,lat-.25,lon+.25,lat+.25))
@@ -200,6 +200,7 @@ def main():
             elif item.get("osm_bbox"):
                 r,g,waters,provenance=capture(item,matches,root,area)
                 parts=[g]
+                if item.get("prefer_osm") and len(g.exterior.coords)<65: raise ValueError("OSM physical polygon is not sufficiently detailed")
             else:
                 raise ValueError("No verified physical island polygon within expected area")
             if item.get("independent_bounds"):
@@ -227,7 +228,7 @@ def main():
                 raise ValueError("Ocean classification needs independent review")
             c=dict(id=ident,letter=name[0].upper(),name=name,slug=normal(name),collection="Bouvet Mineral · World Atlas",country_code=cc,country=item["country"],region=item["region"],reference=point,source_id=r["sourceId"],source_name=r["name"],source_reference=original_point,source_reference_adjusted=point!=original_point,source_aliases=source_aliases,island_type=item.get("island_type","Sea Island"),water_type=item.get("water_type","Saltwater"),water_body=item["water"],ocean=ocean,largest_settlement=settlement["name"] if settlement else None,largest_settlement_evidence=settlement,settlement_note="Highest population among contained GeoNames cities500 points; not independently exhaustive.",coastline_source="https://www.soest.hawaii.edu/wessel/gshhg/",coastline_feature_type=f"GSHHG 2.3.7 full-resolution L{level}",coastline_points=sum(len(q.exterior.coords) for q in parts),area_km2=area(g),gshhg_area_km2=area(g),gshhg_overlap_fraction=1.0,area_source="GSHHG physical shoreline geodesic area; approximate",water_count=len(waters),water_sources=[f"GSHHG 2.3.7 full-resolution L{level+1}"] if waters else [],reference_checked=True,political_boundaries=False,antimeridian_split_parts=len(parts),palettes={},background_names={},color_families={},chromatic_design={},mineral_design={},lighting_design={})
             c.update(provenance)
-            c["identity_source"]=item.get("identity_source") or "https://www.geonames.org/"+str(r["sourceId"])
+            c["identity_source"]=item.get("identity_source") or "https://www.geonames.org/"+str(r["sourceId"]).removeprefix("geonames:")
             c["geonames_source_id"]=None if r["sourceId"]==item.get("external_identity") else r["sourceId"]
             if c["geonames_source_id"] is None: c["identity_review_required"]=True
             if level==3 and area(g)<.15: c["terrain_resolution_note"]="Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic."

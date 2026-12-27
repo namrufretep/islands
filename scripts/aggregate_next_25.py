@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, hashlib, shutil
 from PIL import Image,ImageDraw,ImageFont
-roots=[Path("first-artifacts"),Path("retry-artifacts")]
+roots=[Path("first-artifacts"),Path("retry-artifacts"),Path("refine-artifacts")]
 base=Path("data/collections/next-000505-000529")
 target=Path("review-output")
 preview=base/"review"
@@ -13,13 +13,15 @@ for root in roots:
     for result in sorted(root.glob("data/collections/next-000505-000529/batch-*/result.json")):
         for record in json.loads(result.read_text())["completed"]:
             ident=record["id"]
-            if ident in records: raise ValueError("Duplicate completed ID "+ident)
+            if ident in records and (root.name!="refine-artifacts" or ident not in {"000513","000519","000521"}): raise ValueError("Unexpected duplicate completed ID "+ident)
             records[ident]=(record,root,result.parent)
 expected=[f"{i:06d}" for i in range(505,530)]
 assert sorted(records)==expected, f"Missing: {set(expected)-set(records)}"
 assert len({r[0]["source_id"] for r in records.values()})==25
 for ident in expected:
     c,root,geo=records[ident]
+    if c.get("identity_source","").startswith("https://www.geonames.org/geonames:"):
+        c["identity_source"]=c["identity_source"].replace("/geonames:","/")
     src=root/"public/drafts"/ident/"bouvet-mineral-world-20261227"
     dest=target/"artworks"/ident
     dest.mkdir(parents=True,exist_ok=True)
@@ -30,7 +32,8 @@ for ident in expected:
         assert meta["artwork_sha256"]==hashlib.sha256(png.read_bytes()).hexdigest()
         assert meta["land_coverage_fraction"]>=.995 and meta["smooth_coast"] and meta["coastal_rim_width_px"]==3.4
         shutil.copy2(png,dest/png.name)
-        shutil.copy2(png.with_suffix(".json"),dest/png.with_suffix(".json").name)
+        meta["identity_source"]=c["identity_source"]
+        (dest/png.with_suffix(".json").name).write_text(json.dumps(meta,ensure_ascii=False,indent=2)+"\n")
     for path in geo.glob(ident+"-*"):
         if path.is_file():shutil.copy2(path,dest/path.name)
 def make(ids,file,columns,tile):
