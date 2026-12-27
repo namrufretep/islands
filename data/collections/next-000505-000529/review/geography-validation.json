@@ -1816,13 +1816,13 @@
     "largest_settlement": null,
     "largest_settlement_evidence": null,
     "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
-    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
-    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
-    "coastline_points": 151,
-    "area_km2": 28.988151264478354,
+    "coastline_source": "https://www.openstreetmap.org/",
+    "coastline_feature_type": "OpenStreetMap natural=coastline closed polygon",
+    "coastline_points": 579,
+    "area_km2": 23.893102530961066,
     "gshhg_area_km2": 28.988151264478354,
     "gshhg_overlap_fraction": 1.0,
-    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "area_source": "OpenStreetMap physical coastline; WGS84 geodesic polygon area, approximate",
     "water_count": 0,
     "water_sources": [],
     "reference_checked": true,
@@ -1877,15 +1877,16 @@
     "identity_source": "https://www.geonames.org/1052327",
     "geonames_source_id": "geonames:1052327",
     "area_validation_sources": [
-      "https://www.geonames.org/1052327/benguerra-island.html",
+      "https://www.openstreetmap.org/",
+      "https://www.tandfonline.com/doi/pdf/10.2989/00306525.2025.2547005",
       "https://science.nasa.gov/earth/earth-observatory/bazaruto-archipelago-national-park-154448/",
       "https://bcssmz.org/wp-content/uploads/2025/03/Marine-debris-yearly-report_202425.pdf"
     ],
-    "area_validation_note": "Published general area 55 km² differs from GSHHG shoreline-derived polygon (~29 km²); Bazaruto Archipelago has dynamic tidal shoreline and extensive intertidal habitats. Draft uses actual GSHHG physical polygon area, not the general reported area; independent coastline/area review required before release.",
-    "physical_coastline_sha256": "bc26473b26c119500686a624df682001ba10abcdc7371ca947758eb653f8fc0a",
+    "area_validation_note": "OSM measured physical shoreline 23.8931 km². Independent 2025 bird survey reports 25 km²; BCSS reports 55 km². NASA documents 2–4 m tides and dynamic sandflats. Different reported areas are not reconciled; the artwork follows the captured mapped physical land polygon only.",
+    "physical_coastline_sha256": "e318f21cde94f0db6bd7afb31602c8ef726d50f93eeddd7c132b14e814bc049d",
     "previous_artwork_sha256": {
-      "N": "6fb37e127f04be37de614e464dd21e503650ae01740ee0389b0b3dc68e828671",
-      "S": "73b0f80e117d46b59119b1a50bee3bc1f0987b87d16ba718f1d22a0d2be189ed"
+      "N": "23126d071d1668466f11923129fa7fd7ef7244862384b471a175dc962d638528",
+      "S": "f3f533f3f461baff10236c53dcb351d39c048bb181c7b071e5afe0f029e70558"
     },
     "world_mineral_v2": {
       "N": {
@@ -1904,6 +1905,18 @@
         "centre_y": -0.22,
         "shade_floor": 0.61
       }
+    },
+    "coastline_capture": "000520-osm-coastline.json.gz",
+    "coastline_capture_sha256": "b686248046add777f63cae6b1907bfd7576e429ec05ea65a642219ed4536b652",
+    "coastline_capture_endpoint": "https://overpass-api.de/api/interpreter",
+    "coastline_capture_timestamp": "2026-12-27T17:41:36Z",
+    "coastline_capture_query": "[out:json][timeout:90];way[\"natural\"=\"coastline\"](-21.99,35.35,-21.78,35.56);out geom;",
+    "coastline_revision": {
+      "previous_gshhg_sha256": "bc26473b26c119500686a624df682001ba10abcdc7371ca947758eb653f8fc0a",
+      "previous_gshhg_km2": 28.988151264478354,
+      "new_osm_km2": 23.893102530961066,
+      "intersection_over_union": 0.7371375595740368,
+      "rationale": "Current closed OSM coastline; independently compared to 2025 field-study area and NASA 2024 imagery. No invented coastal segments."
     }
   },
   {

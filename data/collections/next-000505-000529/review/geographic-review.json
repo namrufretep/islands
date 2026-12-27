@@ -1,0 +1,48 @@
+[
+  {
+    "id": "000510",
+    "identity": "confirmed",
+    "lake_relation": 373291,
+    "inner_ways": [
+      1167932133,
+      1167932127,
+      1167932128,
+      47208121,
+      1167932132,
+      1167932136
+    ],
+    "source_polygon_exact_vertex_match": true,
+    "identity_evidence": "https://www.kaernten.at/seen/faaker-see/",
+    "note": "Tourism authority reports 8.4 ha; map-derived area is approximate."
+  },
+  {
+    "id": "000511",
+    "identity": "confirmed",
+    "lake_relation": 1751615,
+    "inner_ways": [
+      129872587
+    ],
+    "source_polygon_exact_vertex_match": true,
+    "identity_evidence": "https://www.oberoesterreich.at/oesterreich-poi/detail/401177/schloss-litzlberg.html",
+    "note": "Regional tourism confirms island in the Attersee."
+  },
+  {
+    "id": "000512",
+    "identity": "confirmed",
+    "lake_relation": 301560,
+    "inner_ways": [
+      43050912
+    ],
+    "source_polygon_exact_vertex_match": true,
+    "identity_evidence": "https://commons.wikimedia.org/wiki/File:Kapuzinerinsel_im_W%C3%B6rthersee.JPG",
+    "note": "Photo coordinates confirm identity. Published 1.2 ha vs mapped ~0.75 ha; retain explicitly approximate water-boundary area, not cadastral area."
+  },
+  {
+    "id": "000520",
+    "identity": "confirmed",
+    "shoreline": "revised using closed OSM coastline",
+    "source_area_km2": 23.893102530961066,
+    "note": "OSM measured physical shoreline 23.8931 km². Independent 2025 bird survey reports 25 km²; BCSS reports 55 km². NASA documents 2–4 m tides and dynamic sandflats. Different reported areas are not reconciled; the artwork follows the captured mapped physical land polygon only.",
+    "review_comparison": "Benguerra_000520_Revised.jpg"
+  }
+]

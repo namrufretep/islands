@@ -1,0 +1,16 @@
+[
+  {
+    "id": "000520",
+    "name": "Benguerra Island",
+    "land_coverage_fraction": 1.0,
+    "min_land_elevation_m": -20.0,
+    "max_land_elevation_m": 47.63444900512695,
+    "terrain_tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2450/2302.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2450/2303.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2451/2302.tif",
+      "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2451/2303.tif"
+    ],
+    "resolution_m": 27.081700257838495
+  }
+]
