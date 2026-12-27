@@ -1,0 +1,2621 @@
+[
+  {
+    "id": "000505",
+    "letter": "G",
+    "name": "Gabriola Island",
+    "slug": "gabriolaisland",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "CA",
+    "country": "Canada",
+    "region": "Gulf Islands, British Columbia",
+    "reference": [
+      -123.8027,
+      49.16633
+    ],
+    "source_id": "geonames:5958892",
+    "source_name": "Gabriola Island",
+    "source_reference": [
+      -123.8027,
+      49.16633
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Strait of Georgia",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Gabriola",
+    "largest_settlement_evidence": {
+      "name": "Gabriola",
+      "country": "CA",
+      "lon": -123.8499,
+      "lat": 49.17043,
+      "population": 4500,
+      "source": "https://www.geonames.org/5958891"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 303,
+    "area_km2": 54.36603161650056,
+    "gshhg_area_km2": 54.36603161650056,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#101d18",
+          "#274c3c",
+          "#497e66",
+          "#85b3a5"
+        ],
+        "#122827",
+        "Glacial jade"
+      ],
+      "S": [
+        [
+          "#142d37",
+          "#335f64",
+          "#709b9d",
+          "#d3dfd8"
+        ],
+        "#d1d8ce",
+        "Glacial jade"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000505-N",
+      "S": "World Mineral 000505-S"
+    },
+    "color_families": {
+      "N": "Glacial jade",
+      "S": "Glacial jade"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 0,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 83,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 34,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 9
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:5958892",
+    "geonames_source_id": "geonames:5958892"
+  },
+  {
+    "id": "000506",
+    "letter": "U",
+    "name": "Ufenau",
+    "slug": "ufenau",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "CH",
+    "country": "Switzerland",
+    "region": "Schwyz",
+    "reference": [
+      8.77897,
+      47.21726
+    ],
+    "source_id": "geonames:2658274",
+    "source_name": "Ufenau",
+    "source_reference": [
+      8.77897,
+      47.21726
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Lake Zurich",
+    "ocean": null,
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 266,
+    "area_km2": 0.12174663127285416,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#753949",
+          "#ad6b78",
+          "#d9a8ad",
+          "#ffe4cb"
+        ],
+        "#472b38",
+        "Rose alabaster"
+      ],
+      "S": [
+        [
+          "#261a21",
+          "#4f3946",
+          "#736175",
+          "#95898d"
+        ],
+        "#bdd0cc",
+        "Rose alabaster"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000506-N",
+      "S": "World Mineral 000506-S"
+    },
+    "color_families": {
+      "N": "Rose alabaster",
+      "S": "Rose alabaster"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 137,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 220,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 52,
+        "shadow_distance_px": 10
+      }
+    },
+    "coastline_capture_sha256": "64d833af2fb0b547c6935f5235c7763902d828ee40eeca7ae7dab979e1f8a697",
+    "coastline_capture": "000506-osm.json.gz",
+    "identity_source": "https://www.geonames.org/2658274",
+    "geonames_source_id": "geonames:2658274",
+    "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+    "area_validation_sources": [
+      "https://www.geonames.org/2658274"
+    ]
+  },
+  {
+    "id": "000507",
+    "letter": "L",
+    "name": "Lützelau",
+    "slug": "lutzelau",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "CH",
+    "country": "Switzerland",
+    "region": "Schwyz",
+    "reference": [
+      8.79318,
+      47.22108
+    ],
+    "source_id": "geonames:9609557",
+    "source_name": "Insel Lützelau",
+    "source_reference": [
+      8.79318,
+      47.22108
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Lake Zurich",
+    "ocean": null,
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 217,
+    "area_km2": 0.047685177122336345,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 1,
+    "water_sources": [
+      "OpenStreetMap mapped enclosed waters"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#422a12",
+          "#996120",
+          "#d39b33",
+          "#f1ca68"
+        ],
+        "#111b21",
+        "Saffron on coal"
+      ],
+      "S": [
+        [
+          "#39281a",
+          "#6d4b28",
+          "#a7864b",
+          "#e0c58e"
+        ],
+        "#c0a67e",
+        "Saffron on coal"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000507-N",
+      "S": "World Mineral 000507-S"
+    },
+    "color_families": {
+      "N": "Saffron on coal",
+      "S": "Saffron on coal"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 274,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 357,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 34,
+        "shadow_distance_px": 11
+      }
+    },
+    "coastline_capture_sha256": "3d6671dd5b47d2d16f60e05463cfcf5ed6bb05110f0d11d4e383118770028e07",
+    "coastline_capture": "000507-osm.json.gz",
+    "identity_source": "https://www.geonames.org/9609557",
+    "geonames_source_id": "geonames:9609557",
+    "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+    "area_validation_sources": [
+      "https://www.geonames.org/9609557"
+    ]
+  },
+  {
+    "id": "000508",
+    "letter": "S",
+    "name": "Schwanau",
+    "slug": "schwanau",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "CH",
+    "country": "Switzerland",
+    "region": "Schwyz",
+    "reference": [
+      8.59782,
+      47.03266
+    ],
+    "source_id": "geonames:11590215",
+    "source_name": "Insel Schwanau",
+    "source_reference": [
+      8.59782,
+      47.03266
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Lake Lauerz",
+    "ocean": null,
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 133,
+    "area_km2": 0.005936435233566968,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#1b142a",
+          "#3c2b54",
+          "#67527d",
+          "#9978a5"
+        ],
+        "#c4a8ba",
+        "Ink and mauve"
+      ],
+      "S": [
+        [
+          "#171325",
+          "#322643",
+          "#51425d",
+          "#766582"
+        ],
+        "#282332",
+        "Ink and mauve"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000508-N",
+      "S": "World Mineral 000508-S"
+    },
+    "color_families": {
+      "N": "Ink and mauve",
+      "S": "Ink and mauve"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 51,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 134,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 55,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 41,
+        "shadow_distance_px": 12
+      }
+    },
+    "coastline_capture_sha256": "fa45730690a55dea207efb26a9a3f59e7eef512874e91496f1e6d7b08d4c178b",
+    "coastline_capture": "000508-osm.json.gz",
+    "identity_source": "https://www.geonames.org/11590215",
+    "geonames_source_id": "geonames:11590215",
+    "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+    "area_validation_sources": [
+      "https://www.geonames.org/11590215"
+    ]
+  },
+  {
+    "id": "000509",
+    "letter": "I",
+    "name": "Isola di San Pancrazio",
+    "slug": "isoladisanpancrazio",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "CH",
+    "country": "Switzerland",
+    "region": "Ticino",
+    "reference": [
+      8.73522,
+      46.13224
+    ],
+    "source_id": "geonames:11113430",
+    "source_name": "San Pancrazio",
+    "source_reference": [
+      8.73522,
+      46.13224
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Lake Maggiore",
+    "ocean": null,
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 79,
+    "area_km2": 0.024547900063468145,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 3,
+    "water_sources": [
+      "OpenStreetMap mapped enclosed waters"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#192c20",
+          "#295740",
+          "#5b8b58",
+          "#aac078",
+          "#ebd27c"
+        ],
+        "#641f2c",
+        "Botanical enamel"
+      ],
+      "S": [
+        [
+          "#23432d",
+          "#3f714c",
+          "#7f9e63",
+          "#c4cf95"
+        ],
+        "#f1d8b0",
+        "Botanical enamel"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000509-N",
+      "S": "World Mineral 000509-S"
+    },
+    "color_families": {
+      "N": "Botanical enamel",
+      "S": "Botanical enamel"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 188,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 271,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 37,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 48,
+        "shadow_distance_px": 13
+      }
+    },
+    "coastline_capture_sha256": "83fe00e5047cf70c8d8c2cd525dab175f33aafe0d77b3b84ecb01ea14ec6084a",
+    "coastline_capture": "000509-osm.json.gz",
+    "identity_source": "https://www.wikidata.org/wiki/Q3803067",
+    "geonames_source_id": "geonames:11113430",
+    "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+    "area_validation_sources": [
+      "https://www.wikidata.org/wiki/Q3803067",
+      "https://www.isoledibrissago.ti.ch/en/the-islands/the-brissago-islands"
+    ]
+  },
+  {
+    "id": "000510",
+    "letter": "F",
+    "name": "Faaker-See-Insel",
+    "slug": "faakerseeinsel",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "AT",
+    "country": "Austria",
+    "region": "Carinthia",
+    "reference": [
+      13.92305556,
+      46.57527778
+    ],
+    "source_id": "https://de.wikipedia.org/wiki/Faaker-See-Insel",
+    "source_name": "Faaker-See-Insel",
+    "source_reference": [
+      13.92305556,
+      46.57527778
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Lake Faak",
+    "ocean": null,
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 85,
+    "area_km2": 0.08883760415309219,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#112040",
+          "#244382",
+          "#486bb0",
+          "#9ca8d1"
+        ],
+        "#ede9d3",
+        "Carinthian cobalt"
+      ],
+      "S": [
+        [
+          "#171731",
+          "#302447",
+          "#513477",
+          "#8263a3"
+        ],
+        "#12182b",
+        "Carinthian cobalt"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000510-N",
+      "S": "World Mineral 000510-S"
+    },
+    "color_families": {
+      "N": "Carinthian cobalt",
+      "S": "Carinthian cobalt"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 325,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 48,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 44,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 55,
+        "shadow_distance_px": 14
+      }
+    },
+    "coastline_capture_sha256": "47a4a2325d35df2e477cbd1f435fe8a1b6c44b12554e8451ce7f496bb0de938a",
+    "coastline_capture": "000510-osm.json.gz",
+    "identity_source": "https://de.wikipedia.org/wiki/Faaker-See-Insel",
+    "geonames_source_id": null,
+    "identity_review_required": true,
+    "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+    "area_validation_sources": [
+      "https://de.wikipedia.org/wiki/Faaker-See-Insel"
+    ]
+  },
+  {
+    "id": "000511",
+    "letter": "L",
+    "name": "Litzlberg (Island)",
+    "slug": "litzlbergisland",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "AT",
+    "country": "Austria",
+    "region": "Upper Austria",
+    "reference": [
+      13.55836,
+      47.933
+    ],
+    "source_id": "osm:way:129872587",
+    "source_name": "Litzlberg (Island)",
+    "source_reference": [
+      13.55836,
+      47.933
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Attersee",
+    "ocean": null,
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 24,
+    "area_km2": 0.005023141350257909,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#57534e",
+          "#a49b85",
+          "#d4c6a9",
+          "#f0e2c6"
+        ],
+        "#38413c",
+        "Warm porcelain"
+      ],
+      "S": [
+        [
+          "#1e2529",
+          "#3c4951",
+          "#657579",
+          "#969a97"
+        ],
+        "#aab2b8",
+        "Warm porcelain"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000511-N",
+      "S": "World Mineral 000511-S"
+    },
+    "color_families": {
+      "N": "Warm porcelain",
+      "S": "Warm porcelain"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 102,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 185,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 51,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 37,
+        "shadow_distance_px": 15
+      }
+    },
+    "coastline_capture_sha256": "17525bfa2c45c4ccd74258d8a0b721ba323a58a85a69f3d9d251fd192088d9e7",
+    "coastline_capture": "000511-osm.json.gz",
+    "identity_source": "https://www.openstreetmap.org/way/129872587",
+    "geonames_source_id": null,
+    "identity_review_required": true,
+    "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+    "area_validation_sources": [
+      "https://www.openstreetmap.org/way/129872587"
+    ]
+  },
+  {
+    "id": "000512",
+    "letter": "K",
+    "name": "Kapuzinerinsel",
+    "slug": "kapuzinerinsel",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "AT",
+    "country": "Austria",
+    "region": "Carinthia",
+    "reference": [
+      14.14453,
+      46.62381
+    ],
+    "source_id": "osm:way:43050912",
+    "source_name": "Kapuzinerinsel",
+    "source_reference": [
+      14.14453,
+      46.62381
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Wörthersee",
+    "ocean": null,
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 21,
+    "area_km2": 0.007497762175706215,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#230e24",
+          "#4d1f42",
+          "#783c68",
+          "#b1729f"
+        ],
+        "#d9ad7e",
+        "Black plum"
+      ],
+      "S": [
+        [
+          "#160c17",
+          "#34152c",
+          "#5b2746",
+          "#7f3b59"
+        ],
+        "#28191d",
+        "Black plum"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000512-N",
+      "S": "World Mineral 000512-S"
+    },
+    "color_families": {
+      "N": "Black plum",
+      "S": "Black plum"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 239,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 322,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 58,
+        "shadow_distance_px": 15
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 44,
+        "shadow_distance_px": 16
+      }
+    },
+    "coastline_capture_sha256": "241f0ee2e72401573c090bb949e0e6a31a52256783d141ba3f18d399fb15dffa",
+    "coastline_capture": "000512-osm.json.gz",
+    "identity_source": "https://www.openstreetmap.org/way/43050912",
+    "geonames_source_id": null,
+    "identity_review_required": true,
+    "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+    "area_validation_sources": [
+      "https://www.openstreetmap.org/way/43050912"
+    ]
+  },
+  {
+    "id": "000513",
+    "letter": "H",
+    "name": "Hallig Gröde",
+    "slug": "halliggrode",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "DE",
+    "country": "Germany",
+    "region": "North Frisian Islands",
+    "reference": [
+      8.7241,
+      54.6354
+    ],
+    "source_id": "geonames:2917197",
+    "source_name": "Hallig Gröde-Appelland",
+    "source_reference": [
+      8.7241,
+      54.6354
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Wadden Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Gröde",
+    "largest_settlement_evidence": {
+      "name": "Gröde",
+      "country": "DE",
+      "lon": 8.71667,
+      "lat": 54.63333,
+      "population": 15,
+      "source": "https://www.geonames.org/2917198"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 36,
+    "area_km2": 2.5290724073485378,
+    "gshhg_area_km2": 2.5290724073485378,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#293e47",
+          "#566f76",
+          "#91aeb4",
+          "#d8e1df"
+        ],
+        "#193647",
+        "Tidal silver"
+      ],
+      "S": [
+        [
+          "#34494c",
+          "#6b7771",
+          "#a8a99b",
+          "#d8d1bf"
+        ],
+        "#d8c8a9",
+        "Tidal silver"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000513-N",
+      "S": "World Mineral 000513-S"
+    },
+    "color_families": {
+      "N": "Tidal silver",
+      "S": "Tidal silver"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 16,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 99,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 40,
+        "shadow_distance_px": 16
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 51,
+        "shadow_distance_px": 8
+      }
+    },
+    "identity_source": "https://www.openstreetmap.org/way/1087160352",
+    "geonames_source_id": "geonames:2917197",
+    "area_validation_sources": [
+      "https://www.schleswig-holstein.de/DE/fachinhalte/K/kuestenschutz_fachplaene/5_Halligen/2_Grundlagen/2_03_04_Halligen_Groede",
+      "https://www.island-database.uni-hamburg.de/islands.php?island=59"
+    ]
+  },
+  {
+    "id": "000514",
+    "letter": "F",
+    "name": "Föhr",
+    "slug": "fohr",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "DE",
+    "country": "Germany",
+    "region": "North Frisian Islands",
+    "reference": [
+      8.49647,
+      54.7171
+    ],
+    "source_id": "geonames:2925984",
+    "source_name": "Föhr",
+    "source_reference": [
+      8.49647,
+      54.7171
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "North Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Wyk auf Föhr",
+    "largest_settlement_evidence": {
+      "name": "Wyk auf Föhr",
+      "country": "DE",
+      "lon": 8.56702,
+      "lat": 54.6914,
+      "population": 4429,
+      "source": "https://www.geonames.org/2805396"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 195,
+    "area_km2": 85.53847414651904,
+    "gshhg_area_km2": 85.53847414651904,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#15291a",
+          "#34533a",
+          "#687c42",
+          "#a7a65a"
+        ],
+        "#291e13",
+        "Moss agate"
+      ],
+      "S": [
+        [
+          "#131d17",
+          "#253730",
+          "#445548",
+          "#7c806e"
+        ],
+        "#a2b9a2",
+        "Moss agate"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000514-N",
+      "S": "World Mineral 000514-S"
+    },
+    "color_families": {
+      "N": "Moss agate",
+      "S": "Moss agate"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 153,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 236,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 47,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 58,
+        "shadow_distance_px": 9
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:2925984",
+    "geonames_source_id": "geonames:2925984"
+  },
+  {
+    "id": "000515",
+    "letter": "A",
+    "name": "Amrum",
+    "slug": "amrum",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "DE",
+    "country": "Germany",
+    "region": "North Frisian Islands",
+    "reference": [
+      8.33969,
+      54.65974
+    ],
+    "source_id": "geonames:2956359",
+    "source_name": "Amrum",
+    "source_reference": [
+      8.33969,
+      54.65974
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "North Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Nebel",
+    "largest_settlement_evidence": {
+      "name": "Nebel",
+      "country": "DE",
+      "lon": 8.35373,
+      "lat": 54.65085,
+      "population": 952,
+      "source": "https://www.geonames.org/2866826"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 156,
+    "area_km2": 33.06596282456256,
+    "gshhg_area_km2": 33.06596282456256,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#6d3522",
+          "#b06b4a",
+          "#dbac79",
+          "#f6d4a0"
+        ],
+        "#30333e",
+        "Sandstone rust"
+      ],
+      "S": [
+        [
+          "#6b4c37",
+          "#a4784b",
+          "#c9a578",
+          "#ede2c9"
+        ],
+        "#6e332c",
+        "Sandstone rust"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000515-N",
+      "S": "World Mineral 000515-S"
+    },
+    "color_families": {
+      "N": "Sandstone rust",
+      "S": "Sandstone rust"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 290,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 13,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 54,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 40,
+        "shadow_distance_px": 10
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:2956359",
+    "geonames_source_id": "geonames:2956359"
+  },
+  {
+    "id": "000516",
+    "letter": "P",
+    "name": "Pellworm",
+    "slug": "pellworm",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "DE",
+    "country": "Germany",
+    "region": "North Frisian Islands",
+    "reference": [
+      8.65202,
+      54.52007
+    ],
+    "source_id": "geonames:2854995",
+    "source_name": "Pellworm",
+    "source_reference": [
+      8.65202,
+      54.52007
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "North Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Pellworm",
+    "largest_settlement_evidence": {
+      "name": "Pellworm",
+      "country": "DE",
+      "lon": 8.64512,
+      "lat": 54.5161,
+      "population": 1152,
+      "source": "https://www.geonames.org/2854996"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 139,
+    "area_km2": 38.28709661795295,
+    "gshhg_area_km2": 38.28709661795295,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#231b15",
+          "#4b3b20",
+          "#826531",
+          "#c5a15b"
+        ],
+        "#a5aaad",
+        "Peat and amber"
+      ],
+      "S": [
+        [
+          "#161f13",
+          "#31402d",
+          "#576448",
+          "#808d64"
+        ],
+        "#101e18",
+        "Peat and amber"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000516-N",
+      "S": "World Mineral 000516-S"
+    },
+    "color_families": {
+      "N": "Peat and amber",
+      "S": "Peat and amber"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 67,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 150,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 36,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 47,
+        "shadow_distance_px": 11
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:2854995",
+    "geonames_source_id": "geonames:2854995"
+  },
+  {
+    "id": "000517",
+    "letter": "H",
+    "name": "Hallig Hooge",
+    "slug": "hallighooge",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "DE",
+    "country": "Germany",
+    "region": "North Frisian Islands",
+    "reference": [
+      8.54283,
+      54.56916
+    ],
+    "source_id": "geonames:2899294",
+    "source_name": "Hallig Hooge",
+    "source_reference": [
+      8.54283,
+      54.56916
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Wadden Sea",
+    "ocean": "Atlantic Ocean",
+    "largest_settlement": "Hooge",
+    "largest_settlement_evidence": {
+      "name": "Hooge",
+      "country": "DE",
+      "lon": 8.54806,
+      "lat": 54.57,
+      "population": 91,
+      "source": "https://www.geonames.org/3208549"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://overpass-api.de/api/interpreter",
+    "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+    "coastline_points": 276,
+    "area_km2": 5.630787708250599,
+    "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+    "water_count": 150,
+    "water_sources": [
+      "OpenStreetMap mapped enclosed waters"
+    ],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#18383b",
+          "#2d6868",
+          "#5a9790",
+          "#a7c7b2"
+        ],
+        "#d5e0d5",
+        "Seafoam slate"
+      ],
+      "S": [
+        [
+          "#102626",
+          "#254746",
+          "#47716a",
+          "#789a84"
+        ],
+        "#172e32",
+        "Seafoam slate"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000517-N",
+      "S": "World Mineral 000517-S"
+    },
+    "color_families": {
+      "N": "Seafoam slate",
+      "S": "Seafoam slate"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 204,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 287,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 54,
+        "shadow_distance_px": 12
+      }
+    },
+    "coastline_capture_sha256": "936777d46c376673fe1ba08e74e0971c87bd7dd8f8956daaad5788cf572dad2b",
+    "coastline_capture": "000517-osm.json.gz",
+    "identity_source": "https://www.geonames.org/geonames:2899294",
+    "geonames_source_id": "geonames:2899294"
+  },
+  {
+    "id": "000518",
+    "letter": "P",
+    "name": "Praslin",
+    "slug": "praslin",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "SC",
+    "country": "Seychelles",
+    "region": "Inner Seychelles",
+    "reference": [
+      55.72394,
+      -4.32146
+    ],
+    "source_id": "geonames:241210",
+    "source_name": "Praslin Island",
+    "source_reference": [
+      55.72394,
+      -4.32146
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": "Baie Sainte Anne",
+    "largest_settlement_evidence": {
+      "name": "Baie Sainte Anne",
+      "country": "SC",
+      "lon": 55.75338,
+      "lat": -4.31997,
+      "population": 5063,
+      "source": "https://www.geonames.org/6691843"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 258,
+    "area_km2": 39.8727345957741,
+    "gshhg_area_km2": 39.8727345957741,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#502a29",
+          "#9b4a42",
+          "#d97961",
+          "#f8b886"
+        ],
+        "#173132",
+        "Granite coral"
+      ],
+      "S": [
+        [
+          "#1c222b",
+          "#393944",
+          "#66535a",
+          "#957e76"
+        ],
+        "#e3b2a1",
+        "Granite coral"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000518-N",
+      "S": "World Mineral 000518-S"
+    },
+    "color_families": {
+      "N": "Granite coral",
+      "S": "Granite coral"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 341,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 64,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 50,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 36,
+        "shadow_distance_px": 13
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:241210",
+    "geonames_source_id": "geonames:241210"
+  },
+  {
+    "id": "000519",
+    "letter": "C",
+    "name": "Curieuse",
+    "slug": "curieuse",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "SC",
+    "country": "Seychelles",
+    "region": "Inner Seychelles",
+    "reference": [
+      55.72489,
+      -4.28427
+    ],
+    "source_id": "geonames:241361",
+    "source_name": "Curieuse",
+    "source_reference": [
+      55.72489,
+      -4.28427
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 55,
+    "area_km2": 3.3921953674356566,
+    "gshhg_area_km2": 3.3921953674356566,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#3a211b",
+          "#81412c",
+          "#b85f3c",
+          "#dc9661"
+        ],
+        "#c5d1b4",
+        "Red earth"
+      ],
+      "S": [
+        [
+          "#2a1816",
+          "#5c2824",
+          "#8b4534",
+          "#c16d49"
+        ],
+        "#392521",
+        "Red earth"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000519-N",
+      "S": "World Mineral 000519-S"
+    },
+    "color_families": {
+      "N": "Red earth",
+      "S": "Red earth"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 118,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 201,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 57,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 43,
+        "shadow_distance_px": 14
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:241361",
+    "geonames_source_id": "geonames:241361"
+  },
+  {
+    "id": "000520",
+    "letter": "B",
+    "name": "Benguerra Island",
+    "slug": "benguerraisland",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "MZ",
+    "country": "Mozambique",
+    "region": "Bazaruto Archipelago",
+    "reference": [
+      35.43795,
+      -21.87297
+    ],
+    "source_id": "geonames:1052327",
+    "source_name": "Benguerra Island",
+    "source_reference": [
+      35.43795,
+      -21.87297
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 151,
+    "area_km2": 28.988151264478354,
+    "gshhg_area_km2": 28.988151264478354,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#111737",
+          "#26366d",
+          "#4e60a0",
+          "#98a7cb"
+        ],
+        "#f4c779",
+        "Indigo lagoon"
+      ],
+      "S": [
+        [
+          "#112d36",
+          "#1f6271",
+          "#519ca1",
+          "#b2d8ca"
+        ],
+        "#243447",
+        "Indigo lagoon"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000520-N",
+      "S": "World Mineral 000520-S"
+    },
+    "color_families": {
+      "N": "Indigo lagoon",
+      "S": "Indigo lagoon"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 255,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 338,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 39,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 50,
+        "shadow_distance_px": 15
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:1052327",
+    "geonames_source_id": "geonames:1052327",
+    "area_validation_sources": [
+      "https://www.geonames.org/1052327/benguerra-island.html",
+      "https://science.nasa.gov/earth/earth-observatory/bazaruto-archipelago-national-park-154448/",
+      "https://bcssmz.org/wp-content/uploads/2025/03/Marine-debris-yearly-report_202425.pdf"
+    ],
+    "area_validation_note": "Published general area 55 km² differs from GSHHG shoreline-derived polygon (~29 km²); Bazaruto Archipelago has dynamic tidal shoreline and extensive intertidal habitats. Draft uses actual GSHHG physical polygon area, not the general reported area; independent coastline/area review required before release."
+  },
+  {
+    "id": "000521",
+    "letter": "M",
+    "name": "Magaruque Island",
+    "slug": "magaruqueisland",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "MZ",
+    "country": "Mozambique",
+    "region": "Bazaruto Archipelago",
+    "reference": [
+      35.42614,
+      -21.97039
+    ],
+    "source_id": "geonames:1041965",
+    "source_name": "Magaruque Island",
+    "source_reference": [
+      35.42614,
+      -21.97039
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Indian Ocean",
+    "ocean": "Indian Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 45,
+    "area_km2": 3.053430757736357,
+    "gshhg_area_km2": 3.053430757736357,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#6d202c",
+          "#b94c5b",
+          "#e4a8a1",
+          "#f5e1d0"
+        ],
+        "#38282b",
+        "Ivory and carmine"
+      ],
+      "S": [
+        [
+          "#280c18",
+          "#461e34",
+          "#713d48",
+          "#907371"
+        ],
+        "#b1a5a9",
+        "Ivory and carmine"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000521-N",
+      "S": "World Mineral 000521-S"
+    },
+    "color_families": {
+      "N": "Ivory and carmine",
+      "S": "Ivory and carmine"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 32,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 115,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 46,
+        "shadow_distance_px": 15
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 57,
+        "shadow_distance_px": 16
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:1041965",
+    "geonames_source_id": "geonames:1041965"
+  },
+  {
+    "id": "000522",
+    "letter": "M",
+    "name": "Mfangano Island",
+    "slug": "mfanganoisland",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "KE",
+    "country": "Kenya",
+    "region": "Homa Bay County",
+    "reference": [
+      34.01181,
+      -0.46559
+    ],
+    "source_id": "geonames:186794",
+    "source_name": "Mfangano Island",
+    "source_reference": [
+      34.01181,
+      -0.46559
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Lake Victoria",
+    "ocean": null,
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L3",
+    "coastline_points": 61,
+    "area_km2": 68.60375419724126,
+    "gshhg_area_km2": 68.60375419724126,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#101815",
+          "#303b1d",
+          "#555e2d",
+          "#9b9947"
+        ],
+        "#c6bd8b",
+        "Obsidian olive"
+      ],
+      "S": [
+        [
+          "#152019",
+          "#28392c",
+          "#4f6241",
+          "#738457"
+        ],
+        "#0e1e1a",
+        "Obsidian olive"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000522-N",
+      "S": "World Mineral 000522-S"
+    },
+    "color_families": {
+      "N": "Obsidian olive",
+      "S": "Obsidian olive"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 169,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 252,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 16
+      },
+      "S": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 39,
+        "shadow_distance_px": 8
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:186794",
+    "geonames_source_id": "geonames:186794"
+  },
+  {
+    "id": "000523",
+    "letter": "R",
+    "name": "Rubondo Island",
+    "slug": "rubondoisland",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "TZ",
+    "country": "Tanzania",
+    "region": "Lake Victoria",
+    "reference": [
+      31.86667,
+      -2.33333
+    ],
+    "source_id": "geonames:150505",
+    "source_name": "Rubondo Island",
+    "source_reference": [
+      31.86667,
+      -2.33333
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Lake Island",
+    "water_type": "Freshwater",
+    "water_body": "Lake Victoria",
+    "ocean": null,
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L3",
+    "coastline_points": 155,
+    "area_km2": 203.72501716918316,
+    "gshhg_area_km2": 203.72501716918316,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#103b38",
+          "#29706a",
+          "#65a49b",
+          "#a1c8b7"
+        ],
+        "#8b5441",
+        "Verdigris mineral"
+      ],
+      "S": [
+        [
+          "#1b2e31",
+          "#41646b",
+          "#709d9a",
+          "#c1d3c7"
+        ],
+        "#b4c7c0",
+        "Verdigris mineral"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000523-N",
+      "S": "World Mineral 000523-S"
+    },
+    "color_families": {
+      "N": "Verdigris mineral",
+      "S": "Verdigris mineral"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 306,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 29,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 35,
+        "shadow_distance_px": 8
+      },
+      "S": {
+        "screen_direction": "lower_left",
+        "azimuth_degrees": 225,
+        "elevation_degrees": 46,
+        "shadow_distance_px": 9
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:150505",
+    "geonames_source_id": "geonames:150505"
+  },
+  {
+    "id": "000524",
+    "letter": "M",
+    "name": "Manus Island",
+    "slug": "manusisland",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "PG",
+    "country": "Papua New Guinea",
+    "region": "Admiralty Islands",
+    "reference": [
+      146.9672,
+      -2.07579
+    ],
+    "source_id": "geonames:2091496",
+    "source_name": "Manus Island",
+    "source_reference": [
+      146.9672,
+      -2.07579
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Bismarck Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Lorengau",
+    "largest_settlement_evidence": {
+      "name": "Lorengau",
+      "country": "PG",
+      "lon": 147.27173,
+      "lat": -2.0341,
+      "population": 5806,
+      "source": "https://www.geonames.org/2092164"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 2503,
+    "area_km2": 1918.7843791178163,
+    "gshhg_area_km2": 1918.7843791178163,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#100d17",
+          "#30233e",
+          "#553e61",
+          "#80607f"
+        ],
+        "#161521",
+        "Volcanic nocturne"
+      ],
+      "S": [
+        [
+          "#1c1524",
+          "#443549",
+          "#745d67",
+          "#ab9b97"
+        ],
+        "#c2af9d",
+        "Volcanic nocturne"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000524-N",
+      "S": "World Mineral 000524-S"
+    },
+    "color_families": {
+      "N": "Volcanic nocturne",
+      "S": "Volcanic nocturne"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 83,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 166,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 42,
+        "shadow_distance_px": 9
+      },
+      "S": {
+        "screen_direction": "top",
+        "azimuth_degrees": 0,
+        "elevation_degrees": 53,
+        "shadow_distance_px": 10
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:2091496",
+    "geonames_source_id": "geonames:2091496"
+  },
+  {
+    "id": "000525",
+    "letter": "C",
+    "name": "Choiseul",
+    "slug": "choiseul",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "SB",
+    "country": "Solomon Islands",
+    "region": "Choiseul Province",
+    "reference": [
+      156.96189,
+      -7.049
+    ],
+    "source_id": "geonames:2109357",
+    "source_name": "Choiseul Island",
+    "source_reference": [
+      156.96189,
+      -7.049
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Solomon Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 2908,
+    "area_km2": 3113.354611031263,
+    "gshhg_area_km2": 3113.354611031263,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#43251f",
+          "#854c38",
+          "#b97b4e",
+          "#dfac6b"
+        ],
+        "#203b33",
+        "Tropical copper"
+      ],
+      "S": [
+        [
+          "#183a31",
+          "#446947",
+          "#8b9b57",
+          "#c4ba7e"
+        ],
+        "#e2d4b4",
+        "Tropical copper"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000525-N",
+      "S": "World Mineral 000525-S"
+    },
+    "color_families": {
+      "N": "Tropical copper",
+      "S": "Tropical copper"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 220,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 303,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 49,
+        "shadow_distance_px": 10
+      },
+      "S": {
+        "screen_direction": "lower_right",
+        "azimuth_degrees": 135,
+        "elevation_degrees": 35,
+        "shadow_distance_px": 11
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:2109357",
+    "geonames_source_id": "geonames:2109357"
+  },
+  {
+    "id": "000526",
+    "letter": "M",
+    "name": "Makira",
+    "slug": "makira",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "SB",
+    "country": "Solomon Islands",
+    "region": "Makira-Ulawa Province",
+    "reference": [
+      161.8281,
+      -10.55109
+    ],
+    "source_id": "geonames:2178514",
+    "source_name": "San Cristobal",
+    "source_reference": [
+      161.8281,
+      -10.55109
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Solomon Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Kirakira",
+    "largest_settlement_evidence": {
+      "name": "Kirakira",
+      "country": "SB",
+      "lon": 161.92045,
+      "lat": -10.45442,
+      "population": 2107,
+      "source": "https://www.geonames.org/2178753"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 2950,
+    "area_km2": 3299.6151976985702,
+    "gshhg_area_km2": 3299.6151976985702,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#49301c",
+          "#996429",
+          "#d0a354",
+          "#ecc78d"
+        ],
+        "#293043",
+        "Ochre and ink"
+      ],
+      "S": [
+        [
+          "#17182b",
+          "#3f345a",
+          "#7a5a86",
+          "#ae8fba"
+        ],
+        "#c4b5cf",
+        "Ochre and ink"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000526-N",
+      "S": "World Mineral 000526-S"
+    },
+    "color_families": {
+      "N": "Ochre and ink",
+      "S": "Ochre and ink"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 357,
+        "relief_mix": 0.28
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 80,
+        "relief_mix": 0.28
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 56,
+        "shadow_distance_px": 11
+      },
+      "S": {
+        "screen_direction": "left",
+        "azimuth_degrees": 270,
+        "elevation_degrees": 42,
+        "shadow_distance_px": 12
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:2178514",
+    "geonames_source_id": "geonames:2178514"
+  },
+  {
+    "id": "000527",
+    "letter": "M",
+    "name": "Malaita",
+    "slug": "malaita",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "SB",
+    "country": "Solomon Islands",
+    "region": "Malaita Province",
+    "reference": [
+      160.95392,
+      -9.01748
+    ],
+    "source_id": "geonames:2106553",
+    "source_name": "Malaita",
+    "source_reference": [
+      160.95392,
+      -9.01748
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Solomon Sea",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": "Auki",
+    "largest_settlement_evidence": {
+      "name": "Auki",
+      "country": "SB",
+      "lon": 160.69778,
+      "lat": -8.76778,
+      "population": 7020,
+      "source": "https://www.geonames.org/2109701"
+    },
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 3191,
+    "area_km2": 3882.8032876451634,
+    "gshhg_area_km2": 3882.8032876451634,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#11265b",
+          "#234da1",
+          "#5a88cf",
+          "#bed0ec"
+        ],
+        "#4b273a",
+        "Ultramarine frost"
+      ],
+      "S": [
+        [
+          "#153047",
+          "#3e6579",
+          "#83a9b5",
+          "#d8e8e4"
+        ],
+        "#b9ccd7",
+        "Ultramarine frost"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000527-N",
+      "S": "World Mineral 000527-S"
+    },
+    "color_families": {
+      "N": "Ultramarine frost",
+      "S": "Ultramarine frost"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 134,
+        "relief_mix": 0.36
+      },
+      "S": {
+        "mode": "spatial",
+        "angle_degrees": 217,
+        "relief_mix": 0.36
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 12
+      },
+      "S": {
+        "screen_direction": "upper_right",
+        "azimuth_degrees": 45,
+        "elevation_degrees": 49,
+        "shadow_distance_px": 13
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:2106553",
+    "geonames_source_id": "geonames:2106553"
+  },
+  {
+    "id": "000528",
+    "letter": "A",
+    "name": "Ambrym",
+    "slug": "ambrym",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "VU",
+    "country": "Vanuatu",
+    "region": "Malampa Province",
+    "reference": [
+      168.11667,
+      -16.25
+    ],
+    "source_id": "geonames:2137575",
+    "source_name": "Ambrym",
+    "source_reference": [
+      168.11667,
+      -16.25
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 830,
+    "area_km2": 689.8209071301943,
+    "gshhg_area_km2": 689.8209071301943,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#241217",
+          "#58251e",
+          "#9c422f",
+          "#e07d4f"
+        ],
+        "#150c13",
+        "Basalt ember"
+      ],
+      "S": [
+        [
+          "#1c1517",
+          "#3e282d",
+          "#684047",
+          "#8e5c57"
+        ],
+        "#d0b19e",
+        "Basalt ember"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000528-N",
+      "S": "World Mineral 000528-S"
+    },
+    "color_families": {
+      "N": "Basalt ember",
+      "S": "Basalt ember"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "spatial",
+        "angle_degrees": 271,
+        "relief_mix": 0.44
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 354,
+        "relief_mix": 0.44
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 45,
+        "shadow_distance_px": 13
+      },
+      "S": {
+        "screen_direction": "bottom",
+        "azimuth_degrees": 180,
+        "elevation_degrees": 56,
+        "shadow_distance_px": 14
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:2137575",
+    "geonames_source_id": "geonames:2137575"
+  },
+  {
+    "id": "000529",
+    "letter": "P",
+    "name": "Pentecost Island",
+    "slug": "pentecostisland",
+    "collection": "Bouvet Mineral · World Atlas",
+    "country_code": "VU",
+    "country": "Vanuatu",
+    "region": "Penama Province",
+    "reference": [
+      168.18592,
+      -15.74633
+    ],
+    "source_id": "geonames:2135267",
+    "source_name": "Pentecost Island",
+    "source_reference": [
+      168.18592,
+      -15.74633
+    ],
+    "source_reference_adjusted": false,
+    "source_aliases": [],
+    "island_type": "Sea Island",
+    "water_type": "Saltwater",
+    "water_body": "Pacific Ocean",
+    "ocean": "Pacific Ocean",
+    "largest_settlement": null,
+    "largest_settlement_evidence": null,
+    "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+    "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+    "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+    "coastline_points": 722,
+    "area_km2": 513.48434201633,
+    "gshhg_area_km2": 513.48434201633,
+    "gshhg_overlap_fraction": 1.0,
+    "area_source": "GSHHG physical shoreline geodesic area; approximate",
+    "water_count": 0,
+    "water_sources": [],
+    "reference_checked": true,
+    "political_boundaries": false,
+    "antimeridian_split_parts": 1,
+    "palettes": {
+      "N": [
+        [
+          "#23371e",
+          "#547529",
+          "#94a93d",
+          "#d2d985"
+        ],
+        "#213026",
+        "Lime and midnight"
+      ],
+      "S": [
+        [
+          "#121b2c",
+          "#2b3c58",
+          "#57647a",
+          "#939db0"
+        ],
+        "#d3bf7b",
+        "Lime and midnight"
+      ]
+    },
+    "background_names": {
+      "N": "World Mineral 000529-N",
+      "S": "World Mineral 000529-S"
+    },
+    "color_families": {
+      "N": "Lime and midnight",
+      "S": "Lime and midnight"
+    },
+    "chromatic_design": {},
+    "mineral_design": {
+      "N": {
+        "mode": "tonal",
+        "angle_degrees": 48,
+        "relief_mix": 0.2
+      },
+      "S": {
+        "mode": "tonal",
+        "angle_degrees": 131,
+        "relief_mix": 0.2
+      }
+    },
+    "lighting_design": {
+      "N": {
+        "screen_direction": "right",
+        "azimuth_degrees": 90,
+        "elevation_degrees": 52,
+        "shadow_distance_px": 14
+      },
+      "S": {
+        "screen_direction": "upper_left",
+        "azimuth_degrees": 315,
+        "elevation_degrees": 38,
+        "shadow_distance_px": 15
+      }
+    },
+    "identity_source": "https://www.geonames.org/geonames:2135267",
+    "geonames_source_id": "geonames:2135267"
+  }
+]
