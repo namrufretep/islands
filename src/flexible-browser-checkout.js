@@ -4,6 +4,7 @@ import {flexibleAbi,FLEXIBLE_MODES,flexibleTypedData,flexibleDiscountPrice,encod
 import {allowanceAction} from './key-checkout.js';
 import {ownerReadOnlyConfig,ownerDirectConfig,ownerAllModesConfig} from './flexible-owner-release.js';
 import {usdcOwnerConfig,checkoutAssets,assertUsdcImplementation} from './usdc-payment.js';
+import {randomMintBlockReason} from './random-queue.js';
 
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const addr=v=>typeof v==='string'&&isAddress(v)&&!same(v,zeroAddress);
@@ -61,7 +62,7 @@ export async function readFlexibleSnapshot(client,{config,account,selection,paym
   if(!offer[0]||offer[1]!==uri||!same(metadataHash,edition[0]))throw Error('Edition unavailable or metadata changed');
  }else{
   const [active,count,pending,entropyFee,totalPending,admissionClosesAt]=await Promise.all([cr('randomMintEnabled'),cr('availableInPool',[selection.region]),cr('pendingDrawForPayer',[account]),cr('entropyFee'),cr('pendingDraws'),cr('admissionClosesAt')]);
-  if(active!==true||count<=totalPending||pending!==0n||totalPending>=16n||(totalPending>0n&&block.timestamp>=admissionClosesAt))throw Error('Random mint unavailable or pending');fee=entropyFee;
+  const reason=randomMintBlockReason({active,count,pending,totalPending,admissionClosesAt,now:block.timestamp});if(reason)throw Error(reason);fee=entropyFee;
  }
  const final=await client.getBlock({blockNumber});if(!same(final.hash,block.hash))throw Error('Base snapshot reorganized');
  return {account,collection:config.collection,asset,selection,basePrice,verifier,version,nonce,balance,allowance,metadataHash,fee,blockNumber,now:block.timestamp};

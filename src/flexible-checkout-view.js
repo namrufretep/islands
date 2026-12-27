@@ -63,6 +63,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
  const refresh=()=>{
   const a=getAvailability?.(),s=getSelection();
   const closed=getAvailability&&(!a?.open||(s.mode!=='direct'&&!a.randomOpen));
+  const sharedQueueBlocked=s.mode!=='direct'&&a?.open&&a.randomOpen&&a.randomQueueBlocked===true;
   const missing=s.mode==='direct'&&!s.editionId||s.mode==='regional'&&!s.regionLabel;
   if(continuation&&(continuation.account!==getWallet().address||continuation.provider!==getWallet().provider||continuation.selection!==JSON.stringify(s)))continuation=null;
   const record=pendingRecord(),account=getWallet().address;
@@ -74,7 +75,7 @@ export function mountFlexibleCheckoutReview({container,config,getWallet,getSelec
   recover.hidden=!record||!['approve','reset'].includes(record.action)||!/^0x[0-9a-f]{64}$/i.test(record.hash||'');recover.disabled=busy;atomicCheck.hidden=record?.action!=='atomic-checkout';atomicCheck.disabled=busy;
   button.className=reviewed?'outline':'primary';
   button.disabled=busy||!!closed||!!missing||!canCheckout||!!record||!getPaymentReady();
-  button.textContent=record?(recover.hidden?'Previous transaction unresolved':'Checking previous approval…'):closed?(a?'Mint not open yet':'Checking availability…'):!getPaymentReady()?'Payment temporarily unavailable':missing?(s.mode==='direct'?'Choose an island':'Choose a region'):reviewed?'Review price again':continuation?(continuation.action==='reset'?'Continue to approval':'Continue to mint'):!getWallet().address?'Connect wallet to mint':'Review price & mint';
+  button.textContent=record?(recover.hidden?'Previous transaction unresolved':'Checking previous approval…'):closed?(a?'Mint not open yet':'Checking availability…'):!getPaymentReady()?'Payment temporarily unavailable':missing?(s.mode==='direct'?'Choose an island':'Choose a region'):sharedQueueBlocked?'Shared queue blocked · recheck availability':reviewed?'Review price again':continuation?(continuation.action==='reset'?'Continue to approval':'Continue to mint'):!getWallet().address?'Connect wallet to mint':'Review price & mint';
  };
  const changed=()=>{invalidate();refresh();if(completed){if(completed.wallet.address?.toLowerCase()===getWallet().address?.toLowerCase()&&completed.wallet.provider===getWallet().provider)markPurchase(completed.result,completed.wallet);else completed=null;}else if(continuation&&!button.disabled)markAllowance(continuation.action,getWallet());const account=getWallet().address;try{const raw=account?localStorage.getItem(flexiblePendingKey(config.collection,account)):null;const pending=raw?JSON.parse(raw):null;if(/^0x[0-9a-f]{64}$/i.test(pending?.hash||''))showHash(pending.hash);}catch{}};
  document.addEventListener('islands-mint-selection-changed',changed);

@@ -1,7 +1,8 @@
 import {parseAbi,encodeFunctionData,decodeEventLog,keccak256,formatUnits} from 'viem';
 import {CREATOR_ADDRESS} from './launch-config.js';
 import {creatorMintAllowed} from './creator-mint.js';
-import {assertRecoveryDeployment} from './flexible-recovery.js';
+import {assertRecoveryDeployment,recoveryAbi,recoveryPlan,executeRecoveryAction} from './flexible-recovery.js';
+import {readRandomQueueSnapshot,canAllocateBlockedQueue,sameAllocationReview} from './random-queue.js';
 import {assertFlexibleWallet,flexiblePendingKey} from './flexible-transactions.js';
 import {flexibleAbi} from './flexible-checkout.js';
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
@@ -31,6 +32,36 @@ export async function readActivation(client,config,wallet){
  let fee=null;try{fee=await cr('entropyFee');}catch{}
  if(!same((await client.getBlock({blockNumber:b.number})).hash,b.hash))throw Error('Base snapshot changed');
  return {paid,random,paymentEnabled:payment[0]===true,prices:payment.slice(1),available,pending,randomReady:typeof fee==='bigint'&&fee>=0n,fee};
+}
+// Read the actual shared FIFO head against the same pinned Base deployment.
+export async function readAdminRandomQueue(client,config,wallet){
+ if(!activationReadable(config,wallet))throw Error('Connected owner wallet required for queue status');
+ const b=await client.getBlock(),read=await assertRecoveryDeployment(client,config,b.number);
+ const cr=(n,a=[])=>read(config.collection,['pendingDraws','admissionClosesAt','owner'].includes(n)?flexibleAbi:recoveryAbi,n,a);
+ if(!same(await cr('owner'),CREATOR_ADDRESS))throw Error('Collection owner mismatch');
+ const snapshot=await readRandomQueueSnapshot(cr,b.timestamp);
+ if(!same((await client.getBlock({blockNumber:b.number})).hash,b.hash))throw Error('Base snapshot changed');
+ return snapshot;
+}
+export function adminQueuePlan(config,wallet,admin,snapshot){
+ if(!activationAllowed(config,wallet,admin)||!(config.transactions||config.recoveryTransactions))throw Error('Verified administrator and recovery-enabled owner wallet required');
+ if(!canAllocateBlockedQueue(snapshot)||!config.assets.some(a=>same(a.address,snapshot.draw.paymentToken)))throw Error('No verified ready draw blocking the shared queue');
+ return {...recoveryPlan({id:snapshot.head,actions:{allocate:true}},'allocate'),to:config.collection};
+}
+// Manual allocation alone: no buyer signature, token approval, new entropy,
+// cancellation, refund, claim, recipient override or change to mint controls.
+export async function executeAdminQueue({client,config,wallet,getWallet,getAdmin,reviewed,storage,locks,onStatus=()=>{},onHash=()=>{}}){
+ const check=()=>{const w=getWallet();if(!activationAllowed(config,w,getAdmin())||w.provider!==wallet.provider||w.source!==wallet.source||!same(w.address,wallet.address)||Date.now()-reviewed.at>90000)throw Error('Administrator, wallet or review changed');return w;};
+ check();
+ return executeRecoveryAction({client,config,wallet,getWallet:check,storage,locks,onStatus,onHash,prepare:async()=>{
+  check();
+  const fresh=await readAdminRandomQueue(client,config,wallet);
+  check();
+  if(!sameAllocationReview(reviewed.snapshot,fresh))throw Error('Queue head or admission changed. Refresh and review again.');
+  const p=adminQueuePlan(config,wallet,getAdmin(),fresh);
+  if(p.data!==reviewed.data||p.id!==reviewed.id||!same(p.to,reviewed.to))throw Error('Queue recovery changed. Refresh and review again.');
+  return p;
+ }});
 }
 export function verifyActivationReceipt(receipt,p,account){
  if(receipt.status!=='success'||!same(receipt.from,account)||!same(receipt.to,p.to))throw Error('Activation receipt mismatch');

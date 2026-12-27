@@ -6,6 +6,7 @@ import {MAINNET_RPC,KEY_ADDRESS,canonicalTokenId} from './launch-config.js';
 import {FLEXIBLE_DEFAULT_KEY,FLEXIBLE_MODES,flexibleDiscountPrice,flexibleAbi} from './flexible-checkout.js';
 import {assertRecoveryDeployment} from './flexible-recovery.js';
 import {assertUsdcImplementation} from './usdc-payment.js';
+import {isRandomQueueBlocked} from './random-queue.js';
 const eq=(a,b)=>a?.toLowerCase()===b?.toLowerCase();
 export function proposedKeyPrice(mode,keys=0){return flexibleDiscountPrice(FLEXIBLE_DEFAULT_KEY[mode],BigInt(keys));}
 export async function readFlexibleCatalog(client,config){
@@ -52,10 +53,11 @@ export async function readFlexibleAvailability(client,config,{editionIds,regions
  for(let i=0;i<unique.length;i+=40){const chunk=unique.slice(i,i+40);const values=await client.multicall({contracts:chunk.map(region=>({address:config.collection,abi:flexibleAbi,functionName:'availableInPool',args:[keccak256(stringToHex(region))]})),allowFailure:false,blockNumber:block.number});chunk.forEach((region,j)=>{counts[region]=values[j];});}
  const [open,randomOpen,pending,admission,globalAvailable]=await Promise.all([cr('keyMintEnabled'),cr('randomMintEnabled'),cr('pendingDraws'),cr('admissionClosesAt'),cr('availableInPool',['0x'+'00'.repeat(32)])]);
  assertRegionalTotal(counts,globalAvailable);
- const admissible=open&&randomOpen&&pending<16n&&(pending===0n||block.timestamp<admission);
+ const randomQueueBlocked=isRandomQueueBlocked(pending,admission,block.timestamp);
+ const admissible=open&&randomOpen&&!randomQueueBlocked;
  const requestable=Object.fromEntries(Object.entries(counts).map(([region,count])=>[region,admissible&&count>pending?count-pending:0n]));
  if(!eq((await client.getBlock({blockNumber:block.number})).hash,block.hash))throw Error('Inventory snapshot changed');
- return {listed,ownership,counts,requestable,open,randomOpen,pending,globalAvailable,block:block.number};
+ return {listed,ownership,counts,requestable,open,randomOpen,randomQueueBlocked,pending,globalAvailable,block:block.number};
 }
 export function assertRegionalTotal(counts,globalAvailable){
  if(typeof globalAvailable!=='bigint'||Object.values(counts).some(n=>typeof n!=='bigint'||n<0n)||Object.values(counts).reduce((a,b)=>a+b,0n)!==globalAvailable)throw Error('Regional pools do not reconcile with global inventory');
@@ -83,7 +85,7 @@ export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAva
    const inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});
    onAvailability(inventory);
    void readMintProvenance(client,config,inventory).then(minters=>onProvenance(inventory,minters)).catch(()=>{});
-   status.textContent=(inventory.open?'Contract mint enabled':'Contract mint closed')+' · '+inventory.globalAvailable+' editions in shared random inventory · '+(inventory.randomOpen?'random enabled':'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Inventory block '+inventory.block+' · Price block '+c.block+'. Exact purchase and discount verified at checkout.';
+   status.textContent=(inventory.open?'Contract mint enabled':'Contract mint closed')+' · '+inventory.globalAvailable+' editions in shared random inventory · '+(inventory.randomOpen?(inventory.randomQueueBlocked?'random temporarily blocked · shared queue awaiting settlement':'random enabled'):'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Inventory block '+inventory.block+' · Price block '+c.block+'. Exact purchase and discount verified at checkout.';
   }catch(e){onAvailability(null,e);if(!pricesRead)onPrices([]);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
   finally{button.disabled=false;}
  };void button.onclick();
