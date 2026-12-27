@@ -1,11 +1,13 @@
-import {OWNER as owner,COLLECTION as collection,JOURNAL,validatePackage,digest as sha,bytes,hex,walletIdentity,journal,getIncluded,storeIncluded,attachHash,withLock,nextBatch,sendBatch,receiptEvidence,feeEth} from './wallet-guard.js';
 const $=id=>document.getElementById(id);
+const owner='0xfc5708cb64604dcf6f62de5d63a051ed577e10c1',collection='0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f';
 const runtimeHash='de6dd487ee7bfe84578e8b3a387f67becde622b32dfefaead169db593053fd82';
-const urls=['https://mainnet.base.org','https://base.publicnode.com'],zero='0'.repeat(64),word=n=>BigInt(n).toString(16).padStart(64,'0');
+const urls=['https://mainnet.base.org','https://base.publicnode.com'],zero='0'.repeat(64),word=n=>BigInt(n).toString(16).padStart(64,'0'),hex=n=>'0x'+BigInt(n).toString(16);
 const addr=s=>'0x'+s.slice(-40).toLowerCase();
+const bytes=h=>{if(!/^0x(?:[a-f0-9]{2})+$/i.test(h))throw Error('Malformed hex');return Uint8Array.from(h.slice(2).match(/../g),v=>parseInt(v,16));};
+const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),queues=new Map();
 async function rpc(u,m,p=[]){
- if(!['eth_chainId','eth_getBlockByNumber','eth_getCode','eth_call','eth_estimateGas','eth_gasPrice','eth_getTransactionByHash','eth_getTransactionReceipt','eth_getTransactionCount','eth_getBalance'].includes(m))throw Error('Read-only RPC only');
+ if(!['eth_chainId','eth_getBlockByNumber','eth_getCode','eth_call','eth_estimateGas','eth_gasPrice'].includes(m))throw Error('Read-only RPC only');
  const task=(queues.get(u)||Promise.resolve()).catch(()=>{}).then(async()=>{for(let i=0;i<4;i++){const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:p}),signal:AbortSignal.timeout(25000)});if(r.status===429&&i<3){await sleep(1000*2**i);continue;}if(!r.ok)throw Error('RPC HTTP '+r.status);const j=await r.json();if(j.error||!Object.hasOwn(j,'result'))throw Error(j.error?.message||'Missing result');return j.result;}throw Error('RPC retry limit');});
  queues.set(u,task);try{return await task;}finally{if(queues.get(u)===task)queues.delete(u);}
 }
@@ -22,11 +24,9 @@ async function groupedReads(u,at,calldata){
  return tuples.map((_,i)=>{const start=64+read(64+i*32);if(read(start)!==1||read(start+32)!==64)throw Error('Multicall item failed');const size=read(start+64);if(![32,64].includes(size))throw Error('Unexpected inventory value size');const value=raw.slice((start+96)*2,(start+96+size)*2);if(value.length!==size*2)throw Error('Truncated multicall result');return '0x'+value;});
 }
 
-let plan,controls=[],readyAt=0,readyNumber=null,busy=false,connected=false,walletEpoch=0,provider=null;
-const ttl=120000;
+let plan,controls=[],readyAt=0;
 $('owner').textContent=owner;
-const official=()=>{if(window.location.origin!=='https://islands-kappa.vercel.app')throw Error('Use official ISLANDS origin only');};
-const invalidate=()=>{readyAt=0;readyNumber=null;controls.forEach(x=>x.send.disabled=true);};
+const lock=()=>{readyAt=0;controls.forEach(x=>x.copy.disabled=true)};
 const set=(el,text)=>el.textContent=text;
 function getSelector(s){const h=plan.selectors[s];if(!/^[a-f0-9]{8}$/i.test(h))throw Error('Malformed ABI selector');return h}
 const call=(u,s,at,args='')=>rpc(u,'eth_call',[{to:collection,data:'0x'+getSelector(s)+args},at]);
@@ -52,145 +52,47 @@ async function batchState(batch,at){
  });
 }
 function render(){
- for(const b of plan.batches){
-  const section=document.createElement('section'),h=document.createElement('h2'),names=document.createElement('p'),out=document.createElement('output'),send=document.createElement('button');
-  set(h,'Batch '+b.number+' · '+b.islands.length+' islands / '+b.editions.length+' editions');set(names,b.names.join(' · '));set(out,'Not checked');set(send,'Register Batch '+b.number+' · '+b.editions.length+' artworks');send.disabled=true;
-  send.onclick=()=>register(b.number);section.append(h,names,out,send);$('batches').append(section);controls.push({out,send,b});
+ for(const b of plan.batches){const section=document.createElement('section'),h=document.createElement('h2'),names=document.createElement('p'),out=document.createElement('output'),copy=document.createElement('button'),ta=document.createElement('textarea');
+ set(h,'Batch '+b.number+' · '+b.islands.length+' islands / '+b.editions.length+' editions');set(names,b.names.join(' · '));set(out,'Not checked');set(copy,'Copy tuple for registerIslandBatch');copy.disabled=true;ta.readOnly=true;ta.rows=3;ta.value=JSON.stringify(b.tuple);ta.hidden=true;
+ copy.onclick=async()=>{if(!readyAt||Date.now()-readyAt>120000){lock();set(out,'Review expired. Check again.');return;}try{await navigator.clipboard.writeText(ta.value);set(out,'Copied exact tuple. Recheck and simulate in BaseScan before submitting.');}catch{ta.hidden=false;ta.focus();ta.select();set(out,'Select and copy the displayed exact tuple.');}};
+ section.append(h,names,out,copy,ta);$('batches').append(section);controls.push({out,copy,ta,b});
  }
-}
-function refreshControls(){
- $('review').disabled=busy||!plan;
- $('connect').disabled=busy||!plan;
- let pending=null,valid=true;
- try{if(plan)pending=journal(localStorage,plan);}catch(e){valid=false;set($('submission'),e.message);}
- $('recover').hidden=!pending||!!pending.hash;
- $('recoverButton').disabled=busy||!pending||!!pending.hash;
- if(pending&&!busy){set($('submission'),pending.hash?'Batch '+pending.number+' submitted. Check receipt before continuing.':'Wallet request unresolved. Inspect MetaMask activity. Do not send again.');if(pending.hash)showHash(pending.hash);}
- for(const x of controls)x.send.disabled=busy||!connected||!valid||!!pending||readyNumber!==x.b.number||Date.now()-readyAt>ttl;
-}
-function showHash(h){$('txLink').hidden=false;$('txLink').href='https://basescan.org/tx/'+h;$('txLink').textContent='View registration transaction on BaseScan';}
-function validState(f,l){
- const all=(a,s)=>a.every(v=>v===s);
- if(all(l,'registered')&&all(f,'registered'))return 'finalized';
- if(all(l,'registered')&&all(f,'empty'))return 'included';
- if(all(l,'empty')&&all(f,'empty'))return 'empty';
- return 'conflict';
-}
-async function snapshots(){
- const [final,latest]=await Promise.all([blockFor('finalized'),blockFor('latest')]);
- if(BigInt(latest.at)<BigInt(final.at))throw Error('Invalid chain snapshot order.');
- const states=[];
- for(const x of controls){const [f,l]=await Promise.all([batchState(x.b,final.at),batchState(x.b,latest.at)]);states.push(validState(f,l));}
- // Refuse the entire operation on a partial or conflicting batch.
- nextBatch(states);
- const closed=!latest.paid&&!latest.random&&latest.pending==='0';
- return {final,latest,states,closed};
-}
-async function reconcile(s){
- const pending=journal(localStorage,plan);
- if(pending){
-  if(!pending.hash)throw Error('Wallet request unresolved. Paste the actual transaction hash from MetaMask activity below. Do not retry.');
-  const ev=await receiptEvidence({pair,rpc,entry:pending,at:s.latest.at,plan});
-  if(!ev.success){
-   if(BigInt(ev.block)>BigInt(s.final.at)||s.states[pending.number-1]!=='empty')throw Error('Failed registration receipt awaiting finality or conflicting inventory. Do not retry.');
-   await receiptEvidence({pair,rpc,entry:pending,at:s.final.at,plan});
-   localStorage.removeItem(JOURNAL);
-   throw Error('Previous transaction failed and finalized with empty slots. No registration occurred. Check live state again before deciding whether to retry.');
-  }
-  if(!['included','finalized'].includes(s.states[pending.number-1]))throw Error('Receipt succeeded but inventory does not match. Stop.');
-  storeIncluded(localStorage,plan,{...pending,block:ev.block,blockHash:ev.blockHash});showHash(pending.hash);set($('submission'),'Batch '+pending.number+' receipt and all editions verified on both RPCs.');
- }
- // Recheck every tracked receipt not yet finalized, including across reloads.
- const included=getIncluded(localStorage,plan);
- for(const p of included){
-  const at=s.states[p.number-1]==='finalized'?s.final.at:s.latest.at;
-  const ev=await receiptEvidence({pair,rpc,entry:p,at,plan});
-  if(!ev.success||ev.block!==p.block||ev.blockHash!==p.blockHash||!['included','finalized'].includes(s.states[p.number-1]))throw Error('Previously verified receipt or inventory changed. Stop.');
- }
- return included.map(x=>x.number);
-}
-async function simulate(b,checkFunds=false){
- const tx={from:owner,to:collection,data:b.calldata,value:'0x0'};
- const rows=await Promise.all(urls.map(async u=>{
-  if(await rpc(u,'eth_call',[tx,'latest'])!=='0x')throw Error('Registration simulation did not pass.');
-  const gas=BigInt(await rpc(u,'eth_estimateGas',[tx])),price=BigInt(await rpc(u,'eth_gasPrice'));
-  if(gas<=0n||price<=0n)throw Error('Invalid gas estimate.');
-  const fee=gas*price;
-  if(!checkFunds)return {fee};
-  const [nonce,pending,balance]=await Promise.all([rpc(u,'eth_getTransactionCount',[owner,'latest']),rpc(u,'eth_getTransactionCount',[owner,'pending']),rpc(u,'eth_getBalance',[owner,'latest'])]);
-  if(BigInt(nonce)!==BigInt(pending))throw Error('Owner wallet already has a pending transaction. Wait before continuing.');
-  if(BigInt(balance)<=fee)throw Error('Insufficient ETH for estimated execution gas. L1 fees are additional.');
-  return {fee,nonce:BigInt(nonce)};
- }));
- if(checkFunds&&rows[0].nonce!==rows[1].nonce)throw Error('Independent RPC nonce mismatch. Wait and review again.');
- return rows;
-}
-async function review(){
- if(busy||!plan)return;
- busy=true;invalidate();refreshControls();set($('status'),'Checking independent Base RPCs…');controls.forEach(x=>set(x.out,'Checking…'));
- try{
-  official();
-  await withLock(navigator.locks,async()=>{
-   const s=await snapshots();
-   set($('status'),'Paid mint: '+(s.latest.paid?'OPEN':'CLOSED')+'\nRandom mint: '+(s.latest.random?'OPEN':'CLOSED')+'\nPending draws: '+s.latest.pending);
-   for(const [i,x] of controls.entries())set(x.out,s.states[i]==='finalized'?'Fully registered and finalized.':s.states[i]==='included'?'Registered at latest common block; finalization pending.':'All new slots empty.');
-   const included=await reconcile(s);
-   if(s.states.every(x=>x==='finalized')){set($('status'),'Both batches registered and finalized. Reconcile inventory before restoring previous mint switches.');return;}
-   if(!s.closed){set($('status'),$('status').textContent+'\nRegistration blocked. Close both mint switches and settle pending draws.');return;}
-   const n=nextBatch(s.states,included);
-   if(!n){set($('status'),$('status').textContent+'\nWait for finalization or receipt verification before continuing.');return;}
-   const x=controls[n-1],fees=await simulate(x.b);
-   set(x.out,'All slots empty; both read-only simulations passed. Estimated execution gas: '+fees.map(v=>feeEth(v.fee)+' ETH').join(' / ')+'. L1 fees additional. Wallet will show the actual costs. No token payment.');
-   readyNumber=n;readyAt=Date.now();
-   set($('status'),$('status').textContent+'\nBatch '+n+' ready. Connect the owner wallet if not connected, then press Register Batch '+n+'.');
-  });
- }catch(e){invalidate();set($('status'),'Review blocked: '+e.message);}
- finally{busy=false;refreshControls();}
-}
-async function connect(){
- if(busy||!plan)return;
- busy=true;connected=false;refreshControls();
- try{
-  official();const p=window.ethereum;if(!p?.request)throw Error('Open the official registration page in MetaMask browser.');
-  await p.request({method:'eth_requestAccounts'});await walletIdentity(p);
-  if(provider!==p){provider=p;for(const event of ['accountsChanged','chainChanged','disconnect'])p.on?.(event,()=>{connected=false;walletEpoch++;invalidate();set($('walletStatus'),'Wallet changed. Reconnect and review again.');refreshControls();});}
-  connected=true;set($('walletStatus'),'Owner wallet connected · Base mainnet · ...10c1');
- }catch(e){set($('walletStatus'),e.message);}
- finally{busy=false;refreshControls();}
-}
-async function register(number){
- if(busy||!connected||readyNumber!==number||!readyAt||Date.now()-readyAt>ttl){invalidate();refreshControls();return;}
- busy=true;const epoch=walletEpoch;refreshControls();set($('submission'),'Rechecking exact batch, owner, closed mint switches and gas…');
- try{
-  official();
-  const h=await sendBatch({provider,storage:localStorage,lockManager:navigator.locks,plan,number,
-   stillAuthorized:()=>connected&&walletEpoch===epoch&&readyNumber===number&&Date.now()-readyAt<=ttl,
-   fresh:async b=>{
-    const s=await snapshots(),included=await reconcile(s);
-    if(!s.closed||nextBatch(s.states,included)!==number||s.states[number-1]!=='empty')throw Error('Chain state changed. Review again.');
-    const a=await simulate(b,true);
-    set($('submission'),'Confirm only Batch '+number+' in MetaMask. Estimated execution fee '+feeEth(a[0].fee)+' ETH plus L1 fees. Check wallet destination, fee and warning.');
-    return a[0].nonce;
-   }});
-  showHash(h);set($('submission'),'Batch '+number+' submitted. Press Check live Base state and verify receipt. Do not send twice.');
- }catch(e){set($('submission'),e.message);}
- finally{invalidate();busy=false;refreshControls();}
-}
-async function recover(){
- if(busy||!plan)return;
- busy=true;refreshControls();invalidate();
- try{official();await withLock(navigator.locks,async()=>attachHash(localStorage,plan,$('hash').value.trim()));set($('submission'),'Transaction hash recorded. Check live state to verify its receipt.');}
- catch(e){set($('submission'),e.message);}
- finally{busy=false;refreshControls();}
 }
 async function init(){
- official();
- const raw=await fetch('./registration.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Registration package unavailable');return r.arrayBuffer();});
- plan=await validatePackage(raw);render();
- $('review').onclick=review;$('connect').onclick=connect;$('recoverButton').onclick=recover;
- addEventListener('storage',e=>{if(e.key?.startsWith(JOURNAL)){invalidate();refreshControls();}});
- setInterval(()=>{if(readyAt&&Date.now()-readyAt>ttl){invalidate();refreshControls();}},3000);
- refreshControls();
+ if(window.location.origin!=='https://islands-kappa.vercel.app')throw Error('Use official ISLANDS origin only');
+ plan=await fetch('./registration.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Registration package unavailable');return r.json()});
+ if(plan.chainId!==8453||plan.owner!==owner||plan.collection!==collection||plan.status!=='unsigned_review_only'||plan.batches.length!==2)throw Error('Package identity mismatch');
+ let ids=[];
+ for(const b of plan.batches){
+  let raw='0x2077c7c7'+word(32)+word(b.tuple.length);
+  if(b.tuple.length!==b.islands.length||b.tuple.length<1||b.tuple.length>16||b.editions.length!==b.tuple.length*2)throw Error('Invalid batch size');
+  for(let i=0;i<b.tuple.length;i++){const [id,r,n,s]=b.tuple[i];if(id!==b.islands[i]||!Number.isSafeInteger(id)||![r,n,s].every(x=>/^0x[0-9a-f]{64}$/i.test(x)&&x!=='0x'+zero))throw Error('Invalid tuple');ids.push(id);raw+=word(id)+r.slice(2)+n.slice(2)+s.slice(2);
+   for(const [j,img] of [n,s].entries()){const e=b.editions[i*2+j];if(e.token!==id*2-1+j||e.imageSha256!==img||!/^0x[0-9a-f]{64}$/i.test(e.metadataHash))throw Error('Invalid edition identity');}
+  }
+  if(raw.toLowerCase()!==b.calldata.toLowerCase()||await sha(bytes(raw))!==b.calldataSha256)throw Error('Calldata digest mismatch');
+ }
+ if(JSON.stringify(ids)!==JSON.stringify(Array.from({length:25},(_,i)=>505+i)))throw Error('Incorrect island IDs');
+ render();$('review').onclick=review;
 }
-$('review').disabled=true;$('connect').disabled=true;
-init().catch(e=>{invalidate();set($('status'),'Package blocked: '+e.message);});
+async function review(){
+ lock();$('review').disabled=true;set($('status'),'Checking independent Base RPCs…');
+ try{
+  const [final,latest]=await Promise.all([blockFor('finalized'),blockFor('latest')]);
+  const closed=!latest.paid&&!latest.random&&latest.pending==='0';
+  set($('status'),'Paid mint: '+(latest.paid?'OPEN':'CLOSED')+'\nRandom mint: '+(latest.random?'OPEN':'CLOSED')+'\nPending draws: '+latest.pending+'\n'+(closed?'Closed-state review; simulation required.':'Registration blocked. Close both mint switches and settle pending requests.'));
+  let allFinal=true;
+  for(const x of controls){
+   const f=await batchState(x.b,final.at),l=await batchState(x.b,latest.at);
+   if(l.every(s=>s==='registered')){set(x.out,f.every(s=>s==='registered')?'Fully registered and finalized.':'Registered at latest common block; wait for finalization.');allFinal&&=f.every(s=>s==='registered');continue;}
+   allFinal=false;
+   if(!l.every(s=>s==='empty')||!f.every(s=>s==='empty')){set(x.out,'Partial/conflicting state. Stop.');continue;}
+   if(!closed){set(x.out,'All slots empty. Registration is blocked while mint is open.');continue;}
+   const tx={from:owner,to:collection,data:x.b.calldata,value:'0x0'};
+   const fees=await Promise.all(urls.map(async u=>{if(await rpc(u,'eth_call',[tx,'latest'])!=='0x')throw Error('Simulation did not pass');return BigInt(await rpc(u,'eth_estimateGas',[tx]))*BigInt(await rpc(u,'eth_gasPrice'));}));
+   set(x.out,'All slots empty; both simulations passed. Estimated execution gas fee: '+fees.map(v=>String(v)+' wei').join(' / ')+'. L1 fees extra. Copy and immediately re-simulate in BaseScan.');x.copy.disabled=false;
+  }
+  if(allFinal)set($('status'),'Both batches registered and finalized. Reconcile inventory and restore previous mint switches in ISLANDS.');
+  readyAt=Date.now();
+ }catch(e){lock();set($('status'),'Review blocked: '+e.message);}finally{$('review').disabled=false;}
+}
+$('review').disabled=true;init().then(()=>$('review').disabled=false).catch(e=>{lock();set($('status'),'Package blocked: '+e.message);});

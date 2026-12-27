@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ISLANDS · World Minerals II registration</title>
+<style>body{margin:0;background:#85c9d8;color:#103321;font:600 16px/1.5 ui-monospace,monospace}main{max-width:740px;padding:24px;margin:auto}section{border:2px solid;padding:18px;margin:20px 0;background:#a5d8e0}button,a.action{display:block;box-sizing:border-box;font:inherit;width:100%;padding:14px;margin:8px 0;background:#103321;color:white;text-align:center;border:0;text-decoration:none}button:disabled{opacity:.45}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}code{overflow-wrap:anywhere}input{width:100%;box-sizing:border-box;padding:10px;font:inherit}a{color:inherit}h1{line-height:1.15}h2{font-size:1.25em;line-height:1.3}small{display:block;line-height:1.5}[hidden]{display:none!important}</style></head>
+<body><main><a href="/">← ISLANDS</a><h1>World Minerals II · Registration</h1>
+<p>25 islands · 50 editions · Base mainnet</p>
+<section><strong>Administrator only</strong>
+<p>Owner wallet: <code id="owner"></code>.</p>
+<button id="connect" disabled>Connect owner wallet</button><output id="walletStatus" aria-live="polite">Open in MetaMask on Base mainnet.</output>
+<button id="review" disabled>Check live Base state and verify receipt</button><output id="status" aria-live="polite">Not yet checked.</output>
+<small>Both paid and random mint must be closed. The page checks two independent Base RPCs and simulates each batch before opening the wallet. Every registration requires your explicit MetaMask confirmation and ETH gas; no token payment. External audit pending. Do not ignore a wallet security warning or repeat an uncertain submission.</small></section>
+<div id="batches"></div>
+<section><strong>Transaction status</strong><output id="submission" aria-live="polite">No transaction sent from this page yet.</output><a id="txLink" hidden target="_blank" rel="noopener noreferrer"></a>
+<div id="recover" hidden><label for="hash">Transaction hash from MetaMask activity (only for an unresolved submission)</label><input id="hash" spellcheck="false" autocapitalize="off" placeholder="0x…"><button id="recoverButton" disabled>Record hash for receipt verification</button></div>
+<p>After confirming a transaction, return here and run the live check. The next batch is only enabled after the first is verified. Do not reopen minting until both batches are finalized and inventory is reconciled.</p>
+</section>
+<p><a href="https://basescan.org/address/0xa974c0e96393c6daf054fe0d7a9f16112eac0c8f#readContract" target="_blank" rel="noopener noreferrer">Inspect collection contract on BaseScan</a></p>
+<p><a href="./registration.json">Exact unsigned registration package (JSON)</a></p>
+</main><script type="module" src="./wallet-review.js?v=wallet-1"></script></body></html>
