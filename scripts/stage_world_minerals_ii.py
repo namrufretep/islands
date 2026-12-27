@@ -1,7 +1,7 @@
 """Stage the exact creator-approved World Minerals II artifact as previews only."""
 from pathlib import Path
 from PIL import Image
-import argparse, hashlib, json, re, shutil
+import argparse, gzip, hashlib, json, re, shutil
 p=argparse.ArgumentParser()
 p.add_argument('archive',type=Path)
 p.add_argument('--check-baseline',type=Path)
@@ -62,7 +62,7 @@ for c in configs:
             if target.exists():assert sha(target)==sha(f)
             else:shutil.copy2(f,target)
     if c.get('coastline_capture'):
-        cap=dest/c['coastline_capture'];assert cap.exists() and sha(cap)==c['coastline_capture_sha256']
+        cap=dest/c['coastline_capture'];assert cap.exists() and hashlib.sha256(gzip.decompress(cap.read_bytes())).hexdigest()==c['coastline_capture_sha256']
     out=Path('public/drafts')/ident/edition_dir;out.mkdir(parents=True,exist_ok=False)
     for d,orientation in [('N','North-Up'),('S','South-Up')]:
         f=unique(ident+'-'+d+'-draft.png'); mp=f.with_suffix('.json'); m=read(mp)

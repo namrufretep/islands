@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
 const dir=new URL('../data/collections/next-000505-000529/review/',import.meta.url);
 const approval=new URL('approval.json',dir);
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
@@ -17,7 +18,7 @@ test('World Minerals II approval pins all 50 exact artwork and metadata bytes an
  assert.equal(new Set(g.flatMap(c=>['N','S'].map(d=>c.palettes[d][1]))).size,50);
  for(const c of g){
    assert.equal(hash(new URL(c.id+'-'+c.slug+'-coastline.geojson',dir)),c.physical_coastline_sha256);
-   if(c.coastline_capture)assert.equal(hash(new URL(c.coastline_capture,dir)),c.coastline_capture_sha256);
+   if(c.coastline_capture)assert.equal(createHash('sha256').update(gunzipSync(readFileSync(new URL(c.coastline_capture,dir)))).digest('hex'),c.coastline_capture_sha256);
  }
  for(const e of a.editions){
    const image=new URL('../public'+e.image,import.meta.url);

@@ -1,9 +1,12 @@
-name: Integrate approved World Minerals II previews (verified revision)
+name: Integrate approved World Minerals II previews
 on:
   push:
     branches: [artworks/000505-000529-approved-integration]
     paths: ['.github/workflows/integrate-world-minerals-ii.yml']
   workflow_dispatch:
+concurrency:
+  group: world-minerals-ii-approval
+  cancel-in-progress: true
 permissions:
   contents: write
   actions: read
