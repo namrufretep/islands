@@ -26,5 +26,5 @@ test('World Minerals II approval pins all 50 exact artwork and metadata bytes an
    assert.equal(hash(new URL(image.href.replace(/\.png$/,'.json'))),e.metadata_sha256);
  }
  assert.equal(g.find(c=>c.id==='000512').artistic_coastline_rounding.artistic_points,161);
- assert.ok(g.find(c=>c.id==='000520').area_validation_note.includes('independent coastline/area review required before release'));
+ if(a.revision){assert.equal(a.revision.id,'000520');assert.equal(a.revision.source_artifact_id,17990438286);assert.deepEqual(a.geographic_review_required,[]);const b=g.find(c=>c.id==='000520');assert.ok(b.area_km2>20&&b.area_km2<27);assert.equal(hash(new URL('000520-benguerraisland-coastline.original.json',dir)),b.coastline_revision.previous_gshhg_sha256);assert.ok(b.area_validation_note.includes('25 km²'));assert.equal(a.revision.previous_editions.length,2);const audit=JSON.parse(readFileSync(new URL('geographic-review.json',dir)));assert.equal(audit.length,4);assert.ok(audit.slice(0,3).every(x=>x.source_polygon_exact_vertex_match));}else assert.ok(g.find(c=>c.id==='000520').area_validation_note.includes('independent coastline/area review required before release'));
 });

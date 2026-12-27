@@ -1,0 +1,54 @@
+name: Integrate reviewed Benguerra and prepare registration package
+on:
+  push:
+    branches: ['artworks/000520-benguerra-registration-review']
+    paths: ['.github/workflows/stage-benguerra-registration.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: artworks/000520-benguerra-registration-review
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin reviewed source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/namrufretep/islands/actions/runs/52146825545 --jq .conclusion)" = success
+          test "$(gh api repos/namrufretep/islands/actions/artifacts/17990438286 --jq .digest)" = "sha256:1e7177ad38f534dd9420cd37a33ff6a611dd366b175b86c7957eb3c59890d8ed"
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52146825545
+          github-token: ${{ github.token }}
+          name: benguerra-revised-000520
+          path: ${{ runner.temp }}/benguerra
+      - run: npm ci --no-audit --no-fund
+      - name: Snapshot and integrate only the two revised editions
+        run: |
+          node scripts/build-nft-metadata.mjs
+          python scripts/stage_benguerra_registration.py "$RUNNER_TEMP/benguerra" "$RUNNER_TEMP/original.json" --before
+          python scripts/stage_benguerra_registration.py "$RUNNER_TEMP/benguerra" "$RUNNER_TEMP/original.json"
+          node scripts/build-nft-metadata.mjs
+          python scripts/stage_benguerra_registration.py "$RUNNER_TEMP/benguerra" "$RUNNER_TEMP/original.json" --after
+          node scripts/prepare-world-minerals-registration.mjs
+      - run: npm test
+      - run: npx --no-install vite build
+      - name: Publish reviewed changes to branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js public/data/island-index-review.json data/collections/next-000505-000529/review/ public/drafts/000520 public/world-minerals-registration/registration.json
+          git commit -m "Review Benguerra coastline and prepare 25-island unsigned registration package"
+          git push origin HEAD:artworks/000520-benguerra-registration-review
