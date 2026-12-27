@@ -1,0 +1,126 @@
+{
+  "id": "000513",
+  "letter": "H",
+  "name": "Hallig Gröde",
+  "slug": "halliggrode",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "DE",
+  "country": "Germany",
+  "region": "North Frisian Islands",
+  "reference": [
+    8.72275,
+    54.63493
+  ],
+  "source_id": "geonames:2917197",
+  "source_name": "Hallig Gröde-Appelland",
+  "source_reference": [
+    8.72275,
+    54.63493
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Wadden Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Gröde",
+  "largest_settlement_evidence": {
+    "name": "Gröde",
+    "country": "DE",
+    "lon": 8.71667,
+    "lat": 54.63333,
+    "population": 15,
+    "source": "https://www.geonames.org/2917198"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass.private.coffee/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 310,
+  "area_km2": 2.021475344395415,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 2,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#183526",
+        "#258459",
+        "#72c88e",
+        "#b1b2d8",
+        "#693e8c"
+      ],
+      "#e7a46a",
+      "Malachite • violet"
+    ],
+    "S": [
+      [
+        "#28313b",
+        "#687b80",
+        "#b8cee1",
+        "#fff6d8"
+      ],
+      "#242b2a",
+      "Moonstone • coal"
+    ]
+  },
+  "background_names": {
+    "N": "Malachite • violet background",
+    "S": "Moonstone • coal background"
+  },
+  "color_families": {
+    "N": "Malachite • violet",
+    "S": "Moonstone • coal"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 16
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 55,
+      "shadow_distance_px": 8
+    }
+  },
+  "coastline_capture_sha256": "ba7ac74ffcf6590dcf327d2a3aefeb89632ce367a4b2510b1d20828722f684c2",
+  "coastline_capture": "000513-osm.json.gz",
+  "identity_source": "https://www.openstreetmap.org/way/1087160352",
+  "geonames_source_id": "geonames:2917197",
+  "area_validation_sources": [
+    "https://www.schleswig-holstein.de/DE/fachinhalte/K/kuestenschutz_fachplaene/5_Halligen/2_Grundlagen/2_03_04_Halligen_Groede",
+    "https://www.island-database.uni-hamburg.de/islands.php?island=59"
+  ],
+  "physical_coastline_sha256": "03b8cc971f9554c2045131af2df7a4dcd1bebbf23d66649009d08446b64d484c",
+  "previous_artwork_sha256": {
+    "N": "6daa7d253de7e0e0429f99f4d507fc0c8935ff2dbcf32724663b0a327fba2bc4",
+    "S": "82cfb0a66c76de38c08c91615693ae725c9b63b4e2da74ce6cac4843940e9cde"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "arc",
+      "angle_degrees": 43,
+      "phase": 0.35999999999999943,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 154,
+      "phase": 2.079999999999999,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    }
+  }
+}

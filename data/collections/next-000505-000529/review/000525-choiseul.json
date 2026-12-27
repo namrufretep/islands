@@ -1,0 +1,112 @@
+{
+  "id": "000525",
+  "letter": "C",
+  "name": "Choiseul",
+  "slug": "choiseul",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "SB",
+  "country": "Solomon Islands",
+  "region": "Choiseul Province",
+  "reference": [
+    156.96189,
+    -7.049
+  ],
+  "source_id": "geonames:2109357",
+  "source_name": "Choiseul Island",
+  "source_reference": [
+    156.96189,
+    -7.049
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Solomon Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 2908,
+  "area_km2": 3113.354611031263,
+  "gshhg_area_km2": 3113.354611031263,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#390c2a",
+        "#9d234c",
+        "#e35d48",
+        "#ffb442"
+      ],
+      "#1b1529",
+      "Ruby • orange"
+    ],
+    "S": [
+      [
+        "#123545",
+        "#366b82",
+        "#94d4e5",
+        "#ecfbff"
+      ],
+      "#71c0d7",
+      "Frost • cyan"
+    ]
+  },
+  "background_names": {
+    "N": "Ruby • orange background",
+    "S": "Frost • cyan background"
+  },
+  "color_families": {
+    "N": "Ruby • orange",
+    "S": "Frost • cyan"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 17
+    },
+    "S": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 39,
+      "shadow_distance_px": 9
+    }
+  },
+  "identity_source": "https://www.geonames.org/2109357",
+  "geonames_source_id": "geonames:2109357",
+  "physical_coastline_sha256": "f7e36a7ba6834adf8730e93d1ec92df14ae873fadae1848e6c7724e2518af63c",
+  "previous_artwork_sha256": {
+    "N": "9b74b90644319669e174f5bfe74120f7be55119797fcaa34668749d4add554c1",
+    "S": "682c3251fa749dac85e4e7198ff06cde65d8b2a63cc402984651eb9ff77629b7"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "sweep",
+      "angle_degrees": 247,
+      "phase": 4.039999999999997,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "halo",
+      "angle_degrees": 358,
+      "phase": 5.759999999999996,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    }
+  }
+}

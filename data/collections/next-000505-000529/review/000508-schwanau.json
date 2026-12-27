@@ -1,0 +1,116 @@
+{
+  "id": "000508",
+  "letter": "S",
+  "name": "Schwanau",
+  "slug": "schwanau",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "CH",
+  "country": "Switzerland",
+  "region": "Schwyz",
+  "reference": [
+    8.59782,
+    47.03266
+  ],
+  "source_id": "geonames:11590215",
+  "source_name": "Insel Schwanau",
+  "source_reference": [
+    8.59782,
+    47.03266
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Lauerz",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 133,
+  "area_km2": 0.005936435233566968,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#22102f",
+        "#542260",
+        "#bd4e78",
+        "#f99b3f"
+      ],
+      "#cffff0",
+      "Aubergine • mango"
+    ],
+    "S": [
+      [
+        "#1b2b4a",
+        "#557a95",
+        "#a5d6e0",
+        "#e7f8fb"
+      ],
+      "#131738",
+      "Slate • ice"
+    ]
+  },
+  "background_names": {
+    "N": "Aubergine • mango background",
+    "S": "Slate • ice background"
+  },
+  "color_families": {
+    "N": "Aubergine • mango",
+    "S": "Slate • ice"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 59,
+      "shadow_distance_px": 11
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 41,
+      "shadow_distance_px": 14
+    }
+  },
+  "coastline_capture_sha256": "fa45730690a55dea207efb26a9a3f59e7eef512874e91496f1e6d7b08d4c178b",
+  "coastline_capture": "000508-osm.json.gz",
+  "identity_source": "https://www.geonames.org/11590215",
+  "geonames_source_id": "geonames:11590215",
+  "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+  "area_validation_sources": [
+    "https://www.geonames.org/11590215"
+  ],
+  "physical_coastline_sha256": "003237a1510804ae47af47aa1e1e8364b040e7c328992df50da1052b83c1e7e3",
+  "previous_artwork_sha256": {
+    "N": "165f63dcd232e496f73debde5d880b93f500e2e63fb6ec551fe2e77bb3b08729",
+    "S": "5754f99fa1fc619eb01fb28023a7ec53aeb24332d5e5eeda50c83852ee666fd7"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "ribbon",
+      "angle_degrees": 78,
+      "phase": 2.4899999999999998,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.61
+    },
+    "S": {
+      "mode": "sweep",
+      "angle_degrees": 189,
+      "phase": 4.21,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    }
+  }
+}

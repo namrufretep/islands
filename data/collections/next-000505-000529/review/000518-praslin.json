@@ -1,0 +1,120 @@
+{
+  "id": "000518",
+  "letter": "P",
+  "name": "Praslin",
+  "slug": "praslin",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "SC",
+  "country": "Seychelles",
+  "region": "Inner Seychelles",
+  "reference": [
+    55.72394,
+    -4.32146
+  ],
+  "source_id": "geonames:241210",
+  "source_name": "Praslin Island",
+  "source_reference": [
+    55.72394,
+    -4.32146
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Baie Sainte Anne",
+  "largest_settlement_evidence": {
+    "name": "Baie Sainte Anne",
+    "country": "SC",
+    "lon": 55.75338,
+    "lat": -4.31997,
+    "population": 5063,
+    "source": "https://www.geonames.org/6691843"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 258,
+  "area_km2": 39.8727345957741,
+  "gshhg_area_km2": 39.8727345957741,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#6d210f",
+        "#bc3a16",
+        "#f97625",
+        "#ffdb76"
+      ],
+      "#0d355e",
+      "Ceramic cobalt • orange"
+    ],
+    "S": [
+      [
+        "#20374c",
+        "#278c9c",
+        "#78d9c3",
+        "#a04466",
+        "#601e43"
+      ],
+      "#fbdde6",
+      "Turquoise • burgundy"
+    ]
+  },
+  "background_names": {
+    "N": "Ceramic cobalt • orange background",
+    "S": "Turquoise • burgundy background"
+  },
+  "color_families": {
+    "N": "Ceramic cobalt • orange",
+    "S": "Turquoise • burgundy"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 13
+    }
+  },
+  "identity_source": "https://www.geonames.org/241210",
+  "geonames_source_id": "geonames:241210",
+  "physical_coastline_sha256": "27524ed171ea73b42c6807f6f24be7a90733c9f5966c577c0eb0990bdb8cb874",
+  "previous_artwork_sha256": {
+    "N": "0317e8241fff4a503cf639785061ecc998139adaa70e78cb6d46965a4874efff",
+    "S": "8d2da58dae9ec4dd07c63f8d104db2f0d98e6ede6f148b4a92a1d7ae8c65647e"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 8,
+      "phase": 4.509999999999999,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "sweep",
+      "angle_degrees": 119,
+      "phase": 6.2299999999999995,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "000516",
+  "letter": "P",
+  "name": "Pellworm",
+  "slug": "pellworm",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "DE",
+  "country": "Germany",
+  "region": "North Frisian Islands",
+  "reference": [
+    8.65202,
+    54.52007
+  ],
+  "source_id": "geonames:2854995",
+  "source_name": "Pellworm",
+  "source_reference": [
+    8.65202,
+    54.52007
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Pellworm",
+  "largest_settlement_evidence": {
+    "name": "Pellworm",
+    "country": "DE",
+    "lon": 8.64512,
+    "lat": 54.5161,
+    "population": 1152,
+    "source": "https://www.geonames.org/2854996"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 139,
+  "area_km2": 38.28709661795295,
+  "gshhg_area_km2": 38.28709661795295,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#795b51",
+        "#c6aca1",
+        "#e5d9c9",
+        "#fffaf0"
+      ],
+      "#e6d3be",
+      "Pearl • shell"
+    ],
+    "S": [
+      [
+        "#111b41",
+        "#2249a1",
+        "#748ee2",
+        "#ec86ba"
+      ],
+      "#531a23",
+      "Lazuli • rose"
+    ]
+  },
+  "background_names": {
+    "N": "Pearl • shell background",
+    "S": "Lazuli • rose background"
+  },
+  "color_families": {
+    "N": "Pearl • shell",
+    "S": "Lazuli • rose"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "top",
+      "azimuth_degrees": 0,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 11
+    }
+  },
+  "identity_source": "https://www.geonames.org/2854995",
+  "geonames_source_id": "geonames:2854995",
+  "physical_coastline_sha256": "4d193cf9f158625172cc9d1970d20a13405290528adb9da65872514c8ad755bf",
+  "previous_artwork_sha256": {
+    "N": "22de4f928da43f40d171b8a46fd78082c2434e358c820a19481ebad2155a9efe",
+    "S": "5e3a11ee255357ca1fa0bf8b9e2e9bda307085f9a3fb112eeda090a93c93fc43"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 94,
+      "phase": 2.8499999999999988,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    },
+    "S": {
+      "mode": "arc",
+      "angle_degrees": 205,
+      "phase": 4.569999999999999,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.61
+    }
+  }
+}

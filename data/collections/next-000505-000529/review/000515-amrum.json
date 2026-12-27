@@ -1,0 +1,119 @@
+{
+  "id": "000515",
+  "letter": "A",
+  "name": "Amrum",
+  "slug": "amrum",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "DE",
+  "country": "Germany",
+  "region": "North Frisian Islands",
+  "reference": [
+    8.33969,
+    54.65974
+  ],
+  "source_id": "geonames:2956359",
+  "source_name": "Amrum",
+  "source_reference": [
+    8.33969,
+    54.65974
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Nebel",
+  "largest_settlement_evidence": {
+    "name": "Nebel",
+    "country": "DE",
+    "lon": 8.35373,
+    "lat": 54.65085,
+    "population": 952,
+    "source": "https://www.geonames.org/2866826"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 156,
+  "area_km2": 33.06596282456256,
+  "gshhg_area_km2": 33.06596282456256,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#6e2a11",
+        "#c45b1d",
+        "#f29143",
+        "#fff2cb"
+      ],
+      "#b6d6ff",
+      "Fireclay • ivory"
+    ],
+    "S": [
+      [
+        "#122623",
+        "#25634d",
+        "#6caa47",
+        "#d8e859"
+      ],
+      "#2c1a31",
+      "Pine • lime"
+    ]
+  },
+  "background_names": {
+    "N": "Fireclay • ivory background",
+    "S": "Pine • lime background"
+  },
+  "color_families": {
+    "N": "Fireclay • ivory",
+    "S": "Pine • lime"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 60,
+      "shadow_distance_px": 18
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 42,
+      "shadow_distance_px": 10
+    }
+  },
+  "identity_source": "https://www.geonames.org/2956359",
+  "geonames_source_id": "geonames:2956359",
+  "physical_coastline_sha256": "e024a820857d41482aad4e4c058667a980cc9c485853acb34056deeb94e13dec",
+  "previous_artwork_sha256": {
+    "N": "2a1c798cd75f4334b0c5368c35a4effbf8f8c3c77834c8c7b704f6f1cb845617",
+    "S": "5b4c5cab4ffd69c9d94757ad7f2ac39a7a9c6d6ce76bfa9361c0031441c99181"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "ribbon",
+      "angle_degrees": 317,
+      "phase": 2.0199999999999987,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "fold",
+      "angle_degrees": 68,
+      "phase": 3.7399999999999993,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  }
+}

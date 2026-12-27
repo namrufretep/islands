@@ -1,0 +1,207 @@
+{
+  "id": "000505",
+  "letter": "G",
+  "name": "Gabriola Island",
+  "slug": "gabriolaisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "CA",
+  "country": "Canada",
+  "region": "Gulf Islands, British Columbia",
+  "reference": [
+    -123.8027,
+    49.16633
+  ],
+  "source_id": "geonames:5958892",
+  "source_name": "Gabriola Island",
+  "source_reference": [
+    -123.8027,
+    49.16633
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Strait of Georgia",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Gabriola",
+  "largest_settlement_evidence": {
+    "name": "Gabriola",
+    "country": "CA",
+    "lon": -123.8499,
+    "lat": 49.17043,
+    "population": 4500,
+    "source": "https://www.geonames.org/5958891"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 303,
+  "area_km2": 54.36603161650056,
+  "gshhg_area_km2": 54.36603161650056,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#103b44",
+        "#096b80",
+        "#11b6b1",
+        "#f2aa57",
+        "#f5e1b4"
+      ],
+      "#27254d",
+      "Deep turquoise • copper"
+    ],
+    "S": [
+      [
+        "#421414",
+        "#ab2424",
+        "#e35527",
+        "#ffb043"
+      ],
+      "#fff1d2",
+      "Lava red • cream"
+    ]
+  },
+  "background_names": {
+    "N": "Deep turquoise • copper background",
+    "S": "Lava red • cream background"
+  },
+  "color_families": {
+    "N": "Deep turquoise • copper",
+    "S": "Lava red • cream"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 32,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 45,
+      "shadow_distance_px": 11
+    }
+  },
+  "identity_source": "https://www.geonames.org/5958892",
+  "geonames_source_id": "geonames:5958892",
+  "physical_coastline_sha256": "816e5776ef3d46b8a097e2178b9d0ff9e4c59b98699a5835c82c8c8afc0574ac",
+  "previous_artwork_sha256": {
+    "N": "eaad54d0c5059f369a005ffea3583f3b4f4f9cffec987ca85d32e118de60b4d1",
+    "S": "129ec8abb7f3c417dbf75be529a4a4b35a6e4029baa03beb698656af48776007"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "sweep",
+      "angle_degrees": 27,
+      "phase": 0.0,
+      "centre_x": 0.25,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 138,
+      "phase": 1.72,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -3.318227529525757,
+  "max_land_elevation_m": 182.6170196533203,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/319/701.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/319/702.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/320/701.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/320/702.tif"
+  ],
+  "resolution_m": 30.72992026886317,
+  "edition": "S",
+  "orientation_degrees": 180,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=49.16633 +lon_0=-123.8027 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -5245.630068808406,
+    -4269.581883187929,
+    8128.031232200845,
+    4161.761217011364
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 7.682480067215793,
+  "artwork_print_scale_denominator": 90737.95354979283,
+  "color_mood": "Lava red • cream",
+  "background": "#fff1d2",
+  "background_name": "Lava red • cream background",
+  "color_family": "Lava red • cream",
+  "palette": [
+    "#421414",
+    "#ab2424",
+    "#e35527",
+    "#ffb043"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 45,
+    "shadow_distance_px": 11,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -11
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "f3de445523e78fdf83fe3d9db54c8fa7a9ef9009767f53c4122ec6d49732d617",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#421414",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "tonal",
+    "angle_degrees": 138,
+    "phase": 1.72,
+    "centre_x": -0.28,
+    "centre_y": -0.22,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}

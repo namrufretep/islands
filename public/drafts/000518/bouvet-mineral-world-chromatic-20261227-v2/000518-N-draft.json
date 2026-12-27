@@ -1,0 +1,207 @@
+{
+  "id": "000518",
+  "letter": "P",
+  "name": "Praslin",
+  "slug": "praslin",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "SC",
+  "country": "Seychelles",
+  "region": "Inner Seychelles",
+  "reference": [
+    55.72394,
+    -4.32146
+  ],
+  "source_id": "geonames:241210",
+  "source_name": "Praslin Island",
+  "source_reference": [
+    55.72394,
+    -4.32146
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": "Baie Sainte Anne",
+  "largest_settlement_evidence": {
+    "name": "Baie Sainte Anne",
+    "country": "SC",
+    "lon": 55.75338,
+    "lat": -4.31997,
+    "population": 5063,
+    "source": "https://www.geonames.org/6691843"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 258,
+  "area_km2": 39.8727345957741,
+  "gshhg_area_km2": 39.8727345957741,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#6d210f",
+        "#bc3a16",
+        "#f97625",
+        "#ffdb76"
+      ],
+      "#0d355e",
+      "Ceramic cobalt • orange"
+    ],
+    "S": [
+      [
+        "#20374c",
+        "#278c9c",
+        "#78d9c3",
+        "#a04466",
+        "#601e43"
+      ],
+      "#fbdde6",
+      "Turquoise • burgundy"
+    ]
+  },
+  "background_names": {
+    "N": "Ceramic cobalt • orange background",
+    "S": "Turquoise • burgundy background"
+  },
+  "color_families": {
+    "N": "Ceramic cobalt • orange",
+    "S": "Turquoise • burgundy"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "lower_left",
+      "azimuth_degrees": 225,
+      "elevation_degrees": 38,
+      "shadow_distance_px": 13
+    }
+  },
+  "identity_source": "https://www.geonames.org/241210",
+  "geonames_source_id": "geonames:241210",
+  "physical_coastline_sha256": "27524ed171ea73b42c6807f6f24be7a90733c9f5966c577c0eb0990bdb8cb874",
+  "previous_artwork_sha256": {
+    "N": "0317e8241fff4a503cf639785061ecc998139adaa70e78cb6d46965a4874efff",
+    "S": "8d2da58dae9ec4dd07c63f8d104db2f0d98e6ede6f148b4a92a1d7ae8c65647e"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 8,
+      "phase": 4.509999999999999,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "sweep",
+      "angle_degrees": 119,
+      "phase": 6.2299999999999995,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": -945.8343505859375,
+  "max_land_elevation_m": 886.1888427734375,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1340/1048.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1340/1049.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1341/1048.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/11/1341/1049.tif"
+  ],
+  "resolution_m": 29.127231713178933,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "projection": "+proj=aeqd +lat_0=-4.32146 +lon_0=55.72394 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -5112.051062708899,
+    -4314.046172338732,
+    7564.120178866573,
+    3801.3959049950777
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 7.281807928294733,
+  "artwork_print_scale_denominator": 86005.6054523,
+  "color_mood": "Ceramic cobalt • orange",
+  "background": "#0d355e",
+  "background_name": "Ceramic cobalt • orange background",
+  "color_family": "Ceramic cobalt • orange",
+  "palette": [
+    "#6d210f",
+    "#bc3a16",
+    "#f97625",
+    "#ffdb76"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "right",
+    "azimuth_degrees": 90,
+    "elevation_degrees": 56,
+    "shadow_distance_px": 10,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.0,
+      -6.123233995736766e-17
+    ],
+    "shadow_offset_px": [
+      -10,
+      0
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "f93365f5c67fcbdad569da46ea143f618c913841b19acf477740fa750bca299e",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#6d210f",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 4,
+  "palette_with_background_count": 5,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "tonal",
+    "angle_degrees": 8,
+    "phase": 4.509999999999999,
+    "centre_x": -0.28,
+    "centre_y": -0.22,
+    "shade_floor": 0.7
+  },
+  "physical_coastline_preserved": true
+}

@@ -1,0 +1,119 @@
+{
+  "id": "000514",
+  "letter": "F",
+  "name": "Föhr",
+  "slug": "fohr",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "DE",
+  "country": "Germany",
+  "region": "North Frisian Islands",
+  "reference": [
+    8.49647,
+    54.7171
+  ],
+  "source_id": "geonames:2925984",
+  "source_name": "Föhr",
+  "source_reference": [
+    8.49647,
+    54.7171
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "North Sea",
+  "ocean": "Atlantic Ocean",
+  "largest_settlement": "Wyk auf Föhr",
+  "largest_settlement_evidence": {
+    "name": "Wyk auf Föhr",
+    "country": "DE",
+    "lon": 8.56702,
+    "lat": 54.6914,
+    "population": 4429,
+    "source": "https://www.geonames.org/2805396"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 195,
+  "area_km2": 85.53847414651904,
+  "gshhg_area_km2": 85.53847414651904,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#3f0b24",
+        "#9b1740",
+        "#e64069",
+        "#f3ada9"
+      ],
+      "#093e38",
+      "Cranberry • blush"
+    ],
+    "S": [
+      [
+        "#1a2348",
+        "#3f639f",
+        "#d4b52d",
+        "#fff0a5"
+      ],
+      "#e1e9ed",
+      "Citrine • ink"
+    ]
+  },
+  "background_names": {
+    "N": "Cranberry • blush background",
+    "S": "Citrine • ink background"
+  },
+  "color_families": {
+    "N": "Cranberry • blush",
+    "S": "Citrine • ink"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 51,
+      "shadow_distance_px": 17
+    },
+    "S": {
+      "screen_direction": "upper_right",
+      "azimuth_degrees": 45,
+      "elevation_degrees": 33,
+      "shadow_distance_px": 9
+    }
+  },
+  "identity_source": "https://www.geonames.org/2925984",
+  "geonames_source_id": "geonames:2925984",
+  "physical_coastline_sha256": "eab06835e84dff0e0593cbeff1e70dbf32047a96f63802cb786d2e6c7a1d1a3e",
+  "previous_artwork_sha256": {
+    "N": "54fb3c0bdfbfa1d72cc72fdfe3109b2daaa979e6644e1e9c53e3f503587ebb58",
+    "S": "65480188cc6e54a1bcb5dd75e09d358cfd21f79a498014afcab5c8a91f9ab284"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 180,
+      "phase": 1.1899999999999995,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "sweep",
+      "angle_degrees": 291,
+      "phase": 2.9099999999999993,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  }
+}

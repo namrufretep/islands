@@ -1,0 +1,119 @@
+{
+  "id": "000527",
+  "letter": "M",
+  "name": "Malaita",
+  "slug": "malaita",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "SB",
+  "country": "Solomon Islands",
+  "region": "Malaita Province",
+  "reference": [
+    160.95392,
+    -9.01748
+  ],
+  "source_id": "geonames:2106553",
+  "source_name": "Malaita",
+  "source_reference": [
+    160.95392,
+    -9.01748
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Solomon Sea",
+  "ocean": "Pacific Ocean",
+  "largest_settlement": "Auki",
+  "largest_settlement_evidence": {
+    "name": "Auki",
+    "country": "SB",
+    "lon": 160.69778,
+    "lat": -8.76778,
+    "population": 7020,
+    "source": "https://www.geonames.org/2109701"
+  },
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 3191,
+  "area_km2": 3882.8032876451634,
+  "gshhg_area_km2": 3882.8032876451634,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#061c18",
+        "#134e41",
+        "#1c9a69",
+        "#8ae1ae"
+      ],
+      "#b9c9e6",
+      "Obsidian • emerald"
+    ],
+    "S": [
+      [
+        "#663d76",
+        "#b37ca8",
+        "#df765d",
+        "#ffcc62"
+      ],
+      "#382563",
+      "Lavender • flame"
+    ]
+  },
+  "background_names": {
+    "N": "Obsidian • emerald background",
+    "S": "Lavender • flame background"
+  },
+  "color_families": {
+    "N": "Obsidian • emerald",
+    "S": "Lavender • flame"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 44,
+      "shadow_distance_px": 8
+    },
+    "S": {
+      "screen_direction": "right",
+      "azimuth_degrees": 90,
+      "elevation_degrees": 57,
+      "shadow_distance_px": 11
+    }
+  },
+  "identity_source": "https://www.geonames.org/2106553",
+  "geonames_source_id": "geonames:2106553",
+  "physical_coastline_sha256": "ff88abb3c9000bb09ba36002f45153100974d3e4371018b4a2bb3732d1087a30",
+  "previous_artwork_sha256": {
+    "N": "7665a2d76ed2095d0d1891c0f028df40323fc358296dafd6126528965877612e",
+    "S": "0132b340536609120439b5f53a1ab1df3824dcdc747d1e512d99b522e3c0ade4"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 161,
+      "phase": 5.6999999999999975,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "ribbon",
+      "angle_degrees": 272,
+      "phase": 1.1399999999999961,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    }
+  }
+}

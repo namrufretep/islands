@@ -1,0 +1,214 @@
+{
+  "id": "000512",
+  "letter": "K",
+  "name": "Kapuzinerinsel",
+  "slug": "kapuzinerinsel",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "AT",
+  "country": "Austria",
+  "region": "Carinthia",
+  "reference": [
+    14.14453,
+    46.62381
+  ],
+  "source_id": "osm:way:43050912",
+  "source_name": "Kapuzinerinsel",
+  "source_reference": [
+    14.14453,
+    46.62381
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Wörthersee",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 21,
+  "area_km2": 0.007497762175706215,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#10375a",
+        "#148bd5",
+        "#72cfe2",
+        "#f57662",
+        "#ffb766"
+      ],
+      "#142739",
+      "Cerulean • coral"
+    ],
+    "S": [
+      [
+        "#30144f",
+        "#7838ac",
+        "#db6bd0",
+        "#fbd6e5"
+      ],
+      "#f2e65f",
+      "Orchid • lemon"
+    ]
+  },
+  "background_names": {
+    "N": "Cerulean • coral background",
+    "S": "Orchid • lemon background"
+  },
+  "color_families": {
+    "N": "Cerulean • coral",
+    "S": "Orchid • lemon"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 33,
+      "shadow_distance_px": 15
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 46,
+      "shadow_distance_px": 18
+    }
+  },
+  "coastline_capture_sha256": "241f0ee2e72401573c090bb949e0e6a31a52256783d141ba3f18d399fb15dffa",
+  "coastline_capture": "000512-osm.json.gz",
+  "identity_source": "https://www.openstreetmap.org/way/43050912",
+  "geonames_source_id": null,
+  "identity_review_required": true,
+  "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+  "area_validation_sources": [
+    "https://www.openstreetmap.org/way/43050912"
+  ],
+  "physical_coastline_sha256": "ff843ea260db5515f5f1d463cc948552e570146bde5c9230473b7827d39ff43c",
+  "previous_artwork_sha256": {
+    "N": "1c5a725cefaf18bd649287e56dbe781ebfde93ec352689f674943b43f807fc00",
+    "S": "808f1b58ee41007855f8caf0c5966970dc12b5809c9f7ee8077a1d5f59041640"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "fold",
+      "angle_degrees": 266,
+      "phase": 5.81,
+      "centre_x": -0.28,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    },
+    "S": {
+      "mode": "halo",
+      "angle_degrees": 17,
+      "phase": 1.2499999999999991,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    }
+  },
+  "land_coverage_fraction": 1.0,
+  "min_land_elevation_m": 439.89141845703125,
+  "max_land_elevation_m": 441.0,
+  "terrain_tiles": [
+    "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/12/2208/1446.tif"
+  ],
+  "resolution_m": 0.27127814153605534,
+  "edition": "N",
+  "orientation_degrees": 0,
+  "status": "verified_coastline",
+  "source": "https://overpass-api.de/api/interpreter",
+  "projection": "+proj=aeqd +lat_0=46.62381 +lon_0=14.14453 +datum=WGS84 +units=m +no_defs",
+  "bounds_m": [
+    -58.70481425486453,
+    -55.45946722138014,
+    59.35543294162674,
+    55.43749780378981
+  ],
+  "canvas_px": 2048,
+  "dpi_target": 300,
+  "artwork_extent_px": 1740.8,
+  "artwork_meters_per_pixel": 0.06781953538401383,
+  "artwork_print_scale_denominator": 801.0181344568563,
+  "color_mood": "Cerulean • coral",
+  "background": "#142739",
+  "background_name": "Cerulean • coral background",
+  "color_family": "Cerulean • coral",
+  "palette": [
+    "#10375a",
+    "#148bd5",
+    "#72cfe2",
+    "#f57662",
+    "#ffb766"
+  ],
+  "art_version": "4.13-world-minerals-v2",
+  "art_status": "experimental_draft",
+  "terrain_guided": true,
+  "whole_island_terrain": true,
+  "surface_finish": "bouvet_original",
+  "surface_model": "Soft Stone: broad continuous DEM-guided light fields and a normalized sculpted dome",
+  "lighting": {
+    "screen_direction": "bottom",
+    "azimuth_degrees": 180,
+    "elevation_degrees": 33,
+    "shadow_distance_px": 15,
+    "shared_surface": true,
+    "azimuth_convention": "clockwise from screen top",
+    "horizontal_light_vector": [
+      1.2246467991473532e-16,
+      1.0
+    ],
+    "shadow_offset_px": [
+      0,
+      -15
+    ],
+    "consistent_relief_and_cast_shadow": true
+  },
+  "attribution": "GSHHG 2.3.7 / Wessel and Smith, LGPL-3.0-or-later; GeoNames CC BY 4.0; Mapzen elevation tiles",
+  "artwork_sha256": "c04bc5e449426072726dddfced3cbe093840f35674972a7f72a7c2ed178a9928",
+  "geography_note": "Physical shoreline cross-checked against GSHHG; areas are approximate polygon areas. Inland waters are mapped selections, not exhaustive. Relief is an artistic interpretation of elevation. Artistic shoreline corner rounding applied separately; source polygon and geographic area unchanged.",
+  "render_style": "bouvet-original",
+  "smooth_coast": true,
+  "coastal_mask_supersample": 4,
+  "coastal_rounding_max_px": 6,
+  "coastal_rim_width_px": 3.4,
+  "coastal_rim_color": "#10375a",
+  "style_reference": {
+    "island_id": "000001",
+    "art_version": "3.8",
+    "reference": "Bouvetøya original North-Up and South-Up"
+  },
+  "shadow_opacity": 0.08,
+  "variable_lighting": true,
+  "palette_stop_count": 5,
+  "palette_with_background_count": 6,
+  "colour_model": "Individually composed four- or five-pigment fields with independently sourced geographic relief",
+  "world_mineral_field": {
+    "mode": "fold",
+    "angle_degrees": 266,
+    "phase": 5.81,
+    "centre_x": -0.28,
+    "centre_y": -0.22,
+    "shade_floor": 0.61
+  },
+  "physical_coastline_preserved": true,
+  "artistic_coastline_rounding": {
+    "method": "three-pass area-preserving Chaikin corner rounding; artistic mask only",
+    "physical_points": 21,
+    "artistic_points": 161,
+    "intersection_over_union": 0.979295,
+    "max_shoreline_deviation_m": 3.523,
+    "original_area_m2": 7497.762,
+    "artistic_area_m2": 7497.762,
+    "corner_fraction": 0.25,
+    "interpretation": "Rounded visual interpretation of the original low-vertex source; not a new measured shoreline."
+  }
+}

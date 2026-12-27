@@ -1,0 +1,314 @@
+{
+  "visual_approval": "creator approved World Minerals II revision",
+  "approval_date": "2026-12-27",
+  "source_run": 52074922836,
+  "source_artifact_id": 17961893873,
+  "source_artifact_sha256": "c8c5eb2e405c5af612d9e1dd5d51bf724ded16cb08505666a8a374e9ed4022d2",
+  "release_status": "preview_only_not_registered",
+  "geographic_review_required": [
+    "000520: Benguerra published area differs from shoreline-derived area",
+    "000510/000511/000512: external source identities retained; review before chain registration"
+  ],
+  "editions": [
+    {
+      "id": "000505-N",
+      "image": "/drafts/000505/bouvet-mineral-world-chromatic-20261227-v2/000505-N-draft.png",
+      "sha256": "208501b5ccd092ad22f397381dac610bfe67887c3d293a2b16d6f70c79718d45",
+      "metadata_sha256": "a9bd5d9bf9a13ab48c1378d961b587fa8bf34bb43550c7a13310d11cd3167b63"
+    },
+    {
+      "id": "000505-S",
+      "image": "/drafts/000505/bouvet-mineral-world-chromatic-20261227-v2/000505-S-draft.png",
+      "sha256": "f3de445523e78fdf83fe3d9db54c8fa7a9ef9009767f53c4122ec6d49732d617",
+      "metadata_sha256": "10a9afa78f14c387d855a3c8abee618db2a6c909820058ac35386ae851ea2424"
+    },
+    {
+      "id": "000506-N",
+      "image": "/drafts/000506/bouvet-mineral-world-chromatic-20261227-v2/000506-N-draft.png",
+      "sha256": "5062c6f0e383b7be5bc27f7be82a59d4ff8fd275157536871fac4fed6e782dd5",
+      "metadata_sha256": "6e4a480e9865b204eda51cb7c17b2467d2f7d95950311aea547a44592f82a759"
+    },
+    {
+      "id": "000506-S",
+      "image": "/drafts/000506/bouvet-mineral-world-chromatic-20261227-v2/000506-S-draft.png",
+      "sha256": "86ca7b8ada19699f87f3ac00f4936e53f8840a4400878ef72251aa068012232a",
+      "metadata_sha256": "579c6d27df058d8378c6d959dd67c0bd4ba4fa7cc10788571514b8869d99c95f"
+    },
+    {
+      "id": "000507-N",
+      "image": "/drafts/000507/bouvet-mineral-world-chromatic-20261227-v2/000507-N-draft.png",
+      "sha256": "8088ec831bc684ad3b0c79a8eb627861bf57631827f270caae36078fb192d970",
+      "metadata_sha256": "4ba85a8723e826bcb3d4e39ce9fd7383103acbf322c340efd94d30000e5a258e"
+    },
+    {
+      "id": "000507-S",
+      "image": "/drafts/000507/bouvet-mineral-world-chromatic-20261227-v2/000507-S-draft.png",
+      "sha256": "47227d4ce6a0937045f71d9ccbef9f22b76e0b9da8e54eaae85accc95c920882",
+      "metadata_sha256": "894cc2f1118e05031e9fd466e7d97e1a5e9661d2405d40acf2e282beb4d0bca2"
+    },
+    {
+      "id": "000508-N",
+      "image": "/drafts/000508/bouvet-mineral-world-chromatic-20261227-v2/000508-N-draft.png",
+      "sha256": "4798144439b1a1b576b91c5977cf99dd2b386bb8691a8c5d0cf67d93fb164089",
+      "metadata_sha256": "e7c9f62ef0f557848c5b433e8e59d77864c4b39764ba897718bff3dbc572edda"
+    },
+    {
+      "id": "000508-S",
+      "image": "/drafts/000508/bouvet-mineral-world-chromatic-20261227-v2/000508-S-draft.png",
+      "sha256": "f0a820c3ece7cca5352e0cedb185a82e0150db9758b4fd549ea06844afe431c4",
+      "metadata_sha256": "a89703010040e17c733a6787c84084a52ea0420adf799af7093c464955b4c8f3"
+    },
+    {
+      "id": "000509-N",
+      "image": "/drafts/000509/bouvet-mineral-world-chromatic-20261227-v2/000509-N-draft.png",
+      "sha256": "a46d74eeb0ddf9219476ed23794c45523f05ab32c977cf58006d0602a6805655",
+      "metadata_sha256": "99d1bd7755bfc62eca2d6263979047edf4d24bc3100ae768b8c6719db669fc1e"
+    },
+    {
+      "id": "000509-S",
+      "image": "/drafts/000509/bouvet-mineral-world-chromatic-20261227-v2/000509-S-draft.png",
+      "sha256": "30be5cfb6d680a4a9b41af1c824d8d431adb82d97bc9780b91acfdcfbe6f0508",
+      "metadata_sha256": "8f1902d5eef8febfd1baed37d447e8a68e01068939a24a4f875bf9c93e8402ce"
+    },
+    {
+      "id": "000510-N",
+      "image": "/drafts/000510/bouvet-mineral-world-chromatic-20261227-v2/000510-N-draft.png",
+      "sha256": "dcb296aa862ffe8bedc2151f126cff7516bf3981a2d119316c78824549db8979",
+      "metadata_sha256": "f31568474201d4efbaf3c4774ac27151a3b5bac3033af9f79ecc332eac3d0f71"
+    },
+    {
+      "id": "000510-S",
+      "image": "/drafts/000510/bouvet-mineral-world-chromatic-20261227-v2/000510-S-draft.png",
+      "sha256": "0fe31b620c2221f486360b7b958bfb8c5115988e864af03d3d76fb3bcf9bf0a4",
+      "metadata_sha256": "69e53ad91112360e4e59bec2c482d4f796fdf6b6f6be17fe255ab1df203f6574"
+    },
+    {
+      "id": "000511-N",
+      "image": "/drafts/000511/bouvet-mineral-world-chromatic-20261227-v2/000511-N-draft.png",
+      "sha256": "9cbcc4d9b99b7e6a32aa626feb75012dec959fd672bccb5855719b31e3b1f912",
+      "metadata_sha256": "9645bcaa726c57ef24a07ba977e538f80e04094ee9eadcde3c1b7527a7cfb62f"
+    },
+    {
+      "id": "000511-S",
+      "image": "/drafts/000511/bouvet-mineral-world-chromatic-20261227-v2/000511-S-draft.png",
+      "sha256": "b5bc0b47f0fd7226ce0fc0b22ae13e5196629adcdf32668c8ae3b91a56b0a88c",
+      "metadata_sha256": "3db7d89a8cdea7a89a8a090339d1355a0cfc665baf6f41a2972e67d8a2e2e584"
+    },
+    {
+      "id": "000512-N",
+      "image": "/drafts/000512/bouvet-mineral-world-chromatic-20261227-v2/000512-N-draft.png",
+      "sha256": "c04bc5e449426072726dddfced3cbe093840f35674972a7f72a7c2ed178a9928",
+      "metadata_sha256": "8779abe252e05fd47356904546ccfc5e65631b35bb4ee73d00f6108657cdc6d3"
+    },
+    {
+      "id": "000512-S",
+      "image": "/drafts/000512/bouvet-mineral-world-chromatic-20261227-v2/000512-S-draft.png",
+      "sha256": "904fd21e1cc9003df1ab8d1a6249315351ca59987d7ac7d17acd4e04dcd83c9f",
+      "metadata_sha256": "c70977c979cc1355f07b7a26cf4b7755798e7803dd38dba56ce3f751a5b48456"
+    },
+    {
+      "id": "000513-N",
+      "image": "/drafts/000513/bouvet-mineral-world-chromatic-20261227-v2/000513-N-draft.png",
+      "sha256": "2a420cb55986525526f8616f335103e0fdcec687d5523f90cbf0f05bb17a00eb",
+      "metadata_sha256": "b312e48a157e36d733f5ce6009db56e8d85e3ac8e83d9636cd79123b36ae50f2"
+    },
+    {
+      "id": "000513-S",
+      "image": "/drafts/000513/bouvet-mineral-world-chromatic-20261227-v2/000513-S-draft.png",
+      "sha256": "b81252472a10e1248f25ee35edcb007c27e86490e4a33c733f54ce7fb5b7769b",
+      "metadata_sha256": "c5b9b6b9aeff44226d50248cfc11af77266ae19751354b90f47a20d056d2c431"
+    },
+    {
+      "id": "000514-N",
+      "image": "/drafts/000514/bouvet-mineral-world-chromatic-20261227-v2/000514-N-draft.png",
+      "sha256": "5b13a0fe89eb5300e29db62a6ada6215b353a24003b0308018f7d9b219437e0a",
+      "metadata_sha256": "5129b7ed28750f40f61f44cacf6d82898337e83e204c9f1c6f432dbe5a72fcca"
+    },
+    {
+      "id": "000514-S",
+      "image": "/drafts/000514/bouvet-mineral-world-chromatic-20261227-v2/000514-S-draft.png",
+      "sha256": "5ebb1d6444cacd846833c5185b28f940d0d5704e9df6df215ee34800ec8d78f4",
+      "metadata_sha256": "d4f33c95d020840306def82e78c188036d0573dacea5e41da1ca2739ee390f7b"
+    },
+    {
+      "id": "000515-N",
+      "image": "/drafts/000515/bouvet-mineral-world-chromatic-20261227-v2/000515-N-draft.png",
+      "sha256": "f315494215179894b71d9264aaa6510e1f5337d0e08a96dec4eb403e72fd929a",
+      "metadata_sha256": "74a911dde96ff3c1fc871c094cf7d4286549ba9db45a62e7a483d868a6140d1a"
+    },
+    {
+      "id": "000515-S",
+      "image": "/drafts/000515/bouvet-mineral-world-chromatic-20261227-v2/000515-S-draft.png",
+      "sha256": "0274184fe79053d02a2f9dbb59e8a70295c231eb3f8259fd60287cadd304e430",
+      "metadata_sha256": "bcdd0765b00ec75364ba4be9c586e6265a2e26e47ffcaf67bf2f6dd3727daad4"
+    },
+    {
+      "id": "000516-N",
+      "image": "/drafts/000516/bouvet-mineral-world-chromatic-20261227-v2/000516-N-draft.png",
+      "sha256": "5f462432d785fa670af65fb3bfccea07fe596e6a4508845c52aa2caa5ca29737",
+      "metadata_sha256": "2815a3e2fbd1740ea3a2f2d59accc45b6e5b128e798d6f9fc1835121aeb6eb5b"
+    },
+    {
+      "id": "000516-S",
+      "image": "/drafts/000516/bouvet-mineral-world-chromatic-20261227-v2/000516-S-draft.png",
+      "sha256": "c8460a6bd3d8737b5ae2cb6c870812186372486ac5c2fe6af7e5ddd2a5963775",
+      "metadata_sha256": "0ee95c872d27d745af7cbf25328f152cb5c55a3c3f229c48e600afbfbb3e63b2"
+    },
+    {
+      "id": "000517-N",
+      "image": "/drafts/000517/bouvet-mineral-world-chromatic-20261227-v2/000517-N-draft.png",
+      "sha256": "8cfe1ffcd1436931529078ba262fff9a30d7f09d6419f3962a69183c66c8cbba",
+      "metadata_sha256": "4e76e9e10988cb6e51db4354003fff78ae6acfec0f9ecd3d7832917f010a36ea"
+    },
+    {
+      "id": "000517-S",
+      "image": "/drafts/000517/bouvet-mineral-world-chromatic-20261227-v2/000517-S-draft.png",
+      "sha256": "baafa966e8bd43547571280e10919f742ff390b3881912430580926993ff71d3",
+      "metadata_sha256": "685d1ad197daed4d2c3bc220781a5697e93ad67a38c4e9207db9764bc5941b18"
+    },
+    {
+      "id": "000518-N",
+      "image": "/drafts/000518/bouvet-mineral-world-chromatic-20261227-v2/000518-N-draft.png",
+      "sha256": "f93365f5c67fcbdad569da46ea143f618c913841b19acf477740fa750bca299e",
+      "metadata_sha256": "05860a436601fdf47c7837384331832d994b8c4e7ceb88a95241eb39bed65e13"
+    },
+    {
+      "id": "000518-S",
+      "image": "/drafts/000518/bouvet-mineral-world-chromatic-20261227-v2/000518-S-draft.png",
+      "sha256": "81642a8e64f4ba06da6424ea0724f97c9e099d068c435847aff92d703309988e",
+      "metadata_sha256": "82a397ea05c472db6ee783e3e73e7c98953e4c22eafc2c69d3edf0aab244060d"
+    },
+    {
+      "id": "000519-N",
+      "image": "/drafts/000519/bouvet-mineral-world-chromatic-20261227-v2/000519-N-draft.png",
+      "sha256": "5a5158a63431e7d5b7b10fc0be47ed0faa68799401d85c7be00a4900d1ced446",
+      "metadata_sha256": "760aa0f050485bb059c4c74b5ee71adfe5118f1d9a5bba0c6d3c0308e811edec"
+    },
+    {
+      "id": "000519-S",
+      "image": "/drafts/000519/bouvet-mineral-world-chromatic-20261227-v2/000519-S-draft.png",
+      "sha256": "0a62da1a5f6db4e56bcefc000b38dc6811753ce700e217c6a045d62ed313d0f2",
+      "metadata_sha256": "e6f923883475c61cdbf084555a800c5a50a98278cdaa5c9bd87e8b0ddc302b24"
+    },
+    {
+      "id": "000520-N",
+      "image": "/drafts/000520/bouvet-mineral-world-chromatic-20261227-v2/000520-N-draft.png",
+      "sha256": "23126d071d1668466f11923129fa7fd7ef7244862384b471a175dc962d638528",
+      "metadata_sha256": "2246e54377185cc06e3973cb8609afd93f8d4c00c67fe76a188da6e824786b4d"
+    },
+    {
+      "id": "000520-S",
+      "image": "/drafts/000520/bouvet-mineral-world-chromatic-20261227-v2/000520-S-draft.png",
+      "sha256": "f3f533f3f461baff10236c53dcb351d39c048bb181c7b071e5afe0f029e70558",
+      "metadata_sha256": "fbc58997a1c6b1a6a37dd53d7e296c4721958985c41756cf2a748165715d3469"
+    },
+    {
+      "id": "000521-N",
+      "image": "/drafts/000521/bouvet-mineral-world-chromatic-20261227-v2/000521-N-draft.png",
+      "sha256": "43cd9dd0f9a9a9d575c16cc9fbeae601a4fa1969dc1b97928d3b1ef5c3838af0",
+      "metadata_sha256": "11f87a8c62cc4742bd750fe8ece8344e9681311fc6d7ededc2d9db4d386f4b28"
+    },
+    {
+      "id": "000521-S",
+      "image": "/drafts/000521/bouvet-mineral-world-chromatic-20261227-v2/000521-S-draft.png",
+      "sha256": "8bb3392ddb1a1f7c93ddfdadad1b44debe00ae7fcdbf00a0a2518b02e5e715c6",
+      "metadata_sha256": "49b9cfb77b19a0d6cd2b8e0f924d7f8abf444e3e4576f625fff7e6eab6077457"
+    },
+    {
+      "id": "000522-N",
+      "image": "/drafts/000522/bouvet-mineral-world-chromatic-20261227-v2/000522-N-draft.png",
+      "sha256": "78a60d528158921549816ae66472e62a3ec5d761e1d7f5dc87a6535b26701692",
+      "metadata_sha256": "651f8c91e1b9291ec7e15ec087baec69a2689a5883574966785d99b322f52b33"
+    },
+    {
+      "id": "000522-S",
+      "image": "/drafts/000522/bouvet-mineral-world-chromatic-20261227-v2/000522-S-draft.png",
+      "sha256": "8180580baf026831d9800145877883b7f43bf2a18ba7f7361c549d46d79c266b",
+      "metadata_sha256": "bfce75fc76326b1ecea99814418124e07832a2b4366664d7ab3d56156a0fd746"
+    },
+    {
+      "id": "000523-N",
+      "image": "/drafts/000523/bouvet-mineral-world-chromatic-20261227-v2/000523-N-draft.png",
+      "sha256": "2bff6844095be0f199beef89bd87b33ffc034612ba7940e2414124cf8bf4655d",
+      "metadata_sha256": "e7d65cc5d2325576f3e57451bba6b1431a2ce0a0b35eff49b6a6907172815ce0"
+    },
+    {
+      "id": "000523-S",
+      "image": "/drafts/000523/bouvet-mineral-world-chromatic-20261227-v2/000523-S-draft.png",
+      "sha256": "adf6f994c975365b134eb8897bbd81f21f1f06fd578722b2d157fefacd9a7f40",
+      "metadata_sha256": "d07a7fa5fb540d3050a1f33827bf6f56d446dcd0702685a4158a43522fd59f16"
+    },
+    {
+      "id": "000524-N",
+      "image": "/drafts/000524/bouvet-mineral-world-chromatic-20261227-v2/000524-N-draft.png",
+      "sha256": "cddb3211991e5d5f3b9cc58e864e2b30a3a17b587b499f4cae1093d261fc85ad",
+      "metadata_sha256": "870448502f7d551a99ce58b9da372a8b1c702db32669db1a982cc8a45e38c14d"
+    },
+    {
+      "id": "000524-S",
+      "image": "/drafts/000524/bouvet-mineral-world-chromatic-20261227-v2/000524-S-draft.png",
+      "sha256": "0376c010688b83d9cbaa8199e55e8ef61658d57b4b992a86d4476573fdf4f246",
+      "metadata_sha256": "63468e0d5aa234921bb677ddae7dbb783891f7d722631cfd452ce7f92ecad871"
+    },
+    {
+      "id": "000525-N",
+      "image": "/drafts/000525/bouvet-mineral-world-chromatic-20261227-v2/000525-N-draft.png",
+      "sha256": "16e2fae7f04e3931ce901c4f4d8833e93e8dc493a9545b0f5b2f32f2bcecacbc",
+      "metadata_sha256": "60cbf377899e9af8e4db80f9e870b0cdd1167475a3dfb1db62966793557caf05"
+    },
+    {
+      "id": "000525-S",
+      "image": "/drafts/000525/bouvet-mineral-world-chromatic-20261227-v2/000525-S-draft.png",
+      "sha256": "e9a6677bf85cafc87c8341b00658a85f7c2b6424d115c70f63de4f85735fbe04",
+      "metadata_sha256": "063f8e930aab79c887eaffb97f720e7af576b74afcd36b12fcbe9dcd782d5494"
+    },
+    {
+      "id": "000526-N",
+      "image": "/drafts/000526/bouvet-mineral-world-chromatic-20261227-v2/000526-N-draft.png",
+      "sha256": "8130d24d3c8a7073a0adae36f6d436ff120f17d55d512f7291c2ca485e6362c0",
+      "metadata_sha256": "0fb2b6acd29406e93bdff266bd1bcdbb6b27bf816836e00e2c713f25cde2b8a1"
+    },
+    {
+      "id": "000526-S",
+      "image": "/drafts/000526/bouvet-mineral-world-chromatic-20261227-v2/000526-S-draft.png",
+      "sha256": "392a7c60683514a7d18fd233f7a03066a8b43c136981d32de805669d384b5073",
+      "metadata_sha256": "b96edbcf7b53fa1bcf3ea1137f574be7eba35fce9f65e3360508792657a3b1c6"
+    },
+    {
+      "id": "000527-N",
+      "image": "/drafts/000527/bouvet-mineral-world-chromatic-20261227-v2/000527-N-draft.png",
+      "sha256": "3f42450cc4a9a093e37f8d592e3d1191587034fde313c9110ded51e645f1a854",
+      "metadata_sha256": "534ef9781e4c6065adeb96f02d88b672aba550af897bd01cca0c1e3ae663bab8"
+    },
+    {
+      "id": "000527-S",
+      "image": "/drafts/000527/bouvet-mineral-world-chromatic-20261227-v2/000527-S-draft.png",
+      "sha256": "7b934bb4a62294cfd4c70922135d12389c4adfb85056acb9628559a62410556d",
+      "metadata_sha256": "9bfd6ba1478704765a39c4dd851f76056be330f982fd8640696c51db13a4a745"
+    },
+    {
+      "id": "000528-N",
+      "image": "/drafts/000528/bouvet-mineral-world-chromatic-20261227-v2/000528-N-draft.png",
+      "sha256": "b9ab175499c75b52a1dff3fdb9bcef45bbedf7b88e12d7cdfd33423245106bd7",
+      "metadata_sha256": "6c7199e63fa1d3bc8fdff9335f84003953e4438e3cdc6a0cfc4030803ab38cf0"
+    },
+    {
+      "id": "000528-S",
+      "image": "/drafts/000528/bouvet-mineral-world-chromatic-20261227-v2/000528-S-draft.png",
+      "sha256": "c9ca63141192fa9dc03261357ef25239a0ae71accafd3ff6a64321ade8835862",
+      "metadata_sha256": "c4d71343af7f57b13aebe0350cdf5c828c50fb9b2a11075f4773ac3df5e64f2f"
+    },
+    {
+      "id": "000529-N",
+      "image": "/drafts/000529/bouvet-mineral-world-chromatic-20261227-v2/000529-N-draft.png",
+      "sha256": "c5b0c88c9d6e5fac9e6a775ab8618e2c1c06eeacc9d7aea1b23f7a01fee4c330",
+      "metadata_sha256": "ea2a31966a70258bb12e6687725745d194566868df465582319e1f1bb991ef10"
+    },
+    {
+      "id": "000529-S",
+      "image": "/drafts/000529/bouvet-mineral-world-chromatic-20261227-v2/000529-S-draft.png",
+      "sha256": "63bb6cb0ad42345f1cf7742af99cd27083ac9fef3d387308d04a5d432ee0dc32",
+      "metadata_sha256": "6381ae3d356980956a3ef9ae104b8cc983475664c174c8ee6410bbec88e73793"
+    }
+  ]
+}

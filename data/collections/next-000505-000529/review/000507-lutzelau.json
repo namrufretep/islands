@@ -1,0 +1,118 @@
+{
+  "id": "000507",
+  "letter": "L",
+  "name": "Lützelau",
+  "slug": "lutzelau",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "CH",
+  "country": "Switzerland",
+  "region": "Schwyz",
+  "reference": [
+    8.79318,
+    47.22108
+  ],
+  "source_id": "geonames:9609557",
+  "source_name": "Insel Lützelau",
+  "source_reference": [
+    8.79318,
+    47.22108
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Lake Island",
+  "water_type": "Freshwater",
+  "water_body": "Lake Zurich",
+  "ocean": null,
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://overpass-api.de/api/interpreter",
+  "coastline_feature_type": "OpenStreetMap physical coastline and water edges",
+  "coastline_points": 217,
+  "area_km2": 0.047685177122336345,
+  "area_source": "OpenStreetMap physical shoreline; geodesic area; approximate",
+  "water_count": 1,
+  "water_sources": [
+    "OpenStreetMap mapped enclosed waters"
+  ],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#0c1846",
+        "#203faf",
+        "#437ee0",
+        "#aad5ff"
+      ],
+      "#efb924",
+      "Ultramarine • saffron"
+    ],
+    "S": [
+      [
+        "#733432",
+        "#d26365",
+        "#ffae9d",
+        "#ffe3ca"
+      ],
+      "#0e2426",
+      "Petrol • salmon"
+    ]
+  },
+  "background_names": {
+    "N": "Ultramarine • saffron background",
+    "S": "Petrol • salmon background"
+  },
+  "color_families": {
+    "N": "Ultramarine • saffron",
+    "S": "Petrol • salmon"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "lower_right",
+      "azimuth_degrees": 135,
+      "elevation_degrees": 50,
+      "shadow_distance_px": 10
+    },
+    "S": {
+      "screen_direction": "left",
+      "azimuth_degrees": 270,
+      "elevation_degrees": 32,
+      "shadow_distance_px": 13
+    }
+  },
+  "coastline_capture_sha256": "3d6671dd5b47d2d16f60e05463cfcf5ed6bb05110f0d11d4e383118770028e07",
+  "coastline_capture": "000507-osm.json.gz",
+  "identity_source": "https://www.geonames.org/9609557",
+  "geonames_source_id": "geonames:9609557",
+  "terrain_resolution_note": "Fine shoreline; public elevation grid may be coarse relative to small island. Relief is artistic.",
+  "area_validation_sources": [
+    "https://www.geonames.org/9609557"
+  ],
+  "physical_coastline_sha256": "7a65aae146171095a964d563d580ac3df67892edc88482e747d47b794fb76c3e",
+  "previous_artwork_sha256": {
+    "N": "3da1bd618a7ce86fe429c22fde3443e194a64c65c42d5238eb9b065cfbf85284",
+    "S": "f7c8d4480f58abc393a89558fe66fdab4026a48156272655a634dc1c9f07ee55"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "tonal",
+      "angle_degrees": 301,
+      "phase": 1.66,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.7
+    },
+    "S": {
+      "mode": "halo",
+      "angle_degrees": 52,
+      "phase": 3.38,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.7
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "000520",
+  "letter": "B",
+  "name": "Benguerra Island",
+  "slug": "benguerraisland",
+  "collection": "Bouvet Mineral · World Atlas",
+  "country_code": "MZ",
+  "country": "Mozambique",
+  "region": "Bazaruto Archipelago",
+  "reference": [
+    35.43795,
+    -21.87297
+  ],
+  "source_id": "geonames:1052327",
+  "source_name": "Benguerra Island",
+  "source_reference": [
+    35.43795,
+    -21.87297
+  ],
+  "source_reference_adjusted": false,
+  "source_aliases": [],
+  "island_type": "Sea Island",
+  "water_type": "Saltwater",
+  "water_body": "Indian Ocean",
+  "ocean": "Indian Ocean",
+  "largest_settlement": null,
+  "largest_settlement_evidence": null,
+  "settlement_note": "Highest population among contained GeoNames cities500 points; not independently exhaustive.",
+  "coastline_source": "https://www.soest.hawaii.edu/wessel/gshhg/",
+  "coastline_feature_type": "GSHHG 2.3.7 full-resolution L1",
+  "coastline_points": 151,
+  "area_km2": 28.988151264478354,
+  "gshhg_area_km2": 28.988151264478354,
+  "gshhg_overlap_fraction": 1.0,
+  "area_source": "GSHHG physical shoreline geodesic area; approximate",
+  "water_count": 0,
+  "water_sources": [],
+  "reference_checked": true,
+  "political_boundaries": false,
+  "antimeridian_split_parts": 1,
+  "palettes": {
+    "N": [
+      [
+        "#571922",
+        "#a93938",
+        "#e46b40",
+        "#f8c679"
+      ],
+      "#76c9ba",
+      "Sand • carmine"
+    ],
+    "S": [
+      [
+        "#44374f",
+        "#a8789d",
+        "#edafc4",
+        "#ffe5de"
+      ],
+      "#34253e",
+      "Pink salt • slate"
+    ]
+  },
+  "background_names": {
+    "N": "Sand • carmine background",
+    "S": "Pink salt • slate background"
+  },
+  "color_families": {
+    "N": "Sand • carmine",
+    "S": "Pink salt • slate"
+  },
+  "chromatic_design": {},
+  "mineral_design": {},
+  "lighting_design": {
+    "N": {
+      "screen_direction": "bottom",
+      "azimuth_degrees": 180,
+      "elevation_degrees": 43,
+      "shadow_distance_px": 12
+    },
+    "S": {
+      "screen_direction": "upper_left",
+      "azimuth_degrees": 315,
+      "elevation_degrees": 56,
+      "shadow_distance_px": 15
+    }
+  },
+  "identity_source": "https://www.geonames.org/1052327",
+  "geonames_source_id": "geonames:1052327",
+  "area_validation_sources": [
+    "https://www.geonames.org/1052327/benguerra-island.html",
+    "https://science.nasa.gov/earth/earth-observatory/bazaruto-archipelago-national-park-154448/",
+    "https://bcssmz.org/wp-content/uploads/2025/03/Marine-debris-yearly-report_202425.pdf"
+  ],
+  "area_validation_note": "Published general area 55 km² differs from GSHHG shoreline-derived polygon (~29 km²); Bazaruto Archipelago has dynamic tidal shoreline and extensive intertidal habitats. Draft uses actual GSHHG physical polygon area, not the general reported area; independent coastline/area review required before release.",
+  "physical_coastline_sha256": "bc26473b26c119500686a624df682001ba10abcdc7371ca947758eb653f8fc0a",
+  "previous_artwork_sha256": {
+    "N": "6fb37e127f04be37de614e464dd21e503650ae01740ee0389b0b3dc68e828671",
+    "S": "73b0f80e117d46b59119b1a50bee3bc1f0987b87d16ba718f1d22a0d2be189ed"
+  },
+  "world_mineral_v2": {
+    "N": {
+      "mode": "arc",
+      "angle_degrees": 282,
+      "phase": 6.169999999999999,
+      "centre_x": -0.28,
+      "centre_y": 0.31,
+      "shade_floor": 0.61
+    },
+    "S": {
+      "mode": "tonal",
+      "angle_degrees": 33,
+      "phase": 1.6099999999999994,
+      "centre_x": 0.25,
+      "centre_y": -0.22,
+      "shade_floor": 0.61
+    }
+  }
+}
