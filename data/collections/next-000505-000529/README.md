@@ -1,0 +1,3 @@
+# ISLANDS 000505–000529 — World Minerals
+
+25 new geographic identities, 50 experimental North-Up and South-Up artworks. Vancouver Island is already #000032; Gabriola Island adds a new nearby geographic identity instead. All candidate area ranges and seeds are provisional. The run must verify named geography, physical coastline and original terrain before artwork is accepted. Small-lake island identities with external rather than GeoNames references require individual index review. No production metadata, registered tokens, existing artworks or mint settings are changed. All results remain drafts until visual and geographical review.
