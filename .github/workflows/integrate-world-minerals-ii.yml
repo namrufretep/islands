@@ -1,4 +1,4 @@
-name: Integrate approved World Minerals II previews
+name: Integrate approved World Minerals II previews (verified revision)
 on:
   push:
     branches: [artworks/000505-000529-approved-integration]
