@@ -263,30 +263,40 @@
   },
   {
     "id": "000513",
-    "name": "Sylt",
+    "name": "Hallig Gröde",
     "aliases": [
-      "Insel Sylt",
-      "Sylt Island",
-      "Sild"
+      "Gröde",
+      "Groede",
+      "Hallig Grode",
+      "Hallig Grode-Appelland",
+      "Gröde-Appelland",
+      "Appelland Grode",
+      "Apelland Grode"
     ],
     "country_code": "DE",
     "country": "Germany",
     "region": "North Frisian Islands",
-    "water": "North Sea",
+    "water": "Wadden Sea",
     "reference_seed": [
-      8.35,
-      54.89
+      8.7241,
+      54.6354
     ],
     "area_range": [
-      80,
-      120
+      1.4,
+      3.8
     ],
     "ocean": "Atlantic Ocean",
     "osm_bbox": [
-      54.76,
-      8.22,
-      55.07,
-      8.48
+      54.6,
+      8.68,
+      54.67,
+      8.77
+    ],
+    "identity_source": "https://www.openstreetmap.org/way/1087160352",
+    "external_identity": "osm:way:1087160352",
+    "area_validation_sources": [
+      "https://www.schleswig-holstein.de/DE/fachinhalte/K/kuestenschutz_fachplaene/5_Halligen/2_Grundlagen/2_03_04_Halligen_Groede",
+      "https://www.island-database.uni-hamburg.de/islands.php?island=59"
     ]
   },
   {
@@ -471,7 +481,7 @@
       -21.87297
     ],
     "area_range": [
-      30,
+      24,
       75
     ],
     "ocean": "Indian Ocean",
@@ -480,7 +490,13 @@
       35.35,
       -21.78,
       35.52
-    ]
+    ],
+    "area_validation_sources": [
+      "https://www.geonames.org/1052327/benguerra-island.html",
+      "https://science.nasa.gov/earth/earth-observatory/bazaruto-archipelago-national-park-154448/",
+      "https://bcssmz.org/wp-content/uploads/2025/03/Marine-debris-yearly-report_202425.pdf"
+    ],
+    "area_validation_note": "Published general area 55 km² differs from GSHHG shoreline-derived polygon (~29 km²); Bazaruto Archipelago has dynamic tidal shoreline and extensive intertidal habitats. Draft uses actual GSHHG physical polygon area, not the general reported area; independent coastline/area review required before release."
   },
   {
     "id": "000521",

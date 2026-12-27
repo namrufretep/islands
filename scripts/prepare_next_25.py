@@ -121,7 +121,7 @@ def main():
                 # subsequent manual verification, never invent a source ID.
                 print(ident,"nearby candidates:",[(q["name"],q["sourceId"],round(distance(q,lon,lat),1)) for q in sorted(nearby,key=lambda q:distance(q,lon,lat))[:15]],flush=True)
                 raise ValueError("No matching unused GeoNames island record; check aliases")
-            if item.get("identity_source") and level==3 and matches:
+            if item.get("identity_source") and matches:
                 # Independent reference can be more accurate than a small-island gazetteer centroid.
                 reference=dict(matches[0],longitude=lon,latitude=lat)
                 if distance(matches[0],lon,lat)<1: matches.append(reference)
