@@ -106,3 +106,24 @@ test('noncreator cannot list, approve or reject by impersonation, even with a ge
  assert.equal((await call({})).code,503);
  assert.equal(dbCalls,0);
 });
+
+test('production wishlist accepts pasted whitespace but remains closed without explicit enablement and credentials',async t=>{
+ const env={ISLANDS_WISHLIST_ENABLED:'true\n',ISLANDS_WISHLIST_DB_URL:'https://db.example/',ISLANDS_WISHLIST_SERVICE_KEY:' service-test\n'};
+ const previous=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
+ t.after(()=>{for(const [k,v] of Object.entries(previous)){if(v===undefined)delete process.env[k];else process.env[k]=v;}});
+ Object.assign(process.env,env);
+ let calls=0;
+ t.mock.method(globalThis,'fetch',async(url,options)=>{
+  calls++;assert.equal(url,'https://db.example/rest/v1/rpc/islands_wishlist_list');assert.equal(options.headers.apikey,'service-test');
+  return Response.json([]);
+ });
+ const res={setHeader(){},status(code){this.code=code;return this;},json(data){return data;}};
+ assert.deepEqual(await handler({method:'GET'},res),{items:[]});
+ assert.equal(res.code,200);
+ for(const key of Object.keys(env)){
+  process.env[key]=' ';
+  await handler({method:'GET'},res);assert.equal(res.code,503);
+  process.env[key]=env[key];
+ }
+ assert.equal(calls,1);
+});

@@ -1,13 +1,13 @@
 import {validateWishlistLogin} from './wishlist-login.js';
 import {ensureBase} from './base-network.js';
 import {mountWishlistModeration} from './wishlist-moderation-view.js';
-import {normalizeWish} from './wishlist.js';
+import {normalizeWish,normalizeWishText} from './wishlist.js';
 const el=(doc,tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n;};
 const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 const messageHex=text=>'0x'+hex(new TextEncoder().encode(text));
 export function mountWishlist(parent,{getWallet,connect}){
  const doc=parent.ownerDocument,panel=el(doc,'article');panel.className='panel';panel.id='islandWishlist';
- const heading=el(doc,'h2','Most Wanted Islands'),intro=el(doc,'p','Request an island or vote for your favorite. No payment or gas is required; new names are reviewed before appearing.');
+ const heading=el(doc,'h2','Most Wanted Islands'),intro=el(doc,'p','One vote per wallet per island. Sign in for free to request, vote or withdraw. New requests appear after review. Voting does not reserve an artwork.');
  const status=el(doc,'p');status.setAttribute('role','status');
  const list=el(doc,'div'),form=el(doc,'form'),name=el(doc,'input'),country=el(doc,'input');
  name.required=country.required=true;name.maxLength=country.maxLength=100;name.placeholder='Island name';name.setAttribute('aria-label','Island name');country.placeholder='Country or territory';country.setAttribute('aria-label','Country or territory');
@@ -33,7 +33,7 @@ export function mountWishlist(parent,{getWallet,connect}){
    walletRevision++;void logout().catch(()=>{status.textContent='Wallet disconnected or changed; previous wishlist session could not be revoked. It expires automatically.';});
   }
  });
- const setEnabled=()=>{submit.disabled=withdraw.disabled=!available||busy;signout.disabled=busy;for(const b of list.querySelectorAll('button'))b.disabled=!available||busy;};
+ const setEnabled=()=>{submit.disabled=withdraw.disabled=!available||busy;signout.disabled=busy;refresh.disabled=busy;for(const b of list.querySelectorAll('button'))b.disabled=!available||busy;};
  async function load(){
   refresh.disabled=true;
   try{
@@ -41,7 +41,7 @@ export function mountWishlist(parent,{getWallet,connect}){
    const data=await r.json();if(!Array.isArray(data.items))throw Error('Wishlist unavailable.');
    list.replaceChildren();available=true;
    if(!data.items.length)list.append(el(doc,'p','No approved island wishes yet.'));
-   for(const item of data.items){
+   for(const item of [...data.items].sort((a,b)=>Number(b.votes)-Number(a.votes)||a.name.localeCompare(b.name))){
     const row=el(doc,'div');row.className='panel';
     row.append(el(doc,'strong',item.name+' · '+item.country),el(doc,'p',String(item.votes)+' wallet '+(Number(item.votes)===1?'vote':'votes')+' · '+(item.artwork_id?'Artwork exists':'Artwork not confirmed')));
     const vote=el(doc,'button','Vote'),remove=el(doc,'button','Withdraw vote');for(const b of [vote,remove]){b.type='button';b.className='outline';}
@@ -54,6 +54,7 @@ export function mountWishlist(parent,{getWallet,connect}){
  }
  async function write(action,island,territory){
   if(!available||busy)return;
+  try{normalizeWishText(island);normalizeWishText(territory);}catch{status.textContent='Check the island name and country or territory before signing in.';return;}
   const {address,provider}=getWallet();if(!address||!provider){status.textContent='Connect your wallet first, then submit again.';connect();return;}
   busy=true;setEnabled();status.textContent='Checking wishlist sign-in…';
   try{
@@ -88,6 +89,7 @@ export function mountWishlist(parent,{getWallet,connect}){
    const data=await r.json();if(!r.ok)throw Error(data.error||'Request not accepted.');
    await load();
    if(!sameWallet())return;
+   if(!available){status.textContent='Saved. Refresh the wishlist to see the latest votes.';return;}
    status.textContent=data.result==='pending_review'?'Request received for geographic review.':data.result==='withdrawn'?'Vote withdrawn.':'Vote recorded.';
   }catch(e){status.textContent=e?.message||'Request not completed.';}
   finally{busy=false;setEnabled();}
