@@ -28,3 +28,20 @@ test('prepared island and artwork counts do not imply issuance; verified mints c
 });
 
 test('My Islands uses verified current owner, not original minter or draft labels',()=>{const a='0x'+'ab'.repeat(20),b='0x'+'cd'.repeat(20);const e=(id,owner,verified=true)=>({id,islandId:id,chain:{verified,minted:true,ownedBy:owner,mintedBy:a}});const items=[e('1',b),e('2',a),e('3',a,false)];assert.deepEqual(ownedEditions(items,a.toUpperCase().replace('0X','0x')).map(x=>x.id),['2']);assert.deepEqual(ownedEditions(items,b).map(x=>x.id),['1']);assert.deepEqual(ownedEditions(items,''),[]);});
+
+test('recent gallery uses verified original issuance blocks and log indexes, not artwork IDs or ownership snapshot blocks',()=>{
+ const e=(id,name,block,log)=>({id,name,chain:{verified:true,minted:true,mintBlock:block,mintLogIndex:log,block:'999999999'}});
+ const entries=[e('000529-S','Zulu','100',3),e('000001-N','Alpha','200',1),e('000002-S','Beta','200',8),e('000010-N','Gamma',undefined,null)];
+ assert.deepEqual(galleryInventory(entries,[]).map(e=>e.id),['000002-S','000001-N','000529-S','000010-N']);
+ assert.deepEqual(galleryInventory(entries,[],{sort:'oldest'}).map(e=>e.id),['000529-S','000001-N','000002-S','000010-N']);
+ assert.deepEqual(galleryInventory(entries,[],{sort:'name-asc'}).map(e=>e.name),['Alpha','Beta','Gamma','Zulu']);
+ assert.deepEqual(galleryInventory(entries,[],{sort:'name-desc'}).map(e=>e.name),['Zulu','Gamma','Beta','Alpha']);
+ assert.deepEqual(galleryInventory(entries,[],{sort:'id-desc'}).map(e=>e.id),['000529-S','000010-N','000002-S','000001-N']);
+ assert.equal(entries[0].id,'000529-S','sorting must not mutate inputs');
+});
+test('recent admin gallery puts verified minted editions first and unminted artworks afterward',()=>{
+ const previews=[{id:'000001-N',name:'A'},{id:'000002-N',name:'B'},{id:'000003-N',name:'C'}];
+ const minted={...previews[2],chain:{verified:true,minted:true,mintBlock:'200',mintLogIndex:4}};
+ assert.deepEqual(galleryInventory([minted],previews,{administrator:true}).map(e=>e.id),['000003-N','000001-N','000002-N']);
+ assert.deepEqual(galleryInventory([minted],previews,{administrator:true,sort:'id-asc'}).map(e=>e.id),['000001-N','000002-N','000003-N']);
+});

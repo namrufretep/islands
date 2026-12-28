@@ -3,7 +3,7 @@ import {rankWorldIslands} from './island-match-world.js';
 import {collectIslandSignals} from './island-match-flow.js';
 import {outlinePoints} from './island-match-outline.js';
 import {colorStops} from './island-match-presentation.js';
-import {matchCardUrl} from './island-match-card.js';
+import {matchCardUrl,matchXShareUrl} from './island-match-card.js';
 import {matchShareText} from './island-match-story.js';
 import './island-match.css';
 async function paletteFromImage(src){
@@ -34,7 +34,8 @@ export function mountIslandMatch(panel,{sdk,getCandidates,released,preview,testM
  panel.classList.add('island-match-panel');
  panel.innerHTML='<div class="im-hero"><svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="45" rx="47" ry="35" fill="none" stroke="currentColor" opacity=".3"/><ellipse cx="60" cy="45" rx="35" ry="26" fill="none" stroke="currentColor" opacity=".5"/><path d="M47 13 61 19 65 29 82 35 77 48 88 59 69 70 61 62 45 76 34 61 40 48 28 38 41 29Z" fill="#b9d1c0" stroke="#607e70" stroke-width="2"/><path d="M60 4v9M60 77v9M5 45h11M104 45h11" stroke="currentColor"/></svg><p class="eyebrow">PERSONAL DISCOVERY · FREE</p><h2>FIND YOUR ISLAND</h2><p>Every island has its own character. Which one matches your Farcaster universe?</p></div><div class="im-controls"><label class="im-consent"><input type="checkbox" data-consent> <span>Use my public bio, recent casts and PFP colors for this one-time artistic match. My FID is sent to our profile service and Hypersnap; colors are sampled on my device.</span></label><button class="primary im-main" type="button" data-match>FIND MY ISLAND</button><details class="im-manual"><summary>Prefer to enter your own interests?</summary><label>Profile description<textarea data-bio maxlength="1000" rows="2" placeholder="Art, sailing, music, building…"></textarea></label><label>Recent casts / community topics<textarea data-activity maxlength="4000" rows="3" placeholder="Paste public casts or topics"></textarea></label><label>Optional profile image<input type="file" accept="image/png,image/jpeg,image/webp" data-file></label><button class="outline" type="button" data-manual>Match my own inputs</button></details><p data-status role="status" aria-live="polite"></p><div data-result></div><small>Artistic recommendation, not a personality test. No profile text is stored by this feature.</small></div>';
  const el=s=>panel.querySelector(s),status=el('[data-status]'),result=el('[data-result]'),main=el('[data-match]'),manualButton=el('[data-manual]');
- let palette=[],signals=null,matches=[],index=0,revision=0;
+ let palette=[],signals=null,matches=[],index=0,revision=0,miniApp=false;
+ void Promise.resolve().then(()=>sdk.isInMiniApp()).then(value=>{miniApp=value===true;}).catch(()=>{});
  const consent=()=>el('[data-consent]').checked;
  const busy=v=>{main.disabled=v;manualButton.disabled=v;main.textContent=v?'FINDING YOUR ISLAND…':'FIND MY ISLAND';panel.setAttribute('aria-busy',String(v));};
  const reset=()=>{revision++;palette=[];signals=null;matches=[];index=0;result.replaceChildren();el('[data-file]').value='';el('[data-bio]').value='';el('[data-activity]').value='';status.textContent='';busy(false);};
@@ -76,9 +77,17 @@ export function mountIslandMatch(panel,{sdk,getCandidates,released,preview,testM
   const price=document.createElement('small');price.textContent=match.state==='missing'?(testMode?'Wishlist is not part of this test · no purchase':'Request via the wishlist · no purchase'):match.state==='available'&&!preview?'Destination · 750,000 $KEY before verified staking discounts':match.state==='prepared'?'Artwork prepared · mint not open yet':match.state==='unknown'?'Availability not verified':'View island details';
   action.onclick=async()=>{if(!consent())return;if(match.state==='missing')return onRequest(match);if(match.state==='available'&&!preview){try{const latest=rankWorldIslands(signals,await getCandidates(),{released}).find(e=>e.key===match.key);if(consent()&&latest?.editionIds.includes(match.id))return onMint(match.id);}catch{}status.textContent='Availability changed or could not be verified.';return;}onView(match);};
   const next=document.createElement('button');next.className='outline';next.textContent='Find another match';next.disabled=matches.length<2;next.onclick=()=>{index=(index+1)%matches.length;showMatch();};
-  const share=document.createElement('button');share.className='outline';share.textContent='Share my island & colors';
+  const share=document.createElement('button');share.className='outline';share.textContent='Share on Farcaster';
   share.onclick=async()=>{if(!consent())return;const text=matchShareText(match);try{await sdk.actions.composeCast({text,embeds:[matchCardUrl({...match,atlasTheme:document.documentElement.dataset.atlasTheme},location.origin)]});}catch{status.textContent='Open ISLANDS in Farcaster to share your match.';}};
-  const actions=document.createElement('div');actions.className='im-actions';actions.append(next,share);
+  const shareX=document.createElement('a');shareX.className='outline im-share-link';shareX.textContent='Share on X ↗';shareX.target='_blank';shareX.rel='noopener noreferrer';
+  try{shareX.href=matchXShareUrl({...match,atlasTheme:document.documentElement.dataset.atlasTheme},location.origin);}catch{shareX.hidden=true;}
+  shareX.onclick=async event=>{
+   if(!consent()){event.preventDefault();return;}
+   if(!miniApp||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   try{await sdk.actions.openUrl(shareX.href);}catch{miniApp=false;status.textContent='Could not open X. Tap Share on X again to open the web composer.';}
+  };
+  const actions=document.createElement('div');actions.className='im-actions';actions.append(next,share,shareX);
   card.append(label,symbol,caption,title,info,story,explanation,action,price,actions);result.append(card);
  }
  async function finish(data,note='',run=revision){

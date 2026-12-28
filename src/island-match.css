@@ -40,3 +40,5 @@
 .page #islandMatch .im-result .im-story h3{font-weight:700!important;font-style:normal!important;font-size:clamp(20px,5vw,27px)!important;line-height:1.25!important}
 .page #islandMatch .im-result .im-story p{font-style:normal!important;font-weight:700!important;line-height:1.55!important}
 .page #islandMatch .im-result .im-story .im-combination{font-weight:400!important}
+
+.page #islandMatch .im-result .im-share-link{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid #aec6bb!important;padding:10px 14px;text-decoration:none!important;font:inherit!important;white-space:normal;overflow-wrap:anywhere;max-width:100%}.page #islandMatch .im-result .im-share-link[hidden]{display:none!important}
