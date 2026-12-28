@@ -1,3 +1,4 @@
+import {readAwaitingClaims} from './awaiting-claims.js';
 import {createPublicClient,http,fallback,formatUnits,parseAbi,keccak256,stringToHex} from 'viem';
 import {base} from 'viem/chains';
 import {readMintHistory} from './mint-provenance.js';
@@ -48,6 +49,7 @@ export async function readFlexibleAvailability(client,config,{editionIds,regions
  }
  const issued=await read(config.collection,ownerAbi,'issuedCount');
  if(BigInt(ownership.size)!==issued)throw Error('Confirmed issuance count does not reconcile with canonical ownership scan');
+ const awaitingClaim=await readAwaitingClaims(client,config.collection,block.number,candidates.filter(id=>!ownership.has(id)).map(id=>BigInt(canonicalTokenId(id))));
  const counts=Object.create(null);
  const unique=[...new Set(regions)];
  for(let i=0;i<unique.length;i+=40){const chunk=unique.slice(i,i+40);const values=await client.multicall({contracts:chunk.map(region=>({address:config.collection,abi:flexibleAbi,functionName:'availableInPool',args:[keccak256(stringToHex(region))]})),allowFailure:false,blockNumber:block.number});chunk.forEach((region,j)=>{counts[region]=values[j];});}
@@ -57,7 +59,7 @@ export async function readFlexibleAvailability(client,config,{editionIds,regions
  const admissible=open&&randomOpen&&!randomQueueBlocked;
  const requestable=Object.fromEntries(Object.entries(counts).map(([region,count])=>[region,admissible&&count>pending?count-pending:0n]));
  if(!eq((await client.getBlock({blockNumber:block.number})).hash,block.hash))throw Error('Inventory snapshot changed');
- return {listed,ownership,counts,requestable,open,randomOpen,randomQueueBlocked,pending,globalAvailable,block:block.number};
+ return {listed,ownership,awaitingClaim,counts,requestable,open,randomOpen,randomQueueBlocked,pending,globalAvailable,block:block.number};
 }
 export function assertRegionalTotal(counts,globalAvailable){
  if(typeof globalAvailable!=='bigint'||Object.values(counts).some(n=>typeof n!=='bigint'||n<0n)||Object.values(counts).reduce((a,b)=>a+b,0n)!==globalAvailable)throw Error('Regional pools do not reconcile with global inventory');
