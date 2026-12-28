@@ -4,8 +4,8 @@ import {createPublicClient,http,verifyMessage} from 'viem';
 import {base} from 'viem/chains';
 import {normalizeWish,validWishTime} from '../src/wishlist.js';
 function config(){
- if(process.env.ISLANDS_WISHLIST_ENABLED!=='true')return null;
- const url=process.env.ISLANDS_WISHLIST_DB_URL, secret=process.env.ISLANDS_WISHLIST_SERVICE_KEY;
+ if(process.env.ISLANDS_WISHLIST_ENABLED?.trim()!=='true')return null;
+ const url=process.env.ISLANDS_WISHLIST_DB_URL, secret=process.env.ISLANDS_WISHLIST_SERVICE_KEY?.trim();
  if(!url||!secret)return null;
  const parsed=new URL(url);
  if(parsed.protocol!=='https:'||parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=='/')return null;
