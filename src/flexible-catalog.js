@@ -1,6 +1,6 @@
 import {createPublicClient,http,fallback,formatUnits,parseAbi,keccak256,stringToHex} from 'viem';
 import {base} from 'viem/chains';
-import {readMintProvenance} from './mint-provenance.js';
+import {readMintHistory} from './mint-provenance.js';
 import {MINT_REGIONS} from './mint-regions.js';
 import {MAINNET_RPC,KEY_ADDRESS,canonicalTokenId} from './launch-config.js';
 import {FLEXIBLE_DEFAULT_KEY,FLEXIBLE_MODES,flexibleDiscountPrice,flexibleAbi} from './flexible-checkout.js';
@@ -84,7 +84,7 @@ export function mountFlexibleCatalog(root,config,{editionIds=[],regions=[],onAva
    onRegions(canonical);
    const inventory=await readFlexibleAvailability(client,config,{editionIds,regions:canonical.map(r=>r.label)});
    onAvailability(inventory);
-   void readMintProvenance(client,config,inventory).then(minters=>onProvenance(inventory,minters)).catch(()=>{});
+   void readMintHistory(client,config,inventory).then(records=>onProvenance(inventory,records)).catch(()=>{});
    status.textContent=(inventory.open?'Contract mint enabled':'Contract mint closed')+' · '+inventory.globalAvailable+' editions in shared random inventory · '+(inventory.randomOpen?(inventory.randomQueueBlocked?'random temporarily blocked · shared queue awaiting settlement':'random enabled'):'random closed')+' · '+c.assets.filter(a=>a.enabled).map(a=>a.label+': '+Object.entries(a.prices).map(([m,p])=>m+' '+formatUnits(p,a.decimals)).join(' / ')).join(' | ')+' · '+inventory.listed.size+' verified direct offers · Inventory block '+inventory.block+' · Price block '+c.block+'. Exact purchase and discount verified at checkout.';
   }catch(e){onAvailability(null,e);if(!pricesRead)onPrices([]);status.textContent='Live catalog unavailable: '+(e.shortMessage||e.message);}
   finally{button.disabled=false;}

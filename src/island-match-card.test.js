@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
 import catalog from '../server/island-match-card-catalog.js';
 import {publicMatchCard,cardUrls,cardHtml,cardPng,cardSvg} from '../server/island-match-card.js';
-import {matchCardUrl} from './island-match-card.js';
+import {matchCardUrl,matchXShareUrl} from './island-match-card.js';
 test('card catalog exactly matches all prepared editions',()=>{
  const source=readFileSync(new URL('./main.js',import.meta.url),'utf8');
  const editions=JSON.parse(source.match(/const previewEditions=(.*?);/)[1]);
@@ -38,4 +38,22 @@ test('share image uses all five atlas colors and vector glyphs without installed
   const url=new URL(cardUrls(model).image);assert.equal(url.searchParams.get('appearance'),theme);assert.equal(url.searchParams.get('v'),'2');
   assert.match(svg,/<path transform="translate\(/);
  }
+});
+
+test('X opens a prefilled composer with exactly the same private-data-free personalized match card',()=>{
+ const origin='https://islands-kappa.vercel.app',model=publicMatchCard('000001-N','1','blue,orange','ocean-blue');
+ const match={...model,bio:'private biography',activity:'private casts',seed:'123456789'};
+ const intent=new URL(matchXShareUrl(match,origin));
+ assert.equal(intent.origin,'https://x.com');assert.equal(intent.pathname,'/intent/tweet');
+ assert.equal(intent.searchParams.get('url'),matchCardUrl(match,origin));
+ assert.ok(intent.searchParams.get('text').includes(model.name));
+ assert.ok(intent.searchParams.get('text').includes(model.story.title));
+ assert.ok(!intent.href.includes('private')&&!intent.href.includes('123456789'));
+ const html=cardHtml(model);
+ assert.match(html,/name="twitter:card" content="summary_large_image"/);
+ assert.ok(html.includes('name="twitter:title"')&&html.includes('name="twitter:description"'));
+ assert.ok(html.includes('name="twitter:image"')&&html.includes('name="twitter:image:alt"'));
+ const rows=JSON.parse(readFileSync(new URL('../public/data/world-islands.json',import.meta.url),'utf8'));
+ const world=rows.slice(0,100).map(row=>publicMatchCard(row.sourceId,'0')).find(Boolean);assert.ok(world);
+ assert.equal(new URL(new URL(matchXShareUrl(world,origin)).searchParams.get('url')).searchParams.get('id'),world.id);
 });
