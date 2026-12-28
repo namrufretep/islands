@@ -11,3 +11,11 @@ test('Wishlist has its own navigation destination and preserves native match tes
  const view=readFileSync(new URL('./wishlist-view.js',import.meta.url),'utf8');
  assert.ok(view.includes('parent.append(panel);'));
 });
+
+test('unillustrated island page and match prefill the same free form without submitting',()=>{
+ const source=readFileSync(new URL('./main.js',import.meta.url),'utf8');
+ assert.ok(source.includes("if(!id&&!nativeMatchTest){"));
+ assert.ok(source.includes("wish.onclick=()=>{show('wishlist');prefillWish(r[0],r[1]);};"));
+ assert.ok(source.includes("show('wishlist');prefillWish(match.name,match.country);"));
+ assert.ok(source.includes("location.hash==='#wishlist'"));
+});
