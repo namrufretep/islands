@@ -121,5 +121,5 @@ export function mountWishlist(parent,{getWallet,connect,onItems=()=>{},findIslan
  form.onsubmit=e=>{e.preventDefault();void write('request',name.value,country.value,status,map.hidden?'':map.value.trim());};
  withdraw.onclick=()=>{if(form.reportValidity())void write('withdraw',name.value,country.value);};
  signout.onclick=async()=>{if(busy)return;busy=true;setEnabled();try{await logout();status.textContent='Signed out of wishlist.';}catch{status.textContent='Could not sign out. Session expires automatically.';}finally{busy=false;setEnabled();}};
- refresh.onclick=load;mountWishlistModeration(panel,{getWallet,onUpdated:load});setEnabled();void load();return {write,markMissing};
+ refresh.onclick=load;mountWishlistModeration(panel,{getWallet,onUpdated:load});setEnabled();void load();return {write,markMissing,locate(item){badges.get(item)?.closest('.panel')?.scrollIntoView({block:'center'});}};
 }

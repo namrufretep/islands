@@ -430,7 +430,15 @@ let globalIslands=[],indexLimit=100,indexLetter='All',globalIslandsLoaded=false,
 let globalLoadPromise=null,wishlistUI=null,wishItems=null,wishMatches=matchWishlist([],[]);
 function linkWishes(){
  wishMatches=matchWishlist([...registry,...globalIslands],wishItems||[]);
- if(globalIslandsLoaded)wishlistUI?.markMissing(wishMatches.matched);
+ if(globalIslandsLoaded){
+  wishlistUI?.markMissing(wishMatches.matched);
+  for(const item of wishItems||[]){
+   if(wishMatches.matched.has(item)||item.artwork_id)continue;
+   const suggestion=[item.name,item.country,'',null,null,'suggestion'];
+   wishMatches.byRow.set(suggestion,item);
+   wishMatches.suggestions.push(suggestion);
+  }
+ }
 }
 function acceptWishes(items){
  wishItems=items;
@@ -464,12 +472,19 @@ function renderIndex(){
  const exists=r=>Boolean(!r[5]&&draftIds[r[0]]);
  const custom=['Requested','Not requested','Most wanted'].includes(filter);
  if(custom&&!wishItems){out.textContent='Waiting for the wishlist…';return;}
- const selected=selectIndexRows([...registry,...globalIslands],{query:q,letter:indexLetter,status:custom?'All':filter,sort},exists);
+ const includeSuggestions=filter==='Requested'||filter==='Most wanted'||(filter==='All'&&q);
+ const source=filter==='Requested'||filter==='Most wanted'?[...wishMatches.byRow.keys()]:[...registry,...globalIslands,...(includeSuggestions?wishMatches.suggestions:[])];
+ const selected=selectIndexRows(source,{query:q,letter:indexLetter,status:custom?'All':filter,sort},exists);
  const rows=filterWishes(selected,filter,wishMatches.byRow,exists);
- for(const r of rows.slice(0,indexLimit)){const row=document.createElement('button');row.className='index-list-entry';const name=document.createElement('strong');name.textContent=r[0];if((indexNameCounts.get(islandNameKey(r[0]))||0)>1||[1,4].includes(sort)){const location=document.createElement('small');location.className='index-location';location.textContent=r[1]+((indexNameCounts.get(islandNameKey(r[0]))||0)>1?' · '+r[3].toFixed(3)+', '+r[4].toFixed(3):'');name.append(location)}
+ for(const r of rows.slice(0,indexLimit)){const row=document.createElement('button');row.className='index-list-entry';const name=document.createElement('strong');name.textContent=r[0];if(r[5]==='suggestion'){
+   const label=document.createElement('small');label.className='index-location';label.textContent=r[1]+' · Not in Index';name.append(label);
+  }else if((indexNameCounts.get(islandNameKey(r[0]))||0)>1||[1,4].includes(sort)){const location=document.createElement('small');location.className='index-location';location.textContent=r[1]+((indexNameCounts.get(islandNameKey(r[0]))||0)>1?' · '+r[3].toFixed(3)+', '+r[4].toFixed(3):'');name.append(location)}
   const group=document.createElement('div');group.className='wish-index-row';
   const item=wishMatches.byRow.get(r);
-  row.append(name);row.onclick=()=>openIsland(r,null,{fromIndex:true});group.append(row);
+  row.append(name);row.onclick=()=>{
+   if(r[5]==='suggestion'){show('wishlist');wishlistUI?.locate(wishMatches.byRow.get(r));}
+   else openIsland(r,null,{fromIndex:true});
+  };group.append(row);
   if(exists(r)||nativeMatchTest){
    const state=document.createElement('span');state.textContent=exists(r)?'Exists':'Not existing';row.append(state);
   }else{
@@ -494,7 +509,7 @@ function renderIndex(){
   out.append(group);
  }
  if(!rows.length&&globalIslandsLoaded)out.textContent='No matches. Try another filter or suggest a missing island.';
- const count=document.createElement('p');count.textContent=rows.length.toLocaleString('en-US')+' matching islands · '+(globalIslands.length?'GeoNames CC BY 4.0 + curated registry':'Curated registry · global import pending');out.append(count);if(rows.length>indexLimit){const more=document.createElement('button');more.textContent='Show more';more.onclick=()=>{indexLimit+=100;renderIndex()};out.append(more);}
+ const count=document.createElement('p');count.textContent=rows.length.toLocaleString('en-US')+' matching results · '+(globalIslands.length?'GeoNames CC BY 4.0 + curated registry':'Curated registry · global import pending');out.append(count);if(rows.length>indexLimit){const more=document.createElement('button');more.textContent='Show more';more.onclick=()=>{indexLimit+=100;renderIndex()};out.append(more);}
 }
 function renderIndexAlphabet(){
  const alphabet=$('indexAlphabet');
