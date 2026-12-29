@@ -1,3 +1,4 @@
+import {mapReference} from '../src/wish-map.js';
 import {requestSigningDomain} from '../server/wishlist-signing-domain.js';
 import {CHALLENGE,SESSION,newToken,tokenHash,readToken,cookie,loginMessage} from '../server/wishlist-siwe.js';
 import {createPublicClient,http,verifyMessage} from 'viem';
@@ -60,20 +61,22 @@ async function handleAuth(req,res,db,domain,body){
 }
 // Include unreviewed requests. Rejected requests are removed by the moderation RPC.
 // Fetch counts only, never individual voters or the private moderation queue.
-async function publicWishes(db){
+async function publicWishes(db,maps=true){
  const items=[],signal=AbortSignal.timeout(10000);
  for(;;){
   const url=new URL(db.url+'/rest/v1/islands_wishes');
-  url.search=new URLSearchParams({select:'name,country,artwork_id,approved,islands_wish_votes(count)',order:'created_at.desc,key.asc',limit:'500',offset:String(items.length)});
+  url.search=new URLSearchParams({select:(maps?'map_url,':'')+'name,country,artwork_id,approved,islands_wish_votes(count)',order:'created_at.desc,key.asc',limit:'500',offset:String(items.length)});
   const response=await fetch(url.href,{headers:{apikey:db.secret,Authorization:'Bearer '+db.secret},signal,redirect:'error'});
+  if(maps&&response.status===400)return publicWishes(db,false);
   if(!response.ok)throw Error('Wishlist unavailable');
   const rows=await response.json();
   if(!Array.isArray(rows))throw Error('Invalid wishlist');
   for(const row of rows){
    const votes=row.islands_wish_votes[0]?.count??0;
-   items.push({name:row.name,country:row.country,artwork_id:row.artwork_id,approved:row.approved===true,votes:Number(votes)});
+   const map=mapReference(row.map_url);
+   items.push({...(map?{map}:{}),name:row.name,country:row.country,artwork_id:row.artwork_id,approved:row.approved===true,votes:Number(votes)});
   }
-  if(rows.length<500)return items.sort((a,b)=>b.votes-a.votes||a.name.localeCompare(b.name));
+  if(rows.length<500)return {maps,items:items.sort((a,b)=>b.votes-a.votes||a.name.localeCompare(b.name))};
  }
 }
 export default async function handler(req,res){
@@ -82,7 +85,7 @@ export default async function handler(req,res){
  let db;try{db=config()}catch{}
  if(!db)return res.status(503).json({error:'Wishlist is not open yet.'});
  if(req.method==='GET'){
-  try{return res.status(200).json({items:await publicWishes(db)});}catch{return res.status(502).json({error:'Wishlist unavailable.'});}
+  try{return res.status(200).json(await publicWishes(db));}catch{return res.status(502).json({error:'Wishlist unavailable.'});}
  }
  let body,domain;try{
   domain=requestSigningDomain(req);
@@ -97,7 +100,9 @@ export default async function handler(req,res){
  const token=readToken(req,SESSION);
  if(!token)return res.status(401).json({error:'Sign in to the wishlist first.'});
  try{
-  const result=await rpc(db,'islands_wishlist_session_write',{p_hash:tokenHash(token),p_domain:domain,p_wallet:p.wallet,p_action:p.action,p_nonce:p.nonce,p_issued_at:p.issuedAt,p_key:p.key,p_name:p.name,p_country:p.country});
+  const map=mapReference(body.map);
+  if(body.map&&(!map||p.action!=='request'))return res.status(400).json({error:'Invalid Google Maps link.'});
+  const result=await rpc(db,map?'islands_wishlist_request_with_map':'islands_wishlist_session_write',{...(map?{p_map_url:map}:{}),p_hash:tokenHash(token),p_domain:domain,p_wallet:p.wallet,p_action:p.action,p_nonce:p.nonce,p_issued_at:p.issuedAt,p_key:p.key,p_name:p.name,p_country:p.country});
   if(result==='unauthorized')return res.status(401).json({error:'Wishlist session expired or wallet changed. Please sign in again.'});
   return res.status(200).json({result});
  }catch{return res.status(409).json({error:'Request not accepted. It may already be used, unavailable, or rate limited.'});}

@@ -115,16 +115,16 @@ test('production wishlist accepts pasted whitespace but remains closed without e
  Object.assign(process.env,env);
  let calls=0;
  t.mock.method(globalThis,'fetch',async(url,options)=>{
-  calls++;const u=new URL(url);assert.equal(u.pathname,'/rest/v1/islands_wishes');assert.equal(u.searchParams.get('select'),'name,country,artwork_id,approved,islands_wish_votes(count)');assert.equal(u.searchParams.has('approved'),false);assert.equal(options.headers.apikey,'service-test');
+  calls++;const u=new URL(url);if(u.searchParams.get('select').startsWith('map_url,'))return Response.json({},{status:400});assert.equal(u.pathname,'/rest/v1/islands_wishes');assert.equal(u.searchParams.get('select'),'name,country,artwork_id,approved,islands_wish_votes(count)');assert.equal(u.searchParams.has('approved'),false);assert.equal(options.headers.apikey,'service-test');
   return Response.json([{name:'Example',country:'Vietnam',approved:true,artwork_id:null,islands_wish_votes:[{count:0}]},{name:'Svalbard',country:'Norway',approved:false,artwork_id:null,islands_wish_votes:[{count:2}],wallet:'private'}]);
  });
  const res={setHeader(){},status(code){this.code=code;return this;},json(data){return data;}};
- assert.deepEqual(await handler({method:'GET'},res),{items:[{name:'Svalbard',country:'Norway',approved:false,artwork_id:null,votes:2},{name:'Example',country:'Vietnam',approved:true,artwork_id:null,votes:0}]});
+ assert.deepEqual(await handler({method:'GET'},res),{maps:false,items:[{name:'Svalbard',country:'Norway',approved:false,artwork_id:null,votes:2},{name:'Example',country:'Vietnam',approved:true,artwork_id:null,votes:0}]});
  assert.equal(res.code,200);
  for(const key of Object.keys(env)){
   process.env[key]=' ';
   await handler({method:'GET'},res);assert.equal(res.code,503);
   process.env[key]=env[key];
  }
- assert.equal(calls,1);
+ assert.equal(calls,2);
 });
