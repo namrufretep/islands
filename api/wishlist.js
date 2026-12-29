@@ -58,13 +58,31 @@ async function handleAuth(req,res,db,domain,body){
  }
  return res.status(400).json({error:'Invalid sign-in operation.'});
 }
+// Include unreviewed requests. Rejected requests are removed by the moderation RPC.
+// Fetch counts only, never individual voters or the private moderation queue.
+async function publicWishes(db){
+ const items=[],signal=AbortSignal.timeout(10000);
+ for(;;){
+  const url=new URL(db.url+'/rest/v1/islands_wishes');
+  url.search=new URLSearchParams({select:'name,country,artwork_id,approved,islands_wish_votes(count)',order:'created_at.desc,key.asc',limit:'500',offset:String(items.length)});
+  const response=await fetch(url.href,{headers:{apikey:db.secret,Authorization:'Bearer '+db.secret},signal,redirect:'error'});
+  if(!response.ok)throw Error('Wishlist unavailable');
+  const rows=await response.json();
+  if(!Array.isArray(rows))throw Error('Invalid wishlist');
+  for(const row of rows){
+   const votes=row.islands_wish_votes[0]?.count??0;
+   items.push({name:row.name,country:row.country,artwork_id:row.artwork_id,approved:row.approved===true,votes:Number(votes)});
+  }
+  if(rows.length<500)return items.sort((a,b)=>b.votes-a.votes||a.name.localeCompare(b.name));
+ }
+}
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  if(!['GET','POST'].includes(req.method))return res.status(405).end();
  let db;try{db=config()}catch{}
  if(!db)return res.status(503).json({error:'Wishlist is not open yet.'});
  if(req.method==='GET'){
-  try{return res.status(200).json({items:await rpc(db,'islands_wishlist_list',{})});}catch{return res.status(502).json({error:'Wishlist unavailable.'});}
+  try{return res.status(200).json({items:await publicWishes(db)});}catch{return res.status(502).json({error:'Wishlist unavailable.'});}
  }
  let body,domain;try{
   domain=requestSigningDomain(req);

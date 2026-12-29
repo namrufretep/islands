@@ -15,6 +15,7 @@ test('wishlist handler authenticates real signatures, rejects unauthorized write
  t.after(()=>{for(const [k,v] of Object.entries(old)){if(v===undefined)delete process.env[k];else process.env[k]=v;}});
  const rows=new Map(),used=new Set();let writes=0;
  t.mock.method(globalThis,'fetch',async(url,options)=>{
+  if(url.startsWith('https://db.example/rest/v1/islands_wishes?'))return Response.json([]);
   assert.ok(url.startsWith('https://db.example/rest/v1/rpc/'));
   assert.equal(options.headers.apikey,'test-key');assert.equal(options.redirect,'error');
   const p=JSON.parse(options.body),name=url.split('/').pop();
@@ -114,11 +115,11 @@ test('production wishlist accepts pasted whitespace but remains closed without e
  Object.assign(process.env,env);
  let calls=0;
  t.mock.method(globalThis,'fetch',async(url,options)=>{
-  calls++;assert.equal(url,'https://db.example/rest/v1/rpc/islands_wishlist_list');assert.equal(options.headers.apikey,'service-test');
-  return Response.json([]);
+  calls++;const u=new URL(url);assert.equal(u.pathname,'/rest/v1/islands_wishes');assert.equal(u.searchParams.get('select'),'name,country,artwork_id,approved,islands_wish_votes(count)');assert.equal(u.searchParams.has('approved'),false);assert.equal(options.headers.apikey,'service-test');
+  return Response.json([{name:'Example',country:'Vietnam',approved:true,artwork_id:null,islands_wish_votes:[{count:0}]},{name:'Svalbard',country:'Norway',approved:false,artwork_id:null,islands_wish_votes:[{count:2}],wallet:'private'}]);
  });
  const res={setHeader(){},status(code){this.code=code;return this;},json(data){return data;}};
- assert.deepEqual(await handler({method:'GET'},res),{items:[]});
+ assert.deepEqual(await handler({method:'GET'},res),{items:[{name:'Svalbard',country:'Norway',approved:false,artwork_id:null,votes:2},{name:'Example',country:'Vietnam',approved:true,artwork_id:null,votes:0}]});
  assert.equal(res.code,200);
  for(const key of Object.keys(env)){
   process.env[key]=' ';
