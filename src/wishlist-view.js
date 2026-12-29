@@ -43,7 +43,13 @@ export function mountWishlist(parent,{getWallet,connect}){
    if(!data.items.length)list.append(el(doc,'p','No island wishes yet.'));
    for(const item of [...data.items].sort((a,b)=>Number(b.votes)-Number(a.votes)||a.name.localeCompare(b.name))){
     const row=el(doc,'div');row.className='panel';
-    row.append(el(doc,'strong',item.name+' · '+item.country),el(doc,'p',String(item.votes)+' wallet '+(Number(item.votes)===1?'vote':'votes')+' · '+(item.artwork_id?'Artwork exists':item.approved===false?'Community request · Awaiting review':'Artwork not confirmed')));
+    const title=el(doc,'strong',item.name+' · '+item.country);
+    if(!item.artwork_id){
+     const badge=el(doc,'span','Requested');
+     badge.style.cssText='display:inline-block;margin-inline-start:.55em;padding:.1em .45em;border:1px solid currentColor;font-size:.8em;white-space:nowrap';
+     title.append(badge);
+    }
+    row.append(title,el(doc,'p',String(item.votes)+' wallet '+(Number(item.votes)===1?'vote':'votes')+' · '+(item.artwork_id?'Artwork exists':item.approved===false?'Awaiting review · Artwork not confirmed':'Artwork not confirmed')));
     const vote=el(doc,'button','Vote'),remove=el(doc,'button','Withdraw vote');for(const b of [vote,remove]){b.type='button';b.className='outline';}
     // Request is an idempotent upsert with one vote per wallet, including pending wishes.
     vote.onclick=()=>write(item.approved===false?'request':'vote',item.name,item.country);remove.onclick=()=>write('withdraw',item.name,item.country);
