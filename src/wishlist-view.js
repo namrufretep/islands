@@ -7,7 +7,7 @@ const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 const messageHex=text=>'0x'+hex(new TextEncoder().encode(text));
 export function mountWishlist(parent,{getWallet,connect}){
  const doc=parent.ownerDocument,panel=el(doc,'article');panel.className='panel';panel.id='islandWishlist';
- const heading=el(doc,'h2','Most Wanted Islands'),intro=el(doc,'p','One vote per wallet per island. Sign in for free to request, vote or withdraw. New requests appear after review. Voting does not reserve an artwork.');
+ const heading=el(doc,'h2','Most Wanted Islands'),intro=el(doc,'p','One vote per wallet per island. Sign in for free to request, vote or withdraw. Requests are public immediately and count as your vote. Voting does not reserve an artwork.');
  const status=el(doc,'p');status.setAttribute('role','status');
  const list=el(doc,'div'),form=el(doc,'form'),name=el(doc,'input'),country=el(doc,'input');
  name.required=country.required=true;name.maxLength=country.maxLength=100;name.placeholder='Island name';name.setAttribute('aria-label','Island name');country.placeholder='Country or territory';country.setAttribute('aria-label','Country or territory');
@@ -40,12 +40,19 @@ export function mountWishlist(parent,{getWallet,connect}){
    const r=await fetch('/api/wishlist',{cache:'no-store'});if(!r.ok)throw Error(r.status===503?'Wishlist is not open yet.':'Wishlist temporarily unavailable.');
    const data=await r.json();if(!Array.isArray(data.items))throw Error('Wishlist unavailable.');
    list.replaceChildren();available=true;
-   if(!data.items.length)list.append(el(doc,'p','No approved island wishes yet.'));
+   if(!data.items.length)list.append(el(doc,'p','No island wishes yet.'));
    for(const item of [...data.items].sort((a,b)=>Number(b.votes)-Number(a.votes)||a.name.localeCompare(b.name))){
     const row=el(doc,'div');row.className='panel';
-    row.append(el(doc,'strong',item.name+' · '+item.country),el(doc,'p',String(item.votes)+' wallet '+(Number(item.votes)===1?'vote':'votes')+' · '+(item.artwork_id?'Artwork exists':'Artwork not confirmed')));
+    const title=el(doc,'strong',item.name+' · '+item.country);
+    if(!item.artwork_id){
+     const badge=el(doc,'span','Requested');
+     badge.style.cssText='display:inline-block;margin-inline-start:.55em;padding:.1em .45em;border:1px solid currentColor;font-size:.8em;white-space:nowrap';
+     title.append(badge);
+    }
+    row.append(title,el(doc,'p',String(item.votes)+' wallet '+(Number(item.votes)===1?'vote':'votes')+' · '+(item.artwork_id?'Artwork exists':item.approved===false?'Awaiting review · Artwork not confirmed':'Artwork not confirmed')));
     const vote=el(doc,'button','Vote'),remove=el(doc,'button','Withdraw vote');for(const b of [vote,remove]){b.type='button';b.className='outline';}
-    vote.onclick=()=>write('vote',item.name,item.country);remove.onclick=()=>write('withdraw',item.name,item.country);
+    // Request is an idempotent upsert with one vote per wallet, including pending wishes.
+    vote.onclick=()=>write(item.approved===false?'request':'vote',item.name,item.country);remove.onclick=()=>write('withdraw',item.name,item.country);
     row.append(vote,remove);list.append(row);
    }
    status.textContent='';
@@ -90,7 +97,7 @@ export function mountWishlist(parent,{getWallet,connect}){
    await load();
    if(!sameWallet())return;
    if(!available){status.textContent='Saved. Refresh the wishlist to see the latest votes.';return;}
-   status.textContent=data.result==='pending_review'?'Request received for geographic review.':data.result==='withdrawn'?'Vote withdrawn.':'Vote recorded.';
+   status.textContent=data.result==='pending_review'?'Vote recorded. This request is public and open for voting.':data.result==='withdrawn'?'Vote withdrawn.':'Vote recorded.';
   }catch(e){status.textContent=e?.message||'Request not completed.';}
   finally{busy=false;setEnabled();}
  }
