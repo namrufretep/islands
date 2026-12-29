@@ -476,3 +476,14 @@ body .page .compact-island-card .artwork-actions a{font-size:clamp(10px,2.7vw,13
 
 /* Inactive legacy checkout must stay hidden even under atlas button styles. */
 body #mintCheckout[hidden]{display:none!important}
+
+#indexList .wish-index-row{display:flex;align-items:center;gap:.65rem;border-bottom:1px solid currentColor}
+#indexList .wish-index-row .index-list-entry{min-width:0;flex:1;border:0}
+#indexList .wish-action{flex:none;padding:.55rem .65rem;font-size:.82em;min-height:44px;margin:0}
+#indexWishNotice:empty{display:none}
+#indexWishNotice:not(:empty){position:sticky;top:.5rem;z-index:3;background:#103626;color:white;padding:.65rem}
+.wish-manual{margin:1rem 0}
+.wish-manual summary{cursor:pointer;padding:.6rem 0;font-weight:bold}
+#islandWishlist input[hidden]{display:none}
+#islandWishlist a{display:block;color:inherit;margin-bottom:.6em}
+#islandWishlist .panel strong span{white-space:normal!important;max-width:100%;margin:.3em 0!important}
