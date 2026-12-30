@@ -15,7 +15,7 @@ test('Wishlist has its own navigation destination and preserves native match tes
 test('unillustrated island page and match prefill the same free form without submitting',()=>{
  const source=readFileSync(new URL('./main.js',import.meta.url),'utf8');
  assert.ok(source.includes("if(!id&&!nativeMatchTest){"));
- assert.ok(source.includes("wish.onclick=()=>{show('wishlist');prefillWish(r[0],r[1]);};"));
- assert.ok(source.includes("show('wishlist');prefillWish(match.name,match.country);"));
+ assert.ok(source.includes("wish.onclick=()=>{show('wishlist');prefillWish(wishMatches.byRow.get(r)?.name||indexWishName(r),r[1]);};"));
+ assert.ok(source.includes("show('wishlist');prefillWish(wishMatches.byRow.get(match.record)?.name||indexWishName(match.record),match.country);"));
  assert.ok(source.includes("location.hash==='#wishlist'"));
 });
