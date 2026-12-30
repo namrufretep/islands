@@ -1,4 +1,4 @@
-import {matchWishlist,filterWishes} from './index-wishes.js';
+import {matchWishlist,filterWishes,indexWishName,placeLabel,finnishPlaces} from './index-wishes.js';
 import {claimCountLabel} from './awaiting-claims.js';
 import {mountWishlist} from './wishlist-view.js';
 import {inspectWallet,walletDiagnosticText} from './wallet-diagnostics.js';
@@ -431,7 +431,7 @@ let globalLoadPromise=null,wishlistUI=null,wishItems=null,wishMatches=matchWishl
 function linkWishes(){
  wishMatches=matchWishlist([...registry,...globalIslands],wishItems||[]);
  if(globalIslandsLoaded){
-  wishlistUI?.markMissing(wishMatches.matched);
+  wishlistUI?.markMissing(wishMatches.matched,wishMatches.ambiguous,wishMatches.places);
   for(const item of wishItems||[]){
    if(wishMatches.matched.has(item)||item.artwork_id)continue;
    const suggestion=[item.name,item.country,'',null,null,'suggestion'];
@@ -459,9 +459,9 @@ const islandNameKey=name=>name.normalize('NFD').replace(/[\u0300-\u036fʻ’']/g
 function loadGlobalIslands(){
  if(globalIslandsLoaded)return Promise.resolve(true);if(globalLoadPromise)return globalLoadPromise;globalIslandsLoading=true;
  globalLoadPromise=(async()=>{try{
-  const [res,review]=await Promise.all([fetch('/data/world-islands.json'),reviewReady]);if(!res.ok)throw Error('Global index unavailable');const data=await res.json();
+  const [res,review,places]=await Promise.all([fetch('/data/world-islands.json'),reviewReady,fetch('/data/finland-locations.json').then(r=>r.json()).then(finnishPlaces).catch(()=>new Map())]);if(!res.ok)throw Error('Global index unavailable');const data=await res.json();
   const aliases=new Set([...curatedGeoNamesIds,...(review?.curatedAliases||[])]),duplicates=review?.duplicateOf||{};
-  globalIslands=data.filter(x=>!aliases.has(x.sourceId)&&!duplicates[x.sourceId]).map(x=>[x.name,x.countryCode?countryNames.of(x.countryCode):'Not recorded','Region not recorded',x.latitude,x.longitude,x.sourceId]);
+  globalIslands=data.filter(x=>!aliases.has(x.sourceId)&&!duplicates[x.sourceId]).map(x=>[x.name,x.countryCode?countryNames.of(x.countryCode):'Not recorded',places.get(x.sourceId)||'Region not recorded',x.latitude,x.longitude,x.sourceId]);
   indexNameCounts.clear();for(const r of [...registry,...globalIslands]){const key=islandNameKey(r[0]);indexNameCounts.set(key,(indexNameCounts.get(key)||0)+1)}
   globalIslandsLoaded=true;linkWishes();renderIndex();return true;
  }catch{const note=document.createElement('p');note.textContent='Global index unavailable. Reload to retry.';$('indexList').append(note);return false;}finally{globalIslandsLoading=false;globalLoadPromise=null;}})();return globalLoadPromise;
@@ -477,8 +477,8 @@ function renderIndex(){
  const selected=selectIndexRows(source,{query:q,letter:indexLetter,status:custom?'All':filter,sort},exists);
  const rows=filterWishes(selected,filter,wishMatches.byRow,exists);
  for(const r of rows.slice(0,indexLimit)){const row=document.createElement('button');row.className='index-list-entry';const name=document.createElement('strong');name.textContent=r[0];if(r[5]==='suggestion'){
-   const label=document.createElement('small');label.className='index-location';label.textContent=r[1]+' · Not in Index';name.append(label);
-  }else if((indexNameCounts.get(islandNameKey(r[0]))||0)>1||[1,4].includes(sort)){const location=document.createElement('small');location.className='index-location';location.textContent=r[1]+((indexNameCounts.get(islandNameKey(r[0]))||0)>1?' · '+r[3].toFixed(3)+', '+r[4].toFixed(3):'');name.append(location)}
+   const label=document.createElement('small');label.className='index-location';label.textContent=r[1]+(wishMatches.ambiguous?.has(wishMatches.byRow.get(r))?' · Location unspecified':' · Not in Index');name.append(label);
+  }else if((indexNameCounts.get(islandNameKey(r[0]))||0)>1||[1,4].includes(sort)){const location=document.createElement('small');location.className='index-location';location.textContent=(indexNameCounts.get(islandNameKey(r[0]))||0)>1?placeLabel(r):r[1];name.append(location)}
   const group=document.createElement('div');group.className='wish-index-row';
   const item=wishMatches.byRow.get(r);
   row.append(name);row.onclick=()=>{
@@ -490,7 +490,7 @@ function renderIndex(){
   }else{
    const action=document.createElement('button');action.type='button';action.className='outline wish-action';
    action.textContent=item?'Vote':'♡ Request';action.disabled=!wishItems;
-   action.setAttribute('aria-label',action.textContent+' · '+r[0]+' · '+r[1]);
+   action.setAttribute('aria-label',action.textContent+' · '+r[0]+' · '+(r[5]&&r[5]!=='suggestion'?placeLabel(r):r[1]));
    if(item){
     const tag=document.createElement('small');tag.className='index-location';
     tag.textContent='♥ Requested · '+item.votes+(item.votes===1?' vote':' votes')+(wishMatches.counts.get(item)>1?' · Shared by name and country':'');
@@ -498,7 +498,7 @@ function renderIndex(){
    }
    action.onclick=async()=>{
     if(!wishlistUI)return;
-    const label=item?.name||r[0],country=item?.country||r[1];
+    const label=item?.name||indexWishName(r),country=item?.country||r[1];
     if(!country||country==='Not recorded'){show('wishlist');prefillWish(label,'');return;}
     action.disabled=true;
     try{await wishlistUI.write(item?.approved?'vote':'request',label,country,$('indexWishNotice'));}
@@ -536,7 +536,7 @@ function openIsland(r,selectedEdition=null,{fromIndex=false,fromMatch=false}={})
  if(!id&&!nativeMatchTest){
   const wish=document.createElement('button');wish.type='button';wish.className='primary';
   wish.textContent='♡ Request this island for free';
-  wish.onclick=()=>{show('wishlist');prefillWish(r[0],r[1]);};out.append(wish);
+  wish.onclick=()=>{show('wishlist');prefillWish(wishMatches.byRow.get(r)?.name||indexWishName(r),r[1]);};out.append(wish);
  }
  for(const e of ['N','S']){
   const cell=document.createElement('article');cell.className='panel';
@@ -945,6 +945,6 @@ async function worldMatchCandidates(){
  const world=globalIslands.map(r=>{const id=Number(r[5].split(':')[1]),f=shards[id%32]?.records?.[id];return {key:r[5],name:r[0],country:r[1],record:r,geography:{latitude:Number.isFinite(r[3])?r[3]:null,area:f?.areaKm2??null,water:f?.waterType==='Marine / coastal'?'Saltwater':f?.waterType??null},editions:[]};});
  return [...curated,...world];
 }
-mountIslandMatch($('islandMatch'),{sdk,getCandidates:worldMatchCandidates,released:collectionReleased,preview:true,testMode:nativeMatchTest,onMint:id=>openMint('direct',id),onView:match=>openIsland(match.record,match.id.startsWith('geonames:')?null:match.id,{fromIndex:true,fromMatch:true}),onRequest:match=>{if(nativeMatchTest){openIsland(match.record,null,{fromIndex:true,fromMatch:true});return;}show('wishlist');prefillWish(match.name,match.country);}});
+mountIslandMatch($('islandMatch'),{sdk,getCandidates:worldMatchCandidates,released:collectionReleased,preview:true,testMode:nativeMatchTest,onMint:id=>openMint('direct',id),onView:match=>openIsland(match.record,match.id.startsWith('geonames:')?null:match.id,{fromIndex:true,fromMatch:true}),onRequest:match=>{if(nativeMatchTest){openIsland(match.record,null,{fromIndex:true,fromMatch:true});return;}show('wishlist');prefillWish(wishMatches.byRow.get(match.record)?.name||indexWishName(match.record),match.country);}});
 
 if(new URLSearchParams(location.search).get('find')==='1'){show('discover');requestAnimationFrame(()=>$('islandMatch').scrollIntoView({block:'start'}));}
