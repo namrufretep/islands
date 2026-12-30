@@ -21,8 +21,15 @@ export function mountWishlist(parent,{getWallet,connect,onItems=()=>{},findIslan
  const manual=el(doc,'details');manual.className='wish-manual';
  const map=el(doc,'input');map.type='url';map.placeholder='Google Maps link (optional, public)';map.setAttribute('aria-label',map.placeholder);map.maxLength=1024;map.hidden=true;
  const badges=new Map();
- function markMissing(matched){
-  for(const [item,badge] of badges)badge.textContent=matched.has(item)?'Requested':'Requested · Not in Index';
+ function markMissing(matched,ambiguous,places){
+  for(const [item,badge] of badges){
+   badge.textContent=ambiguous?.has(item)?'Requested · Location unspecified':matched.has(item)?'Requested':'Requested · Not in Index';
+   if(places?.has(item)){
+    let detail=badge.parentElement?.querySelector('.wish-place');
+    if(!detail){detail=el(doc,'small');detail.className='wish-place';detail.style.display='block';badge.parentElement?.append(detail);}
+    detail.textContent=places.get(item);
+   }
+  }
  }
  form.append(name,country,map,submit,withdraw);
  manual.append(el(doc,'summary','Can’t find your island? Suggest a missing island'),form);
