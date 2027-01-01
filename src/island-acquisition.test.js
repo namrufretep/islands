@@ -24,8 +24,7 @@ test('detail and gallery actions route exact editions without requesting payment
  const helper=source.slice(source.indexOf('function acquisitionButtons('),source.indexOf('function openOffer('));
  const document={createElement:tag=>({tag,dataset:{},children:[],append(...items){this.children.push(...items);}})};
  const calls=[];
- const reservationConfig=source.match(/const reservationStart=(\d+),reservationStep=(\d+);/);assert.ok(reservationConfig);
- const makeRender=(config)=>new Function('document','islandActions','openMint','openOffer','directBuyLabel','reservationStart','reservationStep','flexibleReviewConfig','hasVerifiedMint',helper+';return acquisitionButtons;')(document,islandActions,(...args)=>calls.push(args),edition=>calls.push(['offer',edition.id]),()=> 'Buy · 1,000,000 $KEY',Number(reservationConfig[1]),Number(reservationConfig[2]),config,hasVerifiedMint);
+ const makeRender=(config)=>new Function('document','islandActions','openMint','openOffer','directBuyLabel','flexibleReviewConfig','hasVerifiedMint',helper+';return acquisitionButtons;')(document,islandActions,(...args)=>calls.push(args),edition=>calls.push(['offer',edition.id]),()=> 'Buy · 1,000,000 $KEY',config,hasVerifiedMint);
  const render=makeRender(null);
  for(const suffix of ['N','S']){
   const edition={id:'000076-'+suffix};
@@ -36,13 +35,11 @@ test('detail and gallery actions route exact editions without requesting payment
   const offer=render({artwork:'Exists',mint:'Minted'},edition).children[0];
   assert.equal(offer.textContent,'Make an offer');offer.onclick();assert.deepEqual(calls.pop(),['offer',edition.id]);
  }
- const reservation=render({artwork:'Not existing',mint:'Not minted'},null).children.find(item=>item.tag==='button');
- assert.equal(reservation.disabled,true);
- assert.equal(reservation.textContent,'Reserve · 1,000,000 $KEY');
- const future=makeRender({usdcMint:true})({artwork:'Not existing',mint:'Not minted'},null).children;
- assert.equal(future.find(x=>x.tag==='button').textContent,'Reserve · Coming soon');
- assert.ok(future.find(x=>x.tag==='button').disabled);
- assert.ok(future.find(x=>x.tag==='small').textContent.includes('USDC'));
+ for(const config of [null,{usdcMint:true}]){
+  const actions=makeRender(config)({artwork:'Not existing',mint:'Not minted'},null);
+  assert.equal(actions.children.length,0);
+ }
+ assert.ok(source.includes('reservationPanel(out,'));
 });
 
 test('direct buy label uses live price and reports unavailable pricing honestly',()=>{

@@ -1,3 +1,4 @@
+import {preview} from './reservation-preview.js';
 import {createPublicClient,createWalletClient,http,custom,parseAbi,erc20Abi,keccak256,isAddress} from 'viem';
 import {base} from 'viem/chains';
 import {USDC_ASSET,assertUsdcImplementation} from './usdc-payment.js';
@@ -25,33 +26,7 @@ export function mountReservations(root,{geo,id,getWallet,connect,resolve}){
  const section=node('details','','panel');
  section.append(node('summary',id||geo?'Reservations · North-Up & South-Up':'Reservations · Highest Bids & My Reservations'),node('p',rules));
  root.append(section);
- if(!live){
-  section.append(node('p','Preview only · No bids or payments are open.'));
-  let now=0,published=false;
-  const renderers=[];
-  const update=()=>renderers.forEach(render=>render());
-  for(const label of ['North-Up ↑','South-Up ↓']){
-   const box=node('div','','panel');let n=0n,end=0;
-   const note=node('p','');
-   const next=button('',()=>{n=minimum({price:n});if(published)end=now+3600;update()});
-   renderers.push(()=>{
-    if(now===0&&!published&&resetting){n=0n;end=0;}
-    if(published&&n&&!end)end=now+3600;
-    const closed=published&&now>=end;
-    note.textContent=n?'Example bid · '+price(n)+' USDC'+(published?(closed?' · Sold':' · '+countdown(end,now)):''):published?'Regular mint':'Starting bid · 0.21 USDC';
-    next.hidden=closed;
-    next.textContent='Preview '+(n?'outbid':'bid')+' · '+price(minimum({price:n}))+' USDC';
-   });
-   box.append(node('strong',label),note,next);section.append(box);
-  }
-  let resetting=false;
-  const publish=button('Preview publication',()=>{published=true;publish.disabled=true;advance.disabled=false;update()});
-  const advance=button('+15 minutes',()=>{now+=900;update()});
-  advance.disabled=true;
-  section.append(publish,advance,button('Reset preview',()=>{published=false;now=0;resetting=true;update();resetting=false;publish.disabled=false;advance.disabled=true}));
-  update();
-  return;
- }
+ if(!live)return preview(section);
  section.append(node('p','Outbid funds are available for withdrawal. If unpublished 30 days after opening, release the refund with Expire. Verify the island and edition before bidding. Not externally audited.'));
  const list=node('div',''),status=node('p','');status.setAttribute('role','status');
  let mine=false,version=0,timer;

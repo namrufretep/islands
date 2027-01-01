@@ -55,18 +55,18 @@ contract IslandReservations is IERC721Receiver, ReentrancyGuard {
     }
 
     function registered(uint256 tokenId) public view returns (bool) {
-        (bytes32 metadata,) = COLLECTION.editions(tokenId);
-        return metadata != bytes32(0);
+        (bytes32 metadata, bytes32 image) = COLLECTION.editions(tokenId);
+        return metadata != bytes32(0) || image != bytes32(0);
     }
 
     function open(uint64 geoId, uint256 islandId) external nonReentrant {
         require(msg.sender == CREATOR && COLLECTION.owner() == CREATOR, "creator only");
         require(geoId != 0 && islandFor[geoId] == 0 && islandId > 529 && islandId <= 999999, "invalid mapping");
         uint64 until = uint64(block.timestamp + DELIVERY_WINDOW);
-        for (uint256 id = islandId * 2 - 1; id <= islandId * 2; ++id) {
-            require(lots[id].geoId == 0 && !registered(id), "existing edition");
-            lots[id] = Lot(geoId, until, 0, false, address(0), 0);
-        }
+        uint256 south = islandId * 2;
+        require(lots[south].geoId == 0 && !registered(south) && !registered(south - 1), "existing edition");
+        lots[south - 1] = Lot(geoId, until, 0, false, address(0), 0);
+        lots[south] = Lot(geoId, until, 0, false, address(0), 0);
         islandFor[geoId] = islandId;
         islands.push(islandId);
         emit Opened(geoId, islandId, until);
@@ -92,7 +92,7 @@ contract IslandReservations is IERC721Receiver, ReentrancyGuard {
         require(amount >= (l.price == 0 ? FIRST : l.price + STEP) && amount % 10000 == 0, "bid in cents");
         uint256 beforeBalance = USDC.balanceOf(address(this));
         USDC.safeTransferFrom(msg.sender, address(this), amount);
-        require(USDC.balanceOf(address(this)) == beforeBalance + amount);
+        require(USDC.balanceOf(address(this)) >= beforeBalance + amount);
         if (l.price != 0) _credit(l.bidder, l.price);
         l.bidder = msg.sender;
         l.price = amount;
@@ -124,8 +124,8 @@ contract IslandReservations is IERC721Receiver, ReentrancyGuard {
         require(recipient == l.bidder || msg.sender == l.bidder, "winner only");
         require(recipient != address(this) && recipient != address(0));
         l.closed = true;
-        COLLECTION.safeTransferFrom(address(this), recipient, id);
         _credit(CREATOR, l.price);
+        COLLECTION.safeTransferFrom(address(this), recipient, id);
         emit Closed(id, l.bidder, l.price);
     }
 
